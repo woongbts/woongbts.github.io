@@ -3,6 +3,38 @@
   const $=id=>document.getElementById(id);
   const won=v=>Number.isFinite(Number(v))?Math.max(0,Math.round(Number(v))).toLocaleString('ko-KR')+'원':'확인 필요';
   const state={catalog:null,plans:[],supports:[],carrier:'SKT',join:'번호이동',brand:'all',sort:'recommended',planId:'',query:'',limit:12};
+  const chosenStorage=new Map();
+  const normalized=v=>String(v||'').toLowerCase().replace(/\s+/g,'');
+  const searchable=d=>normalized([d.name,d.model,d.model_code,d.source_name].join(' '));
+  function storageInfo(d){
+    const name=String(d.name||'').trim();
+    const match=name.match(/\s+(\d+)\s*(GB|TB)\s*(?=\(|$)/i);
+    if(!match)return null;
+    const size=Number(match[1])*(match[2].toUpperCase()==='TB'?1024:1);
+    const family=name.replace(match[0],' ').replace(/\s+/g,' ').trim();
+    return {size,label:match[1]+match[2].toUpperCase(),key:d.carrier+'|'+String(d.manufacturer||'')+'|'+normalized(family)};
+  }
+  function groupedRows(rows){
+    const groups=new Map();
+    for(const row of rows){
+      const info=storageInfo(row.d);
+      const key=info?.key||row.d.id;
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push({...row,info});
+    }
+    const result=[];
+    for(const [key,variants] of groups){
+      // Do not merge duplicate same-capacity offers with distinct product IDs.
+      if(new Set(variants.map(v=>v.info?.size)).size!==variants.length){for(const v of variants){if(!state.query||searchable(v.d).includes(normalized(state.query)))result.push({...v,key:v.d.id,variants:[v]});}continue;}
+      const matches=variants.filter(v=>!state.query||searchable(v.d).includes(normalized(state.query)));
+      if(!matches.length)continue;
+      variants.sort((a,b)=>(a.info?.size||0)-(b.info?.size||0));
+      const preferred=chosenStorage.get(key);
+      const selected=variants.find(v=>v.d.id===preferred)||matches.find(v=>v.info?.size===256)||matches.slice().sort((a,b)=>(a.info?.size||0)-(b.info?.size||0))[0];
+      result.push({...selected,key,variants});
+    }
+    return result;
+  }
   const brandOf=d=>{
     const t=`${d?.name||''} ${d?.manufacturer||''} ${d?.model||''} ${d?.model_code||''}`.toLowerCase();
     if(/아이폰|iphone|apple|애플/.test(t))return'apple';
@@ -54,7 +86,7 @@
   }
   function detailUrl(d){
     const q=new URLSearchParams();
-    q.set('c',d.carrier);q.set('j',state.join);q.set('m','support');q.set('d',d.id);q.set('p',state.planId);q.set('mo','24');
+    q.set('tab','mobile');q.set('mode','direct');q.set('c',d.carrier);q.set('j',state.join);q.set('m','support');q.set('d',d.id);q.set('p',state.planId);q.set('mo','24');
     return '/rates.html?'+q.toString();
   }
   function sortRows(rows){
@@ -73,9 +105,9 @@
     let rows=(state.catalog.devices||[])
       .filter(d=>visibleDevice(d)&&d.carrier===state.carrier)
       .filter(d=>state.brand==='all'||brandOf(d)===state.brand)
-      .filter(d=>!state.query||`${d.name||''} ${d.model||''} ${d.model_code||''}`.toLowerCase().includes(state.query.toLowerCase()))
       .filter(d=>eligiblePlans(d).includes(state.planId))
       .map(d=>{const support=supportFor(d,state.planId);return{d,support,effective:support==null?null:Math.max(0,Number(d.retail_price||0)-support)}});
+    rows=groupedRows(rows);
     sortRows(rows);
     const shown=rows.slice(0,state.limit);
     list.innerHTML='';
@@ -96,7 +128,18 @@
       const plan=document.createElement('p');plan.className='device-browser-plan';plan.textContent=p?`기준 요금제 · ${p.name} · ${won(p.monthly_fee)}`:'기준 요금제 확인 필요';
       const a=document.createElement('a');a.className='device-browser-calc';a.href=detailUrl(d);a.textContent='이 기종 계산하기';
       a.addEventListener('click',()=>{try{window.woongbiTrackConversion?.('rate_open',{label:'device-browser',product_id:d.id,category:'mobile'})}catch{}});
-      article.append(visual,carrier,name,model,facts,plan,a);list.append(article);
+      article.append(visual,carrier,name,model);
+      if(row.variants.length>1){
+        const label=document.createElement('label');label.className='device-storage-label';label.textContent='저장 용량';
+        const select=document.createElement('select');select.className='device-storage-select';select.dataset.storageKey=row.key;select.setAttribute('aria-label',name.textContent+' 저장 용량');
+        for(const variant of row.variants){
+          const option=document.createElement('option');option.value=variant.d.id;option.textContent=variant.info.label;select.append(option);
+        }
+        select.value=d.id;
+        select.addEventListener('change',()=>{chosenStorage.set(row.key,select.value);render();Array.from(list.querySelectorAll('.device-storage-select')).find(el=>el.dataset.storageKey===row.key)?.focus({preventScroll:true});});
+        label.append(select);article.append(label);
+      }
+      article.append(facts,plan,a);list.append(article);
     }
     count.textContent=`${rows.length.toLocaleString('ko-KR')}개 기종 · ${p?p.name:'요금제 미선택'} 기준`;
     more.hidden=state.limit>=rows.length;
@@ -115,7 +158,7 @@
     $('device-browser-join')?.addEventListener('change',e=>{state.join=e.target.value;state.limit=12;render()});
     $('device-browser-plan')?.addEventListener('change',e=>{state.planId=e.target.value;state.limit=12;render()});
     $('device-browser-sort')?.addEventListener('change',e=>{state.sort=e.target.value;state.limit=12;render()});
-    $('device-browser-search')?.addEventListener('input',e=>{state.query=e.target.value.trim();state.limit=12;render()});
+    $('device-browser-search')?.addEventListener('input',e=>{state.query=e.target.value.trim();chosenStorage.clear();state.limit=12;render()});
     document.querySelectorAll('[data-device-browser-brand]').forEach(b=>b.addEventListener('click',()=>setBrand(b.dataset.deviceBrowserBrand,b)));
     $('device-browser-more')?.addEventListener('click',()=>{state.limit+=12;render()});
   }
@@ -155,6 +198,7 @@
       $('device-browser-carrier').value=state.carrier;$('device-browser-join').value=state.join;
       fillPlanSelect(false);
       const qp=q.get('p');if(qp&&state.plans.some(p=>p.id===qp&&p.carrier===state.carrier)){state.planId=qp;$('device-browser-plan').value=qp}
+      const search=q.get('q');if(search){state.query=search;$('device-browser-search').value=search;}
       bind();render();root.dataset.state='ready';
     }catch(e){
       root.dataset.state='error';
