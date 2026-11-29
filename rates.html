@@ -294,6 +294,13 @@
               <strong id="monthly-total">—</strong>
               <p class="monthly-total-help">월 단말기 할부금 + 월 통신요금 · 제휴카드 미반영</p><button type="button" id="customer-quote-preview" class="customer-quote-preview" hidden>고객용 견적서 보기 <span aria-hidden="true">↗</span></button>
               <p class="quote-amount-note">위 금액은 매장 추가지원금·가족/인터넷 결합 미반영 예상치입니다.<br>추가 혜택 적용 여부와 최종 금액은 아래에서 확인할 수 있습니다.</p>
+              <section class="rate-quote-choice" id="mobile-quote-choice" hidden aria-label="휴대폰 견적 다음 단계">
+                <strong id="mobile-total-24"></strong>
+                <p>카드 미적용 예상 견적입니다. 매장 추가지원금·결합·요금제 유지기간·부가서비스는 상담에서 확인해요.</p>
+                <div class="rate-quote-choice-links"><button type="button" class="primary" data-rate-quote-action="kakao" data-rate-kind="mobile">견적 복사하고 카톡 열기</button><button type="button" class="secondary" data-rate-quote-action="visit" data-rate-kind="mobile">이 조건으로 방문 예약</button><a class="phone" href="tel:0513437677" data-rate-quote-action="phone" data-rate-kind="mobile">전화 상담</a></div>
+                <small id="mobile-quick-quote-status" role="status"></small>
+                <small>통신업 16년 · 만덕 한자리 7년째 · 개통 후 데이터 이전 상담</small>
+              </section>
               <section class="mobile-compare result-method-compare" id="mobile-compare" aria-live="polite">
                 <div class="compare-head"><div><strong>할인방식 바로 비교</strong><span>같은 기종·요금제에서 공시지원금과 선택약정의 월 납부액을 비교하세요.</span></div><b id="compare-best">조건을 선택해 주세요</b></div>
                 <div class="compare-grid">
@@ -364,10 +371,6 @@
                 <button type="button" class="primary" id="consult-quote">다른 상담 방법 보기</button>
                 <small id="quote-action-status" aria-live="polite"></small>
               </div>
-              <section class="rate-quote-choice" id="mobile-quote-choice" hidden aria-label="휴대폰 견적 다음 단계">
-                <strong>이 견적으로 어떻게 상담받을까요?</strong><p>선택한 휴대폰과 요금제 조건을 그대로 이어서 문의할 수 있어요.</p>
-                <div class="rate-quote-choice-links"><button type="button" class="primary" data-rate-quote-action="visit" data-rate-kind="mobile">매장 방문 예약</button><button type="button" class="secondary" data-rate-quote-action="kakao" data-rate-kind="mobile">견적 들고 카톡 상담</button><a class="phone" href="tel:0513437677" data-rate-quote-action="phone" data-rate-kind="mobile">전화 상담</a></div>
-              </section>
               <p class="quote-next-step">카카오톡 상담은 견적을 복사한 뒤 채팅창에 붙여넣어 주세요. 전화 상담은 선택한 기종·요금제와 아래 견적번호를 함께 말씀해 주세요.</p>
               <details class="calc-explain" id="calc-explain">
                 <summary>왜 이 금액인가요?</summary>
@@ -489,7 +492,7 @@
           <section class="freet-feature" id="freet-postpaid-feature" aria-label="프리티 후불 개통">
             <details class="freet-disclosure" id="freet-postpaid-disclosure">
               <summary class="freet-disclosure-toggle">
-                <span class="freet-disclosure-copy"><strong>프리티 후불 요금제 추천 5개</strong><small>눌러서 5개 요금제 간편 비교하기</small></span>
+                <span class="freet-disclosure-copy"><strong>지금 폰 그대로 · 프리티 후불 요금제 추천 5개</strong><small>눌러서 5개 요금제 간편 비교하기</small></span>
                 <span class="freet-disclosure-arrow" aria-hidden="true">⌄</span>
               </summary>
               <div class="freet-disclosure-content">
@@ -805,7 +808,7 @@
 <script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261018-premium-line1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261104-a18photo1" defer></script>
 <script src="/assets/quote-advice.js?v=20261006-1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261013-policyage1" defer></script><script src="/assets/rates-deeplink.js?v=20261104-mvno-cta" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261118-mobile-applications2" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261013-policyage1" defer></script><script src="/assets/rates-deeplink.js?v=20261104-mvno-cta" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261129-quote1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>
@@ -813,7 +816,7 @@
     <button type="button" id="mobile-quote-detail">상세</button>
     <button type="button" class="primary" id="mobile-quote-consult">상담</button>
   </div>
-  <script src="/assets/freet-enrollment.js?v=20261118-mvno-dual-cta1" defer></script>
+  <script src="/assets/freet-enrollment.js?v=20261129-quote1" defer></script>
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261009-owner1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
 <script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
 <script>

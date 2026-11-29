@@ -240,7 +240,12 @@ function assert(condition, message) {
   const strengthText = await page.locator('.compare-strengths').textContent();
   assert(/월요금 최저|사은품 최대|계약기간 선택 폭 넓음/.test(strengthText || ''), '비교 자동결론에 실제 강점이 표시되지 않습니다.');
   const compareHeading = await page.locator('.compare-title-row h2').textContent();
-  assert(compareHeading.includes('서로 다른 조건'), '비교창이 차이 중심으로 안내되지 않습니다.');
+  assert(compareHeading.includes('같은 계약 조건'), '비교창이 동일 계약 조건으로 안내되지 않습니다.');
+  assert(await page.locator('#compare-condition option').count() > 0, '비교 조건을 선택할 수 없습니다.');
+  const rows = await page.locator('#compare-table-body').textContent();
+  assert(rows.includes('카드 없이 월 렌탈료') && rows.includes('소유권 이전'), '비용·계약 조건이 비교표에 표시되지 않습니다.');
+  await page.locator('#compare-diff-toggle').click();
+  assert(await page.locator('#compare-table-body').getByText('주요 특징', {exact:true}).count() === 1, '상세 특징을 펼칠 수 없습니다.');
   await page.locator('.compare-close').click();
   const firstActionHeight = await page.locator('.catalog-card .product-actions .btn').first().evaluate(el => el.getBoundingClientRect().height);
   assert(firstActionHeight >= 44, '모바일 상품 버튼 높이가 44px 미만입니다.');

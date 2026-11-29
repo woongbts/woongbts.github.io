@@ -12,6 +12,7 @@ if(choice&&typeof choice==='object'&&String(choice.product_name||'').trim()){
 const text=()=>{
  const result=['[웅비통신 방문 상담 예약]','상품: '+product.textContent,
   detail.textContent==='매장에서 상담할 상품을 함께 알려주세요.'?'':detail.textContent,
+  document.getElementById('visit-preferred-time')?.value ? '희망 시간대: '+document.getElementById('visit-preferred-time').value : '',
   '※ 최신 가격·재고·가입조건은 방문 전 최종 확인'].filter(Boolean).join('\n');
  return result;
 };

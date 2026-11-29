@@ -69,6 +69,21 @@
     }).filter(Boolean);
   }
 
+  function pricingNote(plan) {
+    const numeric = value => value == null || value === '' ? null : Number(value);
+    const current = numeric(plan.special_monthly_fee ?? plan.monthly_fee);
+    const regular = numeric(plan.regular_monthly_fee);
+    const duration = numeric(plan.promotion_months ?? plan.promo_months ?? plan.discount_months);
+    const valid = value => Number.isFinite(value) && value >= 0;
+    const format = value => value.toLocaleString('ko-KR')+'원';
+    if (!valid(current) || !valid(regular) || regular < current) return '할인 기간·이후 요금은 개통 전 확인';
+    if (regular === current) return '같은 월요금 기준 12개월 '+format(current * 12)+' · 유심비 별도';
+    const after = '할인 종료 후 월 '+format(regular);
+    if (!Number.isInteger(duration) || duration <= 0) return after+' · 할인 기간 확인 필요';
+    const discounted = Math.min(duration,12);
+    return '첫 '+duration+'개월 할인 · '+after+' · 12개월 '+format(current*discounted+regular*(12-discounted))+' (유심비 별도)';
+  }
+
   async function showPostpaid() {
     const list = $('freet-postpaid-list');
     if (!list) return;
@@ -86,7 +101,8 @@
         const heading = make('span','freet-plan-summary-heading');
         heading.append(
           make('strong','freet-plan-name',plan.name || '프리티 후불 요금제'),
-          make('small','freet-plan-tag',plan.customerTag)
+          make('small','freet-plan-tag',plan.customerTag),
+          make('small','freet-plan-billing',pricingNote(plan))
         );
         summary.append(
           heading,

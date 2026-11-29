@@ -519,54 +519,70 @@
     else { alert('비교는 최대 3개까지 담을 수 있습니다.'); return; }
     saveCompareIds(ids); updateCompareUi();
   }
+  let compareContracts;
   function openCompareModal(){
     const rows=loadCompareIds().map(productById).filter(Boolean);
     if(!rows.length)return;
     let modal=document.getElementById('compare-modal');
     if(!modal){modal=document.createElement('div');modal.id='compare-modal';modal.className='compare-modal';document.body.appendChild(modal)}
-    const metrics=rows.map(p=>{
-      const m=recommendationMetrics(p)||{};
-      const terms=[...new Set((p.options||[]).map(o=>o.term).filter(Boolean))];
-      return {product:p,minMonthly:m.minMonthly??null,maxGift:m.maxGift??null,termCount:terms.length,featureCount:(p.highlights||[]).length};
+    const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const number=value=>value==null||value===''||!Number.isFinite(Number(value))||Number(value)<0?null:Number(value);
+    const price=value=>number(value)===null?'상담 확인':won(number(value));
+    const options=rows.map(p=>(p.options||[]).filter(o=>isSellableOption(o)&&number(o.monthly)!==null));
+    const managementKey=o=>optionManagementMatches(o,'self')?'self':optionManagementMatches(o,'visit')?'visit':String(o.management||o.managementLabel||'');
+    const modes=[...new Set(options.flat().map(managementKey).filter(Boolean))].map(mode=>[
+      mode,mode==='self'?'자가관리':mode==='visit'?'방문관리':optionLabel(mode)
+    ]);
+    const matchesMode=(option,mode)=>managementKey(option)===mode;
+    const terms=[...new Set(options.flat().map(o=>Number(o.term)).filter(term=>term>0))].sort((a,b)=>a-b);
+    const conditions=terms.flatMap(term=>modes.map(([mode,label])=>({
+      term,mode,label,coverage:options.filter(list=>list.some(o=>Number(o.term)===term&&matchesMode(o,mode))).length
+    }))).filter(condition=>condition.coverage).sort((a,b)=>b.coverage-a.coverage||a.term-b.term);
+    const content='<div class="compare-backdrop" data-close-compare></div><section class="compare-panel" role="dialog" aria-modal="true" aria-label="렌탈상품 비교"><button class="compare-close" data-close-compare type="button" aria-label="비교 닫기">×</button><div class="compare-title-row"><div><h2>같은 계약 조건으로 비교하세요.</h2><p>월 렌탈료는 제휴카드 미적용 기준입니다.</p></div></div><label for="compare-condition">계약기간 · 관리방식</label> <select id="compare-condition">'+(conditions.map((c,i)=>'<option value="'+i+'">'+c.term+'개월 · '+escape(c.label)+' ('+c.coverage+'/'+rows.length+'개)</option>').join('')||'<option value="">조건 선택 불가</option>')+'</select> <button id="compare-diff-toggle" type="button" aria-expanded="false">상품 특징도 보기</button><div class="compare-strengths"></div><div class="compare-table-wrap"><table><thead><tr><th scope="col">항목</th>'+rows.map(p=>'<th scope="col">'+escape(p.name)+'</th>').join('')+'</tr></thead><tbody id="compare-table-body"></tbody></table></div><p class="compare-contract-date"></p><div class="compare-links"></div></section>';
+    modal.innerHTML=content;
+    const picker=modal.querySelector('#compare-condition');
+    const body=modal.querySelector('#compare-table-body'),links=modal.querySelector('.compare-links'),date=modal.querySelector('.compare-contract-date');
+    const toggle=modal.querySelector('#compare-diff-toggle'),strengths=modal.querySelector('.compare-strengths');
+    let contracts=null,showFeatures=false;
+    function renderComparison(){
+      const condition=picker.value===''?null:conditions[Number(picker.value)];
+      const selected=options.map(list=>condition?list.filter(o=>Number(o.term)===condition.term&&matchesMode(o,condition.mode)).sort((a,b)=>Number(a.monthly)-Number(b.monthly))[0]:null);
+      const low=Math.min(...selected.filter(Boolean).map(o=>number(o.monthly)));
+      const giftHigh=Math.max(...selected.filter(o=>o&&number(o.gift)!==null).map(o=>number(o.gift)));
+      strengths.innerHTML=rows.map((p,i)=>{
+        const o=selected[i],badges=[];
+        if(o&&number(o.monthly)===low)badges.push('월요금 최저');
+        if(o&&number(o.gift)===giftHigh)badges.push('사은품 최대');
+        return '<article><strong>'+escape(p.name)+'</strong><div>'+badges.map(label=>'<span>'+label+'</span>').join('')+'</div></article>';
+      }).join('');
+      const fields=[
+        ['카드 없이 월 렌탈료',(_p,o)=>price(o.monthly)],
+        ['프로모션 종료 후 월요금',(_p,o)=>price(o.regularMonthly ?? o.regular_monthly_fee ?? o.postPromoMonthly)],
+        ['의무사용기간',(p,o)=>contracts?.products?.[p.id]?.mandatoryTerms?.includes(Number(o.term))?o.term+'개월':'상담 확인'],
+        ['소유권 이전',(p)=>contracts?.products?.[p.id]?.ownershipText||'상담 확인'],
+        ['선택한 계약 조건',(_p,o)=>o.term+'개월 · '+(o.managementLabel||o.management||'관리방식 상담 확인')],
+        ['고객 사은품',(_p,o)=>price(o.gift)]
+      ];
+      if(showFeatures)fields.push(['브랜드',p=>brandLabel(p.brand)||'—'],['주요 특징',p=>(p.highlights||[]).slice(0,3).join(' · ')||p.category||'—']);
+      body.innerHTML=fields.map(([label,read])=>'<tr><th scope="row">'+label+'</th>'+rows.map((p,i)=>'<td>'+escape(selected[i]?read(p,selected[i]):'해당 조건 없음')+'</td>').join('')+'</tr>').join('');
+      links.innerHTML=rows.map((p,i)=>{
+        const option=selected[i];
+        const href=productHref(p)+(option?.management&&option.term?'?mgmt='+encodeURIComponent(option.management)+'&term='+encodeURIComponent(option.term):'');
+        return '<a class="btn primary" href="'+escape(href)+'">'+escape(p.name)+' 조건 보기</a>';
+      }).join('');
+      date.textContent=contracts?.checkedAt?'의무사용·소유권 확인 기준 '+contracts.checkedAt+' · 최종 조건은 접수 전 확인':'의무사용·소유권 조건은 접수 전 확인해 주세요.';
+    }
+    picker.addEventListener('change',renderComparison);
+    toggle.addEventListener('click',()=>{
+      showFeatures=!showFeatures;
+      toggle.setAttribute('aria-expanded',String(showFeatures));
+      toggle.textContent=showFeatures?'상품 특징 접기':'상품 특징도 보기';
+      renderComparison();
     });
-    const minMonthly=Math.min(...metrics.map(x=>x.minMonthly).filter(Number.isFinite));
-    const maxGift=Math.max(...metrics.map(x=>x.maxGift).filter(Number.isFinite));
-    const maxTermCount=Math.max(...metrics.map(x=>x.termCount));
-    const strengthHtml=metrics.map(x=>{
-      const badges=[];
-      if(Number.isFinite(x.minMonthly)&&x.minMonthly===minMonthly)badges.push('월요금 최저');
-      if(Number.isFinite(x.maxGift)&&x.maxGift===maxGift)badges.push('사은품 최대');
-      if(x.termCount>1&&x.termCount===maxTermCount)badges.push('계약기간 선택 폭 넓음');
-      if(!badges.length)badges.push('차이표에서 조건 확인');
-      return '<article><strong>'+x.product.name+'</strong><div>'+badges.slice(0,3).map(b=>'<span>'+b+'</span>').join('')+'</div></article>';
-    }).join('');
-    const cell=(p,key)=>{
-      const m=recommendationMetrics(p)||{};
-      if(key==='brand')return brandLabel(p.brand)||'-';
-      if(key==='monthly')return m.minMonthly==null?'상담 확인':won(m.minMonthly)+'부터';
-      if(key==='gift')return m.maxGift==null?'상담 확인':'최대 '+won(m.maxGift);
-      if(key==='term')return [...new Set((p.options||[]).map(o=>o.term).filter(Boolean))].map(x=>x+'개월').join(' / ')||'-';
-      if(key==='feature')return (p.highlights||[]).slice(0,3).join(' · ')||p.category||'-';
-      return '-';
-    };
-    const defs=[['브랜드','brand'],['월 렌탈료','monthly'],['고객사은품','gift'],['계약기간','term'],['주요 특징','feature']];
-    const rowData=defs.map(([label,key])=>({label,key,values:rows.map(p=>cell(p,key))}));
-    const diffRows=rowData.filter(row=>new Set(row.values.map(String)).size>1);
-    const defaultRows=diffRows.length?diffRows:rowData;
-    const head=rows.map(p=>'<th>'+p.name+'</th>').join('');
-    const renderRows=list=>list.map(row=>'<tr><th>'+row.label+'</th>'+row.values.map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('');
-    modal.innerHTML='<div class="compare-backdrop" data-close-compare></div><section class="compare-panel" role="dialog" aria-modal="true" aria-label="렌탈상품 비교"><button class="compare-close" data-close-compare type="button">×</button><p class="eyebrow dark">상품 비교</p><div class="compare-title-row"><div><h2>서로 다른 조건부터 빠르게 보세요.</h2><p>같은 항목은 숨기고 결정에 필요한 차이와 각 상품의 강점을 먼저 보여드립니다.</p></div><button id="compare-diff-toggle" type="button" data-mode="diff">'+(diffRows.length?'전체 항목 보기':'차이 없음')+'</button></div><div class="compare-strengths">'+strengthHtml+'</div><div class="compare-diff-summary">'+diffRows.slice(0,3).map(row=>'<span><b>'+row.label+'</b> · '+row.values.join(' / ')+'</span>').join('')+'</div><div class="compare-table-wrap"><table><thead><tr><th>항목</th>'+head+'</tr></thead><tbody id="compare-table-body">'+renderRows(defaultRows)+'</tbody></table></div><div class="compare-links">'+rows.map(p=>'<a class="btn primary" href="'+productHref(p)+'">'+p.name+' 조건 보기</a>').join('')+'</div></section>';
-    const toggle=modal.querySelector('#compare-diff-toggle');
-    if(toggle&&diffRows.length){
-      toggle.addEventListener('click',()=>{
-        const all=toggle.dataset.mode==='all';
-        toggle.dataset.mode=all?'diff':'all';
-        toggle.textContent=all?'전체 항목 보기':'차이만 보기';
-        const body=modal.querySelector('#compare-table-body');
-        if(body)body.innerHTML=renderRows(all?diffRows:rowData);
-      });
-    }else if(toggle){toggle.disabled=true}
+    renderComparison();
     modal.classList.add('open');
+    if(!compareContracts)compareContracts=fetch('data/contract-conditions.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+    compareContracts.then(data=>{if(picker.isConnected){contracts=data;renderComparison();}});
   }
   function renderRecent(){
     if(!recentSection||!recentGrid)return;

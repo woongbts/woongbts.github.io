@@ -168,9 +168,10 @@
     const discount=selectedText('discount-method');
     const monthly=moneyValue(safeText($('monthly-total')));
     const detail=[join,selectedText('plan-select'),discount,selectedText('installment-months')||'',safeText($('quote-action-status'))].filter(Boolean).join(' · ');
+    const total24=mobileTotal24(monthly);
     return {
       category:'mobile',product_id:'mobile:'+provider+':'+model.value+':'+plan.value,
-      product_name:selectedText('device-select')||'휴대폰',provider,monthly,gift:null,detail
+      product_name:selectedText('device-select')||'휴대폰',provider,monthly,gift:null,detail:[detail,total24===null?'':'24개월 예상 총액 '+total24.toLocaleString('ko-KR')+'원 (카드 미적용)'].filter(Boolean).join(' · ')
     };
   }
   function purposeMobileContext(card){
@@ -682,6 +683,9 @@
   // Other site components may hand off a selected product to the same
   // secure, consent-gated form; no PII is put in query strings.
   window.WoongbiStoreApplication={open:openApplication};
+  function mobileTotal24(monthly){
+    return monthly!=null&&Number.isFinite(monthly)&&$('installment-months')?.value==='24'?monthly*24:null;
+  }
   function setupDirectQuoteChoices(){
     for(const kind of ['mobile','internet']){
       const box=$(kind+'-quote-choice');
@@ -690,7 +694,10 @@
       const update=()=>{
         const value=String(amount.textContent||'').trim();
         const ctx=kind==='mobile'?selectedMobileContext():selectedInternetContext();
-        box.hidden=!(ctx&&ctx.product_name&&Number.isFinite(Number(ctx.monthly))&&/^[0-9,]+원$/.test(value));
+        box.hidden=!(ctx&&ctx.product_name&&ctx.monthly!=null&&/^[0-9,]+원$/.test(value));
+        const total=kind==='mobile'&&!box.hidden?mobileTotal24(ctx.monthly):null;
+        const totalNode=kind==='mobile'?$('mobile-total-24'):null;
+        if(totalNode){totalNode.hidden=total===null;totalNode.textContent=total===null?'':'24개월 예상 총액 '+total.toLocaleString('ko-KR')+'원';}
       };
       new MutationObserver(update).observe(amount,{childList:true,subtree:true,characterData:true});
       for(const id of (kind==='mobile'?['device-select','plan-select']:['internet-carrier','internet-product','tv-product','tv-count'])){
@@ -701,17 +708,17 @@
         const button=event.target.closest('[data-rate-quote-action]');
         if(!button)return;
         const ctx=kind==='mobile'?selectedMobileContext():selectedInternetContext();
-        if(!ctx||!Number.isFinite(Number(ctx.monthly))){event.preventDefault();alert('상품 조건을 먼저 선택해 주세요.');return;}
+        if(!ctx||ctx.monthly==null||!Number.isFinite(Number(ctx.monthly))){event.preventDefault();alert('상품 조건을 먼저 선택해 주세요.');return;}
         const action=button.dataset.rateQuoteAction;
         if(action==='visit'){event.preventDefault();visitHandoff(ctx);return;}
         trackStore(action==='phone'?'phone_click':'kakao_click',ctx);
         if(action==='kakao'){
           event.preventDefault();
           const quote=quoteLines(ctx);
+          const help=kind==='mobile'?$('mobile-quick-quote-status'):box.querySelector('p');
+          const copying=navigator.clipboard?.writeText ? navigator.clipboard.writeText(quote).then(()=>true,()=>false) : Promise.resolve(false);
           window.open('https://pf.kakao.com/_nWwNT/chat','_blank','noopener,noreferrer');
-          if(navigator.clipboard?.writeText)navigator.clipboard.writeText(quote).catch(()=>{});
-          const help=box.querySelector('p');
-          if(help)help.textContent='견적을 복사했어요. 카카오톡 대화창에 붙여 넣어 주세요. 복사가 안 됐다면 모델명과 요금제를 알려주세요.';
+          copying.then(ok=>{if(help)help.textContent=ok?'견적을 복사했어요. 카카오톡 대화창에 붙여 넣어 주세요.':'견적을 복사하지 못했어요. 카카오톡에서 모델명과 요금제를 알려주세요.';});
         }
       });
     }
