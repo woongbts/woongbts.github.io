@@ -4,7 +4,8 @@
   const won=v=>Number.isFinite(Number(v))?Math.max(0,Math.round(Number(v))).toLocaleString('ko-KR')+'원':'확인 필요';
   const state={catalog:null,plans:[],supports:[],carrier:'SKT',join:'번호이동',brand:'all',sort:'recommended',planId:'',query:'',limit:12};
   const chosenStorage=new Map();
-  const normalized=v=>String(v||'').toLowerCase().replace(/\s+/g,'');
+  const normalized=v=>String(v||'').toLowerCase().replace(/[\s_-]+/g,'');
+  const familyName=d=>String(d.name||'').replace(/\s+\d+\s*(GB|TB)\s*(?=\(|$)/i,' ').replace(/\(NEW\)/gi,'').replace(/\s+/g,' ').trim();
   const searchable=d=>normalized([d.name,d.model,d.model_code,d.source_name].join(' '));
   function storageInfo(d){
     const name=String(d.name||'').trim();
@@ -25,8 +26,8 @@
     const result=[];
     for(const [key,variants] of groups){
       // Do not merge duplicate same-capacity offers with distinct product IDs.
-      if(new Set(variants.map(v=>v.info?.size)).size!==variants.length){for(const v of variants){if(!state.query||searchable(v.d).includes(normalized(state.query)))result.push({...v,key:v.d.id,variants:[v]});}continue;}
-      const matches=variants.filter(v=>!state.query||searchable(v.d).includes(normalized(state.query)));
+      if(new Set(variants.map(v=>v.info?.size)).size!==variants.length){for(const v of variants){if((!state.family||normalized(familyName(v.d))===normalized(state.family))&&(!state.query||searchable(v.d).includes(normalized(state.query))))result.push({...v,key:v.d.id,variants:[v]});}continue;}
+      const matches=variants.filter(v=>(!state.family||normalized(familyName(v.d))===normalized(state.family))&&(!state.query||searchable(v.d).includes(normalized(state.query))));
       if(!matches.length)continue;
       variants.sort((a,b)=>(a.info?.size||0)-(b.info?.size||0));
       const preferred=chosenStorage.get(key);
@@ -143,6 +144,7 @@
     }
     count.textContent=`${rows.length.toLocaleString('ko-KR')}개 기종 · ${p?p.name:'요금제 미선택'} 기준`;
     more.hidden=state.limit>=rows.length;
+    if(!rows.length){const empty=document.createElement('p');empty.className='device-browser-error';empty.textContent='현재 통신사·가입유형·요금제에 맞는 기종이 없습니다. 다른 조건을 선택하거나 검색어를 지워보세요.';list.append(empty);}
     if(note){
       const sortLabel={recommended:'추천순',effective:'공시지원 반영가 낮은 순',support:'공시지원금 높은 순',price:'출고가 낮은 순',latest:'최신폰 순'}[state.sort]||'추천순';
       note.textContent=`${state.carrier} · ${state.join} · ${sortLabel}. 공시지원금은 선택한 기준 요금제에서 확인된 값만 표시하며, 매장 추가지원금은 포함하지 않습니다.`;
@@ -158,7 +160,7 @@
     $('device-browser-join')?.addEventListener('change',e=>{state.join=e.target.value;state.limit=12;render()});
     $('device-browser-plan')?.addEventListener('change',e=>{state.planId=e.target.value;state.limit=12;render()});
     $('device-browser-sort')?.addEventListener('change',e=>{state.sort=e.target.value;state.limit=12;render()});
-    $('device-browser-search')?.addEventListener('input',e=>{state.query=e.target.value.trim();chosenStorage.clear();state.limit=12;render()});
+    $('device-browser-search')?.addEventListener('input',e=>{state.query=e.target.value.trim();state.family='';chosenStorage.clear();state.limit=12;render()});
     document.querySelectorAll('[data-device-browser-brand]').forEach(b=>b.addEventListener('click',()=>setBrand(b.dataset.deviceBrowserBrand,b)));
     $('device-browser-more')?.addEventListener('click',()=>{state.limit+=12;render()});
   }
@@ -198,8 +200,27 @@
       $('device-browser-carrier').value=state.carrier;$('device-browser-join').value=state.join;
       fillPlanSelect(false);
       const qp=q.get('p');if(qp&&state.plans.some(p=>p.id===qp&&p.carrier===state.carrier)){state.planId=qp;$('device-browser-plan').value=qp}
-      const search=q.get('q');if(search){state.query=search;$('device-browser-search').value=search;}
+      const search=q.get('q'),targetId=q.get('device'),family=q.get('family');
+      const target=catalog.devices.find(d=>d.id===targetId&&d.carrier===state.carrier&&visibleDevice(d));
+      if(family||target){
+        state.family=target?familyName(target):family;
+        state.query='';
+        $('device-browser-search').value=state.family;
+        if(target){
+          const info=storageInfo(target);if(info)chosenStorage.set(info.key,target.id);
+          if(!eligiblePlans(target).includes(state.planId)){
+            const compatible=carrierPlans().filter(p=>eligiblePlans(target).includes(p.id));
+            const pick=closestPlan(compatible.filter(p=>!p.age_limit||p.age_limit==='ALL'))||closestPlan(compatible);
+            if(pick){state.planId=pick.id;$('device-browser-plan').value=pick.id;}
+          }
+        }
+      }else if(search){state.query=search;$('device-browser-search').value=search;}
       bind();render();root.dataset.state='ready';
+      if(q.get('src')==='store-search'&&!deepLinked){
+        const advanced=$('mobile-easy-advanced');if(advanced)advanced.open=true;
+        document.querySelector('[data-mobile-mode="direct"]')?.click();
+        requestAnimationFrame(()=>root.scrollIntoView({behavior:'auto',block:'start'}));
+      }
     }catch(e){
       root.dataset.state='error';
       const list=$('device-browser-list');if(list)list.innerHTML='<p class="device-browser-error">기종 목록을 불러오지 못했습니다. 아래 상세 계산에서 직접 선택해 주세요.</p>';
