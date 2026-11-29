@@ -22,34 +22,95 @@ const entries=[
 ['손님 후기','리뷰','/#reviews','매장'],
 ['카톡으로 물어보기','상담 문의 카카오톡','https://pf.kakao.com/_nWwNT/chat','상담']
 ].map(([name,keywords,href,category])=>({name,keywords,href,category}));
-let dynamic=[],loading=null,failed=0,finished=false;
-const fetchJson=async url=>{const r=await fetch(url);if(!r.ok)throw Error('검색 데이터 '+r.status);return r.json()};
-async function load(){
-if(loading)return loading;
-loading=Promise.allSettled([
-fetchJson('/data/catalog.json').then(data=>{for(const d of data.devices||[]){if(!d.name||!d.id||!['SKT','KT','LGU+'].includes(d.carrier))continue; if(window.WoongbiSalePolicy?.available&&!window.WoongbiSalePolicy.available(d))continue;if(d.carrier==='LGU+'&&/모토로라|motorola|moto /i.test([d.name,d.manufacturer,d.model,d.model_code].join(' ')))continue;dynamic.push({name:d.name,keywords:[d.model,d.model_code,d.manufacturer,d.source_name,d.carrier,'휴대폰'].join(' '),href:rate({tab:'mobile',mode:'direct',c:d.carrier,q:d.name}),category:'휴대폰 · '+d.carrier});}}),
-fetchJson('/data/plans.json').then(data=>{for(const p of data.mobile_plans||[]){if(!p.name||!p.id||!p.carrier)continue;dynamic.push({name:p.name,keywords:p.carrier+' 요금제 '+(p.monthly_fee||''),href:rate({tab:'mobile',mode:'direct',c:p.carrier,p:p.id}),category:'요금제 · '+p.carrier});}}),
-fetchJson('/data/prepaid.json').then(data=>{for(const p of data.plans||[]){if(!p.name||!p.id)continue;dynamic.push({name:p.name,keywords:'선불폰 '+p.network+' '+(p.monthly_fee||''),href:rate({tab:'prepaid',pp:p.id,pprov:p.provider_id||''}),category:'선불폰'});}}),
-fetchJson('/rental/data/products.json').then(data=>{for(const p of data.products||[]){if(!p.name||!p.id||p.availability==='inactive'||p.availability==='discontinued')continue;dynamic.push({name:[p.brand,p.name].filter(Boolean).join(' '),keywords:[p.model,p.category,p.brand,p.shortDescription,'렌탈'].join(' '),href:'/rental/product.html?id='+encodeURIComponent(p.id),category:'렌탈 · '+(p.category||'가전')});}})
-]).then(out=>{failed=out.filter(x=>x.status==='rejected').length;finished=true;render();});
-return loading;
+let dynamic=[],loading=null,failed=0,finished=false,limit=24,filter='all';
+const carriers=['SKT','KT','LGU+'];
+const capacity=d=>{const m=String(d.name||'').match(/\s+(\d+)\s*(GB|TB)\s*(?=\(|$)/i);return m?{label:m[1]+m[2].toUpperCase(),size:Number(m[1])*(m[2].toUpperCase()==='TB'?1024:1)}:null};
+const family=d=>String(d.name||'').replace(/\s+\d+\s*(GB|TB)\s*(?=\(|$)/i,' ').replace(/\(NEW\)/gi,'').replace(/\s+/g,' ').trim();
+const alias=x=>norm(x).replace(/갤럭시|galaxy/g,'').replace(/아이폰|iphone/g,'iphone').replace(/울트라/g,'ultra').replace(/플러스|plus/g,'+').replace(/프로맥스/g,'promax').replace(/프로/g,'pro').replace(/듀오/g,'duo').replace(/5g$/,'');
+function phoneEntries(devices){
+ const groups=new Map();
+ for(const d of devices){
+  if(!d.name||!d.id||!carriers.includes(d.carrier))continue;
+  if(window.WoongbiSalePolicy?.available&&!window.WoongbiSalePolicy.available(d))continue;
+  if(d.carrier==='LGU+'&&/모토로라|motorola|moto /i.test([d.name,d.manufacturer,d.model,d.model_code].join(' ')))continue;
+  const name=family(d),key=norm(name);
+  if(!groups.has(key))groups.set(key,{name,category:'휴대폰',kind:'phone',variants:[],keywords:''});
+  const g=groups.get(key);g.variants.push(d);g.keywords+=' '+[d.name,d.model,d.model_code,d.manufacturer,d.source_name,d.carrier].join(' ');
+ }
+ return [...groups.values()];
 }
+function phoneLinks(item,raw){
+ const cap=raw.match(/(\d+)\s*(GB|TB)/i),wanted=cap?Number(cap[1])*(cap[2].toUpperCase()==='TB'?1024:1):null;
+ const requested=/\bSKT\b|에스케이/i.test(raw)?'SKT':/\bKT\b|케이티/i.test(raw)?'KT':/LGU\+|LG\+|엘지|유플러스/i.test(raw)?'LGU+':'';
+ return carriers.filter(c=>!requested||c===requested).map(c=>{
+  const rows=item.variants.filter(d=>d.carrier===c);
+  const code=rows.find(d=>[d.model_code,d.model].some(v=>v&&norm(raw)===norm(v)));
+  const match=wanted?rows.filter(d=>capacity(d)?.size===wanted):rows;
+  const d=code||match.find(d=>capacity(d)?.size===256)||match.slice().sort((a,b)=>(capacity(a)?.size||0)-(capacity(b)?.size||0))[0];
+  return d?{label:c,href:rate({tab:'mobile',mode:'direct',src:'store-search',c,device:d.id,family:item.name})}:null;
+ }).filter(Boolean);
+}
+const fetchJson=async(url,options={})=>{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(url,{...options,signal:ctl.signal});if(!r.ok)throw Error('검색 데이터 '+r.status);return await r.json()}finally{clearTimeout(timer)}};
+const api=(path)=>fetchJson('https://woongbi-quote-api.woongbts.workers.dev'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+function planEntry(p,category,href,provider=''){return {name:p.name,keywords:[provider,p.carrier,p.network,p.data,p.monthly_fee,category].join(' '),href,category,detail:[provider||p.carrier||p.network,Number.isFinite(Number(p.monthly_fee))?'월 '+Number(p.monthly_fee).toLocaleString('ko-KR')+'원':''].filter(Boolean).join(' · ')}}
+async function load(){
+ if(loading)return loading;
+ const add=items=>{dynamic.push(...items);render()};
+ loading=Promise.allSettled([
+ Promise.all([fetchJson('/data/catalog.json'),fetchJson('/data/devices-extra.json').catch(()=>({})),fetchJson('/data/iphone18.json').catch(()=>({}))]).then(all=>{const map=new Map();all.forEach(d=>(d.devices||[]).forEach(x=>map.set(x.id,x)));add(phoneEntries([...map.values()]));}),
+ fetchJson('/data/plans.json').then(data=>add((data.mobile_plans||[]).filter(p=>p.name&&p.id&&carriers.includes(p.carrier)).map(p=>planEntry(p,'통신사 요금제',rate({tab:'mobile',mode:'direct',src:'store-search',c:p.carrier,p:p.id}))))),
+ fetchJson('/data/prepaid.json').then(data=>add((data.plans||[]).filter(p=>p.name&&p.id).map(p=>planEntry(p,'선불폰',rate({tab:'prepaid',pp:p.id,pprov:p.provider_id||''}),data.providers?.find(x=>x.id===p.provider_id)?.name)))),
+ fetchJson('/rental/data/products.json').then(data=>add((data.products||[]).filter(p=>p.name&&p.id&&!['inactive','discontinued'].includes(p.availability)&&!/접수불가|접수중지/.test(p.name)).map(p=>({name:[p.brand,p.name].filter(Boolean).join(' '),keywords:[p.model,p.category,p.brand,p.shortDescription,'렌탈'].join(' '),href:'/rental/product.html?id='+encodeURIComponent(p.id),category:'렌탈',detail:[p.category,p.model].filter(Boolean).join(' · ')})))),
+ api('/catalog/mvno').then(data=>{const c=data.catalog;if(!data.ok||!c)throw Error('mvno');add((c.plans||[]).filter(p=>p.name&&p.id&&p.provider_id).map(p=>planEntry(p,'알뜰폰',rate({tab:'mvno',mp:p.id,mprov:p.provider_id}),c.providers?.find(x=>x.id===p.provider_id)?.name)));}),
+ api('/quote/studyphone').then(data=>{if(!data.ok)throw Error('studyphone');add((data.items||[]).map(x=>x.plan).filter(p=>p?.name&&p.id).map(p=>planEntry(p,'공신폰',rate({tab:'studyphone',sp:p.id}))));})
+ ]).then(out=>{failed=out.filter(x=>x.status==='rejected').length;finished=true;render()});
+ return loading;
+}
+const categoryOf=item=>item.kind==='phone'?'휴대폰':item.category==='요금제'?(item.name.includes('알뜰폰')?'알뜰폰':item.name.includes('선불폰')?'선불폰':'통신사 요금제'):item.category;
+function matchScore(item,raw){
+ const tokens=raw.split(/\s+/).filter(Boolean);
+ const hay=norm(item.name+' '+item.keywords),aHay=alias(item.name+' '+item.keywords),name=norm(item.name),q=norm(raw),an=alias(item.name),aq=alias(raw);
+ if(!tokens.every(t=>hay.includes(norm(t))||(alias(t)&&aHay.includes(alias(t)))))return null;
+ if(item.kind==='phone'&&!phoneLinks(item,raw).length)return null;
+ const core=alias(raw.replace(/\b(SKT|KT)\b|LGU\+|\d+\s*(GB|TB)/gi,'').trim());
+ if(name===q||an===aq||item.kind==='phone'&&core&&an===core)return 0;
+ if(item.kind==='phone'&&core&&an.startsWith(core))return 1;
+ if(name.startsWith(q)||an.startsWith(aq))return 2;
+ if(name.includes(q)||an.includes(aq))return 3;
+ return item.kind==='phone'?4:5;
+}
+function link(href,label,cls){const a=document.createElement('a');a.href=href;a.textContent=label;if(cls)a.className=cls;return a;}
 function render(){
- const raw=input.value.trim(),tokens=raw.split(/\s+/).filter(Boolean).map(norm);
- const matches=item=>tokens.every(t=>norm(item.name+' '+item.keywords).includes(t));
- const score=item=>norm(item.name)===norm(raw)?0:norm(item.name).startsWith(norm(raw))?1:norm(item.name).includes(norm(raw))?2:3;
- const candidates=raw?[...entries,...dynamic].filter(matches).sort((a,b)=>score(a)-score(b)):entries.slice(0,10);
- const seen=new Set(),selected=[],counts={};
- for(const item of candidates){const key=item.name+'|'+item.category;if(seen.has(key))continue;seen.add(key);const category=item.category.split(' · ')[0];if((counts[category]||0)>=8)continue;counts[category]=(counts[category]||0)+1;selected.push(item);if(selected.length>=24)break;}
+ const raw=input.value.trim();
+ const all=raw?[...entries,...dynamic].map(item=>({item,score:matchScore(item,raw)})).filter(x=>x.score!==null).sort((a,b)=>a.score-b.score||a.item.name.localeCompare(b.item.name,'ko')).map(x=>x.item):entries.slice(0,10);
+ const seen=new Set(),unique=all.filter(item=>{const k=item.kind==='phone'?item.name:item.href;if(seen.has(k))return false;seen.add(k);return true;});
+ const categories=[...new Set(unique.map(categoryOf))];
+ const filters=document.getElementById('wb-search-filters');filters.replaceChildren();
+ if(raw&&categories.length>1){for(const cat of ['all',...categories]){const b=document.createElement('button');b.type='button';b.textContent=cat==='all'?'전체':cat;b.setAttribute('aria-pressed',String(cat===filter));b.addEventListener('click',()=>{filter=cat;limit=24;render()});filters.append(b);}}
+ if(filter!=='all'&&!categories.includes(filter))filter='all';
+ const candidates=unique.filter(x=>filter==='all'||categoryOf(x)===filter);
  results.replaceChildren();
- for(const item of selected){const a=document.createElement('a');a.href=item.href;const title=document.createElement('strong');title.textContent=item.name;const small=document.createElement('small');small.textContent=item.category;a.append(title,small);results.append(a);}
- status.textContent=raw?(selected.length?(selected.length+'개 결과'+(candidates.length>selected.length?' · 검색어를 더 입력하면 좁힐 수 있어요.':'')):'검색 결과가 없어요. 다른 기종명이나 상품명을 입력해 주세요.'):'찾으시는 상품이나 서비스를 검색해 보세요.';
- if(!finished)status.textContent+=' 상품 목록 불러오는 중…';else if(failed)status.textContent+=' 일부 상품 데이터는 불러오지 못했습니다.';
+ for(const item of candidates.slice(0,limit)){
+  const row=document.createElement('div');row.className='wb-search-item';
+  if(item.kind==='phone'){
+   const title=document.createElement('strong');title.textContent=item.name;row.append(title);
+   const meta=document.createElement('small');const caps=[...new Map(item.variants.map(d=>capacity(d)).filter(Boolean).sort((a,b)=>a.size-b.size).map(x=>[x.size,x.label])).values()];meta.textContent=['휴대폰',caps.join(' / ')].filter(Boolean).join(' · ');row.append(meta);
+   const actions=document.createElement('div');actions.className='wb-search-carriers';const links=phoneLinks(item,raw);
+   for(const x of links)actions.append(link(x.href,x.label+' →','wb-search-carrier'));
+   row.append(actions);if(links.length){row.addEventListener('click',e=>{if(!e.target.closest('a'))location.assign(links[0].href)});}
+  }else{
+   const a=link(item.href,'','wb-search-result-link');const title=document.createElement('strong');title.textContent=item.name;const small=document.createElement('small');small.textContent=[categoryOf(item),item.detail].filter(Boolean).join(' · ');a.append(title,small);row.append(a);
+  }
+  results.append(row);
+ }
+ if(candidates.length>limit){const more=document.createElement('button');more.type='button';more.className='wb-search-more';more.textContent='검색 결과 더 보기 ('+(candidates.length-limit)+'개 남음)';more.addEventListener('click',()=>{limit+=24;render()});results.append(more);}
+ status.textContent=raw?(candidates.length?'검색어: '+raw+' · '+candidates.length+'개 결과':finished?'검색 결과가 없어요. 다른 검색어를 입력해 주세요.':'상품을 검색하고 있어요…'):'찾으시는 상품이나 서비스를 검색해 보세요.';
+ if(!finished)status.textContent+=' 상품 목록 불러오는 중…';else if(failed)status.textContent+=' 일부 상품 목록은 불러오지 못했습니다.';
 }
 open.addEventListener('click',()=>{if(!dialog.open){dialog.showModal();input.focus();render();load();}});
 document.getElementById('wb-search-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 dialog.addEventListener('close',()=>open.focus());
-input.addEventListener('input',render);
-document.getElementById('wb-search-form').addEventListener('submit',e=>{e.preventDefault();render();results.querySelector('a')?.focus()});
+input.addEventListener('input',()=>{limit=24;filter='all';render()});
+document.getElementById('wb-search-form').addEventListener('submit',e=>{e.preventDefault();filter='all';limit=24;render();input.blur()});
 })();
