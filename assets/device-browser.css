@@ -35,3 +35,11 @@
 
 .device-browser-reveal{grid-column:1/-1;justify-self:start;margin:0 0 10px;padding:10px 14px;border:1px solid #bfcfd3;border-radius:999px;background:#fff;color:#244c59;font-weight:900}
 .device-browser-reveal[hidden]{display:none!important}
+
+/* Storage options retain individual carrier product IDs. */
+.device-storage-label{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:#173842;font-weight:800;font-size:.85rem}
+.device-storage-select{flex:1;min-width:0;min-height:44px;border:2px solid #0e756c;border-radius:10px;background:#fff;color:#173842;padding:7px 9px;font:inherit}
+.device-browser-reveal,.device-browser-more{background:#0e756c;color:#fff;border-color:#0e756c;cursor:pointer}
+.mobile-easy-advanced>summary{background:#0e756c!important;color:#fff!important;border-radius:12px}
+.mobile-easy-advanced>summary small,.mobile-easy-advanced>summary:after{color:#fff!important}
+.mobile-easy-advanced[open]>summary{background:#103f53!important}
