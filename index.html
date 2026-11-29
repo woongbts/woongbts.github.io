@@ -47,6 +47,23 @@ body.home-modern .top .nav.mobile-menu-ready .wb-search-open{grid-column:4;grid-
 body.home-modern .top .wb-search-open span{display:none}
 .wb-search-panel{padding:14px}
 }
+</style><style id="wb-search-v3">
+#wb-search-dialog{margin:auto;max-height:83dvh}
+#wb-search-input{background:#fff;color:#173842;appearance:none;-webkit-appearance:none}
+#wb-search-filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#wb-search-filters:empty{display:none}
+#wb-search-filters button{min-height:38px;border:1px solid #cbdcdf;border-radius:9px;padding:6px 12px;background:#fff;color:#244c59;font-weight:800;cursor:pointer}
+#wb-search-filters button[aria-pressed=true]{background:#0e756c;color:#fff;border-color:#0e756c}
+#wb-search-results .wb-search-item{display:grid;gap:6px;background:#f4f8f8;border:1px solid #dce7ea;border-radius:10px;padding:12px}
+#wb-search-results .wb-search-item:has(.wb-search-carriers){cursor:pointer}
+#wb-search-results .wb-search-item>small{font-size:.8rem;color:#476971}
+#wb-search-results .wb-search-item strong{font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
+#wb-search-results .wb-search-carriers{display:flex;gap:6px;flex-wrap:wrap}
+#wb-search-results a.wb-search-carrier{flex:1;display:flex;justify-content:center;min-height:44px;padding:8px;background:#fff;border:1px solid #0e756c;color:#075c53;font-size:.9rem;font-weight:850}
+#wb-search-results a.wb-search-carrier:hover{background:#0e756c;color:#fff}
+#wb-search-results a.wb-search-result-link{display:grid;gap:5px;padding:0;background:transparent;border:0;min-height:44px}
+#wb-search-results a.wb-search-result-link small{white-space:normal;overflow-wrap:anywhere}
+.wb-search-more{min-height:44px;border:1px solid #0e756c;border-radius:9px;color:#075c53;background:#fff;font-weight:850;cursor:pointer}
 </style></head><body class="home-modern"><a class="skip" href="#top">본문 바로가기</a><header class="top"><div class="wrap nav">
   <a class="brand" href="#top" aria-label="웅비통신 덕천만덕점 첫 화면">
     <img class="brand-mark" src="assets/woongbi-mark.svg" alt="">
@@ -244,4 +261,4 @@ body.home-modern .top .wb-search-open span{display:none}
   }catch(e){}
 })();
 </script>
-<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261129-1" defer></script></body></html>
+<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261129-search3" defer></script></body></html>
