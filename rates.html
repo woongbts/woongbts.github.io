@@ -44,12 +44,56 @@ body.rate-page #mobile-easy-advanced[open]>summary,
 body.rate-page #purpose-results .recommend-details[open]>summary,
 body.rate-page #purpose-results .customer-card-more[open]>summary{background:#103f53!important;border-color:#103f53!important}
 body.rate-page #device-browser-reveal,body.rate-page #device-browser-more{background:#0e756c!important;color:#fff!important;border-color:#0e756c!important}
+</style><style id="wb-rates-search">
+#wb-search-dialog{width:min(94vw,620px);max-height:85vh;max-height:85dvh;padding:0;border:1px solid #cbdcdf;border-radius:17px;background:#fff;color:#173842;box-shadow:0 16px 55px #0b34484d;overflow:auto;box-sizing:border-box}
+#wb-search-dialog::backdrop{background:rgba(15,38,47,.55)}
+.wb-search-panel{padding:20px}
+.wb-search-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.wb-search-head h2{font-size:1.25rem;margin:0;color:#173842}
+#wb-search-close{background:#eef5f5;border:1px solid #cbdcdf;border-radius:9px;padding:8px 12px;min-height:44px;color:#173842;font-weight:800;cursor:pointer}
+#wb-search-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#wb-search-form label{grid-column:1/-1;font-weight:800;font-size:.9rem}
+#wb-search-input{min-width:0;width:100%;min-height:48px;border:2px solid #0e756c;border-radius:10px;padding:10px 12px;font:inherit;font-size:16px}
+#wb-search-form button{min-height:48px;background:#0e756c;color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:850;cursor:pointer}
+#wb-search-status{font-size:.85rem;color:#506970;margin:12px 0}
+#wb-search-results{display:grid;gap:6px}
+#wb-search-results a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;min-height:48px;background:#f4f8f8;color:#173842;border:1px solid #dce7ea;border-radius:9px;text-decoration:none}
+#wb-search-results a:hover{border-color:#0e756c;background:#eaf5f1}
+#wb-search-results a strong{overflow-wrap:anywhere}
+#wb-search-results a small{flex:none;color:#0e756c;font-weight:800;font-size:.75rem}
+@media(max-width:640px){
+.wb-search-panel{padding:14px}
+}
+
+
+#wb-search-dialog{margin:auto;max-height:83dvh}
+#wb-search-input{background:#fff;color:#173842;appearance:none;-webkit-appearance:none}
+#wb-search-filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#wb-search-filters:empty{display:none}
+#wb-search-filters button{min-height:38px;border:1px solid #cbdcdf;border-radius:9px;padding:6px 12px;background:#fff;color:#244c59;font-weight:800;cursor:pointer}
+#wb-search-filters button[aria-pressed=true]{background:#0e756c;color:#fff;border-color:#0e756c}
+#wb-search-results .wb-search-item{display:grid;gap:6px;background:#f4f8f8;border:1px solid #dce7ea;border-radius:10px;padding:12px}
+#wb-search-results .wb-search-item:has(.wb-search-carriers){cursor:pointer}
+#wb-search-results .wb-search-item>small{font-size:.8rem;color:#476971}
+#wb-search-results .wb-search-item strong{font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
+#wb-search-results .wb-search-carriers{display:flex;gap:6px;flex-wrap:wrap}
+#wb-search-results a.wb-search-carrier{flex:1;display:flex;justify-content:center;min-height:44px;padding:8px;background:#fff;border:1px solid #0e756c;color:#075c53;font-size:.9rem;font-weight:850}
+#wb-search-results a.wb-search-carrier:hover{background:#0e756c;color:#fff}
+#wb-search-results a.wb-search-result-link{display:grid;gap:5px;padding:0;background:transparent;border:0;min-height:44px}
+#wb-search-results a.wb-search-result-link small{white-space:normal;overflow-wrap:anywhere}
+.wb-search-more{min-height:44px;border:1px solid #0e756c;border-radius:9px;color:#075c53;background:#fff;font-weight:850;cursor:pointer}
+
+body.rate-page .rate-nav .wb-rate-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none}
+body.rate-page .rate-nav .wb-search-open{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;box-sizing:border-box;padding:9px 12px;border:1px solid #0e756c;border-radius:12px;background:#0e756c;color:#fff;font:inherit;font-weight:850;white-space:nowrap;cursor:pointer}
+body.rate-page .rate-nav .wb-search-open:focus-visible{outline:3px solid #154b63;outline-offset:3px}
+body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space:nowrap}
+@media(max-width:640px){body.rate-page .rate-nav .wb-rate-header-actions{gap:7px}body.rate-page .rate-nav .wb-search-open{width:44px;padding:0}body.rate-page .rate-nav .wb-search-open span{display:none}body.rate-page .rate-nav .rate-brand{min-width:0}}
 </style></head>
 <body class="rate-page">
   <header class="rate-top">
     <div class="rate-wrap rate-nav">
       <a class="rate-brand" href="/"><img src="assets/woongbi-mark.svg" alt=""><span>웅비통신<small>덕천만덕점</small></span></a>
-      <a class="rate-home" href="/">홈으로</a>
+      <div class="wb-rate-header-actions"><button type="button" id="wb-search-open" aria-label="통합검색 열기" class="wb-search-open"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>통합검색</span></button><a class="rate-home" href="/">홈으로</a></div>
     </div>
   </header>
 
@@ -204,7 +248,7 @@ body.rate-page #device-browser-reveal,body.rate-page #device-browser-more{backgr
                 <div class="plan-picker-label"><span>요금제</span><small>추천 요금제부터 간단히 보고, 필요하면 전체 요금제를 확인할 수 있습니다.</small></div>
                 <button type="button" class="plan-picker-open" id="plan-picker-open" disabled>
                   <span class="plan-picker-main"><strong id="plan-picker-selected">기종을 먼저 선택하세요</strong><small id="plan-picker-selected-detail">기종을 선택하면 요금제를 찾을 수 있습니다.</small></span>
-                  <b>추천 요금제 보기</b>
+                  <b>다른 요금제 보기</b>
                 </button>
                 <div class="plan-quick-shortcuts plan-quick-tools" id="plan-quick-shortcuts" aria-label="요금제 빠른 비교">
                   <div class="plan-quick-row">
@@ -842,6 +886,6 @@ body.rate-page #device-browser-reveal,body.rate-page #device-browser-more{backgr
     if (trigger) trigger.click();
   }, { once: true });
 </script>
-</body>
+<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261129-search3" defer></script></body>
 </html>
 
