@@ -2,7 +2,7 @@
   "version": 1,
   "id": "378bfb9d7fe3adb2",
   "date": "2026-11-12",
-  "checked_on": "2026-11-29",
+  "checked_on": "2026-11-30",
   "changes": [
     {
       "carrier": "KT",
@@ -77,6 +77,6 @@
   "support_entry_added_count": 0,
   "support_entry_removed_count": 0,
   "support_delta_count": 0,
-  "refresh_run_id": "46251362094",
-  "checked_at": "2026-11-29T19:16:49+09:00"
+  "refresh_run_id": "46327566505",
+  "checked_at": "2026-11-30T09:15:28+09:00"
 }
