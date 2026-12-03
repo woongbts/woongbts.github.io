@@ -22331,13 +22331,13 @@
         "냉수",
         "온수"
       ],
-      "promo": "6개월 반값 할인",
+      "promo": "36개월 약정 6개월 반값 / 60개월 약정 9개월 반값 할인",
       "shortDescription": "얼음까지 필요한 집이라면, 작은 공간에 한 번에.",
       "highlights": [
         "얼음·냉수·온수·정수",
         "방문관리 / 셀프관리",
         "초슬림 19cm 디자인",
-        "6개월 반값 할인"
+        "약정별 반값 할인"
       ],
       "manufacturer": "쿠쿠전자",
       "rentalCompany": "쿠쿠전자",
@@ -22373,9 +22373,9 @@
           "term": 36,
           "monthly": 51900,
           "card": 38900,
-          "gift": 205000,
+          "gift": 195000,
           "care": "방문형 4개월",
-          "giftPolicyMonth": "2026-10"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-60",
@@ -22384,9 +22384,9 @@
           "term": 60,
           "monthly": 44900,
           "card": 31900,
-          "gift": 280000,
+          "gift": 265000,
           "care": "방문형 4개월",
-          "giftPolicyMonth": "2026-10"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-36",
@@ -22395,9 +22395,9 @@
           "term": 36,
           "monthly": 48900,
           "card": 35900,
-          "gift": 190000,
+          "gift": 180000,
           "care": "셀프형 12개월",
-          "giftPolicyMonth": "2026-10"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-60",
@@ -22406,9 +22406,9 @@
           "term": 60,
           "monthly": 42900,
           "card": 29900,
-          "gift": 265000,
+          "gift": 250000,
           "care": "셀프형 12개월",
-          "giftPolicyMonth": "2026-10"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -27055,7 +27055,7 @@
         "정수기",
         "냉온"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "냉온 정수기_냉온 · 냉수·온수 특징을 확인할 수 있습니다.",
       "highlights": [
         "냉수·온수",
@@ -27075,10 +27075,9 @@
           "term": 36,
           "monthly": 21900,
           "card": null,
-          "gift": 50000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "36"
         },
         {
           "key": "standard-option-48",
@@ -27087,10 +27086,9 @@
           "term": 48,
           "monthly": 18900,
           "card": null,
-          "gift": 50000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "48"
         },
         {
           "key": "standard-option-60",
@@ -27099,15 +27097,14 @@
           "term": 60,
           "monthly": 16900,
           "card": null,
-          "gift": 50000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "60"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/00.png",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/00.png",
       "imageRepresentative": true,
@@ -27129,7 +27126,7 @@
       "tags": [
         "정수기"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "대용량 · 대용량 업소용 특징을 갖춘 정수기 제품입니다.",
       "highlights": [
         "대용량",
@@ -27149,10 +27146,9 @@
           "term": 36,
           "monthly": 37900,
           "card": null,
-          "gift": 190000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "36"
         },
         {
           "key": "standard-option-48",
@@ -27161,15 +27157,14 @@
           "term": 48,
           "monthly": 33900,
           "card": null,
-          "gift": 270000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "48"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/240206181836_1.jpg",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/240206181836_1.jpg",
       "imageRepresentative": true,
@@ -27192,7 +27187,7 @@
         "공기청정기",
         "공기청정"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "공기청정기 에어_15평형 · 15평형 특징을 확인할 수 있습니다.",
       "highlights": [
         "15평형",
@@ -27218,10 +27213,9 @@
           "term": 36,
           "monthly": 28900,
           "card": null,
-          "gift": 135000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "36"
         },
         {
           "key": "standard-option-48",
@@ -27230,15 +27224,14 @@
           "term": 48,
           "monthly": 25900,
           "card": null,
-          "gift": 190000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "48"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/1.png",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/1.png",
       "imageRepresentative": true,
@@ -27262,7 +27255,7 @@
         "냉온",
         "직수"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "직수형 · 냉수·온수 특징을 갖춘 정수기 제품입니다.",
       "highlights": [
         "직수형",
@@ -27282,10 +27275,9 @@
           "term": 48,
           "monthly": 34900,
           "card": null,
-          "gift": 245000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "48"
         },
         {
           "key": "standard-option-60",
@@ -27294,15 +27286,14 @@
           "term": 60,
           "monthly": 31900,
           "card": null,
-          "gift": 245000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "60"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/whp-3300_1_1.png",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/whp-3300_1_1.png",
       "imageRepresentative": true,
@@ -27327,7 +27318,7 @@
         "냉온",
         "직수"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "얼음 기능 · 직수형 · 냉수·온수 특징을 갖춘 정수기 제품입니다.",
       "highlights": [
         "얼음 기능",
@@ -27352,10 +27343,9 @@
           "term": 36,
           "monthly": 49900,
           "card": null,
-          "gift": 190000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "36"
         },
         {
           "key": "standard-option-48",
@@ -27364,10 +27354,9 @@
           "term": 48,
           "monthly": 45900,
           "card": null,
-          "gift": 245000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "48"
         },
         {
           "key": "standard-option-60",
@@ -27376,15 +27365,14 @@
           "term": 60,
           "monthly": 41900,
           "card": null,
-          "gift": 270000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "60"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/whp-2500_1_1.png",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/whp-2500_1_1.png",
       "imageRepresentative": true,
@@ -27409,7 +27397,7 @@
         "직수",
         "셀프"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "직수형 · 냉수·온수 특징을 갖춘 정수기 제품입니다.",
       "highlights": [
         "직수형",
@@ -27430,10 +27418,9 @@
           "term": 36,
           "monthly": 34900,
           "card": null,
-          "gift": 160000,
+          "gift": null,
           "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(방문형)36"
         },
         {
           "key": "visit-option-48",
@@ -27442,10 +27429,9 @@
           "term": 48,
           "monthly": 31900,
           "card": null,
-          "gift": 215000,
+          "gift": null,
           "care": "방문형",
-          "sourceOption": "(방문형)48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(방문형)48"
         },
         {
           "key": "self-option-36",
@@ -27454,10 +27440,9 @@
           "term": 36,
           "monthly": 30900,
           "card": null,
-          "gift": 105000,
+          "gift": null,
           "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(셀프형)36"
         },
         {
           "key": "self-option-48",
@@ -27466,15 +27451,14 @@
           "term": 48,
           "monthly": 27900,
           "card": null,
-          "gift": 135000,
+          "gift": null,
           "care": "셀프형",
-          "sourceOption": "(셀프형)48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(셀프형)48"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/whp-3020_1_1.png",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/whp-3020_1_1.png",
       "imageRepresentative": true,
@@ -27499,7 +27483,7 @@
         "온수",
         "셀프"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "직수형 · 냉수·정수 특징을 갖춘 정수기 제품입니다.",
       "highlights": [
         "직수형",
@@ -27520,10 +27504,9 @@
           "term": 36,
           "monthly": 32900,
           "card": null,
-          "gift": 105000,
+          "gift": null,
           "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(방문형)36"
         },
         {
           "key": "visit-option-48",
@@ -27532,10 +27515,9 @@
           "term": 48,
           "monthly": 29900,
           "card": null,
-          "gift": 135000,
+          "gift": null,
           "care": "방문형",
-          "sourceOption": "(방문형)48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(방문형)48"
         },
         {
           "key": "self-option-36",
@@ -27544,10 +27526,9 @@
           "term": 36,
           "monthly": 28900,
           "card": null,
-          "gift": 105000,
+          "gift": null,
           "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(셀프형)36"
         },
         {
           "key": "self-option-48",
@@ -27556,15 +27537,14 @@
           "term": 48,
           "monthly": 25900,
           "card": null,
-          "gift": 135000,
+          "gift": null,
           "care": "셀프형",
-          "sourceOption": "(셀프형)48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(셀프형)48"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/whp-3030_1_1.png",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/whp-3030_1_1.png",
       "imageRepresentative": true,
@@ -27587,7 +27567,7 @@
         "정수기",
         "냉온"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "냉온 정수기 · 냉수·온수 특징을 확인할 수 있습니다.",
       "highlights": [
         "냉수·온수",
@@ -27607,10 +27587,9 @@
           "term": 36,
           "monthly": 22901,
           "card": null,
-          "gift": 95000,
+          "gift": null,
           "care": "스탠드",
-          "sourceOption": "(스탠드)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(스탠드)36"
         },
         {
           "key": "standard-option-48",
@@ -27619,10 +27598,9 @@
           "term": 48,
           "monthly": 19901,
           "card": null,
-          "gift": 105000,
+          "gift": null,
           "care": "스탠드",
-          "sourceOption": "(스탠드)48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(스탠드)48"
         },
         {
           "key": "standard-option-36",
@@ -27631,10 +27609,9 @@
           "term": 36,
           "monthly": 22900,
           "card": null,
-          "gift": 95000,
+          "gift": null,
           "care": "카운터",
-          "sourceOption": "(카운터)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(카운터)36"
         },
         {
           "key": "standard-option-48",
@@ -27643,15 +27620,14 @@
           "term": 48,
           "monthly": 19900,
           "card": null,
-          "gift": 105000,
+          "gift": null,
           "care": "카운터",
-          "sourceOption": "(카운터)48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(카운터)48"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/202305311113496476ad5d9182e.jpg",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/202305311113496476ad5d9182e.jpg",
       "imageRepresentative": true,
@@ -27674,7 +27650,7 @@
         "정수기",
         "냉온"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "냉온정수기_냉온 · 냉수·온수 특징을 확인할 수 있습니다.",
       "highlights": [
         "냉수·온수",
@@ -27693,10 +27669,9 @@
           "term": 36,
           "monthly": 29900,
           "card": null,
-          "gift": 160000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "36"
         },
         {
           "key": "standard-option-48",
@@ -27705,15 +27680,14 @@
           "term": 48,
           "monthly": 26900,
           "card": null,
-          "gift": 160000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "48"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/whp-2200_1_1.jpg",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/whp-2200_1_1.jpg",
       "imageRepresentative": true,
@@ -27736,7 +27710,7 @@
         "공기청정기",
         "공기청정"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "10평형 · 에그 Egg 특징을 갖춘 공기청정기 제품입니다.",
       "highlights": [
         "10평형",
@@ -27756,15 +27730,14 @@
           "term": 36,
           "monthly": 25900,
           "card": null,
-          "gift": 105000,
+          "gift": null,
           "care": "기본 조건",
-          "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "36"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250313101042_1.png",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250313101042_1.png",
       "imageRepresentative": true,
@@ -27788,7 +27761,7 @@
         "비데",
         "셀프"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "퍼펙트 웨이브 비데 · 퍼펙트 웨이브 특징을 확인할 수 있습니다.",
       "highlights": [
         "퍼펙트 웨이브",
@@ -27831,10 +27804,9 @@
           "term": 36,
           "monthly": 23900,
           "card": null,
-          "gift": 135000,
+          "gift": null,
           "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(방문형)36"
         },
         {
           "key": "self-option-36",
@@ -27843,10 +27815,9 @@
           "term": 36,
           "monthly": 20900,
           "card": null,
-          "gift": 115000,
+          "gift": null,
           "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(셀프형)36"
         },
         {
           "key": "visit-option-60",
@@ -27855,10 +27826,9 @@
           "term": 60,
           "monthly": 19900,
           "card": null,
-          "gift": 215000,
+          "gift": null,
           "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(방문형)60"
         },
         {
           "key": "self-option-60",
@@ -27867,15 +27837,14 @@
           "term": 60,
           "monthly": 16900,
           "card": null,
-          "gift": 160000,
+          "gift": null,
           "care": "셀프형",
-          "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(셀프형)60"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250319165406_1.png",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250319165406_1.png",
       "imageRepresentative": true,
@@ -27899,7 +27868,7 @@
         "비데",
         "셀프"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "리모컨 · 퍼펙트 클린 특징을 갖춘 비데·연수기 제품입니다.",
       "highlights": [
         "리모컨",
@@ -27926,10 +27895,9 @@
           "term": 36,
           "monthly": 22900,
           "card": null,
-          "gift": 105000,
+          "gift": null,
           "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(방문형)36"
         },
         {
           "key": "self-option-36",
@@ -27938,10 +27906,9 @@
           "term": 36,
           "monthly": 19900,
           "card": null,
-          "gift": 105000,
+          "gift": null,
           "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(셀프형)36"
         },
         {
           "key": "visit-option-60",
@@ -27950,10 +27917,9 @@
           "term": 60,
           "monthly": 18900,
           "card": null,
-          "gift": 190000,
+          "gift": null,
           "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(방문형)60"
         },
         {
           "key": "self-option-48",
@@ -27962,15 +27928,14 @@
           "term": 48,
           "monthly": 17900,
           "card": null,
-          "gift": 125000,
+          "gift": null,
           "care": "셀프형",
-          "sourceOption": "(셀프형)48",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(셀프형)48"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250319170555_1.png",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250319170555_1.png",
       "imageRepresentative": true,
@@ -27994,7 +27959,7 @@
         "비데",
         "셀프"
       ],
-      "promo": "기존 웅비렌탈 공개 상품 조건 기준",
+      "promo": "렌탈 사업 종료로 신규 접수 중단",
       "shortDescription": "퍼펙트 클린 비데 · 퍼펙트 클린 특징을 확인할 수 있습니다.",
       "highlights": [
         "퍼펙트 클린",
@@ -28020,10 +27985,9 @@
           "term": 36,
           "monthly": 21900,
           "card": null,
-          "gift": 105000,
+          "gift": null,
           "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(방문형)36"
         },
         {
           "key": "self-option-36",
@@ -28032,10 +27996,9 @@
           "term": 36,
           "monthly": 18900,
           "card": null,
-          "gift": 105000,
+          "gift": null,
           "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(셀프형)36"
         },
         {
           "key": "visit-option-60",
@@ -28044,10 +28007,9 @@
           "term": 60,
           "monthly": 17900,
           "card": null,
-          "gift": 190000,
+          "gift": null,
           "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(방문형)60"
         },
         {
           "key": "self-option-60",
@@ -28056,15 +28018,14 @@
           "term": 60,
           "monthly": 13900,
           "card": null,
-          "gift": 105000,
+          "gift": null,
           "care": "셀프형",
-          "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "sourceOption": "(셀프형)60"
         }
       ],
       "sourceKind": "clover-public",
-      "availability": "active",
-      "giftStatus": "matched",
+      "availability": "inactive",
+      "giftStatus": "unavailable",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250319173115_1.png",
       "imageLocalizedFrom": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250319173115_1.png",
       "imageRepresentative": true,
