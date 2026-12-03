@@ -31,7 +31,6 @@ ROOTS = {
     1060: "청호나이스",
     1061: "현대큐밍",
     1068: "CUCKOO",
-    1069: "루헨스",
     1226: "유버스",
 }
 
@@ -483,6 +482,8 @@ def main():
     imported, stats = scrape()
     # Fail closed on incomplete category responses; never silently delete a whole brand.
     for brand, old_info in (current.get("catalogStats") or {}).items():
+        if brand == "루헨스":
+            continue  # Supplier ceased new orders; category has been removed.
         previous = as_int((old_info or {}).get("imported")) or 0
         incoming = as_int((stats.get(brand) or {}).get("imported")) or 0
         if previous >= 5 and incoming < math.ceil(previous * 0.70):
@@ -506,6 +507,10 @@ def main():
             product["detailImages"] = old["detailImages"]
     carry_forward_gifts(imported, current)
     products = merge_curated(imported, current)
+    retained_ids = {p.get("id") for p in products}
+    products.extend(p for p in current.get("products", [])
+                    if p.get("brand") == "루헨스" and p.get("id") not in retained_ids)
+    stats["루헨스"] = {"sourceTotal": 0, "imported": 0, "status": "discontinued"}
     gift_stats = apply_sanitized_gift_matches(products)
     # Supplier ended new Ruhens rental orders (2026-10-31).
     for product in products:
@@ -518,9 +523,10 @@ def main():
                 option.pop("giftPolicyMonth", None)
     payload = {
         "updatedAt": kst_today(),
-        "policyMonth": kst_today()[:7],
-        "policyStatus": "synced",
-        "policySourceLabel": f"{kst_today()[:4]}년 {int(kst_today()[5:7])}월 확인된 렌탈 정책",
+        "policyMonth": current.get("policyMonth"),
+        "policyStatus": current.get("policyStatus", "partial"),
+        "policySourceLabel": current.get("policySourceLabel", "상품별 확인 필요"),
+        "applianceVerification": current.get("applianceVerification"),
         "catalogSource": "woongbi.vip-rental.com public catalog",
         "catalogStats": stats,
         "giftMatchStats": gift_stats,
