@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sourcePolicyDate": "2026-11-03",
-  "fingerprint": "876da5430f1864861b830d5752c420e0cc996f8c7f0a178b29e6a7952f2e6d40",
+  "fingerprint": "bbad8dbf88f5c285731f4f72b4544387c6ca23b7c3b40aef01b319c3e8787699",
   "products": {
     "clover-2254": {
       "name": "MEGA ICE 얼음냉온정수기 mini",
@@ -79,6 +79,10 @@
       "name": "AI 공기청정기 ACL300VA_30평형",
       "category": "공기청정기"
     },
+    "clover-2154": {
+      "name": "그랜드 냉온정수기",
+      "category": "정수기"
+    },
     "clover-2168": {
       "name": "코어 360˚ 공기청정기_13평형",
       "category": "공기청정기"
@@ -89,10 +93,6 @@
     },
     "clover-1594": {
       "name": "그랜드 RO 냉온정수기 _지하수 가능",
-      "category": "정수기"
-    },
-    "clover-2154": {
-      "name": "그랜드 냉온정수기",
       "category": "정수기"
     },
     "clover-1934": {
@@ -263,12 +263,16 @@
       "name": "퓨리케어 오브제컬렉션 냉온정수기(스탠드)",
       "category": "정수기"
     },
-    "clover-2232": {
-      "name": "히티브 온풍 공기청정기 5평형",
+    "clover-2264": {
+      "name": "노블 공기청정기 플러스 17평형",
       "category": "공기청정기"
     },
     "clover-2215": {
       "name": "스퀘어핏 공기청정기 (38㎡)",
+      "category": "공기청정기"
+    },
+    "clover-2232": {
+      "name": "히티브 온풍 공기청정기 5평형",
       "category": "공기청정기"
     },
     "clover-2214": {
@@ -507,6 +511,10 @@
       "name": "슬리믹 비데",
       "category": "비데·연수기"
     },
+    "clover-1782": {
+      "name": "더블케어 비데",
+      "category": "비데·연수기"
+    },
     "clover-1353": {
       "name": "BEREX 프라임 매트리스/라지킹만 접수가능",
       "category": "매트리스·프레임"
@@ -570,10 +578,6 @@
     "clover-1304": {
       "name": "BEREX 모던 싱글 프레임",
       "category": "매트리스·프레임"
-    },
-    "clover-1782": {
-      "name": "더블케어 비데 2",
-      "category": "비데·연수기"
     },
     "clover-1895": {
       "name": "스킨플러스 연수기(수전일체형)",
@@ -683,10 +687,6 @@
       "name": "일반정수기 S",
       "category": "정수기"
     },
-    "clover-571": {
-      "name": "냉온정수기 NEW 디지털",
-      "category": "정수기"
-    },
     "clover-2260": {
       "name": "클린업 공기청정기",
       "category": "공기청정기"
@@ -711,10 +711,6 @@
       "name": "공기청정기 휘파람 숨소리3_10평형",
       "category": "공기청정기"
     },
-    "clover-1623": {
-      "name": "펫 공기청정기_10평형",
-      "category": "공기청정기"
-    },
     "clover-2135": {
       "name": "환기 공기청정기 OA_7평형",
       "category": "공기청정기"
@@ -735,6 +731,10 @@
       "name": "자가관리 냉온정수기 셀프",
       "category": "정수기"
     },
+    "clover-1623": {
+      "name": "펫 공기청정기_10평형",
+      "category": "공기청정기"
+    },
     "clover-1624": {
       "name": "에어버블 비데",
       "category": "비데·연수기"
@@ -748,7 +748,15 @@
       "category": "정수기"
     },
     "clover-2166": {
-      "name": "더퓨어 나노S_냉온정수기(카운터/스탠드형)",
+      "name": "더퓨어 나노S_냉온정수기",
+      "category": "정수기"
+    },
+    "clover-2263": {
+      "name": "더퓨어 크림 냉온정수기",
+      "category": "정수기"
+    },
+    "clover-694": {
+      "name": "더퓨어 베이직_냉온정수기 / 화이트만 가능",
       "category": "정수기"
     },
     "clover-2257": {
@@ -771,12 +779,8 @@
       "name": "더슬림 마이핏_냉정수기/온수불가",
       "category": "정수기"
     },
-    "clover-694": {
-      "name": "더퓨어 베이직_냉온정수기 (카운터/스탠드)/ 화이트만 가능",
-      "category": "정수기"
-    },
     "clover-2011": {
-      "name": "더퓨어 플러스 살균 냉온정수기 (카운터형/스탠드형)",
+      "name": "더퓨어 플러스 살균 냉온정수기",
       "category": "정수기"
     },
     "clover-2012": {
@@ -1078,58 +1082,6 @@
     "clover-2108": {
       "name": "쿠쿠 리네이처 고급형",
       "category": "안마의자"
-    },
-    "clover-2096": {
-      "name": "냉온 정수기_냉온",
-      "category": "정수기"
-    },
-    "clover-2097": {
-      "name": "대용량 업소용 정수기",
-      "category": "정수기"
-    },
-    "clover-726": {
-      "name": "공기청정기 에어_15평형",
-      "category": "공기청정기"
-    },
-    "clover-2093": {
-      "name": "더프레임 직수형 냉온",
-      "category": "정수기"
-    },
-    "clover-1589": {
-      "name": "직수형 얼음정수기_냉온",
-      "category": "정수기"
-    },
-    "clover-1752": {
-      "name": "직수형 냉온정수기",
-      "category": "정수기"
-    },
-    "clover-1753": {
-      "name": "직수형 냉정수기 / 온수 불가",
-      "category": "정수기"
-    },
-    "clover-2094": {
-      "name": "냉온 정수기",
-      "category": "정수기"
-    },
-    "clover-711": {
-      "name": "냉온정수기_냉온",
-      "category": "정수기"
-    },
-    "clover-728": {
-      "name": "에그 Egg 공기청정기_10평형",
-      "category": "공기청정기"
-    },
-    "clover-2180": {
-      "name": "퍼펙트 웨이브 비데",
-      "category": "비데·연수기"
-    },
-    "clover-2181": {
-      "name": "퍼펙트 클린 비데 리모컨형",
-      "category": "비데·연수기"
-    },
-    "clover-2183": {
-      "name": "퍼펙트 클린 비데",
-      "category": "비데·연수기"
     },
     "clover-1401": {
       "name": "샤인 냉온 정수기 (하프)",
@@ -2500,6 +2452,24 @@
       "monthly": 49900,
       "gift": 220000
     },
+    "clover-2154|방문형|36": {
+      "product_id": "clover-2154",
+      "name": "그랜드 냉온정수기",
+      "category": "정수기",
+      "management": "방문형",
+      "term": "36",
+      "monthly": 32900,
+      "gift": 95000
+    },
+    "clover-2154|방문형|60": {
+      "product_id": "clover-2154",
+      "name": "그랜드 냉온정수기",
+      "category": "정수기",
+      "management": "방문형",
+      "term": "60",
+      "monthly": 28900,
+      "gift": 95000
+    },
     "clover-2168|방문형|36": {
       "product_id": "clover-2168",
       "name": "코어 360˚ 공기청정기_13평형",
@@ -2553,24 +2523,6 @@
       "term": "60",
       "monthly": 35900,
       "gift": 135000
-    },
-    "clover-2154|방문형|36": {
-      "product_id": "clover-2154",
-      "name": "그랜드 냉온정수기",
-      "category": "정수기",
-      "management": "방문형",
-      "term": "36",
-      "monthly": 32900,
-      "gift": 95000
-    },
-    "clover-2154|방문형|60": {
-      "product_id": "clover-2154",
-      "name": "그랜드 냉온정수기",
-      "category": "정수기",
-      "management": "방문형",
-      "term": "60",
-      "monthly": 28900,
-      "gift": 95000
     },
     "clover-1934|기본 조건|36": {
       "product_id": "clover-1934",
@@ -3706,41 +3658,41 @@
       "monthly": 40400,
       "gift": 130000
     },
-    "clover-2232|방문형|36": {
-      "product_id": "clover-2232",
-      "name": "히티브 온풍 공기청정기 5평형",
+    "clover-2264|방문형|36": {
+      "product_id": "clover-2264",
+      "name": "노블 공기청정기 플러스 17평형",
       "category": "공기청정기",
       "management": "방문형",
       "term": "36",
-      "monthly": 35900,
-      "gift": 195000
+      "monthly": 39400,
+      "gift": 210000
     },
-    "clover-2232|방문형|60": {
-      "product_id": "clover-2232",
-      "name": "히티브 온풍 공기청정기 5평형",
+    "clover-2264|방문형|60": {
+      "product_id": "clover-2264",
+      "name": "노블 공기청정기 플러스 17평형",
       "category": "공기청정기",
       "management": "방문형",
       "term": "60",
-      "monthly": 31400,
-      "gift": 195000
+      "monthly": 36900,
+      "gift": 210000
     },
-    "clover-2232|셀프형|36": {
-      "product_id": "clover-2232",
-      "name": "히티브 온풍 공기청정기 5평형",
+    "clover-2264|셀프형|36": {
+      "product_id": "clover-2264",
+      "name": "노블 공기청정기 플러스 17평형",
       "category": "공기청정기",
       "management": "셀프형",
       "term": "36",
-      "monthly": 32900,
-      "gift": 190000
+      "monthly": 37400,
+      "gift": 200000
     },
-    "clover-2232|셀프형|60": {
-      "product_id": "clover-2232",
-      "name": "히티브 온풍 공기청정기 5평형",
+    "clover-2264|셀프형|60": {
+      "product_id": "clover-2264",
+      "name": "노블 공기청정기 플러스 17평형",
       "category": "공기청정기",
       "management": "셀프형",
       "term": "60",
-      "monthly": 28400,
-      "gift": 190000
+      "monthly": 34900,
+      "gift": 200000
     },
     "clover-2215|방문형|36": {
       "product_id": "clover-2215",
@@ -3777,6 +3729,42 @@
       "term": "60",
       "monthly": 19400,
       "gift": 165000
+    },
+    "clover-2232|방문형|36": {
+      "product_id": "clover-2232",
+      "name": "히티브 온풍 공기청정기 5평형",
+      "category": "공기청정기",
+      "management": "방문형",
+      "term": "36",
+      "monthly": 35900,
+      "gift": 195000
+    },
+    "clover-2232|방문형|60": {
+      "product_id": "clover-2232",
+      "name": "히티브 온풍 공기청정기 5평형",
+      "category": "공기청정기",
+      "management": "방문형",
+      "term": "60",
+      "monthly": 31400,
+      "gift": 195000
+    },
+    "clover-2232|셀프형|36": {
+      "product_id": "clover-2232",
+      "name": "히티브 온풍 공기청정기 5평형",
+      "category": "공기청정기",
+      "management": "셀프형",
+      "term": "36",
+      "monthly": 32900,
+      "gift": 190000
+    },
+    "clover-2232|셀프형|60": {
+      "product_id": "clover-2232",
+      "name": "히티브 온풍 공기청정기 5평형",
+      "category": "공기청정기",
+      "management": "셀프형",
+      "term": "60",
+      "monthly": 28400,
+      "gift": 190000
     },
     "clover-2214|방문형|36": {
       "product_id": "clover-2214",
@@ -5432,7 +5420,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 29900,
-      "gift": 215000
+      "gift": 190000
     },
     "clover-1881|방문형|72": {
       "product_id": "clover-1881",
@@ -5441,7 +5429,7 @@
       "management": "방문형",
       "term": "72",
       "monthly": 25900,
-      "gift": 230000
+      "gift": 200000
     },
     "clover-1881|셀프형|60": {
       "product_id": "clover-1881",
@@ -5568,6 +5556,42 @@
       "term": "60",
       "monthly": 22900,
       "gift": 170000
+    },
+    "clover-1782|방문형|36": {
+      "product_id": "clover-1782",
+      "name": "더블케어 비데",
+      "category": "비데·연수기",
+      "management": "방문형",
+      "term": "36",
+      "monthly": 28900,
+      "gift": 185000
+    },
+    "clover-1782|방문형|60": {
+      "product_id": "clover-1782",
+      "name": "더블케어 비데",
+      "category": "비데·연수기",
+      "management": "방문형",
+      "term": "60",
+      "monthly": 27400,
+      "gift": 185000
+    },
+    "clover-1782|셀프형|36": {
+      "product_id": "clover-1782",
+      "name": "더블케어 비데",
+      "category": "비데·연수기",
+      "management": "셀프형",
+      "term": "36",
+      "monthly": 26900,
+      "gift": 185000
+    },
+    "clover-1782|셀프형|60": {
+      "product_id": "clover-1782",
+      "name": "더블케어 비데",
+      "category": "비데·연수기",
+      "management": "셀프형",
+      "term": "60",
+      "monthly": 25400,
+      "gift": 185000
     },
     "clover-1353|토탈케어(라지킹|60": {
       "product_id": "clover-1353",
@@ -5974,42 +5998,6 @@
       "monthly": 17900,
       "gift": 175000
     },
-    "clover-1782|방문형|36": {
-      "product_id": "clover-1782",
-      "name": "더블케어 비데 2",
-      "category": "비데·연수기",
-      "management": "방문형",
-      "term": "36",
-      "monthly": 28900,
-      "gift": 185000
-    },
-    "clover-1782|방문형|60": {
-      "product_id": "clover-1782",
-      "name": "더블케어 비데 2",
-      "category": "비데·연수기",
-      "management": "방문형",
-      "term": "60",
-      "monthly": 27400,
-      "gift": 185000
-    },
-    "clover-1782|셀프형|36": {
-      "product_id": "clover-1782",
-      "name": "더블케어 비데 2",
-      "category": "비데·연수기",
-      "management": "셀프형",
-      "term": "36",
-      "monthly": 26900,
-      "gift": 185000
-    },
-    "clover-1782|셀프형|60": {
-      "product_id": "clover-1782",
-      "name": "더블케어 비데 2",
-      "category": "비데·연수기",
-      "management": "셀프형",
-      "term": "60",
-      "monthly": 25400,
-      "gift": 185000
-    },
     "clover-1895|방문관리|36": {
       "product_id": "clover-1895",
       "name": "스킨플러스 연수기(수전일체형)",
@@ -6188,7 +6176,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 54900,
-      "gift": 225000
+      "gift": 155000
     },
     "clover-2262|방문형|60": {
       "product_id": "clover-2262",
@@ -6197,7 +6185,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 48900,
-      "gift": 335000
+      "gift": 240000
     },
     "clover-2248|방문형|36": {
       "product_id": "clover-2248",
@@ -6206,7 +6194,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 53900,
-      "gift": 215000
+      "gift": 150000
     },
     "clover-2248|방문형|60": {
       "product_id": "clover-2248",
@@ -6215,7 +6203,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 46900,
-      "gift": 340000
+      "gift": 295000
     },
     "clover-2248|셀프형|36": {
       "product_id": "clover-2248",
@@ -6224,7 +6212,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 50900,
-      "gift": 210000
+      "gift": 145000
     },
     "clover-2248|셀프형|60": {
       "product_id": "clover-2248",
@@ -6233,7 +6221,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 43900,
-      "gift": 330000
+      "gift": 285000
     },
     "clover-1799|방문형|36": {
       "product_id": "clover-1799",
@@ -6242,7 +6230,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 54900,
-      "gift": 300000
+      "gift": 155000
     },
     "clover-1799|방문형/6개월반값할인|60": {
       "product_id": "clover-1799",
@@ -6251,7 +6239,7 @@
       "management": "방문형/6개월반값할인",
       "term": "60",
       "monthly": 49900,
-      "gift": 285000
+      "gift": 230000
     },
     "clover-1799|셀프형|36": {
       "product_id": "clover-1799",
@@ -6260,7 +6248,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 51900,
-      "gift": 295000
+      "gift": 145000
     },
     "clover-1799|셀프형/6개월반값할인|60": {
       "product_id": "clover-1799",
@@ -6269,7 +6257,7 @@
       "management": "셀프형/6개월반값할인",
       "term": "60",
       "monthly": 46900,
-      "gift": 280000
+      "gift": 220000
     },
     "clover-2216|방문형|60": {
       "product_id": "clover-2216",
@@ -6278,7 +6266,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 31900,
-      "gift": 195000
+      "gift": 160000
     },
     "clover-2145|방문형|36": {
       "product_id": "clover-2145",
@@ -6287,7 +6275,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 49900,
-      "gift": 275000
+      "gift": 140000
     },
     "clover-2145|방문형|60": {
       "product_id": "clover-2145",
@@ -6296,7 +6284,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 44900,
-      "gift": 255000
+      "gift": 210000
     },
     "clover-2170|방문형|36": {
       "product_id": "clover-2170",
@@ -6305,7 +6293,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 36900,
-      "gift": 240000
+      "gift": 110000
     },
     "clover-2170|방문형|60": {
       "product_id": "clover-2170",
@@ -6314,7 +6302,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 31900,
-      "gift": 190000
+      "gift": 155000
     },
     "clover-2151|방문형|36": {
       "product_id": "clover-2151",
@@ -6323,7 +6311,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 39900,
-      "gift": 175000
+      "gift": 115000
     },
     "clover-2151|방문형|60": {
       "product_id": "clover-2151",
@@ -6332,7 +6320,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 32900,
-      "gift": 200000
+      "gift": 185000
     },
     "clover-2151|셀프형|36": {
       "product_id": "clover-2151",
@@ -6341,7 +6329,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 37900,
-      "gift": 175000
+      "gift": 110000
     },
     "clover-2151|셀프형|60": {
       "product_id": "clover-2151",
@@ -6350,7 +6338,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 28900,
-      "gift": 220000
+      "gift": 170000
     },
     "clover-2051|기본 조건|36": {
       "product_id": "clover-2051",
@@ -6359,7 +6347,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 29900,
-      "gift": 145000
+      "gift": 90000
     },
     "clover-2051|기본 조건|60": {
       "product_id": "clover-2051",
@@ -6368,7 +6356,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 25900,
-      "gift": 150000
+      "gift": 135000
     },
     "clover-2217|방문형|36": {
       "product_id": "clover-2217",
@@ -6377,7 +6365,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 51900,
-      "gift": 265000
+      "gift": 145000
     },
     "clover-2217|방문형|60": {
       "product_id": "clover-2217",
@@ -6386,7 +6374,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 49900,
-      "gift": 320000
+      "gift": 240000
     },
     "clover-2045|방문형|36": {
       "product_id": "clover-2045",
@@ -6395,7 +6383,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 50900,
-      "gift": 310000
+      "gift": 145000
     },
     "clover-2045|방문형|60": {
       "product_id": "clover-2045",
@@ -6404,7 +6392,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 48900,
-      "gift": 365000
+      "gift": 240000
     },
     "clover-2046|방문형|36": {
       "product_id": "clover-2046",
@@ -6413,7 +6401,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 56900,
-      "gift": 320000
+      "gift": 185000
     },
     "clover-2046|방문형|60": {
       "product_id": "clover-2046",
@@ -6422,7 +6410,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 52900,
-      "gift": 310000
+      "gift": 285000
     },
     "clover-2126|방문형|36": {
       "product_id": "clover-2126",
@@ -6431,7 +6419,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 40900,
-      "gift": 280000
+      "gift": 120000
     },
     "clover-2126|방문형|60": {
       "product_id": "clover-2126",
@@ -6440,7 +6428,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 33900,
-      "gift": 280000
+      "gift": 170000
     },
     "clover-2243|방문형|36": {
       "product_id": "clover-2243",
@@ -6449,7 +6437,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 37900,
-      "gift": 160000
+      "gift": 110000
     },
     "clover-2243|방문형|60": {
       "product_id": "clover-2243",
@@ -6467,7 +6455,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 19901,
-      "gift": 105000
+      "gift": 65000
     },
     "clover-2152|방문형|60": {
       "product_id": "clover-2152",
@@ -6476,7 +6464,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 19900,
-      "gift": 130000
+      "gift": 105000
     },
     "clover-2218|기본 조건|36": {
       "product_id": "clover-2218",
@@ -6485,7 +6473,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 44900,
-      "gift": 215000
+      "gift": 130000
     },
     "clover-2218|기본 조건|60": {
       "product_id": "clover-2218",
@@ -6494,7 +6482,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 42900,
-      "gift": 295000
+      "gift": 210000
     },
     "clover-2241|기본 조건|36": {
       "product_id": "clover-2241",
@@ -6503,7 +6491,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 45900,
-      "gift": 225000
+      "gift": 130000
     },
     "clover-2241|기본 조건|60": {
       "product_id": "clover-2241",
@@ -6512,7 +6500,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 43900,
-      "gift": 305000
+      "gift": 215000
     },
     "clover-2057|기본 조건|36": {
       "product_id": "clover-2057",
@@ -6521,7 +6509,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 48900,
-      "gift": 305000
+      "gift": 140000
     },
     "clover-2057|기본 조건|60": {
       "product_id": "clover-2057",
@@ -6530,7 +6518,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 44900,
-      "gift": 285000
+      "gift": 220000
     },
     "clover-2054|기본 조건|36": {
       "product_id": "clover-2054",
@@ -6539,7 +6527,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 26900,
-      "gift": 150000
+      "gift": 85000
     },
     "clover-2054|기본 조건|60": {
       "product_id": "clover-2054",
@@ -6548,7 +6536,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 25900,
-      "gift": 185000
+      "gift": 135000
     },
     "clover-2205|방문형|36": {
       "product_id": "clover-2205",
@@ -6557,7 +6545,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 59900,
-      "gift": 225000
+      "gift": 165000
     },
     "clover-2205|방문형|60": {
       "product_id": "clover-2205",
@@ -6566,7 +6554,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 44900,
-      "gift": 225000
+      "gift": 220000
     },
     "clover-2205|셀프형|36": {
       "product_id": "clover-2205",
@@ -6575,7 +6563,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 55900,
-      "gift": 225000
+      "gift": 155000
     },
     "clover-2205|셀프형|60": {
       "product_id": "clover-2205",
@@ -6584,7 +6572,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 42900,
-      "gift": 225000
+      "gift": 210000
     },
     "clover-2052|기본 조건|36": {
       "product_id": "clover-2052",
@@ -6593,7 +6581,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 23900,
-      "gift": 145000
+      "gift": 75000
     },
     "clover-2052|기본 조건|60": {
       "product_id": "clover-2052",
@@ -6602,7 +6590,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 21900,
-      "gift": 130000
+      "gift": 115000
     },
     "clover-581|기본 조건|36": {
       "product_id": "clover-581",
@@ -6611,7 +6599,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 19900,
-      "gift": 80000
+      "gift": 65000
     },
     "clover-581|기본 조건|60": {
       "product_id": "clover-581",
@@ -6620,25 +6608,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 13900,
-      "gift": 70000
-    },
-    "clover-571|기본 조건|36": {
-      "product_id": "clover-571",
-      "name": "냉온정수기 NEW 디지털",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "36",
-      "monthly": 40900,
-      "gift": 245000
-    },
-    "clover-571|기본 조건|60": {
-      "product_id": "clover-571",
-      "name": "냉온정수기 NEW 디지털",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "60",
-      "monthly": 37900,
-      "gift": 245000
+      "gift": 80000
     },
     "clover-2260|방문형|36": {
       "product_id": "clover-2260",
@@ -6647,7 +6617,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 39900,
-      "gift": 170000
+      "gift": 115000
     },
     "clover-2260|방문형|60": {
       "product_id": "clover-2260",
@@ -6656,7 +6626,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 35900,
-      "gift": 170000
+      "gift": 180000
     },
     "clover-2246|방문형|36": {
       "product_id": "clover-2246",
@@ -6665,7 +6635,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 43900,
-      "gift": 190000
+      "gift": 125000
     },
     "clover-2246|방문형|60": {
       "product_id": "clover-2246",
@@ -6674,7 +6644,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 39900,
-      "gift": 240000
+      "gift": 180000
     },
     "clover-2234|방문형|36": {
       "product_id": "clover-2234",
@@ -6683,7 +6653,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 30900,
-      "gift": 185000
+      "gift": 95000
     },
     "clover-2234|방문형|60": {
       "product_id": "clover-2234",
@@ -6692,7 +6662,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 22900,
-      "gift": 150000
+      "gift": 120000
     },
     "clover-2240|기본 조건|36": {
       "product_id": "clover-2240",
@@ -6701,7 +6671,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 19900,
-      "gift": 75000
+      "gift": 65000
     },
     "clover-2240|기본 조건|60": {
       "product_id": "clover-2240",
@@ -6710,7 +6680,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 14900,
-      "gift": 105000
+      "gift": 85000
     },
     "clover-2127|방문형|36": {
       "product_id": "clover-2127",
@@ -6719,7 +6689,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 37900,
-      "gift": 190000
+      "gift": 110000
     },
     "clover-2127|방문형|60": {
       "product_id": "clover-2127",
@@ -6728,7 +6698,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 28900,
-      "gift": 165000
+      "gift": 150000
     },
     "clover-2130|방문형|36": {
       "product_id": "clover-2130",
@@ -6737,7 +6707,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 30900,
-      "gift": 150000
+      "gift": 95000
     },
     "clover-2130|방문형|60": {
       "product_id": "clover-2130",
@@ -6746,7 +6716,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 29900,
-      "gift": 170000
+      "gift": 150000
     },
     "clover-2130|셀프형|36": {
       "product_id": "clover-2130",
@@ -6755,7 +6725,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 28900,
-      "gift": 145000
+      "gift": 90000
     },
     "clover-2130|셀프형|60": {
       "product_id": "clover-2130",
@@ -6764,25 +6734,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 27900,
-      "gift": 165000
-    },
-    "clover-1623|기본 조건|36": {
-      "product_id": "clover-1623",
-      "name": "펫 공기청정기_10평형",
-      "category": "공기청정기",
-      "management": "기본 조건",
-      "term": "36",
-      "monthly": 30900,
-      "gift": 160000
-    },
-    "clover-1623|기본 조건|60": {
-      "product_id": "clover-1623",
-      "name": "펫 공기청정기_10평형",
-      "category": "공기청정기",
-      "management": "기본 조건",
-      "term": "60",
-      "monthly": 29900,
-      "gift": 170000
+      "gift": 145000
     },
     "clover-2135|방문형|36": {
       "product_id": "clover-2135",
@@ -6791,7 +6743,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 34900,
-      "gift": 135000
+      "gift": 105000
     },
     "clover-2135|방문형|48": {
       "product_id": "clover-2135",
@@ -6800,7 +6752,7 @@
       "management": "방문형",
       "term": "48",
       "monthly": 31900,
-      "gift": 145000
+      "gift": 115000
     },
     "clover-729|기본 조건|36": {
       "product_id": "clover-729",
@@ -6809,7 +6761,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 24900,
-      "gift": 90000
+      "gift": 80000
     },
     "clover-729|기본 조건|48": {
       "product_id": "clover-729",
@@ -6818,7 +6770,7 @@
       "management": "기본 조건",
       "term": "48",
       "monthly": 19900,
-      "gift": 105000
+      "gift": 75000
     },
     "clover-2131|기본 조건|36": {
       "product_id": "clover-2131",
@@ -6827,7 +6779,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 50900,
-      "gift": 295000
+      "gift": 145000
     },
     "clover-2131|기본 조건|60": {
       "product_id": "clover-2131",
@@ -6836,7 +6788,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 39900,
-      "gift": 225000
+      "gift": 195000
     },
     "clover-639|기본 조건|36": {
       "product_id": "clover-639",
@@ -6845,7 +6797,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 29900,
-      "gift": 175000
+      "gift": 90000
     },
     "clover-639|기본 조건|60": {
       "product_id": "clover-639",
@@ -6854,7 +6806,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 27900,
-      "gift": 175000
+      "gift": 145000
     },
     "clover-1686|기본 조건|36": {
       "product_id": "clover-1686",
@@ -6862,8 +6814,8 @@
       "category": "정수기",
       "management": "기본 조건",
       "term": "36",
-      "monthly": 26900,
-      "gift": 125000
+      "monthly": 31900,
+      "gift": 95000
     },
     "clover-1686|기본 조건|60": {
       "product_id": "clover-1686",
@@ -6871,8 +6823,26 @@
       "category": "정수기",
       "management": "기본 조건",
       "term": "60",
-      "monthly": 24900,
-      "gift": 125000
+      "monthly": 29900,
+      "gift": 150000
+    },
+    "clover-1623|기본 조건|36": {
+      "product_id": "clover-1623",
+      "name": "펫 공기청정기_10평형",
+      "category": "공기청정기",
+      "management": "기본 조건",
+      "term": "36",
+      "monthly": 30900,
+      "gift": 0
+    },
+    "clover-1623|기본 조건|60": {
+      "product_id": "clover-1623",
+      "name": "펫 공기청정기_10평형",
+      "category": "공기청정기",
+      "management": "기본 조건",
+      "term": "60",
+      "monthly": 29900,
+      "gift": 0
     },
     "clover-1624|기본 조건|36": {
       "product_id": "clover-1624",
@@ -6881,7 +6851,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 15900,
-      "gift": 60000
+      "gift": 55000
     },
     "clover-1624|기본 조건|48": {
       "product_id": "clover-1624",
@@ -6899,7 +6869,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 20900,
-      "gift": 110000
+      "gift": 70000
     },
     "clover-1690|기본 조건|48": {
       "product_id": "clover-1690",
@@ -6908,7 +6878,7 @@
       "management": "기본 조건",
       "term": "48",
       "monthly": 17900,
-      "gift": 135000
+      "gift": 70000
     },
     "clover-2124|방문형|36": {
       "product_id": "clover-2124",
@@ -6930,7 +6900,7 @@
     },
     "clover-2166|스탠드|36": {
       "product_id": "clover-2166",
-      "name": "더퓨어 나노S_냉온정수기(카운터/스탠드형)",
+      "name": "더퓨어 나노S_냉온정수기",
       "category": "정수기",
       "management": "스탠드",
       "term": "36",
@@ -6939,7 +6909,7 @@
     },
     "clover-2166|카운터|36": {
       "product_id": "clover-2166",
-      "name": "더퓨어 나노S_냉온정수기(카운터/스탠드형)",
+      "name": "더퓨어 나노S_냉온정수기",
       "category": "정수기",
       "management": "카운터",
       "term": "36",
@@ -6948,7 +6918,7 @@
     },
     "clover-2166|스탠드|60": {
       "product_id": "clover-2166",
-      "name": "더퓨어 나노S_냉온정수기(카운터/스탠드형)",
+      "name": "더퓨어 나노S_냉온정수기",
       "category": "정수기",
       "management": "스탠드",
       "term": "60",
@@ -6957,12 +6927,84 @@
     },
     "clover-2166|카운터|60": {
       "product_id": "clover-2166",
-      "name": "더퓨어 나노S_냉온정수기(카운터/스탠드형)",
+      "name": "더퓨어 나노S_냉온정수기",
       "category": "정수기",
       "management": "카운터",
       "term": "60",
       "monthly": 22900,
       "gift": 150000
+    },
+    "clover-2263|스탠드|36": {
+      "product_id": "clover-2263",
+      "name": "더퓨어 크림 냉온정수기",
+      "category": "정수기",
+      "management": "스탠드",
+      "term": "36",
+      "monthly": 19901,
+      "gift": 70000
+    },
+    "clover-2263|카운터|36": {
+      "product_id": "clover-2263",
+      "name": "더퓨어 크림 냉온정수기",
+      "category": "정수기",
+      "management": "카운터",
+      "term": "36",
+      "monthly": 19900,
+      "gift": 70000
+    },
+    "clover-2263|스탠드|60": {
+      "product_id": "clover-2263",
+      "name": "더퓨어 크림 냉온정수기",
+      "category": "정수기",
+      "management": "스탠드",
+      "term": "60",
+      "monthly": 18901,
+      "gift": 120000
+    },
+    "clover-2263|카운터|60": {
+      "product_id": "clover-2263",
+      "name": "더퓨어 크림 냉온정수기",
+      "category": "정수기",
+      "management": "카운터",
+      "term": "60",
+      "monthly": 18900,
+      "gift": 120000
+    },
+    "clover-694|스탠드|36": {
+      "product_id": "clover-694",
+      "name": "더퓨어 베이직_냉온정수기 / 화이트만 가능",
+      "category": "정수기",
+      "management": "스탠드",
+      "term": "36",
+      "monthly": 19901,
+      "gift": 70000
+    },
+    "clover-694|카운터|36": {
+      "product_id": "clover-694",
+      "name": "더퓨어 베이직_냉온정수기 / 화이트만 가능",
+      "category": "정수기",
+      "management": "카운터",
+      "term": "36",
+      "monthly": 19900,
+      "gift": 75000
+    },
+    "clover-694|스탠드|60": {
+      "product_id": "clover-694",
+      "name": "더퓨어 베이직_냉온정수기 / 화이트만 가능",
+      "category": "정수기",
+      "management": "스탠드",
+      "term": "60",
+      "monthly": 18901,
+      "gift": 100000
+    },
+    "clover-694|카운터|60": {
+      "product_id": "clover-694",
+      "name": "더퓨어 베이직_냉온정수기 / 화이트만 가능",
+      "category": "정수기",
+      "management": "카운터",
+      "term": "60",
+      "monthly": 18900,
+      "gift": 105000
     },
     "clover-2257|방문형|36": {
       "product_id": "clover-2257",
@@ -7144,45 +7186,9 @@
       "monthly": 21900,
       "gift": 25000
     },
-    "clover-694|스탠드|36": {
-      "product_id": "clover-694",
-      "name": "더퓨어 베이직_냉온정수기 (카운터/스탠드)/ 화이트만 가능",
-      "category": "정수기",
-      "management": "스탠드",
-      "term": "36",
-      "monthly": 19901,
-      "gift": 70000
-    },
-    "clover-694|카운터|36": {
-      "product_id": "clover-694",
-      "name": "더퓨어 베이직_냉온정수기 (카운터/스탠드)/ 화이트만 가능",
-      "category": "정수기",
-      "management": "카운터",
-      "term": "36",
-      "monthly": 19900,
-      "gift": 75000
-    },
-    "clover-694|스탠드|60": {
-      "product_id": "clover-694",
-      "name": "더퓨어 베이직_냉온정수기 (카운터/스탠드)/ 화이트만 가능",
-      "category": "정수기",
-      "management": "스탠드",
-      "term": "60",
-      "monthly": 18901,
-      "gift": 100000
-    },
-    "clover-694|카운터|60": {
-      "product_id": "clover-694",
-      "name": "더퓨어 베이직_냉온정수기 (카운터/스탠드)/ 화이트만 가능",
-      "category": "정수기",
-      "management": "카운터",
-      "term": "60",
-      "monthly": 18900,
-      "gift": 105000
-    },
     "clover-2011|스탠드|36": {
       "product_id": "clover-2011",
-      "name": "더퓨어 플러스 살균 냉온정수기 (카운터형/스탠드형)",
+      "name": "더퓨어 플러스 살균 냉온정수기",
       "category": "정수기",
       "management": "스탠드",
       "term": "36",
@@ -7191,7 +7197,7 @@
     },
     "clover-2011|카운터|36": {
       "product_id": "clover-2011",
-      "name": "더퓨어 플러스 살균 냉온정수기 (카운터형/스탠드형)",
+      "name": "더퓨어 플러스 살균 냉온정수기",
       "category": "정수기",
       "management": "카운터",
       "term": "36",
@@ -7200,7 +7206,7 @@
     },
     "clover-2011|스탠드|60": {
       "product_id": "clover-2011",
-      "name": "더퓨어 플러스 살균 냉온정수기 (카운터형/스탠드형)",
+      "name": "더퓨어 플러스 살균 냉온정수기",
       "category": "정수기",
       "management": "스탠드",
       "term": "60",
@@ -7209,7 +7215,7 @@
     },
     "clover-2011|카운터|60": {
       "product_id": "clover-2011",
-      "name": "더퓨어 플러스 살균 냉온정수기 (카운터형/스탠드형)",
+      "name": "더퓨어 플러스 살균 냉온정수기",
       "category": "정수기",
       "management": "카운터",
       "term": "60",
@@ -7871,7 +7877,7 @@
       "management": "방문관리",
       "term": "36",
       "monthly": 51900,
-      "gift": 205000
+      "gift": 195000
     },
     "cp-aqs100ewh|방문관리|60": {
       "product_id": "cp-aqs100ewh",
@@ -7880,7 +7886,7 @@
       "management": "방문관리",
       "term": "60",
       "monthly": 44900,
-      "gift": 280000
+      "gift": 265000
     },
     "cp-aqs100ewh|셀프관리|36": {
       "product_id": "cp-aqs100ewh",
@@ -7889,7 +7895,7 @@
       "management": "셀프관리",
       "term": "36",
       "monthly": 48900,
-      "gift": 190000
+      "gift": 180000
     },
     "cp-aqs100ewh|셀프관리|60": {
       "product_id": "cp-aqs100ewh",
@@ -7898,7 +7904,7 @@
       "management": "셀프관리",
       "term": "60",
       "monthly": 42900,
-      "gift": 265000
+      "gift": 250000
     },
     "clover-1769|방문형|36": {
       "product_id": "clover-1769",
@@ -7907,7 +7913,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 50900,
-      "gift": 195000
+      "gift": 190000
     },
     "clover-1769|방문형/6개월 반값|60": {
       "product_id": "clover-1769",
@@ -7916,7 +7922,7 @@
       "management": "방문형/6개월 반값",
       "term": "60",
       "monthly": 43900,
-      "gift": 245000
+      "gift": 240000
     },
     "clover-1769|셀프형|36": {
       "product_id": "clover-1769",
@@ -7925,7 +7931,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 47900,
-      "gift": 180000
+      "gift": 175000
     },
     "clover-1769|셀프형/6개월 반값|60": {
       "product_id": "clover-1769",
@@ -7934,115 +7940,115 @@
       "management": "셀프형/6개월 반값",
       "term": "60",
       "monthly": 41900,
-      "gift": 230000
+      "gift": 225000
     },
-    "clover-2249|방문형 · 3개월 반값할인|36": {
+    "clover-2249|방문형 · 6개월 반값할인|36": {
       "product_id": "clover-2249",
       "name": "제로 100 슬림 플러스 얼음 정수기_반값할인",
       "category": "정수기",
-      "management": "방문형 · 3개월 반값할인",
+      "management": "방문형 · 6개월 반값할인",
       "term": "36",
       "monthly": 53900,
-      "gift": 220000
-    },
-    "clover-2249|방문형 · 6개월 반값할인|60": {
-      "product_id": "clover-2249",
-      "name": "제로 100 슬림 플러스 얼음 정수기_반값할인",
-      "category": "정수기",
-      "management": "방문형 · 6개월 반값할인",
-      "term": "60",
-      "monthly": 46900,
-      "gift": 300000
-    },
-    "clover-2249|셀프형 · 3개월 반값할인|36": {
-      "product_id": "clover-2249",
-      "name": "제로 100 슬림 플러스 얼음 정수기_반값할인",
-      "category": "정수기",
-      "management": "셀프형 · 3개월 반값할인",
-      "term": "36",
-      "monthly": 50900,
-      "gift": 205000
-    },
-    "clover-2249|셀프형 · 6개월 반값할인|60": {
-      "product_id": "clover-2249",
-      "name": "제로 100 슬림 플러스 얼음 정수기_반값할인",
-      "category": "정수기",
-      "management": "셀프형 · 6개월 반값할인",
-      "term": "60",
-      "monthly": 44900,
-      "gift": 290000
-    },
-    "clover-2110|방문형 · 3개월 반값할인|36": {
-      "product_id": "clover-2110",
-      "name": "제로 100 슬림 얼음 정수기_반값할인",
-      "category": "정수기",
-      "management": "방문형 · 3개월 반값할인",
-      "term": "36",
-      "monthly": 53900,
-      "gift": 210000
-    },
-    "clover-2110|방문형 · 6개월 반값할인|60": {
-      "product_id": "clover-2110",
-      "name": "제로 100 슬림 얼음 정수기_반값할인",
-      "category": "정수기",
-      "management": "방문형 · 6개월 반값할인",
-      "term": "60",
-      "monthly": 46900,
-      "gift": 290000
-    },
-    "clover-2110|셀프형 · 3개월 반값할인|36": {
-      "product_id": "clover-2110",
-      "name": "제로 100 슬림 얼음 정수기_반값할인",
-      "category": "정수기",
-      "management": "셀프형 · 3개월 반값할인",
-      "term": "36",
-      "monthly": 50900,
-      "gift": 195000
-    },
-    "clover-2110|셀프형 · 6개월 반값할인|60": {
-      "product_id": "clover-2110",
-      "name": "제로 100 슬림 얼음 정수기_반값할인",
-      "category": "정수기",
-      "management": "셀프형 · 6개월 반값할인",
-      "term": "60",
-      "monthly": 44900,
-      "gift": 280000
-    },
-    "clover-2140|방문형 · 3개월 반값할인|36": {
-      "product_id": "clover-2140",
-      "name": "제로 100 슬림 바리스타 얼음 정수기_반값 할인",
-      "category": "정수기",
-      "management": "방문형 · 3개월 반값할인",
-      "term": "36",
-      "monthly": 54900,
-      "gift": 215000
-    },
-    "clover-2140|방문형 · 6개월 반값할인|60": {
-      "product_id": "clover-2140",
-      "name": "제로 100 슬림 바리스타 얼음 정수기_반값 할인",
-      "category": "정수기",
-      "management": "방문형 · 6개월 반값할인",
-      "term": "60",
-      "monthly": 47900,
-      "gift": 295000
-    },
-    "clover-2140|셀프형 · 3개월 반값할인|36": {
-      "product_id": "clover-2140",
-      "name": "제로 100 슬림 바리스타 얼음 정수기_반값 할인",
-      "category": "정수기",
-      "management": "셀프형 · 3개월 반값할인",
-      "term": "36",
-      "monthly": 51900,
       "gift": 200000
     },
-    "clover-2140|셀프형 · 6개월 반값할인|60": {
+    "clover-2249|방문형 · 9개월 반값할인|60": {
+      "product_id": "clover-2249",
+      "name": "제로 100 슬림 플러스 얼음 정수기_반값할인",
+      "category": "정수기",
+      "management": "방문형 · 9개월 반값할인",
+      "term": "60",
+      "monthly": 46900,
+      "gift": 280000
+    },
+    "clover-2249|셀프형 · 6개월 반값할인|36": {
+      "product_id": "clover-2249",
+      "name": "제로 100 슬림 플러스 얼음 정수기_반값할인",
+      "category": "정수기",
+      "management": "셀프형 · 6개월 반값할인",
+      "term": "36",
+      "monthly": 50900,
+      "gift": 190000
+    },
+    "clover-2249|셀프형 · 9개월 반값할인|60": {
+      "product_id": "clover-2249",
+      "name": "제로 100 슬림 플러스 얼음 정수기_반값할인",
+      "category": "정수기",
+      "management": "셀프형 · 9개월 반값할인",
+      "term": "60",
+      "monthly": 44900,
+      "gift": 270000
+    },
+    "clover-2110|방문형 · 6개월 반값할인|36": {
+      "product_id": "clover-2110",
+      "name": "제로 100 슬림 얼음 정수기_반값할인",
+      "category": "정수기",
+      "management": "방문형 · 6개월 반값할인",
+      "term": "36",
+      "monthly": 53900,
+      "gift": 190000
+    },
+    "clover-2110|방문형 · 9개월 반값할인|60": {
+      "product_id": "clover-2110",
+      "name": "제로 100 슬림 얼음 정수기_반값할인",
+      "category": "정수기",
+      "management": "방문형 · 9개월 반값할인",
+      "term": "60",
+      "monthly": 46900,
+      "gift": 270000
+    },
+    "clover-2110|셀프형 · 6개월 반값할인|36": {
+      "product_id": "clover-2110",
+      "name": "제로 100 슬림 얼음 정수기_반값할인",
+      "category": "정수기",
+      "management": "셀프형 · 6개월 반값할인",
+      "term": "36",
+      "monthly": 50900,
+      "gift": 180000
+    },
+    "clover-2110|셀프형 · 9개월 반값할인|60": {
+      "product_id": "clover-2110",
+      "name": "제로 100 슬림 얼음 정수기_반값할인",
+      "category": "정수기",
+      "management": "셀프형 · 9개월 반값할인",
+      "term": "60",
+      "monthly": 44900,
+      "gift": 260000
+    },
+    "clover-2140|방문형 · 6개월 반값할인|36": {
+      "product_id": "clover-2140",
+      "name": "제로 100 슬림 바리스타 얼음 정수기_반값 할인",
+      "category": "정수기",
+      "management": "방문형 · 6개월 반값할인",
+      "term": "36",
+      "monthly": 54900,
+      "gift": 195000
+    },
+    "clover-2140|방문형 · 9개월 반값할인|60": {
+      "product_id": "clover-2140",
+      "name": "제로 100 슬림 바리스타 얼음 정수기_반값 할인",
+      "category": "정수기",
+      "management": "방문형 · 9개월 반값할인",
+      "term": "60",
+      "monthly": 47900,
+      "gift": 275000
+    },
+    "clover-2140|셀프형 · 6개월 반값할인|36": {
       "product_id": "clover-2140",
       "name": "제로 100 슬림 바리스타 얼음 정수기_반값 할인",
       "category": "정수기",
       "management": "셀프형 · 6개월 반값할인",
+      "term": "36",
+      "monthly": 51900,
+      "gift": 185000
+    },
+    "clover-2140|셀프형 · 9개월 반값할인|60": {
+      "product_id": "clover-2140",
+      "name": "제로 100 슬림 바리스타 얼음 정수기_반값 할인",
+      "category": "정수기",
+      "management": "셀프형 · 9개월 반값할인",
       "term": "60",
       "monthly": 45900,
-      "gift": 285000
+      "gift": 265000
     },
     "clover-2236|방문형|36": {
       "product_id": "clover-2236",
@@ -8051,7 +8057,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 37900,
-      "gift": 135000
+      "gift": 130000
     },
     "clover-2236|셀프형|36": {
       "product_id": "clover-2236",
@@ -8060,7 +8066,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 35900,
-      "gift": 130000
+      "gift": 125000
     },
     "clover-2236|방문형|60": {
       "product_id": "clover-2236",
@@ -8069,7 +8075,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 30900,
-      "gift": 185000
+      "gift": 180000
     },
     "clover-2236|셀프형|60": {
       "product_id": "clover-2236",
@@ -8078,43 +8084,43 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 28900,
-      "gift": 170000
+      "gift": 165000
     },
-    "clover-2219|방문형 · 6개월 반값할인|36": {
+    "clover-2219|방문형 · 9개월 반값할인|36": {
       "product_id": "clover-2219",
       "name": "인스퓨어 미니100초소형 냉온정수기",
       "category": "정수기",
-      "management": "방문형 · 6개월 반값할인",
+      "management": "방문형 · 9개월 반값할인",
       "term": "36",
       "monthly": 39900,
-      "gift": 205000
-    },
-    "clover-2219|방문형 · 6개월 반값할인|60": {
-      "product_id": "clover-2219",
-      "name": "인스퓨어 미니100초소형 냉온정수기",
-      "category": "정수기",
-      "management": "방문형 · 6개월 반값할인",
-      "term": "60",
-      "monthly": 34900,
-      "gift": 275000
-    },
-    "clover-2219|셀프형 · 6개월 반값할인|36": {
-      "product_id": "clover-2219",
-      "name": "인스퓨어 미니100초소형 냉온정수기",
-      "category": "정수기",
-      "management": "셀프형 · 6개월 반값할인",
-      "term": "36",
-      "monthly": 36900,
       "gift": 190000
     },
-    "clover-2219|셀프형 · 6개월 반값할인|60": {
+    "clover-2219|방문형 · 9개월 반값할인|60": {
       "product_id": "clover-2219",
       "name": "인스퓨어 미니100초소형 냉온정수기",
       "category": "정수기",
-      "management": "셀프형 · 6개월 반값할인",
+      "management": "방문형 · 9개월 반값할인",
+      "term": "60",
+      "monthly": 34900,
+      "gift": 260000
+    },
+    "clover-2219|셀프형 · 9개월 반값할인|36": {
+      "product_id": "clover-2219",
+      "name": "인스퓨어 미니100초소형 냉온정수기",
+      "category": "정수기",
+      "management": "셀프형 · 9개월 반값할인",
+      "term": "36",
+      "monthly": 36900,
+      "gift": 175000
+    },
+    "clover-2219|셀프형 · 9개월 반값할인|60": {
+      "product_id": "clover-2219",
+      "name": "인스퓨어 미니100초소형 냉온정수기",
+      "category": "정수기",
+      "management": "셀프형 · 9개월 반값할인",
       "term": "60",
       "monthly": 32900,
-      "gift": 260000
+      "gift": 245000
     },
     "clover-2197|방문형|36": {
       "product_id": "clover-2197",
@@ -8123,7 +8129,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 23900,
-      "gift": 55000
+      "gift": 50000
     },
     "clover-2197|방문형|60": {
       "product_id": "clover-2197",
@@ -8132,7 +8138,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 18900,
-      "gift": 90000
+      "gift": 85000
     },
     "clover-2197|셀프형|36": {
       "product_id": "clover-2197",
@@ -8141,7 +8147,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 21900,
-      "gift": 50000
+      "gift": 45000
     },
     "clover-2197|셀프형|60": {
       "product_id": "clover-2197",
@@ -8150,7 +8156,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 16900,
-      "gift": 75000
+      "gift": 70000
     },
     "clover-2159|방문형|36": {
       "product_id": "clover-2159",
@@ -8159,7 +8165,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 33210,
-      "gift": 115000
+      "gift": 110000
     },
     "clover-2159|셀프형|36": {
       "product_id": "clover-2159",
@@ -8168,7 +8174,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 31410,
-      "gift": 110000
+      "gift": 105000
     },
     "clover-2159|방문형|60": {
       "product_id": "clover-2159",
@@ -8177,7 +8183,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 26910,
-      "gift": 155000
+      "gift": 150000
     },
     "clover-2159|셀프형|60": {
       "product_id": "clover-2159",
@@ -8186,7 +8192,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 25110,
-      "gift": 140000
+      "gift": 135000
     },
     "clover-2158|방문형|36": {
       "product_id": "clover-2158",
@@ -8195,7 +8201,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 49900,
-      "gift": 175000
+      "gift": 170000
     },
     "clover-2158|셀프형|36": {
       "product_id": "clover-2158",
@@ -8204,7 +8210,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 47900,
-      "gift": 165000
+      "gift": 160000
     },
     "clover-2158|방문형|60": {
       "product_id": "clover-2158",
@@ -8213,7 +8219,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 42900,
-      "gift": 225000
+      "gift": 220000
     },
     "clover-2158|셀프형|60": {
       "product_id": "clover-2158",
@@ -8222,7 +8228,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 40900,
-      "gift": 215000
+      "gift": 210000
     },
     "clover-2237|방문형|36": {
       "product_id": "clover-2237",
@@ -8231,7 +8237,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 39900,
-      "gift": 145000
+      "gift": 140000
     },
     "clover-2237|셀프형|36": {
       "product_id": "clover-2237",
@@ -8240,7 +8246,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 37900,
-      "gift": 135000
+      "gift": 130000
     },
     "clover-2237|방문형|60": {
       "product_id": "clover-2237",
@@ -8249,7 +8255,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 32900,
-      "gift": 195000
+      "gift": 190000
     },
     "clover-2237|셀프형|60": {
       "product_id": "clover-2237",
@@ -8258,7 +8264,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 30900,
-      "gift": 185000
+      "gift": 180000
     },
     "clover-1908|방문형|36": {
       "product_id": "clover-1908",
@@ -8267,7 +8273,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 35910,
-      "gift": 130000
+      "gift": 125000
     },
     "clover-1908|셀프형|36": {
       "product_id": "clover-1908",
@@ -8276,7 +8282,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 34110,
-      "gift": 120000
+      "gift": 115000
     },
     "clover-1908|방문형|60": {
       "product_id": "clover-1908",
@@ -8285,7 +8291,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 29610,
-      "gift": 175000
+      "gift": 170000
     },
     "clover-1908|셀프형|60": {
       "product_id": "clover-1908",
@@ -8294,7 +8300,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 27810,
-      "gift": 160000
+      "gift": 155000
     },
     "clover-446|방문형|36": {
       "product_id": "clover-446",
@@ -8303,7 +8309,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 30510,
-      "gift": 105000
+      "gift": 100000
     },
     "clover-446|셀프형|36": {
       "product_id": "clover-446",
@@ -8312,7 +8318,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 27810,
-      "gift": 90000
+      "gift": 85000
     },
     "clover-446|방문형|60": {
       "product_id": "clover-446",
@@ -8321,7 +8327,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 24210,
-      "gift": 135000
+      "gift": 130000
     },
     "clover-446|셀프형|60": {
       "product_id": "clover-446",
@@ -8330,7 +8336,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 21510,
-      "gift": 115000
+      "gift": 110000
     },
     "clover-1603|방문형|36": {
       "product_id": "clover-1603",
@@ -8339,7 +8345,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 32310,
-      "gift": 110000
+      "gift": 105000
     },
     "clover-1603|셀프형|36": {
       "product_id": "clover-1603",
@@ -8348,7 +8354,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 30510,
-      "gift": 105000
+      "gift": 100000
     },
     "clover-1603|방문형|60": {
       "product_id": "clover-1603",
@@ -8357,7 +8363,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 26010,
-      "gift": 150000
+      "gift": 145000
     },
     "clover-1603|셀프형|60": {
       "product_id": "clover-1603",
@@ -8366,7 +8372,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 24210,
-      "gift": 135000
+      "gift": 130000
     },
     "clover-2067|방문형 · 6개월 반값할인|36": {
       "product_id": "clover-2067",
@@ -8375,7 +8381,7 @@
       "management": "방문형 · 6개월 반값할인",
       "term": "36",
       "monthly": 39900,
-      "gift": 175000
+      "gift": 170000
     },
     "clover-2067|방문형 · 6개월 반값할인|60": {
       "product_id": "clover-2067",
@@ -8384,7 +8390,7 @@
       "management": "방문형 · 6개월 반값할인",
       "term": "60",
       "monthly": 33900,
-      "gift": 235000
+      "gift": 230000
     },
     "clover-2067|셀프형 · 6개월 반값할인|36": {
       "product_id": "clover-2067",
@@ -8393,7 +8399,7 @@
       "management": "셀프형 · 6개월 반값할인",
       "term": "36",
       "monthly": 36900,
-      "gift": 160000
+      "gift": 155000
     },
     "clover-2067|셀프형 · 6개월 반값할인|60": {
       "product_id": "clover-2067",
@@ -8402,7 +8408,7 @@
       "management": "셀프형 · 6개월 반값할인",
       "term": "60",
       "monthly": 31900,
-      "gift": 220000
+      "gift": 215000
     },
     "clover-1812|방문형 · 6개월 반값할인|36": {
       "product_id": "clover-1812",
@@ -8411,7 +8417,7 @@
       "management": "방문형 · 6개월 반값할인",
       "term": "36",
       "monthly": 38900,
-      "gift": 170000
+      "gift": 165000
     },
     "clover-1812|방문형 · 6개월 반값할인|60": {
       "product_id": "clover-1812",
@@ -8420,7 +8426,7 @@
       "management": "방문형 · 6개월 반값할인",
       "term": "60",
       "monthly": 32900,
-      "gift": 225000
+      "gift": 220000
     },
     "clover-1812|셀프형 · 6개월 반값할인|36": {
       "product_id": "clover-1812",
@@ -8429,7 +8435,7 @@
       "management": "셀프형 · 6개월 반값할인",
       "term": "36",
       "monthly": 35900,
-      "gift": 155000
+      "gift": 150000
     },
     "clover-1812|셀프형 · 6개월 반값할인|60": {
       "product_id": "clover-1812",
@@ -8438,7 +8444,7 @@
       "management": "셀프형 · 6개월 반값할인",
       "term": "60",
       "monthly": 30900,
-      "gift": 215000
+      "gift": 210000
     },
     "clover-2253|방문형|36": {
       "product_id": "clover-2253",
@@ -8447,7 +8453,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 46900,
-      "gift": 175000
+      "gift": 170000
     },
     "clover-2253|방문형|60": {
       "product_id": "clover-2253",
@@ -8456,7 +8462,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 44900,
-      "gift": 260000
+      "gift": 255000
     },
     "clover-2147|방문형|36": {
       "product_id": "clover-2147",
@@ -8465,7 +8471,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 63900,
-      "gift": 250000
+      "gift": 245000
     },
     "clover-2147|방문형|60": {
       "product_id": "clover-2147",
@@ -8474,7 +8480,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 58900,
-      "gift": 355000
+      "gift": 350000
     },
     "clover-2099|기본 조건|36": {
       "product_id": "clover-2099",
@@ -8483,7 +8489,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 19900,
-      "gift": 50000
+      "gift": 45000
     },
     "clover-2099|기본 조건|60": {
       "product_id": "clover-2099",
@@ -8492,7 +8498,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 17900,
-      "gift": 95000
+      "gift": 90000
     },
     "clover-1774|스탠드|36": {
       "product_id": "clover-1774",
@@ -8501,7 +8507,7 @@
       "management": "스탠드",
       "term": "36",
       "monthly": 25900,
-      "gift": 75000
+      "gift": 70000
     },
     "clover-1774|스탠드|60": {
       "product_id": "clover-1774",
@@ -8510,7 +8516,7 @@
       "management": "스탠드",
       "term": "60",
       "monthly": 21900,
-      "gift": 120000
+      "gift": 115000
     },
     "clover-1774|데스크|36": {
       "product_id": "clover-1774",
@@ -8519,7 +8525,7 @@
       "management": "데스크",
       "term": "36",
       "monthly": 24900,
-      "gift": 70000
+      "gift": 65000
     },
     "clover-1774|데스크|60": {
       "product_id": "clover-1774",
@@ -8528,7 +8534,7 @@
       "management": "데스크",
       "term": "60",
       "monthly": 20900,
-      "gift": 110000
+      "gift": 105000
     },
     "clover-2015|방문형|36": {
       "product_id": "clover-2015",
@@ -8537,7 +8543,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 46900,
-      "gift": 145000
+      "gift": 140000
     },
     "clover-2015|방문형|60": {
       "product_id": "clover-2015",
@@ -8546,7 +8552,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 42900,
-      "gift": 250000
+      "gift": 245000
     },
     "clover-2015|셀프형|36": {
       "product_id": "clover-2015",
@@ -8555,7 +8561,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 43900,
-      "gift": 135000
+      "gift": 130000
     },
     "clover-2015|셀프형|60": {
       "product_id": "clover-2015",
@@ -8564,7 +8570,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 40900,
-      "gift": 235000
+      "gift": 230000
     },
     "clover-2143|방문형|36": {
       "product_id": "clover-2143",
@@ -8573,7 +8579,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 35900,
-      "gift": 155000
+      "gift": 150000
     },
     "clover-2143|방문형|60": {
       "product_id": "clover-2143",
@@ -8582,7 +8588,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 30900,
-      "gift": 190000
+      "gift": 185000
     },
     "clover-2143|셀프형|36": {
       "product_id": "clover-2143",
@@ -8591,7 +8597,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 32900,
-      "gift": 145000
+      "gift": 140000
     },
     "clover-2143|셀프형|60": {
       "product_id": "clover-2143",
@@ -8600,7 +8606,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 28900,
-      "gift": 175000
+      "gift": 170000
     },
     "clover-1702|방문형|36": {
       "product_id": "clover-1702",
@@ -8609,7 +8615,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 18900,
-      "gift": 40000
+      "gift": 35000
     },
     "clover-1702|방문형|60": {
       "product_id": "clover-1702",
@@ -8618,7 +8624,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 14900,
-      "gift": 65000
+      "gift": 60000
     },
     "clover-1702|셀프형|36": {
       "product_id": "clover-1702",
@@ -8627,7 +8633,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 16900,
-      "gift": 35000
+      "gift": 30000
     },
     "clover-1702|셀프형|60": {
       "product_id": "clover-1702",
@@ -8636,7 +8642,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 12900,
-      "gift": 55000
+      "gift": 50000
     },
     "clover-1829|방문형|36": {
       "product_id": "clover-1829",
@@ -8645,7 +8651,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 62900,
-      "gift": 245000
+      "gift": 240000
     },
     "clover-1829|방문형|60": {
       "product_id": "clover-1829",
@@ -8654,7 +8660,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 57900,
-      "gift": 350000
+      "gift": 345000
     },
     "clover-2063|스탠드|36": {
       "product_id": "clover-2063",
@@ -8663,7 +8669,7 @@
       "management": "스탠드",
       "term": "36",
       "monthly": 24900,
-      "gift": 70000
+      "gift": 65000
     },
     "clover-2063|스탠드|60": {
       "product_id": "clover-2063",
@@ -8672,7 +8678,7 @@
       "management": "스탠드",
       "term": "60",
       "monthly": 20900,
-      "gift": 110000
+      "gift": 105000
     },
     "clover-2063|데스크|36": {
       "product_id": "clover-2063",
@@ -8681,7 +8687,7 @@
       "management": "데스크",
       "term": "36",
       "monthly": 23900,
-      "gift": 65000
+      "gift": 60000
     },
     "clover-2063|데스크|60": {
       "product_id": "clover-2063",
@@ -8690,7 +8696,7 @@
       "management": "데스크",
       "term": "60",
       "monthly": 19900,
-      "gift": 105000
+      "gift": 100000
     },
     "clover-2016|스탠드|36": {
       "product_id": "clover-2016",
@@ -8699,7 +8705,7 @@
       "management": "스탠드",
       "term": "36",
       "monthly": 23900,
-      "gift": 65000
+      "gift": 60000
     },
     "clover-2016|스탠드|60": {
       "product_id": "clover-2016",
@@ -8708,7 +8714,7 @@
       "management": "스탠드",
       "term": "60",
       "monthly": 19900,
-      "gift": 105000
+      "gift": 100000
     },
     "clover-2016|데스크|36": {
       "product_id": "clover-2016",
@@ -8717,7 +8723,7 @@
       "management": "데스크",
       "term": "36",
       "monthly": 22900,
-      "gift": 65000
+      "gift": 60000
     },
     "clover-2016|데스크|60": {
       "product_id": "clover-2016",
@@ -8726,7 +8732,7 @@
       "management": "데스크",
       "term": "60",
       "monthly": 18900,
-      "gift": 100000
+      "gift": 95000
     },
     "clover-2141|방문형|36": {
       "product_id": "clover-2141",
@@ -8735,7 +8741,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 25900,
-      "gift": 75000
+      "gift": 70000
     },
     "clover-2141|방문형|60": {
       "product_id": "clover-2141",
@@ -8744,7 +8750,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 21900,
-      "gift": 120000
+      "gift": 115000
     },
     "clover-2142|방문형|36": {
       "product_id": "clover-2142",
@@ -8753,7 +8759,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 28900,
-      "gift": 85000
+      "gift": 80000
     },
     "clover-2142|방문형|60": {
       "product_id": "clover-2142",
@@ -8762,7 +8768,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 23900,
-      "gift": 130000
+      "gift": 125000
     },
     "clover-1599|방문형|36": {
       "product_id": "clover-1599",
@@ -8771,7 +8777,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 30900,
-      "gift": 110000
+      "gift": 105000
     },
     "clover-1599|방문형|60": {
       "product_id": "clover-1599",
@@ -8780,7 +8786,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 26900,
-      "gift": 155000
+      "gift": 150000
     },
     "clover-2064|방문형|36": {
       "product_id": "clover-2064",
@@ -8789,7 +8795,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 28900,
-      "gift": 100000
+      "gift": 95000
     },
     "clover-2064|방문형|60": {
       "product_id": "clover-2064",
@@ -8798,7 +8804,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 25900,
-      "gift": 150000
+      "gift": 145000
     },
     "clover-1802|방문형|36": {
       "product_id": "clover-1802",
@@ -8807,7 +8813,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 48900,
-      "gift": 205000
+      "gift": 200000
     },
     "clover-1802|방문형|60": {
       "product_id": "clover-1802",
@@ -8816,7 +8822,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 32900,
-      "gift": 230000
+      "gift": 225000
     },
     "clover-1705|방문형|36": {
       "product_id": "clover-1705",
@@ -8825,7 +8831,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 33900,
-      "gift": 120000
+      "gift": 115000
     },
     "clover-1705|셀프형|36": {
       "product_id": "clover-1705",
@@ -8834,7 +8840,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 30900,
-      "gift": 105000
+      "gift": 100000
     },
     "clover-1705|방문형|48": {
       "product_id": "clover-1705",
@@ -8843,7 +8849,7 @@
       "management": "방문형",
       "term": "48",
       "monthly": 31900,
-      "gift": 125000
+      "gift": 120000
     },
     "clover-1705|셀프형|48": {
       "product_id": "clover-1705",
@@ -8852,7 +8858,7 @@
       "management": "셀프형",
       "term": "48",
       "monthly": 29900,
-      "gift": 115000
+      "gift": 110000
     },
     "clover-1721|방문형|36": {
       "product_id": "clover-1721",
@@ -8861,7 +8867,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 27900,
-      "gift": 90000
+      "gift": 85000
     },
     "clover-1721|셀프형|36": {
       "product_id": "clover-1721",
@@ -8870,7 +8876,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 24900,
-      "gift": 80000
+      "gift": 75000
     },
     "clover-1721|방문형|60": {
       "product_id": "clover-1721",
@@ -8879,7 +8885,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 20900,
-      "gift": 110000
+      "gift": 105000
     },
     "clover-1721|셀프형|60": {
       "product_id": "clover-1721",
@@ -8888,7 +8894,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 18900,
-      "gift": 100000
+      "gift": 95000
     },
     "clover-1720|방문형|36": {
       "product_id": "clover-1720",
@@ -8897,7 +8903,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 26900,
-      "gift": 90000
+      "gift": 85000
     },
     "clover-1720|셀프형|36": {
       "product_id": "clover-1720",
@@ -8906,7 +8912,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 23900,
-      "gift": 75000
+      "gift": 70000
     },
     "clover-1720|방문형|60": {
       "product_id": "clover-1720",
@@ -8915,7 +8921,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 19900,
-      "gift": 105000
+      "gift": 100000
     },
     "clover-1720|셀프형|60": {
       "product_id": "clover-1720",
@@ -8924,7 +8930,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 17900,
-      "gift": 90000
+      "gift": 85000
     },
     "clover-2068|기본 조건|36": {
       "product_id": "clover-2068",
@@ -8933,7 +8939,7 @@
       "management": "기본 조건",
       "term": "36",
       "monthly": 20900,
-      "gift": 55000
+      "gift": 60000
     },
     "clover-1906|방문형|36": {
       "product_id": "clover-1906",
@@ -8942,7 +8948,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 23900,
-      "gift": 75000
+      "gift": 70000
     },
     "clover-1906|방문형|60": {
       "product_id": "clover-1906",
@@ -8951,7 +8957,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 17900,
-      "gift": 90000
+      "gift": 85000
     },
     "clover-1906|셀프형|36": {
       "product_id": "clover-1906",
@@ -8960,7 +8966,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 21900,
-      "gift": 65000
+      "gift": 60000
     },
     "clover-1906|셀프형|60": {
       "product_id": "clover-1906",
@@ -8969,7 +8975,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 15900,
-      "gift": 80000
+      "gift": 75000
     },
     "clover-2175|방문형|36": {
       "product_id": "clover-2175",
@@ -8978,7 +8984,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 19900,
-      "gift": 45000
+      "gift": 40000
     },
     "clover-2175|셀프형|36": {
       "product_id": "clover-2175",
@@ -8987,7 +8993,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 16900,
-      "gift": 35000
+      "gift": 30000
     },
     "clover-2175|방문형|60": {
       "product_id": "clover-2175",
@@ -8996,7 +9002,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 17900,
-      "gift": 105000
+      "gift": 100000
     },
     "clover-2175|셀프형|60": {
       "product_id": "clover-2175",
@@ -9005,7 +9011,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 14900,
-      "gift": 85000
+      "gift": 80000
     },
     "clover-2176|방문형|36": {
       "product_id": "clover-2176",
@@ -9014,7 +9020,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 22900,
-      "gift": 50000
+      "gift": 45000
     },
     "clover-2176|셀프형|36": {
       "product_id": "clover-2176",
@@ -9023,7 +9029,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 19900,
-      "gift": 40000
+      "gift": 35000
     },
     "clover-2176|방문형|60": {
       "product_id": "clover-2176",
@@ -9032,7 +9038,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 20900,
-      "gift": 115000
+      "gift": 110000
     },
     "clover-2176|셀프형|60": {
       "product_id": "clover-2176",
@@ -9041,7 +9047,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 17900,
-      "gift": 100000
+      "gift": 95000
     },
     "clover-2177|방문형|36": {
       "product_id": "clover-2177",
@@ -9050,7 +9056,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 23900,
-      "gift": 55000
+      "gift": 50000
     },
     "clover-2177|셀프형|36": {
       "product_id": "clover-2177",
@@ -9059,7 +9065,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 20900,
-      "gift": 45000
+      "gift": 40000
     },
     "clover-2177|방문형|60": {
       "product_id": "clover-2177",
@@ -9068,7 +9074,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 21900,
-      "gift": 125000
+      "gift": 120000
     },
     "clover-2177|셀프형|60": {
       "product_id": "clover-2177",
@@ -9077,7 +9083,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 18900,
-      "gift": 105000
+      "gift": 100000
     },
     "clover-2178|방문형|36": {
       "product_id": "clover-2178",
@@ -9086,7 +9092,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 19900,
-      "gift": 45000
+      "gift": 40000
     },
     "clover-2178|셀프형|36": {
       "product_id": "clover-2178",
@@ -9095,7 +9101,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 16900,
-      "gift": 35000
+      "gift": 30000
     },
     "clover-2178|방문형|60": {
       "product_id": "clover-2178",
@@ -9104,7 +9110,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 17900,
-      "gift": 105000
+      "gift": 100000
     },
     "clover-2178|셀프형|60": {
       "product_id": "clover-2178",
@@ -9113,7 +9119,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 14900,
-      "gift": 85000
+      "gift": 80000
     },
     "clover-2179|방문형|36": {
       "product_id": "clover-2179",
@@ -9122,7 +9128,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 15900,
-      "gift": 30000
+      "gift": 25000
     },
     "clover-2179|셀프형|36": {
       "product_id": "clover-2179",
@@ -9131,7 +9137,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 11900,
-      "gift": 15000
+      "gift": 10000
     },
     "clover-2179|방문형|60": {
       "product_id": "clover-2179",
@@ -9140,7 +9146,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 13900,
-      "gift": 70000
+      "gift": 65000
     },
     "clover-2179|셀프형|60": {
       "product_id": "clover-2179",
@@ -9149,7 +9155,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 9900,
-      "gift": 45000
+      "gift": 40000
     },
     "clover-1907|방문형|36": {
       "product_id": "clover-1907",
@@ -9158,7 +9164,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 22900,
-      "gift": 70000
+      "gift": 65000
     },
     "clover-1907|방문형|60": {
       "product_id": "clover-1907",
@@ -9167,7 +9173,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 16900,
-      "gift": 85000
+      "gift": 80000
     },
     "clover-1907|셀프형|36": {
       "product_id": "clover-1907",
@@ -9176,7 +9182,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 20900,
-      "gift": 60000
+      "gift": 55000
     },
     "clover-1907|셀프형|60": {
       "product_id": "clover-1907",
@@ -9185,7 +9191,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 14900,
-      "gift": 70000
+      "gift": 65000
     },
     "clover-2065|셀프형|36": {
       "product_id": "clover-2065",
@@ -9194,7 +9200,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 16900,
-      "gift": 35000
+      "gift": 30000
     },
     "clover-2065|셀프형|60": {
       "product_id": "clover-2065",
@@ -9203,7 +9209,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 13900,
-      "gift": 60000
+      "gift": 55000
     },
     "clover-2144|방문형|36": {
       "product_id": "clover-2144",
@@ -9212,7 +9218,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 23900,
-      "gift": 75000
+      "gift": 70000
     },
     "clover-2144|방문형|60": {
       "product_id": "clover-2144",
@@ -9221,7 +9227,7 @@
       "management": "방문형",
       "term": "60",
       "monthly": 19900,
-      "gift": 105000
+      "gift": 100000
     },
     "clover-1656|방문형|36": {
       "product_id": "clover-1656",
@@ -9230,7 +9236,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 16900,
-      "gift": 35000
+      "gift": 30000
     },
     "clover-1656|방문형|48": {
       "product_id": "clover-1656",
@@ -9239,7 +9245,7 @@
       "management": "방문형",
       "term": "48",
       "monthly": 15900,
-      "gift": 50000
+      "gift": 45000
     },
     "clover-1656|셀프형|36": {
       "product_id": "clover-1656",
@@ -9248,7 +9254,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 13900,
-      "gift": 25000
+      "gift": 20000
     },
     "clover-1656|셀프형|48": {
       "product_id": "clover-1656",
@@ -9257,7 +9263,7 @@
       "management": "셀프형",
       "term": "48",
       "monthly": 12900,
-      "gift": 35000
+      "gift": 30000
     },
     "clover-1657|방문형|36": {
       "product_id": "clover-1657",
@@ -9266,7 +9272,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 19900,
-      "gift": 45000
+      "gift": 40000
     },
     "clover-1657|셀프형|36": {
       "product_id": "clover-1657",
@@ -9275,7 +9281,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 16900,
-      "gift": 35000
+      "gift": 30000
     },
     "clover-1657|방문형|48": {
       "product_id": "clover-1657",
@@ -9284,7 +9290,7 @@
       "management": "방문형",
       "term": "48",
       "monthly": 18900,
-      "gift": 75000
+      "gift": 70000
     },
     "clover-1657|셀프형|48": {
       "product_id": "clover-1657",
@@ -9293,7 +9299,7 @@
       "management": "셀프형",
       "term": "48",
       "monthly": 15900,
-      "gift": 60000
+      "gift": 55000
     },
     "clover-481|방문형|36": {
       "product_id": "clover-481",
@@ -9302,7 +9308,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 14900,
-      "gift": 25000
+      "gift": 20000
     },
     "clover-481|셀프형|36": {
       "product_id": "clover-481",
@@ -9311,7 +9317,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 10900,
-      "gift": 15000
+      "gift": 10000
     },
     "clover-500|방문형|36": {
       "product_id": "clover-500",
@@ -9320,7 +9326,7 @@
       "management": "방문형",
       "term": "36",
       "monthly": 17900,
-      "gift": 30000
+      "gift": 25000
     },
     "clover-516|셀프형|36": {
       "product_id": "clover-516",
@@ -9329,7 +9335,7 @@
       "management": "셀프형",
       "term": "36",
       "monthly": 29900,
-      "gift": 80000
+      "gift": 75000
     },
     "clover-516|셀프형|48": {
       "product_id": "clover-516",
@@ -9338,7 +9344,7 @@
       "management": "셀프형",
       "term": "48",
       "monthly": 24900,
-      "gift": 90000
+      "gift": 85000
     },
     "clover-516|셀프형|60": {
       "product_id": "clover-516",
@@ -9347,7 +9353,7 @@
       "management": "셀프형",
       "term": "60",
       "monthly": 20900,
-      "gift": 100000
+      "gift": 95000
     },
     "clover-2106|기본 조건|60": {
       "product_id": "clover-2106",
@@ -9356,16 +9362,16 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 49900,
-      "gift": 170000
+      "gift": 165000
     },
-    "clover-2108|기본 조건|48": {
+    "clover-2108|39|": {
       "product_id": "clover-2108",
       "name": "쿠쿠 리네이처 고급형",
       "category": "안마의자",
-      "management": "기본 조건",
-      "term": "48",
-      "monthly": 99900,
-      "gift": 290000
+      "management": "39",
+      "term": "",
+      "monthly": 115000,
+      "gift": 265000
     },
     "clover-2108|기본 조건|60": {
       "product_id": "clover-2108",
@@ -9374,358 +9380,7 @@
       "management": "기본 조건",
       "term": "60",
       "monthly": 82900,
-      "gift": 300000
-    },
-    "clover-2096|기본 조건|36": {
-      "product_id": "clover-2096",
-      "name": "냉온 정수기_냉온",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "36",
-      "monthly": 21900,
-      "gift": 50000
-    },
-    "clover-2096|기본 조건|48": {
-      "product_id": "clover-2096",
-      "name": "냉온 정수기_냉온",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "48",
-      "monthly": 18900,
-      "gift": 50000
-    },
-    "clover-2096|기본 조건|60": {
-      "product_id": "clover-2096",
-      "name": "냉온 정수기_냉온",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "60",
-      "monthly": 16900,
-      "gift": 50000
-    },
-    "clover-2097|기본 조건|36": {
-      "product_id": "clover-2097",
-      "name": "대용량 업소용 정수기",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "36",
-      "monthly": 37900,
-      "gift": 190000
-    },
-    "clover-2097|기본 조건|48": {
-      "product_id": "clover-2097",
-      "name": "대용량 업소용 정수기",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "48",
-      "monthly": 33900,
-      "gift": 270000
-    },
-    "clover-726|기본 조건|36": {
-      "product_id": "clover-726",
-      "name": "공기청정기 에어_15평형",
-      "category": "공기청정기",
-      "management": "기본 조건",
-      "term": "36",
-      "monthly": 28900,
-      "gift": 135000
-    },
-    "clover-726|기본 조건|48": {
-      "product_id": "clover-726",
-      "name": "공기청정기 에어_15평형",
-      "category": "공기청정기",
-      "management": "기본 조건",
-      "term": "48",
-      "monthly": 25900,
-      "gift": 190000
-    },
-    "clover-2093|기본 조건|48": {
-      "product_id": "clover-2093",
-      "name": "더프레임 직수형 냉온",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "48",
-      "monthly": 34900,
-      "gift": 245000
-    },
-    "clover-2093|기본 조건|60": {
-      "product_id": "clover-2093",
-      "name": "더프레임 직수형 냉온",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "60",
-      "monthly": 31900,
-      "gift": 245000
-    },
-    "clover-1589|기본 조건|36": {
-      "product_id": "clover-1589",
-      "name": "직수형 얼음정수기_냉온",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "36",
-      "monthly": 49900,
-      "gift": 190000
-    },
-    "clover-1589|기본 조건|48": {
-      "product_id": "clover-1589",
-      "name": "직수형 얼음정수기_냉온",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "48",
-      "monthly": 45900,
-      "gift": 245000
-    },
-    "clover-1589|기본 조건|60": {
-      "product_id": "clover-1589",
-      "name": "직수형 얼음정수기_냉온",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "60",
-      "monthly": 41900,
-      "gift": 270000
-    },
-    "clover-1752|방문형|36": {
-      "product_id": "clover-1752",
-      "name": "직수형 냉온정수기",
-      "category": "정수기",
-      "management": "방문형",
-      "term": "36",
-      "monthly": 34900,
-      "gift": 160000
-    },
-    "clover-1752|방문형|48": {
-      "product_id": "clover-1752",
-      "name": "직수형 냉온정수기",
-      "category": "정수기",
-      "management": "방문형",
-      "term": "48",
-      "monthly": 31900,
-      "gift": 215000
-    },
-    "clover-1752|셀프형|36": {
-      "product_id": "clover-1752",
-      "name": "직수형 냉온정수기",
-      "category": "정수기",
-      "management": "셀프형",
-      "term": "36",
-      "monthly": 30900,
-      "gift": 105000
-    },
-    "clover-1752|셀프형|48": {
-      "product_id": "clover-1752",
-      "name": "직수형 냉온정수기",
-      "category": "정수기",
-      "management": "셀프형",
-      "term": "48",
-      "monthly": 27900,
-      "gift": 135000
-    },
-    "clover-1753|방문형|36": {
-      "product_id": "clover-1753",
-      "name": "직수형 냉정수기 / 온수 불가",
-      "category": "정수기",
-      "management": "방문형",
-      "term": "36",
-      "monthly": 32900,
-      "gift": 105000
-    },
-    "clover-1753|방문형|48": {
-      "product_id": "clover-1753",
-      "name": "직수형 냉정수기 / 온수 불가",
-      "category": "정수기",
-      "management": "방문형",
-      "term": "48",
-      "monthly": 29900,
-      "gift": 135000
-    },
-    "clover-1753|셀프형|36": {
-      "product_id": "clover-1753",
-      "name": "직수형 냉정수기 / 온수 불가",
-      "category": "정수기",
-      "management": "셀프형",
-      "term": "36",
-      "monthly": 28900,
-      "gift": 105000
-    },
-    "clover-1753|셀프형|48": {
-      "product_id": "clover-1753",
-      "name": "직수형 냉정수기 / 온수 불가",
-      "category": "정수기",
-      "management": "셀프형",
-      "term": "48",
-      "monthly": 25900,
-      "gift": 135000
-    },
-    "clover-2094|스탠드|36": {
-      "product_id": "clover-2094",
-      "name": "냉온 정수기",
-      "category": "정수기",
-      "management": "스탠드",
-      "term": "36",
-      "monthly": 22901,
-      "gift": 95000
-    },
-    "clover-2094|스탠드|48": {
-      "product_id": "clover-2094",
-      "name": "냉온 정수기",
-      "category": "정수기",
-      "management": "스탠드",
-      "term": "48",
-      "monthly": 19901,
-      "gift": 105000
-    },
-    "clover-2094|카운터|36": {
-      "product_id": "clover-2094",
-      "name": "냉온 정수기",
-      "category": "정수기",
-      "management": "카운터",
-      "term": "36",
-      "monthly": 22900,
-      "gift": 95000
-    },
-    "clover-2094|카운터|48": {
-      "product_id": "clover-2094",
-      "name": "냉온 정수기",
-      "category": "정수기",
-      "management": "카운터",
-      "term": "48",
-      "monthly": 19900,
-      "gift": 105000
-    },
-    "clover-711|기본 조건|36": {
-      "product_id": "clover-711",
-      "name": "냉온정수기_냉온",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "36",
-      "monthly": 29900,
-      "gift": 160000
-    },
-    "clover-711|기본 조건|48": {
-      "product_id": "clover-711",
-      "name": "냉온정수기_냉온",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "48",
-      "monthly": 26900,
-      "gift": 160000
-    },
-    "clover-728|기본 조건|36": {
-      "product_id": "clover-728",
-      "name": "에그 Egg 공기청정기_10평형",
-      "category": "공기청정기",
-      "management": "기본 조건",
-      "term": "36",
-      "monthly": 25900,
-      "gift": 105000
-    },
-    "clover-2180|방문형|36": {
-      "product_id": "clover-2180",
-      "name": "퍼펙트 웨이브 비데",
-      "category": "비데·연수기",
-      "management": "방문형",
-      "term": "36",
-      "monthly": 23900,
-      "gift": 135000
-    },
-    "clover-2180|셀프형|36": {
-      "product_id": "clover-2180",
-      "name": "퍼펙트 웨이브 비데",
-      "category": "비데·연수기",
-      "management": "셀프형",
-      "term": "36",
-      "monthly": 20900,
-      "gift": 115000
-    },
-    "clover-2180|방문형|60": {
-      "product_id": "clover-2180",
-      "name": "퍼펙트 웨이브 비데",
-      "category": "비데·연수기",
-      "management": "방문형",
-      "term": "60",
-      "monthly": 19900,
-      "gift": 215000
-    },
-    "clover-2180|셀프형|60": {
-      "product_id": "clover-2180",
-      "name": "퍼펙트 웨이브 비데",
-      "category": "비데·연수기",
-      "management": "셀프형",
-      "term": "60",
-      "monthly": 16900,
-      "gift": 160000
-    },
-    "clover-2181|방문형|36": {
-      "product_id": "clover-2181",
-      "name": "퍼펙트 클린 비데 리모컨형",
-      "category": "비데·연수기",
-      "management": "방문형",
-      "term": "36",
-      "monthly": 22900,
-      "gift": 105000
-    },
-    "clover-2181|셀프형|36": {
-      "product_id": "clover-2181",
-      "name": "퍼펙트 클린 비데 리모컨형",
-      "category": "비데·연수기",
-      "management": "셀프형",
-      "term": "36",
-      "monthly": 19900,
-      "gift": 105000
-    },
-    "clover-2181|방문형|60": {
-      "product_id": "clover-2181",
-      "name": "퍼펙트 클린 비데 리모컨형",
-      "category": "비데·연수기",
-      "management": "방문형",
-      "term": "60",
-      "monthly": 18900,
-      "gift": 190000
-    },
-    "clover-2181|셀프형|48": {
-      "product_id": "clover-2181",
-      "name": "퍼펙트 클린 비데 리모컨형",
-      "category": "비데·연수기",
-      "management": "셀프형",
-      "term": "48",
-      "monthly": 17900,
-      "gift": 125000
-    },
-    "clover-2183|방문형|36": {
-      "product_id": "clover-2183",
-      "name": "퍼펙트 클린 비데",
-      "category": "비데·연수기",
-      "management": "방문형",
-      "term": "36",
-      "monthly": 21900,
-      "gift": 105000
-    },
-    "clover-2183|셀프형|36": {
-      "product_id": "clover-2183",
-      "name": "퍼펙트 클린 비데",
-      "category": "비데·연수기",
-      "management": "셀프형",
-      "term": "36",
-      "monthly": 18900,
-      "gift": 105000
-    },
-    "clover-2183|방문형|60": {
-      "product_id": "clover-2183",
-      "name": "퍼펙트 클린 비데",
-      "category": "비데·연수기",
-      "management": "방문형",
-      "term": "60",
-      "monthly": 17900,
-      "gift": 190000
-    },
-    "clover-2183|셀프형|60": {
-      "product_id": "clover-2183",
-      "name": "퍼펙트 클린 비데",
-      "category": "비데·연수기",
-      "management": "셀프형",
-      "term": "60",
-      "monthly": 13900,
-      "gift": 105000
+      "gift": 295000
     },
     "clover-1401|화이트|36": {
       "product_id": "clover-1401",
