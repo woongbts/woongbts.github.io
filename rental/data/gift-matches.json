@@ -1,75 +1,140 @@
 {
-  "effectiveMonth": "2026-11",
-  "verifiedAt": "2026-11-03",
+  "effectiveMonth": "2026-12",
+  "verifiedAt": "2026-12-03",
   "stats": {
-    "productsChecked": 1038,
-    "matchedProducts": 163,
-    "matchedOptions": 401,
-    "unmatchedOrAmbiguous": 637,
     "byBrand": {
-      "SK매직": {
-        "matched": 85,
-        "changed": 18,
-        "ambiguous": 2
-      },
       "LG퓨리케어": {
-        "matched": 5,
+        "options": 121,
+        "matched": 17,
+        "changed": 0,
+        "ambiguous": 0
+      },
+      "SK매직": {
+        "options": 88,
+        "matched": 32,
         "changed": 0,
         "ambiguous": 0
       },
       "COWAY": {
-        "matched": 241,
-        "changed": 17,
-        "ambiguous": 10
-      },
-      "청호나이스": {
-        "matched": 47,
-        "changed": 45,
-        "ambiguous": 9
-      },
-      "CUCKOO": {
-        "matched": 0,
-        "changed": 0,
-        "ambiguous": 0
-      },
-      "루헨스": {
-        "matched": 11,
-        "changed": 0,
-        "ambiguous": 0
-      },
-      "현대큐밍": {
-        "matched": 12,
-        "changed": 1,
-        "ambiguous": 0
-      },
-      "유버스": {
-        "matched": 0,
-        "changed": 0,
+        "options": 294,
+        "matched": 31,
+        "changed": 4,
         "ambiguous": 0
       }
-    }
+    },
+    "matchedProducts": 39,
+    "matchedOptions": 80
   },
   "matches": {
+    "clover-2259": {
+      "visit-option-60": {
+        "gift": 315000,
+        "monthly": 57900,
+        "term": 60
+      },
+      "visit-option-72": {
+        "gift": 315000,
+        "monthly": 53900,
+        "term": 72
+      }
+    },
+    "clover-2242": {
+      "visit-option-60": {
+        "gift": 315000,
+        "monthly": 55900,
+        "term": 60
+      },
+      "visit-option-72": {
+        "gift": 315000,
+        "monthly": 51900,
+        "term": 72
+      }
+    },
+    "clover-2231": {
+      "visit-option-60": {
+        "gift": 185000,
+        "monthly": 33900,
+        "term": 60
+      },
+      "self-option-60": {
+        "gift": 175000,
+        "monthly": 30900,
+        "term": 60
+      },
+      "self-option-72": {
+        "gift": 185000,
+        "monthly": 27900,
+        "term": 72
+      }
+    },
+    "clover-1588": {
+      "visit-option-48": {
+        "gift": 145000,
+        "monthly": 44900,
+        "term": 48
+      },
+      "visit-option-60": {
+        "gift": 225000,
+        "monthly": 39900,
+        "term": 60
+      }
+    },
+    "clover-1820": {
+      "visit-option-48": {
+        "gift": 145000,
+        "monthly": 44900,
+        "term": 48
+      },
+      "visit-option-60": {
+        "gift": 210000,
+        "monthly": 39900,
+        "term": 60
+      },
+      "self-option-48": {
+        "gift": 135000,
+        "monthly": 41900,
+        "term": 48
+      },
+      "self-option-60": {
+        "gift": 195000,
+        "monthly": 36900,
+        "term": 60
+      }
+    },
+    "clover-2227": {
+      "visit-option-48": {
+        "gift": 120000,
+        "monthly": 33200,
+        "term": 48
+      },
+      "visit-option-60": {
+        "gift": 105000,
+        "monthly": 28700,
+        "term": 60
+      }
+    },
+    "clover-2228": {
+      "visit-option-48": {
+        "gift": 150000,
+        "monthly": 44900,
+        "term": 48
+      },
+      "visit-option-60": {
+        "gift": 130000,
+        "monthly": 40400,
+        "term": 60
+      }
+    },
     "clover-2254": {
       "visit-option-36": {
         "gift": 145000,
         "monthly": 48900,
         "term": 36
       },
-      "visit-option-60": {
-        "gift": 215000,
-        "monthly": 45900,
-        "term": 60
-      },
       "self-option-36": {
-        "gift": 150000,
-        "monthly": 46900,
+        "gift": 145000,
+        "monthly": 47900,
         "term": 36
-      },
-      "self-option-60": {
-        "gift": 215000,
-        "monthly": 44900,
-        "term": 60
       }
     },
     "clover-2251": {
@@ -78,20 +143,10 @@
         "monthly": 56900,
         "term": 36
       },
-      "visit-option-60": {
-        "gift": 280000,
-        "monthly": 53900,
-        "term": 60
-      },
       "self-option-36": {
         "gift": 190000,
         "monthly": 55900,
         "term": 36
-      },
-      "self-option-60": {
-        "gift": 280000,
-        "monthly": 52900,
-        "term": 60
       }
     },
     "clover-2196": {
@@ -100,20 +155,10 @@
         "monthly": 55900,
         "term": 36
       },
-      "visit-option-60": {
-        "gift": 260000,
-        "monthly": 50400,
-        "term": 60
-      },
       "self-option-36": {
         "gift": 170000,
         "monthly": 54900,
         "term": 36
-      },
-      "self-option-60": {
-        "gift": 255000,
-        "monthly": 49400,
-        "term": 60
       }
     },
     "clover-2223": {
@@ -122,66 +167,22 @@
         "monthly": 37900,
         "term": 36
       },
-      "visit-option-60": {
-        "gift": 195000,
-        "monthly": 32400,
-        "term": 60
-      },
       "self-option-36": {
         "gift": 120000,
         "monthly": 34900,
         "term": 36
-      },
-      "self-option-60": {
-        "gift": 190000,
-        "monthly": 29400,
-        "term": 60
-      }
-    },
-    "clover-2226": {
-      "visit-option-36": {
-        "gift": 95000,
-        "monthly": 31900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 95000,
-        "monthly": 27900,
-        "term": 60
-      }
-    },
-    "clover-2250": {
-      "visit-option-36": {
-        "gift": 160000,
-        "monthly": 44900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 160000,
-        "monthly": 40900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 160000,
-        "monthly": 41900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 160000,
-        "monthly": 37900,
-        "term": 60
       }
     },
     "clover-2202": {
-      "self-option-36": {
+      "visit-option-36": {
         "gift": 160000,
-        "monthly": 38900,
+        "monthly": 40900,
         "term": 36
       },
-      "self-option-60": {
-        "gift": 240000,
-        "monthly": 33400,
-        "term": 60
+      "self-option-36": {
+        "gift": 160000,
+        "monthly": 37900,
+        "term": 36
       }
     },
     "clover-2104": {
@@ -190,20 +191,10 @@
         "monthly": 39900,
         "term": 36
       },
-      "visit-option-60": {
-        "gift": 130000,
-        "monthly": 34400,
-        "term": 60
-      },
       "self-option-36": {
         "gift": 130000,
         "monthly": 36900,
         "term": 36
-      },
-      "self-option-60": {
-        "gift": 130000,
-        "monthly": 31400,
-        "term": 60
       }
     },
     "clover-2105": {
@@ -212,20 +203,10 @@
         "monthly": 38900,
         "term": 36
       },
-      "visit-option-60": {
-        "gift": 80000,
-        "monthly": 32400,
-        "term": 60
-      },
       "self-option-36": {
         "gift": 80000,
         "monthly": 35900,
         "term": 36
-      },
-      "self-option-60": {
-        "gift": 80000,
-        "monthly": 29400,
-        "term": 60
       }
     },
     "clover-2150": {
@@ -250,121 +231,6 @@
         "gift": 130000,
         "monthly": 64900,
         "term": 36
-      },
-      "visit-1-60": {
-        "gift": 170000,
-        "monthly": 54900,
-        "term": 60
-      }
-    },
-    "clover-2060": {
-      "visit-option-36": {
-        "gift": 105000,
-        "monthly": 38900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 135000,
-        "monthly": 30900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 85000,
-        "monthly": 35900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 105000,
-        "monthly": 27900,
-        "term": 60
-      }
-    },
-    "clover-2059": {
-      "visit-option-36": {
-        "gift": 110000,
-        "monthly": 41900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 145000,
-        "monthly": 33900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 90000,
-        "monthly": 38900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 115000,
-        "monthly": 30900,
-        "term": 60
-      }
-    },
-    "clover-2058": {
-      "visit-option-36": {
-        "gift": 85000,
-        "monthly": 36900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 105000,
-        "monthly": 28900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 65000,
-        "monthly": 33900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 85000,
-        "monthly": 25900,
-        "term": 60
-      }
-    },
-    "clover-1675": {
-      "visit-option-36": {
-        "gift": 100000,
-        "monthly": 36900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 90000,
-        "monthly": 28900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 95000,
-        "monthly": 33900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 85000,
-        "monthly": 25900,
-        "term": 60
-      }
-    },
-    "clover-1857": {
-      "visit-option-36": {
-        "gift": 70000,
-        "monthly": 30900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 60000,
-        "monthly": 22900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 60000,
-        "monthly": 27900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 50000,
-        "monthly": 19900,
-        "term": 60
       }
     },
     "clover-2121": {
@@ -373,39 +239,10 @@
         "monthly": 32900,
         "term": 36
       },
-      "visit-option-60": {
-        "gift": 85000,
-        "monthly": 24900,
-        "term": 60
-      },
       "self-option-36": {
         "gift": 90000,
         "monthly": 29900,
         "term": 36
-      },
-      "self-option-60": {
-        "gift": 80000,
-        "monthly": 21900,
-        "term": 60
-      }
-    },
-    "clover-1856": {
-      "visit-option-36": {
-        "gift": 220000,
-        "monthly": 49900,
-        "term": 36
-      }
-    },
-    "clover-2168": {
-      "visit-option-36": {
-        "gift": 10000,
-        "monthly": 16900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 5000,
-        "monthly": 12900,
-        "term": 60
       }
     },
     "clover-2244": {
@@ -413,11 +250,6 @@
         "gift": 100000,
         "monthly": 26900,
         "term": 36
-      },
-      "standard-option-60": {
-        "gift": 95000,
-        "monthly": 23900,
-        "term": 60
       }
     },
     "clover-1594": {
@@ -441,18 +273,6 @@
       "visit-option-60": {
         "gift": 95000,
         "monthly": 28900,
-        "term": 60
-      }
-    },
-    "clover-1934": {
-      "standard-option-36": {
-        "gift": 30000,
-        "monthly": 18900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 25000,
-        "monthly": 15900,
         "term": 60
       }
     },
@@ -480,28 +300,16 @@
         "term": 60
       }
     },
-    "clover-2174": {
-      "standard-option-36": {
-        "gift": 30000,
-        "monthly": 18900,
+    "clover-1779": {
+      "visit-option-36": {
+        "gift": 35000,
+        "monthly": 21900,
         "term": 36
       },
-      "standard-option-60": {
-        "gift": 25000,
-        "monthly": 15900,
-        "term": 60
-      }
-    },
-    "clover-1779": {
       "self-option-36": {
         "gift": 35000,
         "monthly": 18900,
         "term": 36
-      },
-      "self-option-60": {
-        "gift": 35000,
-        "monthly": 15900,
-        "term": 60
       }
     },
     "clover-1860": {
@@ -509,247 +317,6 @@
         "gift": 80000,
         "monthly": 23900,
         "term": 36
-      }
-    },
-    "clover-2167": {
-      "standard-option-36": {
-        "gift": 30000,
-        "monthly": 19900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 25000,
-        "monthly": 16900,
-        "term": 60
-      }
-    },
-    "clover-2120": {
-      "visit-option-36": {
-        "gift": 160000,
-        "monthly": 53900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 160000,
-        "monthly": 47400,
-        "term": 60
-      }
-    },
-    "clover-2259": {
-      "visit-option-72": {
-        "gift": 315000,
-        "monthly": 53900,
-        "term": 72
-      }
-    },
-    "clover-2242": {
-      "visit-option-72": {
-        "gift": 315000,
-        "monthly": 51900,
-        "term": 72
-      }
-    },
-    "clover-2230": {
-      "self-option-72": {
-        "gift": 195000,
-        "monthly": 28900,
-        "term": 72
-      }
-    },
-    "clover-2231": {
-      "self-option-72": {
-        "gift": 185000,
-        "monthly": 27900,
-        "term": 72
-      }
-    },
-    "clover-1771": {
-      "self-option-72": {
-        "gift": 160000,
-        "monthly": 26900,
-        "term": 72
-      }
-    },
-    "clover-2232": {
-      "self-option-36": {
-        "gift": 190000,
-        "monthly": 32900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 190000,
-        "monthly": 28400,
-        "term": 60
-      }
-    },
-    "clover-2215": {
-      "visit-option-36": {
-        "gift": 170000,
-        "monthly": 23900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 170000,
-        "monthly": 21400,
-        "term": 60
-      },
-      "self-option-60": {
-        "gift": 165000,
-        "monthly": 19400,
-        "term": 60
-      }
-    },
-    "clover-2214": {
-      "visit-option-36": {
-        "gift": 195000,
-        "monthly": 32900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 195000,
-        "monthly": 30400,
-        "term": 60
-      },
-      "self-option-60": {
-        "gift": 190000,
-        "monthly": 28400,
-        "term": 60
-      }
-    },
-    "clover-2206": {
-      "visit-option-36": {
-        "gift": 215000,
-        "monthly": 47900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 215000,
-        "monthly": 44900,
-        "term": 60
-      },
-      "self-option-60": {
-        "gift": 215000,
-        "monthly": 41900,
-        "term": 60
-      }
-    },
-    "clover-2195": {
-      "visit-option-36": {
-        "gift": 220000,
-        "monthly": 52900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 220000,
-        "monthly": 49900,
-        "term": 60
-      }
-    },
-    "clover-2186": {
-      "visit-option-36": {
-        "gift": 235000,
-        "monthly": 61900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 235000,
-        "monthly": 58900,
-        "term": 60
-      },
-      "self-option-60": {
-        "gift": 235000,
-        "monthly": 55900,
-        "term": 60
-      }
-    },
-    "clover-2161": {
-      "visit-option-36": {
-        "gift": 225000,
-        "monthly": 57900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 225000,
-        "monthly": 54900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 225000,
-        "monthly": 54900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 225000,
-        "monthly": 51900,
-        "term": 60
-      }
-    },
-    "clover-2156": {
-      "visit-option-36": {
-        "gift": 185000,
-        "monthly": 29900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 185000,
-        "monthly": 27900,
-        "term": 60
-      }
-    },
-    "clover-2031": {
-      "visit-option-36": {
-        "gift": 210000,
-        "monthly": 39900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 210000,
-        "monthly": 37900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 210000,
-        "monthly": 37900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 210000,
-        "monthly": 35900,
-        "term": 60
-      }
-    },
-    "clover-2030": {
-      "self-option-36": {
-        "gift": 195000,
-        "monthly": 34900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 195000,
-        "monthly": 32900,
-        "term": 60
-      }
-    },
-    "clover-1756": {
-      "visit-option-36": {
-        "gift": 225000,
-        "monthly": 57900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 225000,
-        "monthly": 54900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 225000,
-        "monthly": 54900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 225000,
-        "monthly": 51900,
-        "term": 60
       }
     },
     "clover-1679": {
@@ -774,583 +341,11 @@
         "term": 60
       }
     },
-    "clover-312": {
-      "standard-option-36": {
-        "gift": 225000,
-        "monthly": 55900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 225000,
-        "monthly": 53900,
-        "term": 60
-      }
-    },
-    "clover-384": {
-      "self-option-36": {
-        "gift": 190000,
-        "monthly": 31900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 190000,
-        "monthly": 29900,
-        "term": 60
-      }
-    },
-    "clover-282": {
-      "visit-option-36": {
-        "gift": 180000,
-        "monthly": 25900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 180000,
-        "monthly": 23900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 170000,
-        "monthly": 22400,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 170000,
-        "monthly": 20400,
-        "term": 60
-      }
-    },
-    "chpci-8400n": {
-      "visit2-36": {
-        "gift": 255000,
-        "monthly": 64900,
-        "term": 36
-      },
-      "visit2-60": {
-        "gift": 285000,
-        "monthly": 61900,
-        "term": 60
-      },
-      "visit2-72": {
-        "gift": 330000,
-        "monthly": 59900,
-        "term": 72
-      },
-      "visit2-84": {
-        "gift": 325000,
-        "monthly": 57900,
-        "term": 84
-      },
-      "visit4-36": {
-        "gift": 250000,
-        "monthly": 61900,
-        "term": 36
-      },
-      "visit4-60": {
-        "gift": 280000,
-        "monthly": 57900,
-        "term": 60
-      },
-      "visit4-72": {
-        "gift": 320000,
-        "monthly": 55900,
-        "term": 72
-      },
-      "visit4-84": {
-        "gift": 315000,
-        "monthly": 53900,
-        "term": 84
-      }
-    },
-    "chpi-7430n": {
-      "visit4-36": {
-        "gift": 215000,
-        "monthly": 49900,
-        "term": 36
-      },
-      "visit4-60": {
-        "gift": 240000,
-        "monthly": 46900,
-        "term": 60
-      },
-      "visit4-72": {
-        "gift": 275000,
-        "monthly": 44900,
-        "term": 72
-      },
-      "visit4-84": {
-        "gift": 275000,
-        "monthly": 42900,
-        "term": 84
-      },
-      "self-36": {
-        "gift": 210000,
-        "monthly": 47900,
-        "term": 36
-      },
-      "self-60": {
-        "gift": 230000,
-        "monthly": 44900,
-        "term": 60
-      },
-      "self-72": {
-        "gift": 270000,
-        "monthly": 42900,
-        "term": 72
-      },
-      "self-84": {
-        "gift": 270000,
-        "monthly": 40900,
-        "term": 84
-      }
-    },
-    "chpi-7420n": {
-      "visit2-36": {
-        "gift": 230000,
-        "monthly": 60900,
-        "term": 36
-      },
-      "visit2-60": {
-        "gift": 255000,
-        "monthly": 56900,
-        "term": 60
-      },
-      "visit2-72": {
-        "gift": 295000,
-        "monthly": 53900,
-        "term": 72
-      },
-      "visit2-84": {
-        "gift": 295000,
-        "monthly": 51900,
-        "term": 84
-      },
-      "visit4-36": {
-        "gift": 220000,
-        "monthly": 57900,
-        "term": 36
-      },
-      "visit4-60": {
-        "gift": 250000,
-        "monthly": 53900,
-        "term": 60
-      },
-      "visit4-72": {
-        "gift": 290000,
-        "monthly": 50900,
-        "term": 72
-      },
-      "visit4-84": {
-        "gift": 285000,
-        "monthly": 48900,
-        "term": 84
-      }
-    },
-    "clover-2208": {
-      "visit-option-36": {
-        "gift": 215000,
-        "monthly": 53900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 240000,
-        "monthly": 49900,
-        "term": 60
-      }
-    },
-    "clover-2209": {
-      "visit-option-36": {
-        "gift": 215000,
-        "monthly": 49900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 240000,
-        "monthly": 45900,
-        "term": 60
-      }
-    },
-    "clover-1786": {
-      "visit-option-36": {
-        "gift": 215000,
-        "monthly": 51900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 240000,
-        "monthly": 48400,
-        "term": 60
-      }
-    },
-    "clover-1785": {
-      "visit-option-36": {
-        "gift": 210000,
-        "monthly": 47900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 230000,
-        "monthly": 44400,
-        "term": 60
-      }
-    },
-    "clover-2187": {
-      "visit-option-36": {
-        "gift": 210000,
-        "monthly": 47400,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 230000,
-        "monthly": 44400,
-        "term": 60
-      }
-    },
-    "chp-7220n": {
-      "visit-36": {
-        "gift": 205000,
-        "monthly": 38900,
-        "term": 36
-      },
-      "visit-60": {
-        "gift": 260000,
-        "monthly": 35900,
-        "term": 60
-      },
-      "visit-72": {
-        "gift": 285000,
-        "monthly": 33900,
-        "term": 72
-      },
-      "visit-84": {
-        "gift": 285000,
-        "monthly": 31900,
-        "term": 84
-      },
-      "self-36": {
-        "gift": 190000,
-        "monthly": 35900,
-        "term": 36
-      },
-      "self-60": {
-        "gift": 245000,
-        "monthly": 32900,
-        "term": 60
-      },
-      "self-72": {
-        "gift": 265000,
-        "monthly": 30900,
-        "term": 72
-      },
-      "self-84": {
-        "gift": 265000,
-        "monthly": 28900,
-        "term": 84
-      }
-    },
-    "clover-2194": {
-      "visit-option-36": {
-        "gift": 205000,
-        "monthly": 39900,
-        "term": 36
-      },
-      "self-option-36": {
-        "gift": 195000,
-        "monthly": 36900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 215000,
-        "monthly": 33900,
-        "term": 60
-      }
-    },
-    "clover-2247": {
-      "standard-option-36": {
-        "gift": 230000,
-        "monthly": 58400,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 255000,
-        "monthly": 55400,
-        "term": 60
-      }
-    },
-    "clover-2239": {
-      "standard-option-36": {
-        "gift": 235000,
-        "monthly": 63900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 265000,
-        "monthly": 60900,
-        "term": 60
-      }
-    },
-    "clover-2222": {
-      "standard-option-36": {
-        "gift": 190000,
-        "monthly": 30900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 205000,
-        "monthly": 28400,
-        "term": 60
-      }
-    },
-    "clover-2193": {
-      "visit-option-36": {
-        "gift": 205000,
-        "monthly": 40900,
-        "term": 36
-      },
-      "self-option-36": {
-        "gift": 195000,
-        "monthly": 37900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 215000,
-        "monthly": 34900,
-        "term": 60
-      }
-    },
-    "clover-2188": {
-      "visit-option-36": {
-        "gift": 160000,
-        "monthly": 21900,
-        "term": 36
-      },
-      "self-option-36": {
-        "gift": 160000,
-        "monthly": 19900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 170000,
-        "monthly": 17900,
-        "term": 60
-      }
-    },
-    "clover-2255": {
-      "visit-option-36": {
-        "gift": 195000,
-        "monthly": 37900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 215000,
-        "monthly": 34900,
-        "term": 60
-      },
-      "self-option-60": {
-        "gift": 205000,
-        "monthly": 31900,
-        "term": 60
-      }
-    },
-    "clover-1579": {
-      "standard-option-36": {
-        "gift": 220000,
-        "monthly": 52900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 245000,
-        "monthly": 50400,
-        "term": 60
-      }
-    },
-    "clover-1724": {
-      "standard-option-36": {
-        "gift": 215000,
-        "monthly": 47900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 240000,
-        "monthly": 45400,
-        "term": 60
-      }
-    },
-    "clover-1725": {
-      "standard-option-36": {
-        "gift": 210000,
-        "monthly": 43900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 230000,
-        "monthly": 41400,
-        "term": 60
-      }
-    },
-    "p-350n": {
-      "visit-36": {
-        "gift": 160000,
-        "monthly": 19900,
-        "term": 36
-      },
-      "visit-60": {
-        "gift": 170000,
-        "monthly": 18900,
-        "term": 60
-      },
-      "visit-72": {
-        "gift": 195000,
-        "monthly": 17900,
-        "term": 72
-      },
-      "visit-84": {
-        "gift": 195000,
-        "monthly": 16900,
-        "term": 84
-      },
-      "self-36": {
-        "gift": 160000,
-        "monthly": 18900,
-        "term": 36
-      },
-      "self-60": {
-        "gift": 170000,
-        "monthly": 17900,
-        "term": 60
-      },
-      "self-72": {
-        "gift": 195000,
-        "monthly": 16900,
-        "term": 72
-      },
-      "self-84": {
-        "gift": 195000,
-        "monthly": 15900,
-        "term": 84
-      }
-    },
-    "clover-1915": {
-      "visit-option-36": {
-        "gift": 205000,
-        "monthly": 41900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 225000,
-        "monthly": 39400,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 205000,
-        "monthly": 38900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 220000,
-        "monthly": 36400,
-        "term": 60
-      }
-    },
-    "clover-1933": {
-      "visit-option-36": {
-        "gift": 190000,
-        "monthly": 33900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 205000,
-        "monthly": 32900,
-        "term": 60
-      }
-    },
-    "clover-1932": {
-      "visit-option-36": {
-        "gift": 190000,
-        "monthly": 31900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 205000,
-        "monthly": 30900,
-        "term": 60
-      }
-    },
-    "clover-1791": {
-      "visit-option-36": {
-        "gift": 235000,
-        "monthly": 62900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 265000,
-        "monthly": 60400,
-        "term": 60
-      }
-    },
-    "clover-1916": {
-      "visit-option-36": {
-        "gift": 215000,
-        "monthly": 51900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 240000,
-        "monthly": 49400,
-        "term": 60
-      }
-    },
-    "clover-1764": {
-      "visit-option-36": {
-        "gift": 210000,
-        "monthly": 44900,
-        "term": 36
-      },
-      "self-option-36": {
-        "gift": 205000,
-        "monthly": 41900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 230000,
-        "monthly": 42400,
-        "term": 60
-      },
-      "self-option-60": {
-        "gift": 225000,
-        "monthly": 39400,
-        "term": 60
-      }
-    },
-    "clover-1913": {
-      "standard-option-36": {
-        "gift": 165000,
-        "monthly": 23900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 180000,
-        "monthly": 22900,
-        "term": 60
-      }
-    },
     "clover-181": {
       "standard-option-36": {
         "gift": 165000,
         "monthly": 23800,
         "term": 36
-      }
-    },
-    "clover-223": {
-      "standard-option-36": {
-        "gift": 230000,
-        "monthly": 59900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 255000,
-        "monthly": 57400,
-        "term": 60
       }
     },
     "clover-1808": {
@@ -1360,58 +355,10 @@
         "term": 60
       }
     },
-    "clover-1910": {
-      "standard-option-36": {
-        "gift": 220000,
-        "monthly": 52900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 245000,
-        "monthly": 50400,
-        "term": 60
-      }
-    },
     "clover-1882": {
       "standard-option-60": {
         "gift": 195000,
         "monthly": 56900,
-        "term": 60
-      }
-    },
-    "clover-2076": {
-      "standard-option-60": {
-        "gift": 315000,
-        "monthly": 117000,
-        "term": 60
-      },
-      "standard-option-84": {
-        "gift": 300000,
-        "monthly": 92700,
-        "term": 84
-      }
-    },
-    "clover-2075": {
-      "standard-option-60": {
-        "gift": 280000,
-        "monthly": 98100,
-        "term": 60
-      },
-      "standard-option-84": {
-        "gift": 280000,
-        "monthly": 77400,
-        "term": 84
-      }
-    },
-    "clover-175": {
-      "standard-option-36": {
-        "gift": 190000,
-        "monthly": 32900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 205000,
-        "monthly": 30400,
         "term": 60
       }
     },
@@ -1429,62 +376,6 @@
         "term": 36
       }
     },
-    "clover-1766": {
-      "visit-option-36": {
-        "gift": 205000,
-        "monthly": 41900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 225000,
-        "monthly": 39400,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 205000,
-        "monthly": 38900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 220000,
-        "monthly": 36400,
-        "term": 60
-      }
-    },
-    "clover-1770": {
-      "visit-option-60": {
-        "gift": 300000,
-        "monthly": 42900,
-        "term": 60
-      },
-      "visit-option-72": {
-        "gift": 320000,
-        "monthly": 37900,
-        "term": 72
-      },
-      "self-option-72": {
-        "gift": 310000,
-        "monthly": 32900,
-        "term": 72
-      }
-    },
-    "clover-1877": {
-      "visit-option-60": {
-        "gift": 350000,
-        "monthly": 79900,
-        "term": 60
-      },
-      "self-option-60": {
-        "gift": 340000,
-        "monthly": 71900,
-        "term": 60
-      },
-      "self-option-72": {
-        "gift": 360000,
-        "monthly": 63900,
-        "term": 72
-      }
-    },
     "clover-1879": {
       "visit-option-60": {
         "gift": 200000,
@@ -1494,16 +385,6 @@
       "visit-option-72": {
         "gift": 210000,
         "monthly": 20900,
-        "term": 72
-      },
-      "self-option-60": {
-        "gift": 190000,
-        "monthly": 19900,
-        "term": 60
-      },
-      "self-option-72": {
-        "gift": 205000,
-        "monthly": 17900,
         "term": 72
       }
     },
@@ -1517,54 +398,29 @@
         "gift": 205000,
         "monthly": 17400,
         "term": 72
-      },
-      "self-option-60": {
-        "gift": 190000,
-        "monthly": 16400,
-        "term": 60
-      },
-      "self-option-72": {
-        "gift": 205000,
-        "monthly": 14400,
-        "term": 72
       }
     },
     "clover-1881": {
       "visit-option-60": {
-        "gift": 215000,
+        "gift": 190000,
         "monthly": 29900,
         "term": 60
       },
       "visit-option-72": {
-        "gift": 230000,
+        "gift": 200000,
         "monthly": 25900,
-        "term": 72
-      },
-      "self-option-60": {
-        "gift": 210000,
-        "monthly": 26900,
-        "term": 60
-      },
-      "self-option-72": {
-        "gift": 225000,
-        "monthly": 22900,
         "term": 72
       }
     },
     "clover-1727": {
       "visit-option-60": {
-        "gift": 210000,
+        "gift": 185000,
         "monthly": 26900,
         "term": 60
       },
       "visit-option-72": {
-        "gift": 225000,
+        "gift": 195000,
         "monthly": 23900,
-        "term": 72
-      },
-      "self-option-72": {
-        "gift": 215000,
-        "monthly": 20900,
         "term": 72
       }
     },
@@ -1578,110 +434,6 @@
         "gift": 205000,
         "monthly": 17900,
         "term": 72
-      },
-      "self-option-72": {
-        "gift": 205000,
-        "monthly": 15900,
-        "term": 72
-      }
-    },
-    "clover-2256": {
-      "visit-option-36": {
-        "gift": 195000,
-        "monthly": 34900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 195000,
-        "monthly": 32900,
-        "term": 60
-      },
-      "self-option-60": {
-        "gift": 195000,
-        "monthly": 30900,
-        "term": 60
-      }
-    },
-    "clover-2233": {
-      "visit-option-36": {
-        "gift": 180000,
-        "monthly": 26900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 180000,
-        "monthly": 24900,
-        "term": 60
-      },
-      "self-option-60": {
-        "gift": 170000,
-        "monthly": 22900,
-        "term": 60
-      }
-    },
-    "clover-2221": {
-      "visit-option-36": {
-        "gift": 180000,
-        "monthly": 25400,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 180000,
-        "monthly": 23400,
-        "term": 60
-      },
-      "self-option-60": {
-        "gift": 170000,
-        "monthly": 21400,
-        "term": 60
-      }
-    },
-    "clover-1886": {
-      "standard-option-84": {
-        "gift": 195000,
-        "monthly": 27900,
-        "term": 84
-      }
-    },
-    "clover-1897": {
-      "visit-option-36": {
-        "gift": 170000,
-        "monthly": 23900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 170000,
-        "monthly": 22400,
-        "term": 60
-      }
-    },
-    "clover-2086": {
-      "visit-option-36": {
-        "gift": 195000,
-        "monthly": 29900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 195000,
-        "monthly": 28400,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 190000,
-        "monthly": 27900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 190000,
-        "monthly": 26400,
-        "term": 60
-      }
-    },
-    "clover-1326": {
-      "standard-q-60": {
-        "gift": 185000,
-        "monthly": 35900,
-        "term": 60
       }
     },
     "clover-1883": {
@@ -1701,113 +453,11 @@
         "term": 60
       }
     },
-    "clover-1304": {
-      "standard-option-60": {
-        "gift": 165000,
-        "monthly": 22900,
-        "term": 60
-      },
-      "standard-option-84": {
-        "gift": 175000,
-        "monthly": 17900,
-        "term": 84
-      }
-    },
-    "clover-2155": {
-      "visit-option-36": {
-        "gift": 180000,
-        "monthly": 24900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 180000,
-        "monthly": 23400,
-        "term": 60
-      }
-    },
-    "clover-1782": {
-      "visit-option-36": {
-        "gift": 185000,
-        "monthly": 28900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 185000,
-        "monthly": 27400,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 185000,
-        "monthly": 26900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 185000,
-        "monthly": 25400,
-        "term": 60
-      }
-    },
-    "clover-1895": {
-      "visit-option-36": {
-        "gift": 205000,
-        "monthly": 38400,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 205000,
-        "monthly": 36400,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 195000,
-        "monthly": 34400,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 195000,
-        "monthly": 32400,
-        "term": 60
-      }
-    },
     "clover-393": {
       "standard-option-36": {
         "gift": 225000,
         "monthly": 53900,
         "term": 36
-      }
-    },
-    "clover-1894": {
-      "visit-option-36": {
-        "gift": 200000,
-        "monthly": 35400,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 200000,
-        "monthly": 33400,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 190000,
-        "monthly": 31400,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 190000,
-        "monthly": 29400,
-        "term": 60
-      }
-    },
-    "clover-441": {
-      "standard-option-36": {
-        "gift": 190000,
-        "monthly": 30400,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 190000,
-        "monthly": 28400,
-        "term": 60
       }
     },
     "clover-674": {
@@ -1852,533 +502,6 @@
         "gift": 230000,
         "monthly": 40900,
         "term": 72
-      }
-    },
-    "clover-2074": {
-      "visit-option-60": {
-        "gift": 200000,
-        "monthly": 34900,
-        "term": 60
-      },
-      "visit-option-72": {
-        "gift": 215000,
-        "monthly": 30900,
-        "term": 72
-      },
-      "self-option-60": {
-        "gift": 190000,
-        "monthly": 29900,
-        "term": 60
-      },
-      "self-option-72": {
-        "gift": 200000,
-        "monthly": 25900,
-        "term": 72
-      }
-    },
-    "clover-1646": {
-      "visit-option-36": {
-        "gift": 165000,
-        "monthly": 20900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 165000,
-        "monthly": 19400,
-        "term": 60
-      }
-    },
-    "clover-2033": {
-      "standard-option-60": {
-        "gift": 205000,
-        "monthly": 61900,
-        "term": 60
-      }
-    },
-    "cp-7211n-v2": {
-      "visit-36": {
-        "gift": 190000,
-        "monthly": 35900,
-        "term": 36
-      },
-      "visit-60": {
-        "gift": 205000,
-        "monthly": 32900,
-        "term": 60
-      },
-      "visit-72": {
-        "gift": 240000,
-        "monthly": 30900,
-        "term": 72
-      },
-      "visit-84": {
-        "gift": 240000,
-        "monthly": 28900,
-        "term": 84
-      },
-      "self-36": {
-        "gift": 185000,
-        "monthly": 32900,
-        "term": 36
-      },
-      "self-60": {
-        "gift": 200000,
-        "monthly": 29900,
-        "term": 60
-      },
-      "self-72": {
-        "gift": 230000,
-        "monthly": 27900,
-        "term": 72
-      },
-      "self-84": {
-        "gift": 230000,
-        "monthly": 25900,
-        "term": 84
-      }
-    },
-    "clover-2248": {
-      "visit-option-36": {
-        "gift": 215000,
-        "monthly": 53900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 340000,
-        "monthly": 46900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 210000,
-        "monthly": 50900,
-        "term": 36
-      },
-      "self-option-60": {
-        "gift": 330000,
-        "monthly": 43900,
-        "term": 60
-      }
-    },
-    "clover-1799": {
-      "visit-option-36": {
-        "gift": 300000,
-        "monthly": 54900,
-        "term": 36
-      },
-      "visit-6-60": {
-        "gift": 285000,
-        "monthly": 49900,
-        "term": 60
-      },
-      "self-option-36": {
-        "gift": 295000,
-        "monthly": 51900,
-        "term": 36
-      },
-      "self-6-60": {
-        "gift": 280000,
-        "monthly": 46900,
-        "term": 60
-      }
-    },
-    "clover-2216": {
-      "visit-option-60": {
-        "gift": 195000,
-        "monthly": 31900,
-        "term": 60
-      }
-    },
-    "clover-2145": {
-      "visit-option-36": {
-        "gift": 275000,
-        "monthly": 49900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 255000,
-        "monthly": 44900,
-        "term": 60
-      }
-    },
-    "clover-2170": {
-      "visit-option-36": {
-        "gift": 240000,
-        "monthly": 36900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 190000,
-        "monthly": 31900,
-        "term": 60
-      }
-    },
-    "clover-2151": {
-      "visit-option-36": {
-        "gift": 175000,
-        "monthly": 39900,
-        "term": 36
-      }
-    },
-    "clover-2051": {
-      "standard-option-36": {
-        "gift": 145000,
-        "monthly": 29900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 150000,
-        "monthly": 25900,
-        "term": 60
-      }
-    },
-    "clover-2217": {
-      "visit-option-36": {
-        "gift": 265000,
-        "monthly": 51900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 320000,
-        "monthly": 49900,
-        "term": 60
-      }
-    },
-    "clover-2045": {
-      "visit-option-36": {
-        "gift": 310000,
-        "monthly": 50900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 365000,
-        "monthly": 48900,
-        "term": 60
-      }
-    },
-    "clover-2046": {
-      "visit-option-36": {
-        "gift": 320000,
-        "monthly": 56900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 310000,
-        "monthly": 52900,
-        "term": 60
-      }
-    },
-    "clover-2126": {
-      "visit-option-36": {
-        "gift": 280000,
-        "monthly": 40900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 280000,
-        "monthly": 33900,
-        "term": 60
-      }
-    },
-    "clover-2243": {
-      "visit-option-36": {
-        "gift": 160000,
-        "monthly": 37900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 175000,
-        "monthly": 34900,
-        "term": 60
-      }
-    },
-    "clover-2152": {
-      "visit-option-60": {
-        "gift": 130000,
-        "monthly": 19900,
-        "term": 60
-      }
-    },
-    "clover-2218": {
-      "standard-option-60": {
-        "gift": 295000,
-        "monthly": 42900,
-        "term": 60
-      }
-    },
-    "clover-2241": {
-      "standard-option-60": {
-        "gift": 305000,
-        "monthly": 43900,
-        "term": 60
-      }
-    },
-    "clover-2057": {
-      "standard-option-36": {
-        "gift": 305000,
-        "monthly": 48900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 285000,
-        "monthly": 44900,
-        "term": 60
-      }
-    },
-    "clover-2054": {
-      "standard-option-60": {
-        "gift": 185000,
-        "monthly": 25900,
-        "term": 60
-      }
-    },
-    "clover-2205": {
-      "visit-option-36": {
-        "gift": 225000,
-        "monthly": 59900,
-        "term": 36
-      },
-      "visit-option-60": {
-        "gift": 225000,
-        "monthly": 44900,
-        "term": 60
-      }
-    },
-    "clover-2052": {
-      "standard-option-36": {
-        "gift": 145000,
-        "monthly": 23900,
-        "term": 36
-      }
-    },
-    "clover-581": {
-      "standard-option-36": {
-        "gift": 80000,
-        "monthly": 19900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 70000,
-        "monthly": 13900,
-        "term": 60
-      }
-    },
-    "clover-571": {
-      "standard-option-36": {
-        "gift": 245000,
-        "monthly": 40900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 245000,
-        "monthly": 37900,
-        "term": 60
-      }
-    },
-    "clover-2240": {
-      "standard-option-36": {
-        "gift": 75000,
-        "monthly": 19900,
-        "term": 36
-      },
-      "standard-option-60": {
-        "gift": 105000,
-        "monthly": 14900,
-        "term": 60
-      }
-    },
-    "clover-729": {
-      "standard-option-36": {
-        "gift": 90000,
-        "monthly": 24900,
-        "term": 36
-      },
-      "standard-option-48": {
-        "gift": 105000,
-        "monthly": 19900,
-        "term": 48
-      }
-    },
-    "clover-1624": {
-      "standard-option-36": {
-        "gift": 60000,
-        "monthly": 15900,
-        "term": 36
-      },
-      "standard-option-48": {
-        "gift": 60000,
-        "monthly": 13900,
-        "term": 48
-      }
-    },
-    "clover-1690": {
-      "standard-option-36": {
-        "gift": 110000,
-        "monthly": 20900,
-        "term": 36
-      },
-      "standard-option-48": {
-        "gift": 135000,
-        "monthly": 17900,
-        "term": 48
-      }
-    },
-    "clover-2097": {
-      "standard-option-36": {
-        "gift": 190000,
-        "monthly": 37900,
-        "term": 36
-      }
-    },
-    "clover-726": {
-      "standard-option-36": {
-        "gift": 135000,
-        "monthly": 28900,
-        "term": 36
-      }
-    },
-    "clover-1589": {
-      "standard-option-36": {
-        "gift": 190000,
-        "monthly": 49900,
-        "term": 36
-      }
-    },
-    "clover-1752": {
-      "visit-option-36": {
-        "gift": 160000,
-        "monthly": 34900,
-        "term": 36
-      }
-    },
-    "clover-1753": {
-      "visit-option-36": {
-        "gift": 105000,
-        "monthly": 32900,
-        "term": 36
-      }
-    },
-    "clover-2094": {
-      "standard-option-36": {
-        "gift": 95000,
-        "monthly": 22900,
-        "term": 36
-      }
-    },
-    "clover-711": {
-      "standard-option-36": {
-        "gift": 160000,
-        "monthly": 29900,
-        "term": 36
-      }
-    },
-    "clover-728": {
-      "standard-option-36": {
-        "gift": 105000,
-        "monthly": 25900,
-        "term": 36
-      }
-    },
-    "clover-2180": {
-      "visit-option-36": {
-        "gift": 135000,
-        "monthly": 23900,
-        "term": 36
-      }
-    },
-    "clover-2181": {
-      "visit-option-36": {
-        "gift": 105000,
-        "monthly": 22900,
-        "term": 36
-      }
-    },
-    "clover-2183": {
-      "visit-option-36": {
-        "gift": 105000,
-        "monthly": 21900,
-        "term": 36
-      }
-    },
-    "clover-2011": {
-      "standard-option-36": {
-        "gift": 80000,
-        "monthly": 25900,
-        "term": 36
-      }
-    },
-    "clover-681": {
-      "standard-option-36": {
-        "gift": 155000,
-        "monthly": 34900,
-        "term": 36
-      }
-    },
-    "clover-1817": {
-      "standard-option-36": {
-        "gift": 120000,
-        "monthly": 31900,
-        "term": 36
-      }
-    },
-    "clover-2235": {
-      "visit-option-36": {
-        "gift": 10000,
-        "monthly": 19900,
-        "term": 36
-      }
-    },
-    "clover-1905": {
-      "visit-option-36": {
-        "gift": 175000,
-        "monthly": 39900,
-        "term": 36
-      }
-    },
-    "clover-236": {
-      "visit-option-36": {
-        "gift": 105000,
-        "monthly": 26900,
-        "term": 36
-      }
-    },
-    "clover-2073": {
-      "visit-option-36": {
-        "gift": 130000,
-        "monthly": 23900,
-        "term": 36
-      }
-    },
-    "clover-235": {
-      "visit-option-36": {
-        "gift": 75000,
-        "monthly": 23900,
-        "term": 36
-      }
-    },
-    "clover-679": {
-      "visit-option-36": {
-        "gift": 20000,
-        "monthly": 18900,
-        "term": 36
-      },
-      "self-option-36": {
-        "gift": 10000,
-        "monthly": 14900,
-        "term": 36
-      }
-    },
-    "clover-241": {
-      "visit-option-36": {
-        "gift": 65000,
-        "monthly": 22900,
-        "term": 36
-      }
-    },
-    "clover-1737": {
-      "visit-option-36": {
-        "gift": 75000,
-        "monthly": 17900,
-        "term": 36
       }
     }
   }
