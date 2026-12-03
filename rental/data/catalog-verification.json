@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-03T02:59:05.353884+00:00",
+  "generatedAt": "2026-12-03T14:51:51.344326+00:00",
   "checkedAt": "2026-11-03",
   "summary": {
-    "managed": 289,
+    "managed": 276,
     "reference": 0,
     "review": 184
   },
@@ -2156,110 +2156,6 @@
       "id": "clover-2108",
       "name": "쿠쿠 리네이처 고급형",
       "category": "안마의자",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-2096",
-      "name": "냉온 정수기_냉온",
-      "category": "정수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-2097",
-      "name": "대용량 업소용 정수기",
-      "category": "정수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-726",
-      "name": "공기청정기 에어_15평형",
-      "category": "공기청정기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-2093",
-      "name": "더프레임 직수형 냉온",
-      "category": "정수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-1589",
-      "name": "직수형 얼음정수기_냉온",
-      "category": "정수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-1752",
-      "name": "직수형 냉온정수기",
-      "category": "정수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-1753",
-      "name": "직수형 냉정수기 / 온수 불가",
-      "category": "정수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-2094",
-      "name": "냉온 정수기",
-      "category": "정수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-711",
-      "name": "냉온정수기_냉온",
-      "category": "정수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-728",
-      "name": "에그 Egg 공기청정기_10평형",
-      "category": "공기청정기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-2180",
-      "name": "퍼펙트 웨이브 비데",
-      "category": "비데·연수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-2181",
-      "name": "퍼펙트 클린 비데 리모컨형",
-      "category": "비데·연수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-2183",
-      "name": "퍼펙트 클린 비데",
-      "category": "비데·연수기",
       "status": "managed",
       "checkedAt": "2026-11-03",
       "reason": "웅비렌탈 관리 데이터"
