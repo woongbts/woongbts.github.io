@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-10-04",
-  "notice": "제휴카드 할인은 렌탈요금 자동납부·전월실적·신규발급 프로모션 조건에 따라 달라집니다. 기본 할인과 프로모션 추가할인을 구분해 표시하며, 카드 발급 및 자동납부 등록 전 카드사·렌탈사에서 최종 확인해 주세요.",
+  "notice": "제휴카드 할인은 자동납부·전월실적·신규발급 조건에 따라 달라집니다. 종료된 신규발급 행사는 제외했으며, 12월 추가 할인은 카드사 확인 후 안내합니다. 기존 기본 할인 정보도 발급 전 최종 확인해 주세요.",
   "providers": [
     {
       "id": "coway",
@@ -31,30 +31,6 @@
           "applyContact": "1800-0859",
           "autopayRequired": true,
           "billingType": "코웨이 렌탈/멤버십료 자동납부 청구할인",
-          "promo": {
-            "title": "2026년 11월 신규발급 추가 할인",
-            "period": "2026-11-01 ~ 2026-11-30",
-            "eligibility": "2026년 5월~10월 모든 우리카드 신용카드 청구·사용 이력이 없는 고객. 카드사 신규발급 및 프로모션 대상 여부 최종 확인 필요.",
-            "activation": "코웨이 고객센터(1588-5200)에서 렌탈/멤버십료 자동이체 등록 필수",
-            "duration": "최대 60개월",
-            "tiers": [
-              {
-                "spend": 300000,
-                "discount": 20000,
-                "extra": 7000
-              },
-              {
-                "spend": 800000,
-                "discount": 22000,
-                "extra": 5000
-              },
-              {
-                "spend": 1500000,
-                "discount": 30000,
-                "extra": 7000
-              }
-            ]
-          },
           "firstMonthRule": "최초 발급 고객은 카드 사용등록월 다음달 말일까지 기본 최저 실적구간 서비스가 제공될 수 있으며 세부 적용은 카드사 기준을 따릅니다.",
           "exclusions": "코웨이 렌탈료 할인 적용 금액, 세금·공과금, 아파트관리비, 상품권/선불카드 충전, 카드대출, 각종 수수료·이자, 연회비, 취소금액 등은 전월실적에서 제외될 수 있습니다.",
           "cautions": [
@@ -151,30 +127,6 @@
         {
           "name": "SK인텔릭스 현대카드",
           "annualFee": "국내전용 25,000원 / 해외겸용 28,000원",
-          "promo": {
-            "title": "2026년 11월 신규발급 추가 할인",
-            "period": "2026-11-01 ~ 2026-11-30",
-            "eligibility": "2026년 5월~10월 모든 현대카드 결제 이력이 없는 프로모션 대상 고객. 혜택 제공 시점에 카드 정상 상태 유지 필요.",
-            "activation": "SK인텔릭스 구독료 자동납부 등록 및 카드 정상 상태 유지",
-            "duration": "최대 5년",
-            "tiers": [
-              {
-                "spend": 400000,
-                "discount": 13000,
-                "extra": 5000
-              },
-              {
-                "spend": 800000,
-                "discount": 16000,
-                "extra": 4000
-              },
-              {
-                "spend": 1200000,
-                "discount": 19000,
-                "extra": 3000
-              }
-            ]
-          },
           "tiers": [
             {
               "spend": 400000,
@@ -205,30 +157,6 @@
         {
           "name": "SK인텔릭스 우리카드",
           "annualFee": "국내/해외 15,000원",
-          "promo": {
-            "title": "2026년 11월 신규발급 추가 할인",
-            "period": "2026-11-01 ~ 2026-11-30",
-            "eligibility": "2026년 5월~10월 우리 신용카드 이용실적이 없고, SK인텔릭스 우리카드로 구독요금 자동납부를 최초 결제하는 고객. 가족카드 제외.",
-            "activation": "SK인텔릭스 구독요금 자동납부 최초 결제 필요",
-            "duration": "최대 60개월",
-            "tiers": [
-              {
-                "spend": 300000,
-                "discount": 22000,
-                "extra": 12000
-              },
-              {
-                "spend": 700000,
-                "discount": 22000,
-                "extra": 7000
-              },
-              {
-                "spend": 1200000,
-                "discount": 25000,
-                "extra": 5000
-              }
-            ]
-          },
           "tiers": [
             {
               "spend": 300000,
@@ -262,29 +190,6 @@
         {
           "name": "SK인텔릭스 삼성카드",
           "annualFee": "국내/해외 15,000원",
-          "promo": {
-            "title": "2026년 11월 신규발급 추가 할인",
-            "period": "2026-11-01 ~ 2026-11-30",
-            "eligibility": "2026년 5월~10월 삼성 개인 신용카드 결제 이력이 없는 신규 프로모션 대상 고객.",
-            "duration": "최대 60개월",
-            "tiers": [
-              {
-                "spend": 300000,
-                "discount": 17000,
-                "extra": 10000
-              },
-              {
-                "spend": 700000,
-                "discount": 20000,
-                "extra": 10000
-              },
-              {
-                "spend": 1200000,
-                "discount": 23000,
-                "extra": 10000
-              }
-            ]
-          },
           "maxDiscount": 24000,
           "tiers": [
             {
@@ -456,29 +361,6 @@
           "applyContact": "1670-0447",
           "autopayRequired": true,
           "billingType": "청호나이스 렌탈료 자동납부 청구할인",
-          "promo": {
-            "title": "2026년 10월 신규발급 추가 할인",
-            "period": "2026-10-01 ~ 2026-10-31",
-            "eligibility": "2026년 4월~9월 모든 현대카드 청구·사용 이력이 없는 고객.",
-            "duration": "최대 60개월",
-            "tiers": [
-              {
-                "spend": 400000,
-                "discount": 13000,
-                "extra": 5000
-              },
-              {
-                "spend": 800000,
-                "discount": 16000,
-                "extra": 4000
-              },
-              {
-                "spend": 1200000,
-                "discount": 19000,
-                "extra": 3000
-              }
-            ]
-          },
           "exclusions": "렌탈/구독료 할인 적용 정기결제, 카드대출, 연회비·수수료·이자, 세금/공과금, 전기·가스·관리비·월세, 교육비, 상품권/선불카드 충전, 4대보험, 하이패스, 무이자할부 등은 실적에서 제외될 수 있습니다.",
           "verifiedAt": "2026-10-04",
           "image": "assets/cards/chungho-1.png",
@@ -507,19 +389,6 @@
           "applyContact": "1833-2061",
           "autopayRequired": true,
           "billingType": "청호나이스 렌탈료 청구할인",
-          "promo": {
-            "title": "2026년 10월 신규발급 추가 할인",
-            "period": "2026-10-01 ~ 2026-10-31",
-            "eligibility": "2026년 4월~9월 모든 신한카드 청구·사용 이력이 없는 고객.",
-            "duration": "최대 60개월",
-            "tiers": [
-              {
-                "spend": 300000,
-                "discount": 15000,
-                "extra": 3000
-              }
-            ]
-          },
           "verifiedAt": "2026-10-04",
           "image": "assets/cards/chungho-2.png",
           "imageSourceUrl": "https://rentalshop.site/_data/file/af_card/65325c3ea1e44afe2ee73b62e8564525.png",
@@ -547,29 +416,6 @@
           "applyContact": "1588-6076",
           "autopayRequired": true,
           "billingType": "청호나이스 렌탈료 청구할인",
-          "promo": {
-            "title": "2026년 10월 신규발급 추가 할인",
-            "period": "2026-10-01 ~ 2026-10-31",
-            "eligibility": "2026년 4월~9월 모든 삼성카드 청구·사용 이력이 없는 고객. 삼성 모니모앱 설치가 필요할 수 있습니다.",
-            "duration": "최대 60개월",
-            "tiers": [
-              {
-                "spend": 300000,
-                "discount": 17000,
-                "extra": 10000
-              },
-              {
-                "spend": 700000,
-                "discount": 20000,
-                "extra": 10000
-              },
-              {
-                "spend": 1200000,
-                "discount": 23000,
-                "extra": 10000
-              }
-            ]
-          },
           "verifiedAt": "2026-10-04",
           "image": "assets/cards/chungho-3.png",
           "imageSourceUrl": "https://rentalshop.site/_data/file/af_card/b6a6913c273d8c54ec600195643d9fa1.png",
