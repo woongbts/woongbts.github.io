@@ -247,7 +247,7 @@ def make_options(item: dict) -> list[dict]:
             amount = as_int(payouts.get(str(option.get("monthly"))))
             if amount is not None and amount >= 0:
                 option["gift"] = amount // 2
-                option["giftPolicyMonth"] = kst_today()[:7]
+                option["giftSourceCheckedAt"] = kst_today()  # Public source quote; not a verified monthly commission policy.
     return result
 
 
