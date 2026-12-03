@@ -68,7 +68,7 @@ jobs:
           - 현재 필요한 기준월: **$EXPECTED**
           - 등록된 기준월: **${ACTUAL:-확인 불가}**
           - 데이터 generatedAt: **${GENERATED:-확인 불가}**
-          - 확인 파일: `rental/data/appliance-gift-options.json`
+          - 확인 파일: rental/data/appliance-gift-options.json
 
           최신 정책 반영 후 generatedAt이 현재 월로 갱신되면 이 경고는 자동으로 해제됩니다."
           if [ -z "$issue" ]; then
