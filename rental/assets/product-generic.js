@@ -1080,6 +1080,10 @@
     allProducts = Array.isArray(data.products) ? data.products : [];
     product = allProducts.find(p => p.id === id);
     if (!product) throw new Error('product not found');
+    if (product.availability === 'inactive') {
+      location.replace('/rental/');
+      return;
+    }
 
     applyProductSeo(product);
     $('#breadcrumb-model').textContent = product.model || product.name;
