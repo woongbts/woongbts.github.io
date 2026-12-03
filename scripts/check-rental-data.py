@@ -63,7 +63,7 @@ for p in active:
         gift = o.get("gift")
         term = o.get("term")
         try:
-            if gift is not None and term is not None and int(gift) > monthly * int(term):
+            if gift is not None and term is not None and int(term) > 0 and int(gift) > monthly * int(term):
                 warnings.append(f"{pid}: 사은품이 총 렌탈료보다 큽니다.")
         except (TypeError, ValueError):
             pass
