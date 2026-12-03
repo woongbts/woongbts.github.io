@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T14:51:51.344326+00:00",
+  "generatedAt": "2026-12-03T14:54:46.207128+00:00",
   "checkedAt": "2026-11-03",
   "summary": {
-    "managed": 276,
+    "managed": 277,
     "reference": 0,
     "review": 184
   },
@@ -161,6 +161,14 @@
       "reason": "웅비렌탈 관리 데이터"
     },
     {
+      "id": "clover-2154",
+      "name": "그랜드 냉온정수기",
+      "category": "정수기",
+      "status": "managed",
+      "checkedAt": "2026-11-03",
+      "reason": "웅비렌탈 관리 데이터"
+    },
+    {
       "id": "clover-2168",
       "name": "코어 360˚ 공기청정기_13평형",
       "category": "공기청정기",
@@ -179,14 +187,6 @@
     {
       "id": "clover-1594",
       "name": "그랜드 RO 냉온정수기 _지하수 가능",
-      "category": "정수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-2154",
-      "name": "그랜드 냉온정수기",
       "category": "정수기",
       "status": "managed",
       "checkedAt": "2026-11-03",
@@ -529,8 +529,8 @@
       "reason": "웅비렌탈 관리 데이터"
     },
     {
-      "id": "clover-2232",
-      "name": "히티브 온풍 공기청정기 5평형",
+      "id": "clover-2264",
+      "name": "노블 공기청정기 플러스 17평형",
       "category": "공기청정기",
       "status": "managed",
       "checkedAt": "2026-11-03",
@@ -539,6 +539,14 @@
     {
       "id": "clover-2215",
       "name": "스퀘어핏 공기청정기 (38㎡)",
+      "category": "공기청정기",
+      "status": "managed",
+      "checkedAt": "2026-11-03",
+      "reason": "웅비렌탈 관리 데이터"
+    },
+    {
+      "id": "clover-2232",
+      "name": "히티브 온풍 공기청정기 5평형",
       "category": "공기청정기",
       "status": "managed",
       "checkedAt": "2026-11-03",
@@ -1017,6 +1025,14 @@
       "reason": "웅비렌탈 관리 데이터"
     },
     {
+      "id": "clover-1782",
+      "name": "더블케어 비데",
+      "category": "비데·연수기",
+      "status": "managed",
+      "checkedAt": "2026-11-03",
+      "reason": "웅비렌탈 관리 데이터"
+    },
+    {
       "id": "clover-1353",
       "name": "BEREX 프라임 매트리스/라지킹만 접수가능",
       "category": "매트리스·프레임",
@@ -1140,14 +1156,6 @@
       "id": "clover-1304",
       "name": "BEREX 모던 싱글 프레임",
       "category": "매트리스·프레임",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
-      "id": "clover-1782",
-      "name": "더블케어 비데 2",
-      "category": "비데·연수기",
       "status": "managed",
       "checkedAt": "2026-11-03",
       "reason": "웅비렌탈 관리 데이터"
@@ -1369,14 +1377,6 @@
       "reason": "웅비렌탈 관리 데이터"
     },
     {
-      "id": "clover-571",
-      "name": "냉온정수기 NEW 디지털",
-      "category": "정수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
       "id": "clover-2260",
       "name": "클린업 공기청정기",
       "category": "공기청정기",
@@ -1425,14 +1425,6 @@
       "reason": "웅비렌탈 관리 데이터"
     },
     {
-      "id": "clover-1623",
-      "name": "펫 공기청정기_10평형",
-      "category": "공기청정기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
       "id": "clover-2135",
       "name": "환기 공기청정기 OA_7평형",
       "category": "공기청정기",
@@ -1473,6 +1465,14 @@
       "reason": "웅비렌탈 관리 데이터"
     },
     {
+      "id": "clover-1623",
+      "name": "펫 공기청정기_10평형",
+      "category": "공기청정기",
+      "status": "managed",
+      "checkedAt": "2026-11-03",
+      "reason": "웅비렌탈 관리 데이터"
+    },
+    {
       "id": "clover-1624",
       "name": "에어버블 비데",
       "category": "비데·연수기",
@@ -1498,7 +1498,23 @@
     },
     {
       "id": "clover-2166",
-      "name": "더퓨어 나노S_냉온정수기(카운터/스탠드형)",
+      "name": "더퓨어 나노S_냉온정수기",
+      "category": "정수기",
+      "status": "managed",
+      "checkedAt": "2026-11-03",
+      "reason": "웅비렌탈 관리 데이터"
+    },
+    {
+      "id": "clover-2263",
+      "name": "더퓨어 크림 냉온정수기",
+      "category": "정수기",
+      "status": "managed",
+      "checkedAt": "2026-11-03",
+      "reason": "웅비렌탈 관리 데이터"
+    },
+    {
+      "id": "clover-694",
+      "name": "더퓨어 베이직_냉온정수기 / 화이트만 가능",
       "category": "정수기",
       "status": "managed",
       "checkedAt": "2026-11-03",
@@ -1545,16 +1561,8 @@
       "reason": "웅비렌탈 관리 데이터"
     },
     {
-      "id": "clover-694",
-      "name": "더퓨어 베이직_냉온정수기 (카운터/스탠드)/ 화이트만 가능",
-      "category": "정수기",
-      "status": "managed",
-      "checkedAt": "2026-11-03",
-      "reason": "웅비렌탈 관리 데이터"
-    },
-    {
       "id": "clover-2011",
-      "name": "더퓨어 플러스 살균 냉온정수기 (카운터형/스탠드형)",
+      "name": "더퓨어 플러스 살균 냉온정수기",
       "category": "정수기",
       "status": "managed",
       "checkedAt": "2026-11-03",
