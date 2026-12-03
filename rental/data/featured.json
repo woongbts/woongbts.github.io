@@ -9,122 +9,6 @@
   ],
   "products": [
     {
-      "id": "clover-2045",
-      "brand": "청호나이스",
-      "name": "얼음냉온정수기 NEW 700",
-      "model": "WI-70S90010M/WI-70S90020M",
-      "category": "정수기",
-      "page": "product.html?id=clover-2045",
-      "image": "assets/product-images/clover-2045.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/231101131458_1_1.png",
-      "detailImages": [
-        "https://clvrental777.com/data/editor/2309/3affee4f8dde2125eee1b266e8121ccc_1695183602_7057.jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-option-36",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 36,
-          "monthly": 50900,
-          "card": null,
-          "gift": 310000,
-          "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit-option-60",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 60,
-          "monthly": 48900,
-          "card": null,
-          "gift": 365000,
-          "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "얼음 기능",
-        "냉수·온수",
-        "방문관리"
-      ]
-    },
-    {
-      "id": "clover-2248",
-      "brand": "청호나이스",
-      "name": "THE M 얼음 냉온정수기",
-      "model": "WI-37C90720N",
-      "category": "정수기",
-      "page": "product.html?id=clover-2248",
-      "image": "assets/product-images/clover-2248.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/23.jpg",
-      "detailImages": [
-        "https://chungho.co.kr/newch/uploads/0_01[3].jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-option-36",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 36,
-          "monthly": 53900,
-          "card": null,
-          "gift": 150000,
-          "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-12"
-        },
-        {
-          "key": "visit-option-60",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 60,
-          "monthly": 46900,
-          "card": null,
-          "gift": 295000,
-          "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-12"
-        },
-        {
-          "key": "self-option-36",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 36,
-          "monthly": 50900,
-          "card": null,
-          "gift": 210000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-60",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 60,
-          "monthly": 43900,
-          "card": null,
-          "gift": 330000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "얼음 기능",
-        "냉수·온수",
-        "THE M 얼음"
-      ]
-    },
-    {
       "id": "chp-7220n",
       "brand": "COWAY",
       "name": "아이콘3 냉온정수기",
@@ -235,6 +119,276 @@
       ]
     },
     {
+      "id": "clover-2248",
+      "brand": "청호나이스",
+      "name": "THE M 얼음 냉온정수기",
+      "model": "WI-37C90720N",
+      "category": "정수기",
+      "page": "product.html?id=clover-2248",
+      "image": "assets/product-images/clover-2248.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/23.jpg",
+      "detailImages": [
+        "https://chungho.co.kr/newch/uploads/0_01[3].jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit-option-36",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 36,
+          "monthly": 53900,
+          "card": null,
+          "gift": 150000,
+          "care": "방문형",
+          "sourceOption": "(방문형)36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "visit-option-60",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 60,
+          "monthly": 46900,
+          "card": null,
+          "gift": 295000,
+          "care": "방문형",
+          "sourceOption": "(방문형)60",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "self-option-36",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 36,
+          "monthly": 50900,
+          "card": null,
+          "gift": 145000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)36",
+          "giftSourceCheckedAt": "2026-12-03"
+        },
+        {
+          "key": "self-option-60",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 60,
+          "monthly": 43900,
+          "card": null,
+          "gift": 285000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)60",
+          "giftSourceCheckedAt": "2026-12-03"
+        }
+      ],
+      "highlights": [
+        "얼음 기능",
+        "냉수·온수",
+        "THE M 얼음"
+      ]
+    },
+    {
+      "id": "chpi-7430n",
+      "brand": "COWAY",
+      "name": "아이콘 얼음냉온정수기 미니",
+      "model": "CHPI-7430N",
+      "category": "정수기",
+      "page": "product.html?id=chpi-7430n",
+      "image": "assets/product-images/chpi-7430n.webp",
+      "imageSourceOriginal": "https://cdn.rentre.kr/product-thumbnail/76a9f09a6e2e45aeaf1b245dc920f9fc.png",
+      "detailImages": [
+        "https://storage.bilrigo.com/data/editor/2507/11d561a208dda6754723f5896d0ee30d_1753334475_1731.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit2-36",
+          "management": "visit2",
+          "managementLabel": "방문관리 2개월",
+          "term": 36,
+          "monthly": 52900,
+          "card": null,
+          "gift": 215000,
+          "care": "방문관리 · 2개월",
+          "giftPolicyMonth": "2026-10"
+        },
+        {
+          "key": "visit2-60",
+          "management": "visit2",
+          "managementLabel": "방문관리 2개월",
+          "term": 60,
+          "monthly": 49900,
+          "card": null,
+          "gift": 240000,
+          "care": "방문관리 · 2개월",
+          "giftPolicyMonth": "2026-10"
+        },
+        {
+          "key": "visit2-72",
+          "management": "visit2",
+          "managementLabel": "방문관리 2개월",
+          "term": 72,
+          "monthly": 47900,
+          "card": null,
+          "gift": 280000,
+          "care": "방문관리 · 2개월",
+          "giftPolicyMonth": "2026-10"
+        },
+        {
+          "key": "visit2-84",
+          "management": "visit2",
+          "managementLabel": "방문관리 2개월",
+          "term": 84,
+          "monthly": 45900,
+          "card": null,
+          "gift": 280000,
+          "care": "방문관리 · 2개월",
+          "giftPolicyMonth": "2026-10"
+        },
+        {
+          "key": "visit4-36",
+          "management": "visit4",
+          "managementLabel": "방문관리 4개월",
+          "term": 36,
+          "monthly": 49900,
+          "card": null,
+          "gift": 215000,
+          "care": "방문관리 · 4개월",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit4-60",
+          "management": "visit4",
+          "managementLabel": "방문관리 4개월",
+          "term": 60,
+          "monthly": 46900,
+          "card": null,
+          "gift": 240000,
+          "care": "방문관리 · 4개월",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit4-72",
+          "management": "visit4",
+          "managementLabel": "방문관리 4개월",
+          "term": 72,
+          "monthly": 44900,
+          "card": null,
+          "gift": 275000,
+          "care": "방문관리 · 4개월",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit4-84",
+          "management": "visit4",
+          "managementLabel": "방문관리 4개월",
+          "term": 84,
+          "monthly": 42900,
+          "card": null,
+          "gift": 275000,
+          "care": "방문관리 · 4개월",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "self-36",
+          "management": "self",
+          "managementLabel": "자가관리",
+          "term": 36,
+          "monthly": 47900,
+          "card": null,
+          "gift": 210000,
+          "care": "자가관리 · 4개월 필터",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "self-60",
+          "management": "self",
+          "managementLabel": "자가관리",
+          "term": 60,
+          "monthly": 44900,
+          "card": null,
+          "gift": 230000,
+          "care": "자가관리 · 4개월 필터",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "self-72",
+          "management": "self",
+          "managementLabel": "자가관리",
+          "term": 72,
+          "monthly": 42900,
+          "card": null,
+          "gift": 270000,
+          "care": "자가관리 · 4개월 필터",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "self-84",
+          "management": "self",
+          "managementLabel": "자가관리",
+          "term": 84,
+          "monthly": 40900,
+          "card": null,
+          "gift": 270000,
+          "care": "자가관리 · 4개월 필터",
+          "giftPolicyMonth": "2026-11"
+        }
+      ],
+      "highlights": [
+        "얼음·냉수·온수",
+        "방문 2개월 / 4개월",
+        "자가관리 선택 가능"
+      ]
+    },
+    {
+      "id": "clover-2124",
+      "brand": "현대큐밍",
+      "name": "딜라이트 아이스(방문관리전용)",
+      "model": "HQPI73CG0E",
+      "category": "정수기",
+      "page": "product.html?id=clover-2124",
+      "image": "assets/product-images/clover-2124.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/hqpi73cg0e_1_1.jpg",
+      "detailImages": [
+        "https://woongbi.vip-rental.com/_var/rental/vshop/eb949ceb9dbcec9db4ed8ab8-ec9584ec9db4ec8aa4_01.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit-option-36",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 36,
+          "monthly": 51900,
+          "card": null,
+          "gift": 140000,
+          "care": "방문형",
+          "sourceOption": "(방문형)36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "visit-6-60",
+          "management": "visit-6",
+          "managementLabel": "방문형/6개월반값",
+          "term": 60,
+          "monthly": 46900,
+          "card": null,
+          "gift": 295000,
+          "care": "방문형/6개월반값",
+          "sourceOption": "(방문형/6개월반값)60",
+          "giftSourceCheckedAt": "2026-12-03"
+        }
+      ],
+      "highlights": [
+        "방문관리",
+        "방문관리 / 방문형/6개월반값",
+        "36개월 / 60개월"
+      ]
+    },
+    {
       "id": "clover-2249",
       "brand": "CUCKOO",
       "name": "제로 100 슬림 플러스 얼음 정수기_반값할인",
@@ -250,52 +404,52 @@
       "sourceKind": "clover-public",
       "options": [
         {
-          "key": "visit-3-36",
-          "management": "visit-3",
-          "managementLabel": "방문형 · 3개월 반값할인",
+          "key": "visit-6-36",
+          "management": "visit-6",
+          "managementLabel": "방문형 · 6개월 반값할인",
           "term": 36,
           "monthly": 53900,
           "card": null,
-          "gift": 220000,
-          "care": "방문형 · 3개월 반값할인",
-          "sourceOption": "(방문형_3개월 반값할인)36",
-          "giftPolicyMonth": "2026-11"
+          "gift": 200000,
+          "care": "방문형 · 6개월 반값할인",
+          "sourceOption": "(방문형_6개월 반값할인)36",
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
-          "key": "visit-6-60",
-          "management": "visit-6",
-          "managementLabel": "방문형 · 6개월 반값할인",
+          "key": "visit-9-60",
+          "management": "visit-9",
+          "managementLabel": "방문형 · 9개월 반값할인",
           "term": 60,
           "monthly": 46900,
           "card": null,
-          "gift": 300000,
-          "care": "방문형 · 6개월 반값할인",
-          "sourceOption": "(방문형_6개월 반값할인)60",
-          "giftPolicyMonth": "2026-11"
+          "gift": 280000,
+          "care": "방문형 · 9개월 반값할인",
+          "sourceOption": "(방문형_9개월 반값할인)60",
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
-          "key": "self-3-36",
-          "management": "self-3",
-          "managementLabel": "셀프형 · 3개월 반값할인",
+          "key": "self-6-36",
+          "management": "self-6",
+          "managementLabel": "셀프형 · 6개월 반값할인",
           "term": 36,
           "monthly": 50900,
           "card": null,
-          "gift": 205000,
-          "care": "셀프형 · 3개월 반값할인",
-          "sourceOption": "(셀프형_3개월 반값할인)36",
-          "giftPolicyMonth": "2026-11"
+          "gift": 190000,
+          "care": "셀프형 · 6개월 반값할인",
+          "sourceOption": "(셀프형_6개월 반값할인)36",
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
-          "key": "self-6-60",
-          "management": "self-6",
-          "managementLabel": "셀프형 · 6개월 반값할인",
+          "key": "self-9-60",
+          "management": "self-9",
+          "managementLabel": "셀프형 · 9개월 반값할인",
           "term": 60,
           "monthly": 44900,
           "card": null,
-          "gift": 290000,
-          "care": "셀프형 · 6개월 반값할인",
-          "sourceOption": "(셀프형_6개월 반값할인)60",
-          "giftPolicyMonth": "2026-11"
+          "gift": 270000,
+          "care": "셀프형 · 9개월 반값할인",
+          "sourceOption": "(셀프형_9개월 반값할인)60",
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -320,104 +474,58 @@
       "sourceKind": "clover-public",
       "options": [
         {
-          "key": "visit-6-36",
-          "management": "visit-6",
-          "managementLabel": "방문형 · 6개월 반값할인",
+          "key": "visit-9-36",
+          "management": "visit-9",
+          "managementLabel": "방문형 · 9개월 반값할인",
           "term": 36,
           "monthly": 39900,
           "card": null,
-          "gift": 205000,
-          "care": "방문형 · 6개월 반값할인",
-          "sourceOption": "(방문형_6개월 반값할인)36",
-          "giftPolicyMonth": "2026-11"
+          "gift": 190000,
+          "care": "방문형 · 9개월 반값할인",
+          "sourceOption": "(방문형_9개월 반값할인)36",
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
-          "key": "visit-6-60",
-          "management": "visit-6",
-          "managementLabel": "방문형 · 6개월 반값할인",
+          "key": "visit-9-60",
+          "management": "visit-9",
+          "managementLabel": "방문형 · 9개월 반값할인",
           "term": 60,
           "monthly": 34900,
           "card": null,
-          "gift": 275000,
-          "care": "방문형 · 6개월 반값할인",
-          "sourceOption": "(방문형_6개월 반값할인)60",
-          "giftPolicyMonth": "2026-11"
+          "gift": 260000,
+          "care": "방문형 · 9개월 반값할인",
+          "sourceOption": "(방문형_9개월 반값할인)60",
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
-          "key": "self-6-36",
-          "management": "self-6",
-          "managementLabel": "셀프형 · 6개월 반값할인",
+          "key": "self-9-36",
+          "management": "self-9",
+          "managementLabel": "셀프형 · 9개월 반값할인",
           "term": 36,
           "monthly": 36900,
           "card": null,
-          "gift": 190000,
-          "care": "셀프형 · 6개월 반값할인",
-          "sourceOption": "(셀프형_6개월 반값할인)36",
-          "giftPolicyMonth": "2026-11"
+          "gift": 175000,
+          "care": "셀프형 · 9개월 반값할인",
+          "sourceOption": "(셀프형_9개월 반값할인)36",
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
-          "key": "self-6-60",
-          "management": "self-6",
-          "managementLabel": "셀프형 · 6개월 반값할인",
+          "key": "self-9-60",
+          "management": "self-9",
+          "managementLabel": "셀프형 · 9개월 반값할인",
           "term": 60,
           "monthly": 32900,
           "card": null,
-          "gift": 260000,
-          "care": "셀프형 · 6개월 반값할인",
-          "sourceOption": "(셀프형_6개월 반값할인)60",
-          "giftPolicyMonth": "2026-11"
+          "gift": 245000,
+          "care": "셀프형 · 9개월 반값할인",
+          "sourceOption": "(셀프형_9개월 반값할인)60",
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
         "미니 사이즈",
         "초소형",
         "냉수·온수"
-      ]
-    },
-    {
-      "id": "clover-2217",
-      "brand": "청호나이스",
-      "name": "얼음냉온정수기 NEW 700 P_할인프로모션",
-      "model": "WI-70S9P010M/WI-70S9P020M",
-      "category": "정수기",
-      "page": "product.html?id=clover-2217",
-      "image": "assets/product-images/clover-2217.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250823103312_1.png",
-      "detailImages": [
-        "https://clvrental777.com/data/editor/2407/8fe8bd9101fe14b28d016ae659ef36aa_1719903985_7431.jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-option-36",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 36,
-          "monthly": 51900,
-          "card": null,
-          "gift": 265000,
-          "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit-option-60",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 60,
-          "monthly": 49900,
-          "card": null,
-          "gift": 320000,
-          "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "얼음 기능",
-        "냉수·온수",
-        "방문관리"
       ]
     },
     {
@@ -445,7 +553,7 @@
           "gift": 20000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -457,7 +565,7 @@
           "gift": 10000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -469,7 +577,7 @@
           "gift": 5000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -481,7 +589,7 @@
           "gift": 0,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -512,10 +620,10 @@
           "term": 36,
           "monthly": 18900,
           "card": null,
-          "gift": 40000,
+          "gift": 35000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -524,10 +632,10 @@
           "term": 60,
           "monthly": 14900,
           "card": null,
-          "gift": 65000,
+          "gift": 60000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -536,10 +644,10 @@
           "term": 36,
           "monthly": 16900,
           "card": null,
-          "gift": 35000,
+          "gift": 30000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -548,10 +656,10 @@
           "term": 60,
           "monthly": 12900,
           "card": null,
-          "gift": 55000,
+          "gift": 50000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -594,10 +702,10 @@
           "term": 60,
           "monthly": 13900,
           "card": null,
-          "gift": 70000,
+          "gift": 80000,
           "care": "기본 조건",
           "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -963,157 +1071,49 @@
       ]
     },
     {
-      "id": "chpi-7430n",
-      "brand": "COWAY",
-      "name": "아이콘 얼음냉온정수기 미니",
-      "model": "CHPI-7430N",
+      "id": "clover-2259",
+      "brand": "LG퓨리케어",
+      "name": "LG 퓨리케어 AI 오브제컬렉션 냉동얼음정수기",
+      "model": "WD724R(K/H/E)",
       "category": "정수기",
-      "page": "product.html?id=chpi-7430n",
-      "image": "assets/product-images/chpi-7430n.webp",
-      "imageSourceOriginal": "https://cdn.rentre.kr/product-thumbnail/76a9f09a6e2e45aeaf1b245dc920f9fc.png",
+      "page": "product.html?id=clover-2259",
+      "image": "assets/product-images/clover-2259.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/260807133930_1.jpg",
       "detailImages": [
-        "https://storage.bilrigo.com/data/editor/2507/11d561a208dda6754723f5896d0ee30d_1753334475_1731.jpg"
+        "https://storage.bilrigo.com/data/editor/2607/26d5fadc6b5db75aeb305fdaea531391_1784507697_5157.jpg"
       ],
       "availability": "active",
       "sourceKind": "clover-public",
       "options": [
         {
-          "key": "visit2-36",
-          "management": "visit2",
-          "managementLabel": "방문관리 2개월",
-          "term": 36,
-          "monthly": 52900,
-          "card": null,
-          "gift": 215000,
-          "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-10"
-        },
-        {
-          "key": "visit2-60",
-          "management": "visit2",
-          "managementLabel": "방문관리 2개월",
+          "key": "visit-option-60",
+          "management": "visit-option",
+          "managementLabel": "방문형",
           "term": 60,
-          "monthly": 49900,
+          "monthly": 57900,
           "card": null,
-          "gift": 240000,
-          "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-10"
+          "gift": 315000,
+          "care": "방문형",
+          "sourceOption": "(방문형)60",
+          "giftPolicyMonth": "2026-12"
         },
         {
-          "key": "visit2-72",
-          "management": "visit2",
-          "managementLabel": "방문관리 2개월",
+          "key": "visit-option-72",
+          "management": "visit-option",
+          "managementLabel": "방문형",
           "term": 72,
-          "monthly": 47900,
+          "monthly": 53900,
           "card": null,
-          "gift": 280000,
-          "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-10"
-        },
-        {
-          "key": "visit2-84",
-          "management": "visit2",
-          "managementLabel": "방문관리 2개월",
-          "term": 84,
-          "monthly": 45900,
-          "card": null,
-          "gift": 280000,
-          "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-10"
-        },
-        {
-          "key": "visit4-36",
-          "management": "visit4",
-          "managementLabel": "방문관리 4개월",
-          "term": 36,
-          "monthly": 49900,
-          "card": null,
-          "gift": 215000,
-          "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit4-60",
-          "management": "visit4",
-          "managementLabel": "방문관리 4개월",
-          "term": 60,
-          "monthly": 46900,
-          "card": null,
-          "gift": 240000,
-          "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit4-72",
-          "management": "visit4",
-          "managementLabel": "방문관리 4개월",
-          "term": 72,
-          "monthly": 44900,
-          "card": null,
-          "gift": 275000,
-          "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit4-84",
-          "management": "visit4",
-          "managementLabel": "방문관리 4개월",
-          "term": 84,
-          "monthly": 42900,
-          "card": null,
-          "gift": 275000,
-          "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-36",
-          "management": "self",
-          "managementLabel": "자가관리",
-          "term": 36,
-          "monthly": 47900,
-          "card": null,
-          "gift": 210000,
-          "care": "자가관리 · 4개월 필터",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-60",
-          "management": "self",
-          "managementLabel": "자가관리",
-          "term": 60,
-          "monthly": 44900,
-          "card": null,
-          "gift": 230000,
-          "care": "자가관리 · 4개월 필터",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-72",
-          "management": "self",
-          "managementLabel": "자가관리",
-          "term": 72,
-          "monthly": 42900,
-          "card": null,
-          "gift": 270000,
-          "care": "자가관리 · 4개월 필터",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-84",
-          "management": "self",
-          "managementLabel": "자가관리",
-          "term": 84,
-          "monthly": 40900,
-          "card": null,
-          "gift": 270000,
-          "care": "자가관리 · 4개월 필터",
-          "giftPolicyMonth": "2026-11"
+          "gift": 315000,
+          "care": "방문형",
+          "sourceOption": "(방문형)72",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
-        "얼음·냉수·온수",
-        "방문 2개월 / 4개월",
-        "자가관리 선택 가능"
+        "얼음 기능",
+        "방문관리",
+        "60개월 / 72개월"
       ]
     },
     {
@@ -1163,52 +1163,6 @@
       ]
     },
     {
-      "id": "clover-2259",
-      "brand": "LG퓨리케어",
-      "name": "LG 퓨리케어 AI 오브제컬렉션 냉동얼음정수기",
-      "model": "WD724R(K/H/E)",
-      "category": "정수기",
-      "page": "product.html?id=clover-2259",
-      "image": "assets/product-images/clover-2259.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/260807133930_1.jpg",
-      "detailImages": [
-        "https://storage.bilrigo.com/data/editor/2607/26d5fadc6b5db75aeb305fdaea531391_1784507697_5157.jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-option-60",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 60,
-          "monthly": 57900,
-          "card": null,
-          "gift": 315000,
-          "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-12"
-        },
-        {
-          "key": "visit-option-72",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 72,
-          "monthly": 53900,
-          "card": null,
-          "gift": 315000,
-          "care": "방문형",
-          "sourceOption": "(방문형)72",
-          "giftPolicyMonth": "2026-12"
-        }
-      ],
-      "highlights": [
-        "얼음 기능",
-        "방문관리",
-        "60개월 / 72개월"
-      ]
-    },
-    {
       "id": "clover-2202",
       "brand": "SK매직",
       "name": "초소형 플러스 직수 냉온정수기",
@@ -1245,7 +1199,7 @@
           "gift": 245000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -1269,7 +1223,7 @@
           "gift": 240000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -1315,7 +1269,7 @@
           "gift": 260000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -1339,7 +1293,7 @@
           "gift": 255000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -1419,50 +1373,6 @@
       ]
     },
     {
-      "id": "clover-2131",
-      "brand": "청호나이스",
-      "name": "공기청정기 하이마운틴_33평",
-      "model": "AP-30H8220",
-      "category": "공기청정기",
-      "page": "product.html?id=clover-2131",
-      "image": "assets/product-images/clover-2131.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/240529104116_1.jpg",
-      "detailImages": [
-        "https://www.chungho.co.kr/newch/uploads/air_himut_cr_860[0].jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "standard-option-36",
-          "management": "standard-option",
-          "managementLabel": "기본 조건",
-          "term": 36,
-          "monthly": 50900,
-          "card": null,
-          "gift": 145000,
-          "care": "기본 조건",
-          "sourceOption": "36",
-          "giftPolicyMonth": "2026-12"
-        },
-        {
-          "key": "standard-option-60",
-          "management": "standard-option",
-          "managementLabel": "기본 조건",
-          "term": 60,
-          "monthly": 39900,
-          "card": null,
-          "gift": 225000,
-          "care": "기본 조건",
-          "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "36개월 / 60개월"
-      ]
-    },
-    {
       "id": "clover-2030",
       "brand": "COWAY",
       "name": "노블 공기청정기2_16평형",
@@ -1487,7 +1397,7 @@
           "gift": 210000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -1499,7 +1409,7 @@
           "gift": 210000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -1511,7 +1421,7 @@
           "gift": 195000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -1523,12 +1433,81 @@
           "gift": 195000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
         "16평형",
         "방문관리 / 셀프관리",
+        "36개월 / 60개월"
+      ]
+    },
+    {
+      "id": "clover-2264",
+      "brand": "COWAY",
+      "name": "노블 공기청정기 플러스 17평형",
+      "model": "AP-1726J",
+      "category": "공기청정기",
+      "page": "product.html?id=clover-2264",
+      "image": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/261113103448_1.jpg",
+      "imageSourceOriginal": "",
+      "detailImages": [
+        "https://storage.bilrigo.com/data/editor/2609/a5130ed266cb922d30f055362520155c_1789521335_3811.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit-option-36",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 36,
+          "monthly": 39400,
+          "card": null,
+          "gift": 210000,
+          "care": "방문형",
+          "sourceOption": "(방문형)36",
+          "giftSourceCheckedAt": "2026-12-03"
+        },
+        {
+          "key": "visit-option-60",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 60,
+          "monthly": 36900,
+          "card": null,
+          "gift": 210000,
+          "care": "방문형",
+          "sourceOption": "(방문형)60",
+          "giftSourceCheckedAt": "2026-12-03"
+        },
+        {
+          "key": "self-option-36",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 36,
+          "monthly": 37400,
+          "card": null,
+          "gift": 200000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)36",
+          "giftSourceCheckedAt": "2026-12-03"
+        },
+        {
+          "key": "self-option-60",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 60,
+          "monthly": 34900,
+          "card": null,
+          "gift": 200000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)60",
+          "giftSourceCheckedAt": "2026-12-03"
+        }
+      ],
+      "highlights": [
+        "방문형 / 셀프형",
         "36개월 / 60개월"
       ]
     },
@@ -1557,7 +1536,7 @@
           "gift": 210000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -1569,7 +1548,7 @@
           "gift": 210000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -1581,7 +1560,7 @@
           "gift": 210000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -1593,7 +1572,7 @@
           "gift": 210000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -1639,7 +1618,7 @@
           "gift": 210000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -1767,7 +1746,7 @@
           "gift": 10000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -1779,7 +1758,7 @@
           "gift": 5000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -1883,7 +1862,7 @@
           "gift": 10000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -1895,7 +1874,7 @@
           "gift": 0,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -1907,7 +1886,7 @@
           "gift": 10000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -1919,7 +1898,7 @@
           "gift": 0,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2093,7 +2072,7 @@
           "gift": 235000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -2105,7 +2084,7 @@
           "gift": 235000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -2117,7 +2096,7 @@
           "gift": 235000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -2129,7 +2108,7 @@
           "gift": 235000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2162,7 +2141,7 @@
           "gift": 225000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -2174,7 +2153,7 @@
           "gift": 225000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -2186,7 +2165,7 @@
           "gift": 225000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -2198,7 +2177,7 @@
           "gift": 225000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2231,7 +2210,7 @@
           "gift": 225000,
           "care": "방문관리",
           "sourceOption": "(방문관리)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -2243,7 +2222,7 @@
           "gift": 225000,
           "care": "방문관리",
           "sourceOption": "(방문관리)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -2255,7 +2234,7 @@
           "gift": 225000,
           "care": "자가관리",
           "sourceOption": "(자가관리)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -2267,7 +2246,7 @@
           "gift": 225000,
           "care": "자가관리",
           "sourceOption": "(자가관리)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2301,7 +2280,7 @@
           "gift": 225000,
           "care": "기본 조건",
           "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -2313,7 +2292,7 @@
           "gift": 225000,
           "care": "기본 조건",
           "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2381,7 +2360,7 @@
           "gift": 170000,
           "care": "방문형",
           "sourceOption": "(방문형)48",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-72",
@@ -2393,7 +2372,7 @@
           "gift": 195000,
           "care": "방문형",
           "sourceOption": "(방문형)72",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-48",
@@ -2405,7 +2384,7 @@
           "gift": 160000,
           "care": "셀프형",
           "sourceOption": "(셀프형)48",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-72",
@@ -2417,7 +2396,7 @@
           "gift": 180000,
           "care": "셀프형",
           "sourceOption": "(셀프형)72",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2451,7 +2430,7 @@
           "gift": 145000,
           "care": "방문형",
           "sourceOption": "(방문형)48",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-72",
@@ -2463,7 +2442,7 @@
           "gift": 160000,
           "care": "방문형",
           "sourceOption": "(방문형)72",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-48",
@@ -2475,7 +2454,7 @@
           "gift": 130000,
           "care": "셀프형",
           "sourceOption": "(셀프형)48",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-72",
@@ -2487,7 +2466,7 @@
           "gift": 140000,
           "care": "셀프형",
           "sourceOption": "(셀프형)72",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2521,7 +2500,7 @@
           "gift": 220000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2555,7 +2534,7 @@
           "gift": 110000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -2567,7 +2546,7 @@
           "gift": 145000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -2579,7 +2558,7 @@
           "gift": 90000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -2591,7 +2570,7 @@
           "gift": 115000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2695,7 +2674,7 @@
           "gift": 200000,
           "care": "방문관리",
           "sourceOption": "(방문관리)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -2707,7 +2686,7 @@
           "gift": 200000,
           "care": "방문관리",
           "sourceOption": "(방문관리)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -2719,7 +2698,7 @@
           "gift": 190000,
           "care": "자가관리",
           "sourceOption": "(자가관리)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -2731,7 +2710,7 @@
           "gift": 190000,
           "care": "자가관리",
           "sourceOption": "(자가관리)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2765,7 +2744,7 @@
           "gift": 195000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -2777,7 +2756,7 @@
           "gift": 195000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -2789,7 +2768,7 @@
           "gift": 190000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -2801,7 +2780,7 @@
           "gift": 190000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2835,7 +2814,7 @@
           "gift": 190000,
           "care": "기본 조건",
           "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -2847,7 +2826,7 @@
           "gift": 190000,
           "care": "기본 조건",
           "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2859,14 +2838,14 @@
     {
       "id": "clover-1782",
       "brand": "COWAY",
-      "name": "더블케어 비데 2",
-      "model": "BAS37-C",
+      "name": "더블케어 비데",
+      "model": "BAS37-D",
       "category": "비데·연수기",
       "page": "product.html?id=clover-1782",
       "image": "assets/product-images/clover-1782.webp",
       "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250318140315_1.png",
       "detailImages": [
-        "https://clvrental777.com/data/editor/2501/3ab2dc556d418ba172ebaa22a33f884c_1735796802_3719.jpg"
+        "https://storage.bilrigo.com/data/editor/2611/485ef7b7040f3db355e8e22c3271c13a_1793582236_9202.jpg"
       ],
       "availability": "active",
       "sourceKind": "clover-public",
@@ -2881,7 +2860,7 @@
           "gift": 185000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -2893,7 +2872,7 @@
           "gift": 185000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -2905,7 +2884,7 @@
           "gift": 185000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -2917,7 +2896,7 @@
           "gift": 185000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -2951,7 +2930,7 @@
           "gift": 180000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -2963,7 +2942,7 @@
           "gift": 180000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -2975,7 +2954,7 @@
           "gift": 170000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -2987,7 +2966,7 @@
           "gift": 170000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -3021,7 +3000,7 @@
           "gift": 205000,
           "care": "방문관리",
           "sourceOption": "(방문관리)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -3033,7 +3012,7 @@
           "gift": 205000,
           "care": "방문관리",
           "sourceOption": "(방문관리)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -3045,7 +3024,7 @@
           "gift": 195000,
           "care": "자가관리",
           "sourceOption": "(자가관리)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -3057,7 +3036,7 @@
           "gift": 195000,
           "care": "자가관리",
           "sourceOption": "(자가관리)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -3367,7 +3346,7 @@
           "gift": 195000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -3379,7 +3358,7 @@
           "gift": 195000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -3391,7 +3370,7 @@
           "gift": 195000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -3403,7 +3382,7 @@
           "gift": 195000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -3449,7 +3428,7 @@
           "gift": 95000,
           "care": "기본 조건",
           "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -3537,10 +3516,10 @@
           "term": 60,
           "monthly": 21900,
           "card": null,
-          "gift": 125000,
+          "gift": 120000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -3549,10 +3528,10 @@
           "term": 60,
           "monthly": 18900,
           "card": null,
-          "gift": 105000,
+          "gift": 100000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -3583,10 +3562,10 @@
           "term": 36,
           "monthly": 22900,
           "card": null,
-          "gift": 50000,
+          "gift": 45000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-36",
@@ -3595,10 +3574,10 @@
           "term": 36,
           "monthly": 19900,
           "card": null,
-          "gift": 40000,
+          "gift": 35000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -3607,10 +3586,10 @@
           "term": 60,
           "monthly": 20900,
           "card": null,
-          "gift": 115000,
+          "gift": 110000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "self-option-60",
@@ -3619,10 +3598,10 @@
           "term": 60,
           "monthly": 17900,
           "card": null,
-          "gift": 100000,
+          "gift": 95000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -3656,7 +3635,7 @@
           "gift": 325000,
           "care": "방문형",
           "sourceOption": "(방문형)48",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -3668,7 +3647,7 @@
           "gift": 345000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-72",
@@ -3680,7 +3659,7 @@
           "gift": 360000,
           "care": "방문형",
           "sourceOption": "(방문형)72",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -3861,16 +3840,16 @@
       "sourceKind": "clover-public",
       "options": [
         {
-          "key": "standard-option-48",
-          "management": "standard-option",
-          "managementLabel": "기본 조건",
-          "term": 48,
-          "monthly": 99900,
+          "key": "standard-39-1",
+          "management": "standard-39",
+          "managementLabel": "39",
+          "term": 0,
+          "monthly": 115000,
           "card": null,
-          "gift": 290000,
-          "care": "기본 조건",
-          "sourceOption": "48",
-          "giftPolicyMonth": "2026-11"
+          "gift": 265000,
+          "care": "39",
+          "sourceOption": "39",
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -4697,7 +4676,7 @@
           "gift": 215000,
           "care": "방문형",
           "sourceOption": "(방문형)48",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-60",
@@ -4709,7 +4688,7 @@
           "gift": 225000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "visit-option-72",
@@ -4721,7 +4700,7 @@
           "gift": 235000,
           "care": "방문형",
           "sourceOption": "(방문형)72",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -4787,7 +4766,7 @@
           "gift": 220000,
           "care": "토탈케어(킹",
           "sourceOption": "토탈케어(킹)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-84",
@@ -4799,7 +4778,7 @@
           "gift": 235000,
           "care": "토탈케어(킹",
           "sourceOption": "토탈케어(킹)84",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -4811,7 +4790,7 @@
           "gift": 210000,
           "care": "토탈케어(퀸",
           "sourceOption": "토탈케어(퀸)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-84",
@@ -4823,7 +4802,7 @@
           "gift": 225000,
           "care": "토탈케어(퀸",
           "sourceOption": "토탈케어(퀸)84",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -4835,7 +4814,7 @@
           "gift": 210000,
           "care": "토탈케어(싱글",
           "sourceOption": "토탈케어(싱글)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-84",
@@ -4847,7 +4826,7 @@
           "gift": 225000,
           "care": "토탈케어(싱글",
           "sourceOption": "토탈케어(싱글)84",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -4881,7 +4860,7 @@
           "gift": 210000,
           "care": "토탈케어(퀸",
           "sourceOption": "토탈케어(퀸)84",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-84",
@@ -4893,7 +4872,7 @@
           "gift": 195000,
           "care": "토탈케어(슈퍼싱글",
           "sourceOption": "토탈케어(슈퍼싱글)84",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -4926,7 +4905,7 @@
           "gift": 210000,
           "care": "토탈케어(킹",
           "sourceOption": "토탈케어(킹)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -4938,7 +4917,7 @@
           "gift": 200000,
           "care": "토탈케어(퀸",
           "sourceOption": "토탈케어(퀸)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -4950,7 +4929,7 @@
           "gift": 185000,
           "care": "토탈케어(슈퍼싱글",
           "sourceOption": "토탈케어(슈퍼싱글)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -4983,7 +4962,7 @@
           "gift": 220000,
           "care": "토탈케어(킹",
           "sourceOption": "토탈케어(킹)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -4995,7 +4974,7 @@
           "gift": 210000,
           "care": "토탈케어(퀸",
           "sourceOption": "토탈케어(퀸)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -5007,7 +4986,7 @@
           "gift": 210000,
           "care": "토탈케어(슈퍼싱글",
           "sourceOption": "토탈케어(슈퍼싱글)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -5041,7 +5020,7 @@
           "gift": 165000,
           "care": "기본 조건",
           "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-84",
@@ -5053,7 +5032,7 @@
           "gift": 175000,
           "care": "기본 조건",
           "sourceOption": "84",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -5086,7 +5065,7 @@
           "gift": 185000,
           "care": "토탈케어(퀸",
           "sourceOption": "토탈케어(퀸)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -5098,7 +5077,7 @@
           "gift": 170000,
           "care": "토탈케어(슈퍼싱글",
           "sourceOption": "토탈케어(슈퍼싱글)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -5110,7 +5089,7 @@
           "gift": 170000,
           "care": "토탈케어(싱글",
           "sourceOption": "토탈케어(싱글)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -5143,7 +5122,7 @@
           "gift": 170000,
           "care": "킹(K",
           "sourceOption": "킹(K)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-q-60",
@@ -5155,7 +5134,7 @@
           "gift": 170000,
           "care": "퀸(Q",
           "sourceOption": "퀸(Q)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-ss-60",
@@ -5167,7 +5146,7 @@
           "gift": 165000,
           "care": "슈퍼싱글(SS",
           "sourceOption": "슈퍼싱글(SS)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -5200,7 +5179,7 @@
           "gift": 180000,
           "care": "킹(K",
           "sourceOption": "킹(K)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-q-60",
@@ -5212,7 +5191,7 @@
           "gift": 170000,
           "care": "퀸(Q",
           "sourceOption": "퀸(Q)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-ss-60",
@@ -5224,7 +5203,7 @@
           "gift": 170000,
           "care": "슈퍼싱글(SS",
           "sourceOption": "슈퍼싱글(SS)60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
@@ -5421,7 +5400,7 @@
           "gift": 220000,
           "care": "기본 조건",
           "sourceOption": "72",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         },
         {
           "key": "standard-option-60",
@@ -5433,7 +5412,7 @@
           "gift": 220000,
           "care": "기본 조건",
           "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
+          "giftSourceCheckedAt": "2026-12-03"
         }
       ],
       "highlights": [
