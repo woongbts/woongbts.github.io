@@ -38,10 +38,18 @@
         "matched": 12,
         "changed": 0,
         "ambiguous": 0
+      },
+      "유버스": {
+        "options": 16,
+        "matched": 1,
+        "changed": 0,
+        "ambiguous": 0
       }
     },
-    "matchedProducts": 110,
-    "matchedOptions": 260
+    "matchedProducts": 111,
+    "matchedOptions": 261,
+    "changed": 166,
+    "unmatchedOrAmbiguous": 615
   },
   "matches": {
     "clover-2259": {
@@ -1562,6 +1570,13 @@
         "gift": 25000,
         "monthly": 21900,
         "term": 60
+      }
+    },
+    "clover-1417": {
+      "self-option-36": {
+        "gift": 125000,
+        "monthly": 24900,
+        "term": 36
       }
     }
   }
