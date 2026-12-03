@@ -9,76 +9,6 @@
   ],
   "products": [
     {
-      "id": "clover-2248",
-      "brand": "청호나이스",
-      "name": "THE M 얼음 냉온정수기",
-      "model": "WI-37C90720N",
-      "category": "정수기",
-      "page": "product.html?id=clover-2248",
-      "image": "assets/product-images/clover-2248.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/23.jpg",
-      "detailImages": [
-        "https://chungho.co.kr/newch/uploads/0_01[3].jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-option-36",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 36,
-          "monthly": 53900,
-          "card": null,
-          "gift": 215000,
-          "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit-option-60",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 60,
-          "monthly": 46900,
-          "card": null,
-          "gift": 340000,
-          "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-36",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 36,
-          "monthly": 50900,
-          "card": null,
-          "gift": 210000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-60",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 60,
-          "monthly": 43900,
-          "card": null,
-          "gift": 330000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "얼음 기능",
-        "냉수·온수",
-        "THE M 얼음"
-      ]
-    },
-    {
       "id": "clover-2045",
       "brand": "청호나이스",
       "name": "얼음냉온정수기 NEW 700",
@@ -125,16 +55,16 @@
       ]
     },
     {
-      "id": "clover-2262",
+      "id": "clover-2248",
       "brand": "청호나이스",
-      "name": "에스프레카페 커피 얼음 냉온정수기",
-      "model": "WF-60C90521M",
+      "name": "THE M 얼음 냉온정수기",
+      "model": "WI-37C90720N",
       "category": "정수기",
-      "page": "product.html?id=clover-2262",
-      "image": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/20261028_141939.png",
-      "imageSourceOriginal": "",
+      "page": "product.html?id=clover-2248",
+      "image": "assets/product-images/clover-2248.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/23.jpg",
       "detailImages": [
-        "https://image.chungho.com/editor/c4308431-de95-4074-b708-12f8c06ad518.gif"
+        "https://chungho.co.kr/newch/uploads/0_01[3].jpg"
       ],
       "availability": "active",
       "sourceKind": "clover-public",
@@ -144,30 +74,54 @@
           "management": "visit-option",
           "managementLabel": "방문형",
           "term": 36,
-          "monthly": 54900,
+          "monthly": 53900,
           "card": null,
-          "gift": 225000,
+          "gift": 150000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
           "management": "visit-option",
           "managementLabel": "방문형",
           "term": 60,
-          "monthly": 48900,
+          "monthly": 46900,
           "card": null,
-          "gift": 335000,
+          "gift": 295000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "self-option-36",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 36,
+          "monthly": 50900,
+          "card": null,
+          "gift": 210000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)36",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "self-option-60",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 60,
+          "monthly": 43900,
+          "card": null,
+          "gift": 330000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)60",
           "giftPolicyMonth": "2026-11"
         }
       ],
       "highlights": [
-        "방문형",
-        "36개월 / 60개월",
-        "얼음 기능"
+        "얼음 기능",
+        "냉수·온수",
+        "THE M 얼음"
       ]
     },
     {
@@ -281,94 +235,189 @@
       ]
     },
     {
-      "id": "clover-2241",
-      "brand": "청호나이스",
-      "name": "얼음 냉온정수기 550 P_할인 프로모션",
-      "model": "WI-55S9P510M",
+      "id": "clover-2249",
+      "brand": "CUCKOO",
+      "name": "제로 100 슬림 플러스 얼음 정수기_반값할인",
+      "model": "CP-AHS101HEW",
       "category": "정수기",
-      "page": "product.html?id=clover-2241",
-      "image": "assets/product-images/clover-2241.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/251209111040_1.jpg",
+      "page": "product.html?id=clover-2249",
+      "image": "assets/product-images/clover-2249.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/260411095512_1.png",
       "detailImages": [
-        "https://clvrental777.com/data/editor/2511/abc40e42c788ce6f5d2198cdb8489088_1764139978_9322.jpg"
+        "https://gi.esmplus.com/cuckoohs/spec/CP-AHS101HEW/01.jpg"
       ],
       "availability": "active",
       "sourceKind": "clover-public",
       "options": [
         {
-          "key": "standard-option-36",
-          "management": "standard-option",
-          "managementLabel": "기본 조건",
+          "key": "visit-3-36",
+          "management": "visit-3",
+          "managementLabel": "방문형 · 3개월 반값할인",
           "term": 36,
-          "monthly": 45900,
+          "monthly": 53900,
           "card": null,
-          "gift": 225000,
-          "care": "기본 조건",
-          "sourceOption": "36",
+          "gift": 220000,
+          "care": "방문형 · 3개월 반값할인",
+          "sourceOption": "(방문형_3개월 반값할인)36",
           "giftPolicyMonth": "2026-11"
         },
         {
-          "key": "standard-option-60",
-          "management": "standard-option",
-          "managementLabel": "기본 조건",
+          "key": "visit-6-60",
+          "management": "visit-6",
+          "managementLabel": "방문형 · 6개월 반값할인",
           "term": 60,
-          "monthly": 43900,
+          "monthly": 46900,
           "card": null,
-          "gift": 305000,
-          "care": "기본 조건",
-          "sourceOption": "60",
+          "gift": 300000,
+          "care": "방문형 · 6개월 반값할인",
+          "sourceOption": "(방문형_6개월 반값할인)60",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "self-3-36",
+          "management": "self-3",
+          "managementLabel": "셀프형 · 3개월 반값할인",
+          "term": 36,
+          "monthly": 50900,
+          "card": null,
+          "gift": 205000,
+          "care": "셀프형 · 3개월 반값할인",
+          "sourceOption": "(셀프형_3개월 반값할인)36",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "self-6-60",
+          "management": "self-6",
+          "managementLabel": "셀프형 · 6개월 반값할인",
+          "term": 60,
+          "monthly": 44900,
+          "card": null,
+          "gift": 290000,
+          "care": "셀프형 · 6개월 반값할인",
+          "sourceOption": "(셀프형_6개월 반값할인)60",
+          "giftPolicyMonth": "2026-11"
+        }
+      ],
+      "highlights": [
+        "슬림 디자인",
+        "얼음 기능",
+        "제로 100 슬림 플러스 얼음"
+      ]
+    },
+    {
+      "id": "clover-2219",
+      "brand": "CUCKOO",
+      "name": "인스퓨어 미니100초소형 냉온정수기",
+      "model": "CP-AMS100E",
+      "category": "정수기",
+      "page": "product.html?id=clover-2219",
+      "image": "assets/product-images/clover-2219.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250827174216_1.png",
+      "detailImages": [
+        "https://gi.esmplus.com/cuckoohs/spec/CP-AMS100EWH/JPG/01.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit-6-36",
+          "management": "visit-6",
+          "managementLabel": "방문형 · 6개월 반값할인",
+          "term": 36,
+          "monthly": 39900,
+          "card": null,
+          "gift": 205000,
+          "care": "방문형 · 6개월 반값할인",
+          "sourceOption": "(방문형_6개월 반값할인)36",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit-6-60",
+          "management": "visit-6",
+          "managementLabel": "방문형 · 6개월 반값할인",
+          "term": 60,
+          "monthly": 34900,
+          "card": null,
+          "gift": 275000,
+          "care": "방문형 · 6개월 반값할인",
+          "sourceOption": "(방문형_6개월 반값할인)60",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "self-6-36",
+          "management": "self-6",
+          "managementLabel": "셀프형 · 6개월 반값할인",
+          "term": 36,
+          "monthly": 36900,
+          "card": null,
+          "gift": 190000,
+          "care": "셀프형 · 6개월 반값할인",
+          "sourceOption": "(셀프형_6개월 반값할인)36",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "self-6-60",
+          "management": "self-6",
+          "managementLabel": "셀프형 · 6개월 반값할인",
+          "term": 60,
+          "monthly": 32900,
+          "card": null,
+          "gift": 260000,
+          "care": "셀프형 · 6개월 반값할인",
+          "sourceOption": "(셀프형_6개월 반값할인)60",
+          "giftPolicyMonth": "2026-11"
+        }
+      ],
+      "highlights": [
+        "미니 사이즈",
+        "초소형",
+        "냉수·온수"
+      ]
+    },
+    {
+      "id": "clover-2217",
+      "brand": "청호나이스",
+      "name": "얼음냉온정수기 NEW 700 P_할인프로모션",
+      "model": "WI-70S9P010M/WI-70S9P020M",
+      "category": "정수기",
+      "page": "product.html?id=clover-2217",
+      "image": "assets/product-images/clover-2217.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250823103312_1.png",
+      "detailImages": [
+        "https://clvrental777.com/data/editor/2407/8fe8bd9101fe14b28d016ae659ef36aa_1719903985_7431.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit-option-36",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 36,
+          "monthly": 51900,
+          "card": null,
+          "gift": 265000,
+          "care": "방문형",
+          "sourceOption": "(방문형)36",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit-option-60",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 60,
+          "monthly": 49900,
+          "card": null,
+          "gift": 320000,
+          "care": "방문형",
+          "sourceOption": "(방문형)60",
           "giftPolicyMonth": "2026-11"
         }
       ],
       "highlights": [
         "얼음 기능",
         "냉수·온수",
-        "36개월 / 60개월"
-      ]
-    },
-    {
-      "id": "clover-2057",
-      "brand": "청호나이스",
-      "name": "냉온정수기 슈퍼 트리 (할인프로모션)",
-      "model": "WP-80S9P510M",
-      "category": "정수기",
-      "page": "product.html?id=clover-2057",
-      "image": "assets/product-images/clover-2057.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/231101182504_1_1.png",
-      "detailImages": [
-        "https://woongbi.vip-rental.com/_var/rental/vshop/62971320146190.jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "standard-option-36",
-          "management": "standard-option",
-          "managementLabel": "기본 조건",
-          "term": 36,
-          "monthly": 48900,
-          "card": null,
-          "gift": 305000,
-          "care": "기본 조건",
-          "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "standard-option-60",
-          "management": "standard-option",
-          "managementLabel": "기본 조건",
-          "term": 60,
-          "monthly": 44900,
-          "card": null,
-          "gift": 285000,
-          "care": "기본 조건",
-          "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "냉수·온수",
-        "36개월 / 60개월"
+        "방문관리"
       ]
     },
     {
@@ -533,10 +582,10 @@
           "term": 36,
           "monthly": 19900,
           "card": null,
-          "gift": 80000,
+          "gift": 65000,
           "care": "기본 조건",
           "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "standard-option-60",
@@ -577,10 +626,10 @@
           "term": 36,
           "monthly": 16900,
           "card": null,
-          "gift": 35000,
+          "gift": 30000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -589,10 +638,10 @@
           "term": 60,
           "monthly": 13900,
           "card": null,
-          "gift": 60000,
+          "gift": 55000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
@@ -733,10 +782,10 @@
           "term": 36,
           "monthly": 63900,
           "card": null,
-          "gift": 250000,
+          "gift": 245000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -745,10 +794,10 @@
           "term": 60,
           "monthly": 58900,
           "card": null,
-          "gift": 355000,
+          "gift": 350000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
@@ -779,10 +828,10 @@
           "term": 36,
           "monthly": 62900,
           "card": null,
-          "gift": 245000,
+          "gift": 240000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -791,16 +840,126 @@
           "term": 60,
           "monthly": 57900,
           "card": null,
-          "gift": 350000,
+          "gift": 345000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
         "대용량",
         "얼음 기능",
         "방문관리"
+      ]
+    },
+    {
+      "id": "chpci-8400n",
+      "brand": "COWAY",
+      "name": "카페 얼음 냉온정수기",
+      "model": "CHPCI-8400N",
+      "category": "정수기",
+      "page": "product-chpci-8400n.html",
+      "image": "assets/product-images/chpci-8400n.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/260922102759_1.png",
+      "detailImages": [
+        "https://storage.bilrigo.com/data/editor/2609/2767fcbfc83e554b78132235c8855649_1788226477_6784.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit2-36",
+          "management": "visit2",
+          "managementLabel": "방문관리 2개월",
+          "term": 36,
+          "monthly": 64900,
+          "card": null,
+          "gift": 255000,
+          "care": "방문관리 · 2개월",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit2-60",
+          "management": "visit2",
+          "managementLabel": "방문관리 2개월",
+          "term": 60,
+          "monthly": 61900,
+          "card": null,
+          "gift": 285000,
+          "care": "방문관리 · 2개월",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit2-72",
+          "management": "visit2",
+          "managementLabel": "방문관리 2개월",
+          "term": 72,
+          "monthly": 59900,
+          "card": null,
+          "gift": 330000,
+          "care": "방문관리 · 2개월",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit2-84",
+          "management": "visit2",
+          "managementLabel": "방문관리 2개월",
+          "term": 84,
+          "monthly": 57900,
+          "card": null,
+          "gift": 325000,
+          "care": "방문관리 · 2개월",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit4-36",
+          "management": "visit4",
+          "managementLabel": "방문관리 4개월",
+          "term": 36,
+          "monthly": 61900,
+          "card": null,
+          "gift": 250000,
+          "care": "방문관리 · 4개월",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit4-60",
+          "management": "visit4",
+          "managementLabel": "방문관리 4개월",
+          "term": 60,
+          "monthly": 57900,
+          "card": null,
+          "gift": 280000,
+          "care": "방문관리 · 4개월",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit4-72",
+          "management": "visit4",
+          "managementLabel": "방문관리 4개월",
+          "term": 72,
+          "monthly": 55900,
+          "card": null,
+          "gift": 320000,
+          "care": "방문관리 · 4개월",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit4-84",
+          "management": "visit4",
+          "managementLabel": "방문관리 4개월",
+          "term": 84,
+          "monthly": 53900,
+          "card": null,
+          "gift": 315000,
+          "care": "방문관리 · 4개월",
+          "giftPolicyMonth": "2026-11"
+        }
+      ],
+      "highlights": [
+        "캡슐·분쇄원두·드립 커피",
+        "큰 얼음·작은 얼음 선택",
+        "6중 UV·고온수 살균"
       ]
     },
     {
@@ -982,7 +1141,7 @@
           "gift": 315000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-72",
@@ -994,7 +1153,7 @@
           "gift": 315000,
           "care": "방문형",
           "sourceOption": "(방문형)72",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
@@ -1028,7 +1187,7 @@
           "gift": 315000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-72",
@@ -1040,7 +1199,7 @@
           "gift": 315000,
           "care": "방문형",
           "sourceOption": "(방문형)72",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
@@ -1074,7 +1233,7 @@
           "gift": 160000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -1098,7 +1257,7 @@
           "gift": 160000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -1144,7 +1303,7 @@
           "gift": 170000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -1168,7 +1327,7 @@
           "gift": 170000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -1187,236 +1346,6 @@
         "얼음 기능",
         "냉수·온수",
         "원코크 플러스 얼음물"
-      ]
-    },
-    {
-      "id": "clover-2249",
-      "brand": "CUCKOO",
-      "name": "제로 100 슬림 플러스 얼음 정수기_반값할인",
-      "model": "CP-AHS101HEW",
-      "category": "정수기",
-      "page": "product.html?id=clover-2249",
-      "image": "assets/product-images/clover-2249.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/260411095512_1.png",
-      "detailImages": [
-        "https://gi.esmplus.com/cuckoohs/spec/CP-AHS101HEW/01.jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-3-36",
-          "management": "visit-3",
-          "managementLabel": "방문형 · 3개월 반값할인",
-          "term": 36,
-          "monthly": 53900,
-          "card": null,
-          "gift": 220000,
-          "care": "방문형 · 3개월 반값할인",
-          "sourceOption": "(방문형_3개월 반값할인)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit-6-60",
-          "management": "visit-6",
-          "managementLabel": "방문형 · 6개월 반값할인",
-          "term": 60,
-          "monthly": 46900,
-          "card": null,
-          "gift": 300000,
-          "care": "방문형 · 6개월 반값할인",
-          "sourceOption": "(방문형_6개월 반값할인)60",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-3-36",
-          "management": "self-3",
-          "managementLabel": "셀프형 · 3개월 반값할인",
-          "term": 36,
-          "monthly": 50900,
-          "card": null,
-          "gift": 205000,
-          "care": "셀프형 · 3개월 반값할인",
-          "sourceOption": "(셀프형_3개월 반값할인)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-6-60",
-          "management": "self-6",
-          "managementLabel": "셀프형 · 6개월 반값할인",
-          "term": 60,
-          "monthly": 44900,
-          "card": null,
-          "gift": 290000,
-          "care": "셀프형 · 6개월 반값할인",
-          "sourceOption": "(셀프형_6개월 반값할인)60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "슬림 디자인",
-        "얼음 기능",
-        "제로 100 슬림 플러스 얼음"
-      ]
-    },
-    {
-      "id": "clover-2219",
-      "brand": "CUCKOO",
-      "name": "인스퓨어 미니100초소형 냉온정수기",
-      "model": "CP-AMS100E",
-      "category": "정수기",
-      "page": "product.html?id=clover-2219",
-      "image": "assets/product-images/clover-2219.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250827174216_1.png",
-      "detailImages": [
-        "https://gi.esmplus.com/cuckoohs/spec/CP-AMS100EWH/JPG/01.jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-6-36",
-          "management": "visit-6",
-          "managementLabel": "방문형 · 6개월 반값할인",
-          "term": 36,
-          "monthly": 39900,
-          "card": null,
-          "gift": 205000,
-          "care": "방문형 · 6개월 반값할인",
-          "sourceOption": "(방문형_6개월 반값할인)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit-6-60",
-          "management": "visit-6",
-          "managementLabel": "방문형 · 6개월 반값할인",
-          "term": 60,
-          "monthly": 34900,
-          "card": null,
-          "gift": 275000,
-          "care": "방문형 · 6개월 반값할인",
-          "sourceOption": "(방문형_6개월 반값할인)60",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-6-36",
-          "management": "self-6",
-          "managementLabel": "셀프형 · 6개월 반값할인",
-          "term": 36,
-          "monthly": 36900,
-          "card": null,
-          "gift": 190000,
-          "care": "셀프형 · 6개월 반값할인",
-          "sourceOption": "(셀프형_6개월 반값할인)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-6-60",
-          "management": "self-6",
-          "managementLabel": "셀프형 · 6개월 반값할인",
-          "term": 60,
-          "monthly": 32900,
-          "card": null,
-          "gift": 260000,
-          "care": "셀프형 · 6개월 반값할인",
-          "sourceOption": "(셀프형_6개월 반값할인)60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "미니 사이즈",
-        "초소형",
-        "냉수·온수"
-      ]
-    },
-    {
-      "id": "clover-2131",
-      "brand": "청호나이스",
-      "name": "공기청정기 하이마운틴_33평",
-      "model": "AP-30H8220",
-      "category": "공기청정기",
-      "page": "product.html?id=clover-2131",
-      "image": "assets/product-images/clover-2131.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/240529104116_1.jpg",
-      "detailImages": [
-        "https://www.chungho.co.kr/newch/uploads/air_himut_cr_860[0].jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "standard-option-36",
-          "management": "standard-option",
-          "managementLabel": "기본 조건",
-          "term": 36,
-          "monthly": 50900,
-          "card": null,
-          "gift": 295000,
-          "care": "기본 조건",
-          "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "standard-option-60",
-          "management": "standard-option",
-          "managementLabel": "기본 조건",
-          "term": 60,
-          "monthly": 39900,
-          "card": null,
-          "gift": 225000,
-          "care": "기본 조건",
-          "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "36개월 / 60개월"
-      ]
-    },
-    {
-      "id": "clover-2246",
-      "brand": "청호나이스",
-      "name": "서밋 타워 공기청정기 25평형",
-      "model": "AP-25H8150",
-      "category": "공기청정기",
-      "page": "product.html?id=clover-2246",
-      "image": "assets/product-images/clover-2246.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/77.png",
-      "detailImages": [
-        "https://chungho.co.kr/newch/uploads/%E1%84%89%E1%85%A5%E1%84%86%E1%85%B5%E1%86%BA_01[1].gif"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-option-36",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 36,
-          "monthly": 43900,
-          "card": null,
-          "gift": 190000,
-          "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit-option-60",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 60,
-          "monthly": 39900,
-          "card": null,
-          "gift": 240000,
-          "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "25평형",
-        "서밋 타워",
-        "방문관리"
       ]
     },
     {
@@ -1444,7 +1373,7 @@
           "gift": 210000,
           "care": "방문관리",
           "sourceOption": "(방문관리) 36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -1456,7 +1385,7 @@
           "gift": 190000,
           "care": "자가관리",
           "sourceOption": "(자가관리) 36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -1468,7 +1397,7 @@
           "gift": 210000,
           "care": "방문관리",
           "sourceOption": "(방문관리) 60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -1480,13 +1409,57 @@
           "gift": 190000,
           "care": "자가관리",
           "sourceOption": "(자가관리) 60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
         "12평형",
         "듀얼클린 가습",
         "방문관리 / 셀프관리"
+      ]
+    },
+    {
+      "id": "clover-2131",
+      "brand": "청호나이스",
+      "name": "공기청정기 하이마운틴_33평",
+      "model": "AP-30H8220",
+      "category": "공기청정기",
+      "page": "product.html?id=clover-2131",
+      "image": "assets/product-images/clover-2131.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/240529104116_1.jpg",
+      "detailImages": [
+        "https://www.chungho.co.kr/newch/uploads/air_himut_cr_860[0].jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "standard-option-36",
+          "management": "standard-option",
+          "managementLabel": "기본 조건",
+          "term": 36,
+          "monthly": 50900,
+          "card": null,
+          "gift": 145000,
+          "care": "기본 조건",
+          "sourceOption": "36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "standard-option-60",
+          "management": "standard-option",
+          "managementLabel": "기본 조건",
+          "term": 60,
+          "monthly": 39900,
+          "card": null,
+          "gift": 225000,
+          "care": "기본 조건",
+          "sourceOption": "60",
+          "giftPolicyMonth": "2026-11"
+        }
+      ],
+      "highlights": [
+        "36개월 / 60개월"
       ]
     },
     {
@@ -1555,76 +1528,6 @@
       ],
       "highlights": [
         "16평형",
-        "방문관리 / 셀프관리",
-        "36개월 / 60개월"
-      ]
-    },
-    {
-      "id": "clover-2158",
-      "brand": "CUCKOO",
-      "name": "쿠쿠 대용량 공기청정기",
-      "model": "AC-40AB10FNW",
-      "category": "공기청정기",
-      "page": "product.html?id=clover-2158",
-      "image": "assets/product-images/clover-2158.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/351b697b-c6ef-410e-a201-35d33d2806ef.jpg",
-      "detailImages": [
-        "https://gi.esmplus.com/cuckoohs/spec/AC-40AB10FNW/01.jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-option-36",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 36,
-          "monthly": 49900,
-          "card": null,
-          "gift": 175000,
-          "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-36",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 36,
-          "monthly": 47900,
-          "card": null,
-          "gift": 165000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit-option-60",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 60,
-          "monthly": 42900,
-          "card": null,
-          "gift": 225000,
-          "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-60",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 60,
-          "monthly": 40900,
-          "card": null,
-          "gift": 215000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "대용량",
         "방문관리 / 셀프관리",
         "36개월 / 60개월"
       ]
@@ -1700,6 +1603,146 @@
       ]
     },
     {
+      "id": "clover-1883",
+      "brand": "COWAY",
+      "name": "듀얼클린 제습공기청정기_10평형",
+      "model": "APD-1023A",
+      "category": "공기청정기",
+      "page": "product.html?id=clover-1883",
+      "image": "assets/product-images/clover-1883.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/id0105_4569_attimg_org.png",
+      "detailImages": [
+        "https://productinfo.cowaystatic.com/2_product-detail/2_aircare/APD-1023A/APD-1023A_detail_01.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit-option-36",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 36,
+          "monthly": 38900,
+          "card": null,
+          "gift": 210000,
+          "care": "방문형",
+          "sourceOption": "(방문형)36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "visit-option-60",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 60,
+          "monthly": 37901,
+          "card": null,
+          "gift": 210000,
+          "care": "방문형",
+          "sourceOption": "(방문형)60",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "self-option-36",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 36,
+          "monthly": 36900,
+          "card": null,
+          "gift": 210000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "self-option-60",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 60,
+          "monthly": 35900,
+          "card": null,
+          "gift": 210000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)60",
+          "giftPolicyMonth": "2026-12"
+        }
+      ],
+      "highlights": [
+        "10평형",
+        "제습 기능",
+        "듀얼클린 제습"
+      ]
+    },
+    {
+      "id": "clover-2158",
+      "brand": "CUCKOO",
+      "name": "쿠쿠 대용량 공기청정기",
+      "model": "AC-40AB10FNW",
+      "category": "공기청정기",
+      "page": "product.html?id=clover-2158",
+      "image": "assets/product-images/clover-2158.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/351b697b-c6ef-410e-a201-35d33d2806ef.jpg",
+      "detailImages": [
+        "https://gi.esmplus.com/cuckoohs/spec/AC-40AB10FNW/01.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit-option-36",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 36,
+          "monthly": 49900,
+          "card": null,
+          "gift": 170000,
+          "care": "방문형",
+          "sourceOption": "(방문형)36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "self-option-36",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 36,
+          "monthly": 47900,
+          "card": null,
+          "gift": 160000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "visit-option-60",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 60,
+          "monthly": 42900,
+          "card": null,
+          "gift": 220000,
+          "care": "방문형",
+          "sourceOption": "(방문형)60",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "self-option-60",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 60,
+          "monthly": 40900,
+          "card": null,
+          "gift": 210000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)60",
+          "giftPolicyMonth": "2026-12"
+        }
+      ],
+      "highlights": [
+        "대용량",
+        "방문관리 / 셀프관리",
+        "36개월 / 60개월"
+      ]
+    },
+    {
       "id": "clover-2168",
       "brand": "SK매직",
       "name": "코어 360˚ 공기청정기_13평형",
@@ -1767,10 +1810,10 @@
           "term": 36,
           "monthly": 22900,
           "card": null,
-          "gift": 70000,
+          "gift": 65000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -1779,10 +1822,10 @@
           "term": 60,
           "monthly": 16900,
           "card": null,
-          "gift": 85000,
+          "gift": 80000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -1791,10 +1834,10 @@
           "term": 36,
           "monthly": 20900,
           "card": null,
-          "gift": 60000,
+          "gift": 55000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -1803,10 +1846,10 @@
           "term": 60,
           "monthly": 14900,
           "card": null,
-          "gift": 70000,
+          "gift": 65000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
@@ -1907,10 +1950,10 @@
           "term": 36,
           "monthly": 23900,
           "card": null,
-          "gift": 75000,
+          "gift": 70000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -1919,10 +1962,10 @@
           "term": 60,
           "monthly": 17900,
           "card": null,
-          "gift": 90000,
+          "gift": 85000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -1931,10 +1974,10 @@
           "term": 36,
           "monthly": 21900,
           "card": null,
-          "gift": 65000,
+          "gift": 60000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -1943,10 +1986,10 @@
           "term": 60,
           "monthly": 15900,
           "card": null,
-          "gift": 80000,
+          "gift": 75000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
@@ -1977,10 +2020,10 @@
           "term": 36,
           "monthly": 26900,
           "card": null,
-          "gift": 90000,
+          "gift": 85000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -1989,10 +2032,10 @@
           "term": 36,
           "monthly": 23900,
           "card": null,
-          "gift": 75000,
+          "gift": 70000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -2001,10 +2044,10 @@
           "term": 60,
           "monthly": 19900,
           "card": null,
-          "gift": 105000,
+          "gift": 100000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -2013,10 +2056,10 @@
           "term": 60,
           "monthly": 17900,
           "card": null,
-          "gift": 90000,
+          "gift": 85000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
@@ -2231,6 +2274,86 @@
         "30평형",
         "방문관리 / 셀프관리",
         "36개월 / 60개월"
+      ]
+    },
+    {
+      "id": "clover-312",
+      "brand": "COWAY",
+      "name": "콰트로파워 공기청정기_30평형",
+      "model": "AP-3018B",
+      "category": "공기청정기",
+      "page": "product.html?id=clover-312",
+      "image": "assets/product-images/clover-312.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/id0105_1844_attimg_org.png",
+      "detailImages": [
+        "https://productinfo.cowaystatic.com/2_product-detail/2_aircare/AP-3018B/AP-3018B_detail_01.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "standard-option-36",
+          "management": "standard-option",
+          "managementLabel": "기본 조건",
+          "term": 36,
+          "monthly": 55900,
+          "card": null,
+          "gift": 225000,
+          "care": "기본 조건",
+          "sourceOption": "36",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "standard-option-60",
+          "management": "standard-option",
+          "managementLabel": "기본 조건",
+          "term": 60,
+          "monthly": 53900,
+          "card": null,
+          "gift": 225000,
+          "care": "기본 조건",
+          "sourceOption": "60",
+          "giftPolicyMonth": "2026-11"
+        }
+      ],
+      "highlights": [
+        "30평형",
+        "콰트로파워",
+        "36개월 / 60개월"
+      ]
+    },
+    {
+      "id": "clover-393",
+      "brand": "COWAY",
+      "name": "벽걸이 공기청정기 (AP-3519A)_34평형",
+      "model": "AP-3519A",
+      "category": "공기청정기",
+      "page": "product.html?id=clover-393",
+      "image": "assets/product-images/clover-393.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/id0105_1768_attimg_org.png",
+      "detailImages": [
+        "https://productinfo.cowaystatic.com/2_product-detail/2_aircare/AP-3519A/AP-3519A_detail_01.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "standard-option-36",
+          "management": "standard-option",
+          "managementLabel": "기본 조건",
+          "term": 36,
+          "monthly": 53900,
+          "card": null,
+          "gift": 225000,
+          "care": "기본 조건",
+          "sourceOption": "36",
+          "giftPolicyMonth": "2026-12"
+        }
+      ],
+      "highlights": [
+        "34평형",
+        "벽걸이형",
+        "벽걸이"
       ]
     },
     {
@@ -2499,10 +2622,10 @@
           "term": 36,
           "monthly": 39900,
           "card": null,
-          "gift": 145000,
+          "gift": 140000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -2511,10 +2634,10 @@
           "term": 36,
           "monthly": 37900,
           "card": null,
-          "gift": 135000,
+          "gift": 130000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -2523,10 +2646,10 @@
           "term": 60,
           "monthly": 32900,
           "card": null,
-          "gift": 195000,
+          "gift": 190000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -2535,226 +2658,16 @@
           "term": 60,
           "monthly": 30900,
           "card": null,
-          "gift": 185000,
+          "gift": 180000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
         "인스퓨어 ULTRA",
         "방문관리 / 셀프관리",
         "36개월 / 60개월"
-      ]
-    },
-    {
-      "id": "clover-2180",
-      "brand": "루헨스",
-      "name": "퍼펙트 웨이브 비데",
-      "model": "WHB-5300",
-      "category": "비데·연수기",
-      "page": "product.html?id=clover-2180",
-      "image": "assets/product-images/clover-2180.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250319165406_1.png",
-      "detailImages": [
-        "https://ruhens.co.kr/FileData/editor/2401/aeb9d0b046fa84c50ffcd9061328f1c2_1704420707_8077.jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-option-36",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 36,
-          "monthly": 23900,
-          "card": null,
-          "gift": 135000,
-          "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-36",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 36,
-          "monthly": 20900,
-          "card": null,
-          "gift": 115000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit-option-60",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 60,
-          "monthly": 19900,
-          "card": null,
-          "gift": 215000,
-          "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-60",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 60,
-          "monthly": 16900,
-          "card": null,
-          "gift": 160000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "퍼펙트 웨이브",
-        "방문관리 / 셀프관리",
-        "36개월 / 60개월"
-      ]
-    },
-    {
-      "id": "clover-2183",
-      "brand": "루헨스",
-      "name": "퍼펙트 클린 비데",
-      "model": "WHB-5400",
-      "category": "비데·연수기",
-      "page": "product.html?id=clover-2183",
-      "image": "assets/product-images/clover-2183.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250319173115_1.png",
-      "detailImages": [
-        "https://ruhens.co.kr/FileData/edtImg/666845e7_"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-option-36",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 36,
-          "monthly": 21900,
-          "card": null,
-          "gift": 105000,
-          "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-36",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 36,
-          "monthly": 18900,
-          "card": null,
-          "gift": 105000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit-option-60",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 60,
-          "monthly": 17900,
-          "card": null,
-          "gift": 190000,
-          "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-60",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 60,
-          "monthly": 13900,
-          "card": null,
-          "gift": 105000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "퍼펙트 클린",
-        "방문관리 / 셀프관리",
-        "36개월 / 60개월"
-      ]
-    },
-    {
-      "id": "clover-2181",
-      "brand": "루헨스",
-      "name": "퍼펙트 클린 비데 리모컨형",
-      "model": "WHB-5410",
-      "category": "비데·연수기",
-      "page": "product.html?id=clover-2181",
-      "image": "assets/product-images/clover-2181.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250319170555_1.png",
-      "detailImages": [
-        "https://ruhens.co.kr/FileData/edtImg/07fcc4d0_"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-option-36",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 36,
-          "monthly": 22900,
-          "card": null,
-          "gift": 105000,
-          "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-36",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 36,
-          "monthly": 19900,
-          "card": null,
-          "gift": 105000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit-option-60",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 60,
-          "monthly": 18900,
-          "card": null,
-          "gift": 190000,
-          "care": "방문형",
-          "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-48",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 48,
-          "monthly": 17900,
-          "card": null,
-          "gift": 125000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)48",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "리모컨",
-        "퍼펙트 클린",
-        "방문관리 / 셀프관리"
       ]
     },
     {
@@ -2944,16 +2857,16 @@
       ]
     },
     {
-      "id": "clover-2179",
-      "brand": "CUCKOO",
-      "name": "인스퓨어 비데",
-      "model": "CBT-L1031W",
+      "id": "clover-1782",
+      "brand": "COWAY",
+      "name": "더블케어 비데 2",
+      "model": "BAS37-C",
       "category": "비데·연수기",
-      "page": "product.html?id=clover-2179",
-      "image": "assets/product-images/clover-2179.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250319152912_1.jpg",
+      "page": "product.html?id=clover-1782",
+      "image": "assets/product-images/clover-1782.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250318140315_1.png",
       "detailImages": [
-        "https://ai.esmplus.com/cuckoohs1/cuckoo/rental/spec/CBT-L1031W.jpg"
+        "https://clvrental777.com/data/editor/2501/3ab2dc556d418ba172ebaa22a33f884c_1735796802_3719.jpg"
       ],
       "availability": "active",
       "sourceKind": "clover-public",
@@ -2963,23 +2876,11 @@
           "management": "visit-option",
           "managementLabel": "방문형",
           "term": 36,
-          "monthly": 15900,
+          "monthly": 28900,
           "card": null,
-          "gift": 30000,
+          "gift": 185000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-36",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 36,
-          "monthly": 11900,
-          "card": null,
-          "gift": 15000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)36",
           "giftPolicyMonth": "2026-11"
         },
         {
@@ -2987,11 +2888,23 @@
           "management": "visit-option",
           "managementLabel": "방문형",
           "term": 60,
-          "monthly": 13900,
+          "monthly": 27400,
           "card": null,
-          "gift": 70000,
+          "gift": 185000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "self-option-36",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 36,
+          "monthly": 26900,
+          "card": null,
+          "gift": 185000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)36",
           "giftPolicyMonth": "2026-11"
         },
         {
@@ -2999,31 +2912,31 @@
           "management": "self-option",
           "managementLabel": "셀프형",
           "term": 60,
-          "monthly": 9900,
+          "monthly": 25400,
           "card": null,
-          "gift": 45000,
+          "gift": 185000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
           "giftPolicyMonth": "2026-11"
         }
       ],
       "highlights": [
-        "인스퓨어",
+        "더블케어",
         "방문관리 / 셀프관리",
         "36개월 / 60개월"
       ]
     },
     {
-      "id": "clover-481",
-      "brand": "CUCKOO",
-      "name": "인스퓨어 Easy 필터 비데",
-      "model": "CBT-G1031W",
+      "id": "clover-2233",
+      "brand": "COWAY",
+      "name": "슬리믹 비데",
+      "model": "BAS49-A",
       "category": "비데·연수기",
-      "page": "product.html?id=clover-481",
-      "image": "assets/product-images/clover-481.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/a.jpg",
+      "page": "product.html?id=clover-2233",
+      "image": "assets/product-images/clover-2233.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/251119142552_1.png",
       "detailImages": [
-        "https://cdn.imweb.me/upload/S201801235a66b2e64d01e/a7efd6a252163.jpeg"
+        "https://clvrental777.com/data/editor/2511/3ddabb0a7e556021e79f33081e98f254_1762161213_4192.jpg"
       ],
       "availability": "active",
       "sourceKind": "clover-public",
@@ -3033,11 +2946,23 @@
           "management": "visit-option",
           "managementLabel": "방문형",
           "term": 36,
-          "monthly": 14900,
+          "monthly": 26900,
           "card": null,
-          "gift": 25000,
+          "gift": 180000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
+          "giftPolicyMonth": "2026-11"
+        },
+        {
+          "key": "visit-option-60",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 60,
+          "monthly": 24900,
+          "card": null,
+          "gift": 180000,
+          "care": "방문형",
+          "sourceOption": "(방문형)60",
           "giftPolicyMonth": "2026-11"
         },
         {
@@ -3045,133 +2970,30 @@
           "management": "self-option",
           "managementLabel": "셀프형",
           "term": 36,
-          "monthly": 10900,
+          "monthly": 24901,
           "card": null,
-          "gift": 15000,
-          "care": "셀프형",
-          "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "인스퓨어 Easy 필터",
-        "방문관리 / 셀프관리",
-        "36개월"
-      ]
-    },
-    {
-      "id": "clover-1656",
-      "brand": "CUCKOO",
-      "name": "인스퓨어 Easy 필터 방수 비데",
-      "model": "CBT-G3031W",
-      "category": "비데·연수기",
-      "page": "product.html?id=clover-1656",
-      "image": "assets/product-images/clover-1656.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/220707151827_1.png",
-      "detailImages": [
-        "https://www.cuckoo.co.kr/upload_cuckoo/_bo_mall/product/content/CBT-G3031W_01.jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "visit-option-36",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 36,
-          "monthly": 16900,
-          "card": null,
-          "gift": 35000,
-          "care": "방문형",
-          "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "visit-option-48",
-          "management": "visit-option",
-          "managementLabel": "방문형",
-          "term": 48,
-          "monthly": 15900,
-          "card": null,
-          "gift": 50000,
-          "care": "방문형",
-          "sourceOption": "(방문형)48",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "self-option-36",
-          "management": "self-option",
-          "managementLabel": "셀프형",
-          "term": 36,
-          "monthly": 13900,
-          "card": null,
-          "gift": 25000,
+          "gift": 170000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
           "giftPolicyMonth": "2026-11"
         },
         {
-          "key": "self-option-48",
+          "key": "self-option-60",
           "management": "self-option",
           "managementLabel": "셀프형",
-          "term": 48,
-          "monthly": 12900,
+          "term": 60,
+          "monthly": 22900,
           "card": null,
-          "gift": 35000,
+          "gift": 170000,
           "care": "셀프형",
-          "sourceOption": "(셀프형)48",
+          "sourceOption": "(셀프형)60",
           "giftPolicyMonth": "2026-11"
         }
       ],
       "highlights": [
-        "인스퓨어 Easy 필터 방수",
+        "슬리믹",
         "방문관리 / 셀프관리",
-        "36개월 / 48개월"
-      ]
-    },
-    {
-      "id": "clover-1624",
-      "brand": "청호나이스",
-      "name": "에어버블 비데",
-      "model": "BD-35D51",
-      "category": "비데·연수기",
-      "page": "product.html?id=clover-1624",
-      "image": "assets/product-images/clover-1624.webp",
-      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/200814151912_1.png",
-      "detailImages": [
-        "https://www.chungho.co.kr/uploads//img_smart//20200331132322823746.jpg"
-      ],
-      "availability": "active",
-      "sourceKind": "clover-public",
-      "options": [
-        {
-          "key": "standard-option-36",
-          "management": "standard-option",
-          "managementLabel": "기본 조건",
-          "term": 36,
-          "monthly": 15900,
-          "card": null,
-          "gift": 60000,
-          "care": "기본 조건",
-          "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
-        },
-        {
-          "key": "standard-option-48",
-          "management": "standard-option",
-          "managementLabel": "기본 조건",
-          "term": 48,
-          "monthly": 13900,
-          "card": null,
-          "gift": 60000,
-          "care": "기본 조건",
-          "sourceOption": "48",
-          "giftPolicyMonth": "2026-11"
-        }
-      ],
-      "highlights": [
-        "에어버블",
-        "36개월 / 48개월"
+        "36개월 / 60개월"
       ]
     },
     {
@@ -3241,6 +3063,282 @@
       "highlights": [
         "스킨플러스",
         "방문관리 / 셀프관리",
+        "36개월 / 60개월"
+      ]
+    },
+    {
+      "id": "clover-2179",
+      "brand": "CUCKOO",
+      "name": "인스퓨어 비데",
+      "model": "CBT-L1031W",
+      "category": "비데·연수기",
+      "page": "product.html?id=clover-2179",
+      "image": "assets/product-images/clover-2179.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/250319152912_1.jpg",
+      "detailImages": [
+        "https://ai.esmplus.com/cuckoohs1/cuckoo/rental/spec/CBT-L1031W.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit-option-36",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 36,
+          "monthly": 15900,
+          "card": null,
+          "gift": 25000,
+          "care": "방문형",
+          "sourceOption": "(방문형)36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "self-option-36",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 36,
+          "monthly": 11900,
+          "card": null,
+          "gift": 10000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "visit-option-60",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 60,
+          "monthly": 13900,
+          "card": null,
+          "gift": 65000,
+          "care": "방문형",
+          "sourceOption": "(방문형)60",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "self-option-60",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 60,
+          "monthly": 9900,
+          "card": null,
+          "gift": 40000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)60",
+          "giftPolicyMonth": "2026-12"
+        }
+      ],
+      "highlights": [
+        "인스퓨어",
+        "방문관리 / 셀프관리",
+        "36개월 / 60개월"
+      ]
+    },
+    {
+      "id": "clover-481",
+      "brand": "CUCKOO",
+      "name": "인스퓨어 Easy 필터 비데",
+      "model": "CBT-G1031W",
+      "category": "비데·연수기",
+      "page": "product.html?id=clover-481",
+      "image": "assets/product-images/clover-481.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/a.jpg",
+      "detailImages": [
+        "https://cdn.imweb.me/upload/S201801235a66b2e64d01e/a7efd6a252163.jpeg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit-option-36",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 36,
+          "monthly": 14900,
+          "card": null,
+          "gift": 20000,
+          "care": "방문형",
+          "sourceOption": "(방문형)36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "self-option-36",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 36,
+          "monthly": 10900,
+          "card": null,
+          "gift": 10000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)36",
+          "giftPolicyMonth": "2026-12"
+        }
+      ],
+      "highlights": [
+        "인스퓨어 Easy 필터",
+        "방문관리 / 셀프관리",
+        "36개월"
+      ]
+    },
+    {
+      "id": "clover-1656",
+      "brand": "CUCKOO",
+      "name": "인스퓨어 Easy 필터 방수 비데",
+      "model": "CBT-G3031W",
+      "category": "비데·연수기",
+      "page": "product.html?id=clover-1656",
+      "image": "assets/product-images/clover-1656.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/220707151827_1.png",
+      "detailImages": [
+        "https://www.cuckoo.co.kr/upload_cuckoo/_bo_mall/product/content/CBT-G3031W_01.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "visit-option-36",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 36,
+          "monthly": 16900,
+          "card": null,
+          "gift": 30000,
+          "care": "방문형",
+          "sourceOption": "(방문형)36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "visit-option-48",
+          "management": "visit-option",
+          "managementLabel": "방문형",
+          "term": 48,
+          "monthly": 15900,
+          "card": null,
+          "gift": 45000,
+          "care": "방문형",
+          "sourceOption": "(방문형)48",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "self-option-36",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 36,
+          "monthly": 13900,
+          "card": null,
+          "gift": 20000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "self-option-48",
+          "management": "self-option",
+          "managementLabel": "셀프형",
+          "term": 48,
+          "monthly": 12900,
+          "card": null,
+          "gift": 30000,
+          "care": "셀프형",
+          "sourceOption": "(셀프형)48",
+          "giftPolicyMonth": "2026-12"
+        }
+      ],
+      "highlights": [
+        "인스퓨어 Easy 필터 방수",
+        "방문관리 / 셀프관리",
+        "36개월 / 48개월"
+      ]
+    },
+    {
+      "id": "clover-1624",
+      "brand": "청호나이스",
+      "name": "에어버블 비데",
+      "model": "BD-35D51",
+      "category": "비데·연수기",
+      "page": "product.html?id=clover-1624",
+      "image": "assets/product-images/clover-1624.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/200814151912_1.png",
+      "detailImages": [
+        "https://www.chungho.co.kr/uploads//img_smart//20200331132322823746.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "standard-option-36",
+          "management": "standard-option",
+          "managementLabel": "기본 조건",
+          "term": 36,
+          "monthly": 15900,
+          "card": null,
+          "gift": 55000,
+          "care": "기본 조건",
+          "sourceOption": "36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "standard-option-48",
+          "management": "standard-option",
+          "managementLabel": "기본 조건",
+          "term": 48,
+          "monthly": 13900,
+          "card": null,
+          "gift": 60000,
+          "care": "기본 조건",
+          "sourceOption": "48",
+          "giftPolicyMonth": "2026-12"
+        }
+      ],
+      "highlights": [
+        "에어버블",
+        "36개월 / 48개월"
+      ]
+    },
+    {
+      "id": "clover-2240",
+      "brand": "청호나이스",
+      "name": "트윈 노즐 비데 B400",
+      "model": "BD-40D60",
+      "category": "비데·연수기",
+      "page": "product.html?id=clover-2240",
+      "image": "assets/product-images/clover-2240.webp",
+      "imageSourceOriginal": "https://woongbi.vip-rental.com/module/vshop/imagefile.php?wsize=970&r=2&img=rental/251208162433_1.jpg",
+      "detailImages": [
+        "https://clvrental777.com/data/editor/2511/3ddabb0a7e556021e79f33081e98f254_1762151917_4525.jpg"
+      ],
+      "availability": "active",
+      "sourceKind": "clover-public",
+      "options": [
+        {
+          "key": "standard-option-36",
+          "management": "standard-option",
+          "managementLabel": "기본 조건",
+          "term": 36,
+          "monthly": 19900,
+          "card": null,
+          "gift": 65000,
+          "care": "기본 조건",
+          "sourceOption": "36",
+          "giftPolicyMonth": "2026-12"
+        },
+        {
+          "key": "standard-option-60",
+          "management": "standard-option",
+          "managementLabel": "기본 조건",
+          "term": 60,
+          "monthly": 14900,
+          "card": null,
+          "gift": 85000,
+          "care": "기본 조건",
+          "sourceOption": "60",
+          "giftPolicyMonth": "2026-12"
+        }
+      ],
+      "highlights": [
+        "트윈 노즐",
         "36개월 / 60개월"
       ]
     },
@@ -3339,7 +3437,7 @@
           "gift": 100000,
           "care": "기본 조건",
           "sourceOption": "36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "standard-option-60",
@@ -3384,7 +3482,7 @@
           "gift": 80000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
@@ -3415,10 +3513,10 @@
           "term": 36,
           "monthly": 23900,
           "card": null,
-          "gift": 55000,
+          "gift": 50000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -3427,10 +3525,10 @@
           "term": 36,
           "monthly": 20900,
           "card": null,
-          "gift": 45000,
+          "gift": 40000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -3781,10 +3879,10 @@
           "term": 60,
           "monthly": 82900,
           "card": null,
-          "gift": 300000,
+          "gift": 295000,
           "care": "기본 조건",
           "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
@@ -4654,10 +4752,10 @@
           "term": 60,
           "monthly": 49900,
           "card": null,
-          "gift": 170000,
+          "gift": 165000,
           "care": "기본 조건",
           "sourceOption": "60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
@@ -5399,10 +5497,10 @@
           "term": 36,
           "monthly": 23900,
           "card": null,
-          "gift": 55000,
+          "gift": 50000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -5411,10 +5509,10 @@
           "term": 60,
           "monthly": 18900,
           "card": null,
-          "gift": 90000,
+          "gift": 85000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -5423,10 +5521,10 @@
           "term": 36,
           "monthly": 21900,
           "card": null,
-          "gift": 50000,
+          "gift": 45000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -5435,10 +5533,10 @@
           "term": 60,
           "monthly": 16900,
           "card": null,
-          "gift": 75000,
+          "gift": 70000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [
