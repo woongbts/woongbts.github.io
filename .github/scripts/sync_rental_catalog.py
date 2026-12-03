@@ -68,8 +68,19 @@ def get_json(categ: int, page: int = 1, categ2: int = 0, mid: str = "") -> dict:
         BASE + "/module/vshop/load_board.php?" + q,
         headers={"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9", "Referer": BASE + "/"},
     )
-    with urlopen(req, timeout=20, context=ctx) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+    last_error = None
+    for attempt in range(3):
+        try:
+            with urlopen(req, timeout=30, context=ctx) as r:
+                data = json.loads(r.read().decode("utf-8-sig", "replace"))
+            if not isinstance(data, dict) or str(data.get("ResultCode")) != "100" or not isinstance(data.get("list"), list):
+                raise ValueError("Unexpected rental catalog response")
+            return data
+        except (OSError, ValueError) as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(2 ** (attempt + 1))
+    raise RuntimeError(f"Rental source unavailable: category={categ}, page={page}; existing catalog retained") from last_error
 
 
 def norm_space(value) -> str:
