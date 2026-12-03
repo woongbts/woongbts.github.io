@@ -496,6 +496,15 @@ def main():
     carry_forward_gifts(imported, current)
     products = merge_curated(imported, current)
     gift_stats = apply_sanitized_gift_matches(products)
+    # Supplier ended new Ruhens rental orders (2026-10-31).
+    for product in products:
+        if product.get("brand") == "루헨스":
+            product["availability"] = "inactive"
+            product["promo"] = "렌탈 사업 종료로 신규 접수 중단"
+            product["giftStatus"] = "unavailable"
+            for option in product.get("options") or []:
+                option["gift"] = None
+                option.pop("giftPolicyMonth", None)
     payload = {
         "updatedAt": kst_today(),
         "policyMonth": kst_today()[:7],
