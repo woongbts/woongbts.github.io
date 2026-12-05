@@ -34,6 +34,10 @@ function fakeElement(tag){
     setAttribute(name,value){this.attrs[name]=value},
   };
 }
+// The page swallows fetch/render errors on purpose; surface them here so a broken banner
+// fails with its real cause instead of an empty mount.
+const guardedSource=source.replace('.catch(() => { /* An unavailable notice must not block the store website. */ });','.catch(error => { globalThis.__noticeError = error; });');
+assert.notEqual(guardedSource,source,'support notice failure hook must stay instrumentable');
 async function render(data){
   const mount=fakeElement('div');
   mount.hidden=true;
@@ -49,8 +53,9 @@ async function render(data){
     Intl:{DateTimeFormat:class{format(){return TODAY}}},
     fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve(data)}),
   };
-  vm.runInNewContext(source,environment,{timeout:4000});
+  vm.runInNewContext(guardedSource,environment,{timeout:4000});
   await new Promise(resolve=>setImmediate(resolve));
+  if(environment.__noticeError) throw new Error('support notice render failed for '+data.id+': '+environment.__noticeError.message);
   return mount;
 }
 const fixtureChanges=[
