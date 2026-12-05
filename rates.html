@@ -750,13 +750,14 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <div class="wired-quote-tools">
                 <button type="button" id="copy-wired-quote">견적 복사</button>
                 <button type="button" id="share-wired-quote">견적 공유</button>
-                <button type="button" class="primary" id="consult-wired-quote">이 조건으로 상담하기</button>
+                <button type="button" class="primary" id="internet-quick-kakao">간단히 카톡 상담</button>
                 <button type="button" id="add-mobile-to-wired">휴대폰도 같이 계산</button>
                 <small id="wired-quote-status" aria-live="polite"></small>
               </div>
               <section class="rate-quote-choice" id="internet-quote-choice" hidden aria-label="인터넷 견적 다음 단계">
-                <strong>이 인터넷·TV 조건으로 상담받기</strong><p>설치주소별 가능 상품과 설치비·사은품은 최종 상담에서 확인합니다.</p>
-                <div class="rate-quote-choice-links"><button type="button" class="primary" data-rate-quote-action="visit" data-rate-kind="internet">매장 상담 예약</button><button type="button" class="secondary" data-rate-quote-action="kakao" data-rate-kind="internet">견적 들고 카톡 상담</button><a class="phone" href="tel:0513437677" data-rate-quote-action="phone" data-rate-kind="internet">전화 상담</a></div>
+                <strong>인터넷·TV, 상담 방법을 골라주세요</strong><p>요금이나 결합이 궁금하면 카톡이나 전화로 먼저 물어보세요. 가입을 진행할 분은 설치 상담을 신청해 주세요.</p>
+                <div class="rate-quote-choice-links"><button type="button" class="primary" data-rate-quote-action="kakao" data-rate-kind="internet">견적 복사하고 카톡 상담</button><button type="button" class="secondary" data-rate-quote-action="install" data-rate-kind="internet">가입·설치 상담 신청</button><button type="button" class="secondary" data-rate-quote-action="visit" data-rate-kind="internet">매장 상담 예약</button><a class="phone" href="tel:0513437677" data-rate-quote-action="phone" data-rate-kind="internet">전화 상담</a></div>
+                <small id="internet-quick-quote-status" role="status"></small>
               </section>
               <div class="data-note">※ 고객사은품은 설치 후 1주일 이내 지급되며, 1년 이내 미납·정지 또는 해지 시 지급된 사은품 금액은 반환해 주셔야 합니다. TV 2대 이상은 동일 주소·동일 명의의 추가 TV 기준으로 계산하며, 복수단말 제공 여부와 세부 요금은 상품별로 달라질 수 있습니다.</div>
               <div class="rate-warning">표시 금액은 등록된 3년 약정 기준입니다. 셋톱박스·공유기·추가 회선·프로모션 등 최종 가입 조건에 따라 실제 청구액은 달라질 수 있습니다.</div>
@@ -867,7 +868,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 <script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261018-premium-line1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261129-search3" defer></script>
 <script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261013-policyage1" defer></script><script src="/assets/rates-deeplink.js?v=20261104-mvno-cta" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261129-quote1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261013-policyage1" defer></script><script src="/assets/rates-deeplink.js?v=20261104-mvno-cta" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261205-consult1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>

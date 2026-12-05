@@ -33,15 +33,15 @@
   function trackStore(type,ctx={}){
     try{window.woongbiTrackConversion?.(type,{product_id:ctx.product_id||'',category:ctx.category||''});}catch{}
   }
-  function quoteLines(ctx){
+  function quoteLines(ctx, quick=false){
     return [
-      '[웅비통신 '+categoryLabel(ctx.category)+' 상담 신청]',
+      '[웅비통신 '+categoryLabel(ctx.category)+(quick?' 견적 문의]':' 상담 신청]'),
       '상품: '+ctx.product_name,
       ctx.provider?'통신사/사업자: '+ctx.provider:'',
       ctx.monthly!=null?'예상 월요금: '+Number(ctx.monthly).toLocaleString('ko-KR')+'원':'',
       ctx.gift!=null?'고객사은품: '+Number(ctx.gift).toLocaleString('ko-KR')+'원':'',
       ctx.detail?'조건: '+ctx.detail:'',
-      '※ 신청 후 웅비통신 덕천만덕점에서 확인 후 연락드립니다.'
+      (quick?'※ 실제 가입 조건은 상담 시 확인합니다.':'※ 신청 후 웅비통신 덕천만덕점에서 확인 후 연락드립니다.')
     ].filter(Boolean).join('\n');
   }
 
@@ -92,7 +92,7 @@
     trackStore('store_apply_open',ctx);
     const dialog=$('store-application-dialog');
     if(!dialog)return;
-    $('store-application-category').textContent=categoryLabel(ctx.category);
+    $('store-application-category').textContent=ctx.category==='internet'?'인터넷·TV 가입·설치 상담':categoryLabel(ctx.category);
     $('store-application-title').textContent=ctx.product_name;
     $('store-application-summary').textContent=[
       ctx.provider,
@@ -106,7 +106,7 @@
     const easyTitle=$('store-application-intro-title'),easyDescription=$('store-application-intro-description');
     if(easyTitle)easyTitle.textContent='먼저 연락받으실 정보를 입력하세요.';
     if(easyDescription)easyDescription.textContent=ctx.category==='internet'
-      ?'정식 설치상담 접수는 설치정보가 필요합니다. 이름·전화번호만으로 먼저 문의하려면 간편 카톡 상담을 선택하세요.'
+      ?'가입·설치 상담에는 연락처, 이메일, 설치주소와 자동이체 방식이 필요합니다. 요금만 궁금하면 아래 카톡 상담으로 개인정보 입력 없이 문의할 수 있어요.'
       :'매장에서 정확한 요금·재고·가입조건을 확인하고 연락드립니다. 개통·결제는 확정되지 않습니다.';
     const internetFields=$('store-internet-fields');
     const submitBtn=$('store-application-submit');
@@ -411,7 +411,7 @@
     bar.id='desktop-internet-selection';
     bar.className='desktop-internet-selection';
     bar.hidden=true;
-    bar.innerHTML='<div><span>현재 선택</span><strong id="desktop-internet-selection-title">인터넷·TV 조건을 선택해 주세요.</strong><small id="desktop-internet-selection-detail"></small></div><button type="button" id="desktop-internet-selection-apply">이 조건으로 상담 요청</button>';
+    bar.innerHTML='<div><span>현재 선택</span><strong id="desktop-internet-selection-title">인터넷·TV 조건을 선택해 주세요.</strong><small id="desktop-internet-selection-detail"></small></div><button type="button" id="desktop-internet-selection-apply">가입·설치 상담 신청</button>';
     document.body.append(bar);
     $('desktop-internet-selection-apply')?.addEventListener('click',()=>{
       const ctx=selectedInternetCard?internetCardContext(selectedInternetCard):null;
@@ -526,7 +526,7 @@
   function decorateInternet(){
     document.querySelectorAll('.wired-compare-card').forEach(card=>{
       if(!card.querySelector('.store-apply-btn')){
-        const apply=makeApplyButton('이 상품 상담 요청');
+        const apply=makeApplyButton('이 상품 가입·설치 상담');
         apply.addEventListener('click',event=>{
           event.preventDefault();event.stopPropagation();
           selectInternetCard(card);
@@ -541,12 +541,11 @@
     const specs=[
       ['studyphone','.rate-panel[data-panel="studyphone"] .consult-copy-tools',()=>{const id=$('studyphone-plan')?.value;return id?studyphoneContext(id):null;}],
       ['mvno','.rate-panel[data-panel="mvno"] .consult-copy-tools',selectedMvnoContext],
-      ['prepaid','.rate-panel[data-panel="prepaid"] .consult-copy-tools',()=>{const id=$('prepaid-plan')?.value;return id?prepaidContext(id):null;}],
-      ['internet','.rate-panel[data-panel="internet"] .wired-quote-tools',selectedInternetContext]
+      ['prepaid','.rate-panel[data-panel="prepaid"] .consult-copy-tools',()=>{const id=$('prepaid-plan')?.value;return id?prepaidContext(id):null;}]
     ];
     specs.forEach(([category,selector,getContext])=>{
       const host=document.querySelector(selector);if(!host||host.querySelector('[data-store-selected-apply="'+category+'"]'))return;
-      const button=category==='prepaid'?prepaidBookingLink():makeApplyButton(category==='internet'?'이 조건으로 상담 요청':'상담 요청하기');
+      const button=category==='prepaid'?prepaidBookingLink():makeApplyButton('상담 요청하기');
       button.dataset.storeSelectedApply=category;
       if(category!=='prepaid')button.addEventListener('click',()=>{
         const ctx=getContext();
@@ -591,14 +590,7 @@
   }
   function quickKakaoConsultation(){
     if(!current)return;
-    const quote=current.quote_text||quoteLines(current);
-    trackStore('store_quick_consult',current);
-    // Open the Kakao chat in the original click gesture, before clipboard settles.
-    window.open('https://pf.kakao.com/_nWwNT/chat','_blank','noopener,noreferrer');
-    const status=$('store-application-status');
-    if(navigator.clipboard?.writeText){
-      navigator.clipboard.writeText(quote).then(()=>{if(status)status.textContent='선택하신 견적을 복사했어요. 카톡 대화창에 붙여 넣어주세요.';}).catch(()=>{if(status)status.textContent='상품 조건 복사가 막혔어요. 제품명과 견적을 카카오톡에 전달해 주세요.';});
-    }else if(status)status.textContent='카카오톡 대화창에 상품명과 원하는 조건을 알려주세요.';
+    openQuoteKakao(current,$('store-application-status'));
   }
   function showApplicationFallback(){
     const box=$('store-application-fallback');
@@ -686,7 +678,20 @@
   function mobileTotal24(monthly){
     return monthly!=null&&Number.isFinite(monthly)&&$('installment-months')?.value==='24'?monthly*24:null;
   }
+  function openQuoteKakao(ctx, status){
+    trackStore('kakao_click',ctx);
+    const quote=quoteLines(ctx,true);
+    // Copy only the quote, never customer information from the application.
+    const copying=navigator.clipboard?.writeText ? navigator.clipboard.writeText(quote).then(()=>true,()=>false) : Promise.resolve(false);
+    window.open('https://pf.kakao.com/_nWwNT/chat','_blank','noopener,noreferrer');
+    copying.then(ok=>{if(status)status.textContent=ok?'견적을 복사했어요. 카카오톡 대화창에 붙여 넣어 주세요.':'견적을 복사하지 못했어요. 카카오톡에서 상품과 원하는 조건을 알려주세요.';});
+  }
   function setupDirectQuoteChoices(){
+    $('internet-quick-kakao')?.addEventListener('click',()=>{
+      const ctx=selectedInternetContext(),status=$('wired-quote-status');
+      if(!ctx){if(status)status.textContent='상품을 먼저 선택해 주세요.';return;}
+      openQuoteKakao(ctx,status);
+    });
     for(const kind of ['mobile','internet']){
       const box=$(kind+'-quote-choice');
       const amount=$(kind==='mobile'?'monthly-total':'internet-total');
@@ -711,14 +716,11 @@
         if(!ctx||ctx.monthly==null||!Number.isFinite(Number(ctx.monthly))){event.preventDefault();alert('상품 조건을 먼저 선택해 주세요.');return;}
         const action=button.dataset.rateQuoteAction;
         if(action==='visit'){event.preventDefault();visitHandoff(ctx);return;}
-        trackStore(action==='phone'?'phone_click':'kakao_click',ctx);
+        if(action==='install'&&kind==='internet'){event.preventDefault();openApplication(ctx);return;}
+        // Phone links are already handled by the site's global conversion tracker.
         if(action==='kakao'){
           event.preventDefault();
-          const quote=quoteLines(ctx);
-          const help=kind==='mobile'?$('mobile-quick-quote-status'):box.querySelector('p');
-          const copying=navigator.clipboard?.writeText ? navigator.clipboard.writeText(quote).then(()=>true,()=>false) : Promise.resolve(false);
-          window.open('https://pf.kakao.com/_nWwNT/chat','_blank','noopener,noreferrer');
-          copying.then(ok=>{if(help)help.textContent=ok?'견적을 복사했어요. 카카오톡 대화창에 붙여 넣어 주세요.':'견적을 복사하지 못했어요. 카카오톡에서 모델명과 요금제를 알려주세요.';});
+          openQuoteKakao(ctx,$(kind+'-quick-quote-status'));
         }
       });
     }
