@@ -169,6 +169,8 @@
     const params=new URLSearchParams(location.search);
     const deepLinked=Boolean(params.get('d')&&params.get('p'));
     if(deepLinked){
+      const searchNote=$('store-search-quote-note');
+      if(searchNote&&params.get('src')==='store-search')searchNote.hidden=false;
       root.hidden=true;
       root.dataset.deeplink='1';
       const reveal=$('device-browser-reveal');

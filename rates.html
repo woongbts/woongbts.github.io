@@ -227,6 +227,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <button class="device-browser-more" id="device-browser-more" type="button" hidden>기종 더 보기</button>
             </section>
             <form class="rate-card rate-form" id="mobile-form" onsubmit="return false">
+              <p id="store-search-quote-note" class="data-note" hidden>검색에서 고른 기종으로 계산한 예시입니다. 가입유형과 요금제, 할부기간을 바꿔 비교해 보세요.</p>
               <div class="field-row two">
                 <label>통신사<select id="carrier"><option>SKT</option><option>KT</option><option>LGU+</option></select></label>
                 <label>가입유형<select id="join-type"><option>번호이동</option><option>기기변경</option><option>신규가입</option></select></label>
@@ -858,13 +859,13 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   <footer class="rate-footer"><div class="rate-wrap"><strong>웅비통신 덕천만덕점</strong><p>부산광역시 북구 만덕대로178번길 17 · 월~토 11:00~20:00 · 일요일 휴무 · 051-343-7677</p><p>표시 금액은 상담을 돕기 위한 예상치이며 실제 개통 조건과 다를 수 있습니다.</p><p class="copyright-notice">© 2026 웅비통신 덕천만덕점 · 페이지 구성·콘텐츠·상담 로직의 무단 복제 및 상업적 이용을 금합니다.</p></div></footer>
   <script src="assets/store-sale-policy.js?v=20260928-1" defer></script>
   <script src="/assets/device-images.js?v=20261129-storage1" defer></script>
-  <script src="/assets/device-browser.js?v=20261129-search3" defer></script>
+  <script src="/assets/device-browser.js?v=20261205-quote1" defer></script>
   <script src="/assets/prepaid-recommend.js?v=20261104-freet-apply1" defer></script>
   <script src="assets/quote-handoff.js?v=20261012-benefit1" defer></script>
   <script src="/assets/plan-eligibility.js?v=20260930-3" defer></script>
 <script src="/assets/mvno-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/mvno-display.js?v=20261001-1" defer></script><script src="/assets/studyphone-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/wired-master.js?v=20261021-lgutv3-1"></script>
 <script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261018-premium-line1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261129-search3" defer></script>
-<script src="/assets/quote-advice.js?v=20261006-1" defer></script>
+<script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
 <script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261013-policyage1" defer></script><script src="/assets/rates-deeplink.js?v=20261104-mvno-cta" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261129-quote1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
@@ -886,6 +887,6 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
     if (trigger) trigger.click();
   }, { once: true });
 </script>
-<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261129-search3" defer></script></body>
+<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261205-quote1" defer></script></body>
 </html>
 

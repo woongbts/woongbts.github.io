@@ -3,7 +3,7 @@
   const $=id=>document.getElementById(id);
   let lastKey='';
 
-  function won(v){return Number(v||0).toLocaleString('ko-KR')+'원';}
+  function won(v){return Math.round(Number(v||0)).toLocaleString('ko-KR')+'원';}
   function ensureBox(){
     let box=$('quote-advice');
     if(box)return box;

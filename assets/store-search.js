@@ -22,7 +22,7 @@ const entries=[
 ['손님 후기','리뷰','/#reviews','매장'],
 ['카톡으로 물어보기','상담 문의 카카오톡','https://pf.kakao.com/_nWwNT/chat','상담']
 ].map(([name,keywords,href,category])=>({name,keywords,href,category}));
-let dynamic=[],loading=null,failed=0,finished=false,limit=24,filter='all';
+let dynamic=[],loading=null,failed=0,finished=false,limit=24,filter='all',mobilePlans=[];
 const carriers=['SKT','KT','LGU+'];
 const capacity=d=>{const m=String(d.name||'').match(/\s+(\d+)\s*(GB|TB)\s*(?=\(|$)/i);return m?{label:m[1]+m[2].toUpperCase(),size:Number(m[1])*(m[2].toUpperCase()==='TB'?1024:1)}:null};
 const family=d=>String(d.name||'').replace(/\s+\d+\s*(GB|TB)\s*(?=\(|$)/i,' ').replace(/\(NEW\)/gi,'').replace(/\s+/g,' ').trim();
@@ -39,6 +39,17 @@ function phoneEntries(devices){
  }
  return [...groups.values()];
 }
+function quoteExample(d){
+ const plans=mobilePlans.filter(p=>p.id&&p.carrier===d.carrier&&Number(p.monthly_fee)>0&&(window.WoongbiPlanEligibility?.allowed?.(p)??(!p.age_limit||p.age_limit==='ALL')));
+ for(const j of ['번호이동','기기변경','신규가입']){
+  const by=d.eligible_plan_ids_by_join_type||{}, ids=Array.isArray(by[j])?by[j]:d.eligible_plan_ids;
+  if(!Array.isArray(ids)||!ids.length)continue;
+  const eligible=new Set(ids);
+  const p=plans.filter(p=>eligible.has(p.id)).sort((a,b)=>Math.abs(Number(a.monthly_fee)-55000)-Math.abs(Number(b.monthly_fee)-55000)||Number(a.monthly_fee)-Number(b.monthly_fee))[0];
+  if(p)return {j,d:d.id,p:p.id,m:'support',mo:'24'};
+ }
+ return {};
+}
 function phoneLinks(item,raw){
  const cap=raw.match(/(\d+)\s*(GB|TB)/i),wanted=cap?Number(cap[1])*(cap[2].toUpperCase()==='TB'?1024:1):null;
  const requested=/\bSKT\b|에스케이/i.test(raw)?'SKT':/\bKT\b|케이티/i.test(raw)?'KT':/LGU\+|LG\+|엘지|유플러스/i.test(raw)?'LGU+':'';
@@ -47,7 +58,7 @@ function phoneLinks(item,raw){
   const code=rows.find(d=>[d.model_code,d.model].some(v=>v&&norm(raw)===norm(v)));
   const match=wanted?rows.filter(d=>capacity(d)?.size===wanted):rows;
   const d=code||match.find(d=>capacity(d)?.size===256)||match.slice().sort((a,b)=>(capacity(a)?.size||0)-(capacity(b)?.size||0))[0];
-  return d?{label:c,href:rate({tab:'mobile',mode:'direct',src:'store-search',c,device:d.id,family:item.name})}:null;
+  return d?{label:c,href:rate({tab:'mobile',mode:'direct',src:'store-search',c,device:d.id,family:item.name,...quoteExample(d)})}:null;
  }).filter(Boolean);
 }
 const fetchJson=async(url,options={})=>{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(url,{...options,signal:ctl.signal});if(!r.ok)throw Error('검색 데이터 '+r.status);return await r.json()}finally{clearTimeout(timer)}};
@@ -56,9 +67,10 @@ function planEntry(p,category,href,provider=''){return {name:p.name,keywords:[pr
 async function load(){
  if(loading)return loading;
  const add=items=>{dynamic.push(...items);render()};
+ const planData=fetchJson('/data/plans.json').then(data=>{mobilePlans=Array.isArray(data.mobile_plans)?data.mobile_plans:[];return mobilePlans;});
  loading=Promise.allSettled([
- Promise.all([fetchJson('/data/catalog.json'),fetchJson('/data/devices-extra.json').catch(()=>({})),fetchJson('/data/iphone18.json').catch(()=>({}))]).then(all=>{const map=new Map();all.forEach(d=>(d.devices||[]).forEach(x=>map.set(x.id,x)));add(phoneEntries([...map.values()]));}),
- fetchJson('/data/plans.json').then(data=>add((data.mobile_plans||[]).filter(p=>p.name&&p.id&&carriers.includes(p.carrier)).map(p=>planEntry(p,'통신사 요금제',rate({tab:'mobile',mode:'direct',src:'store-search',c:p.carrier,p:p.id}))))),
+ Promise.all([fetchJson('/data/catalog.json'),fetchJson('/data/devices-extra.json').catch(()=>({})),fetchJson('/data/iphone18.json').catch(()=>({})),planData.catch(()=>[])]).then(all=>{const map=new Map();all.slice(0,3).forEach(d=>(d.devices||[]).forEach(x=>map.set(x.id,x)));add(phoneEntries([...map.values()]));}),
+ planData.then(plans=>add(plans.filter(p=>p.name&&p.id&&carriers.includes(p.carrier)).map(p=>planEntry(p,'통신사 요금제',rate({tab:'mobile',mode:'direct',src:'store-search',c:p.carrier,p:p.id}))))),
  fetchJson('/data/prepaid.json').then(data=>add((data.plans||[]).filter(p=>p.name&&p.id).map(p=>planEntry(p,'선불폰',rate({tab:'prepaid',pp:p.id,pprov:p.provider_id||''}),data.providers?.find(x=>x.id===p.provider_id)?.name)))),
  fetchJson('/rental/data/products.json').then(data=>add((data.products||[]).filter(p=>p.name&&p.id&&!['inactive','discontinued'].includes(p.availability)&&!/접수불가|접수중지/.test(p.name)).map(p=>({name:[p.brand,p.name].filter(Boolean).join(' '),keywords:[p.model,p.category,p.brand,p.shortDescription,'렌탈'].join(' '),href:'/rental/product.html?id='+encodeURIComponent(p.id),category:'렌탈',detail:[p.category,p.model].filter(Boolean).join(' · ')})))),
  api('/catalog/mvno').then(data=>{const c=data.catalog;if(!data.ok||!c)throw Error('mvno');add((c.plans||[]).filter(p=>p.name&&p.id&&p.provider_id).map(p=>planEntry(p,'알뜰폰',rate({tab:'mvno',mp:p.id,mprov:p.provider_id}),c.providers?.find(x=>x.id===p.provider_id)?.name)));}),
