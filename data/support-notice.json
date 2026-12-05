@@ -2,7 +2,7 @@
   "version": 1,
   "id": "8280f3ba25ccf401",
   "date": "2026-12-04",
-  "checked_on": "2026-12-04",
+  "checked_on": "2026-12-05",
   "changes": [
     {
       "carrier": "LGU+",
@@ -16,12 +16,12 @@
       "after": 0
     }
   ],
-  "refresh_change_count": 1,
-  "notice_total_count": 125,
-  "support_amount_change_count": 125,
+  "refresh_change_count": 0,
+  "notice_total_count": 0,
+  "support_amount_change_count": 0,
   "support_entry_added_count": 0,
   "support_entry_removed_count": 0,
-  "support_delta_count": 125,
-  "refresh_run_id": "47256522805",
-  "checked_at": "2026-12-04T12:06:57+09:00"
+  "support_delta_count": 0,
+  "refresh_run_id": "47510184090",
+  "checked_at": "2026-12-05T19:37:34+09:00"
 }
