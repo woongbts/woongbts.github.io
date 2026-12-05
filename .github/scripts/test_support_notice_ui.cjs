@@ -49,6 +49,8 @@ async function render(data){
     document,
     window:{},
     location:{origin:'https://woongbts.kr'},
+    // A bare vm context has the ECMAScript builtins but no web URL implementation.
+    URL,
     // Freeze the calendar day so a real refresh date cannot flip these cases.
     Intl:{DateTimeFormat:class{format(){return TODAY}}},
     fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve(data)}),
