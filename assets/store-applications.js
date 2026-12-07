@@ -180,7 +180,7 @@
     const total24=mobileTotal24(monthly);
     return {
       category:'mobile',product_id:'mobile:'+provider+':'+model.value+':'+plan.value,
-      product_name:selectedText('device-select')||'휴대폰',provider,monthly,gift:null,detail:[detail,total24===null?'':'24개월 예상 총액 '+total24.toLocaleString('ko-KR')+'원 (현재 요금제 유지 가정 · 카드 미적용)'].filter(Boolean).join(' · ')
+      product_name:selectedText('device-select')||'휴대폰',provider,monthly,gift:null,visitReturn:mobileVisitURL($('carrier')?.value,model.value,plan.value,$('join-type')?.value,$('discount-method')?.value,$('installment-months')?.value,$('welfare-type')?.value),detail:[detail,total24===null?'':'24개월 예상 총액 '+total24.toLocaleString('ko-KR')+'원 (현재 요금제 유지 가정 · 카드 미적용)'].filter(Boolean).join(' · ')
     };
   }
   function purposeMobileContext(card){
@@ -199,7 +199,13 @@
       selectedText('purpose-join'),safeText(card.querySelector('em')),discount,
       safeText(card.querySelector('.quote-amount-note'))].filter(Boolean).join(' · ');
     const identity=deviceId&&planId?deviceId+':'+planId+':'+(card.dataset.selectedMethod||'') : purpose+':'+index;
-    return {category:'mobile',product_id:'mobile-purpose:'+identity,product_name:productName,provider,monthly,gift:null,detail};
+    const network=provider.split('·')[0].trim();
+    const method=card.dataset.selectedMethod;
+    const join=$('purpose-join')?.value;
+    const welfare=card.dataset.seniorKind!=='folder'&&$('purpose-pension')?.checked?'basic_pension':'none';
+    const exact=['support','contract'].includes(method)&&mobileVisitURL(network,deviceId,planId,join,method,'24',welfare);
+    const visitReturn=exact||'/rates.html?'+new URLSearchParams({tab:'mobile',purpose});
+    return {category:'mobile',product_id:'mobile-purpose:'+identity,product_name:productName,provider,monthly,gift:null,detail,visitReturn,visitRestoreHistory:!exact};
   }
 
   function selectedMvnoContext(){
@@ -254,13 +260,24 @@
       provider,
       monthly:moneyValue(safeText(card.querySelector(':scope > strong'))),
       gift:moneyValue(safeText(card.querySelector('div b'))),
-      detail
+      detail,
+      visitReturn:localRateURL({tab:'internet',ic:detailButton.dataset.wiredProvider,ip:detailButton.dataset.wiredProduct,itv:detailButton.dataset.wiredTv||'none',itvc:detailButton.dataset.wiredCount||'1',iwb:'auto-combo',imb:'none'})
     };
   }
 
-  function buildConditionShareUrl(category){
+  function localRateURL(values){
+    const p=new URLSearchParams();
+    for(const [key,value] of Object.entries(values))if(typeof value==='string'&&value)p.set(key,value);
+    return '/rates.html?'+p.toString();
+  }
+  function mobileVisitURL(c,d,p,j,m,mo,w){
+    if(!c||!d||!p||!j||!m)return '';
+    return localRateURL({tab:'mobile',mode:'direct',c,d,p,j,m,mo,w});
+  }
+
+  function buildConditionShareUrl(category,includeShareMetadata=true){
     const u=new URL('/rates.html',location.origin);
-    ['src','utm_source','utm_medium','utm_campaign','utm_term'].forEach(key=>{const value=new URLSearchParams(location.search).get(key);if(value)u.searchParams.set(key,value);});
+    if(includeShareMetadata)['src','utm_source','utm_medium','utm_campaign','utm_term'].forEach(key=>{const value=new URLSearchParams(location.search).get(key);if(value)u.searchParams.set(key,value);});
     if(category==='studyphone'){
       const id=$('studyphone-plan')?.value;if(!id)return '';
       u.searchParams.set('tab','studyphone');u.searchParams.set('sp',id);
@@ -281,7 +298,7 @@
       u.searchParams.set('itvc',$('tv-count')?.value||'1');
       u.searchParams.set('iwb',$('wired-bundle')?.value||'none');
       u.searchParams.set('imb',$('mobile-bundle')?.value||'none');
-      const q=safeText($('wired-quote-number'));if(q&&q!=='견적 생성 전')u.searchParams.set('iq',q);
+      const q=safeText($('wired-quote-number'));if(includeShareMetadata&&q&&q!=='견적 생성 전')u.searchParams.set('iq',q);
     }else return '';
     return u.toString();
   }
@@ -488,9 +505,18 @@
       detail:String(ctx.detail||'').slice(0,550),
       monthly:Number.isFinite(Number(ctx.monthly))&&ctx.monthly!=null?Number(ctx.monthly):null
     };
-    try{sessionStorage.setItem('wb_visit_selection_v1',JSON.stringify(selection));}catch{}
+    const destination=new URL('/visit.html?src=rates',location.origin);
+    const returnURL=ctx.visitReturn||buildConditionShareUrl(selection.category,false);
+    if(returnURL)selection.return_url=returnURL;
+    selection.restore_history=Boolean(ctx.visitRestoreHistory);
+    const handoffId=globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2);
+    selection.handoff_id=handoffId;
+    try{
+      sessionStorage.setItem('wb_visit_selection_v1',JSON.stringify(selection));
+      destination.searchParams.set('selection',handoffId);
+    }catch{}
     try{window.woongbiTrackConversion?.('visit_handoff_start',{category:selection.category,product_id:selection.product_id});}catch{}
-    location.assign('/visit.html?src=rates');
+    location.assign(destination.pathname+destination.search);
   }
   function visitButton(ctx){
     const button=document.createElement('button');button.type='button';

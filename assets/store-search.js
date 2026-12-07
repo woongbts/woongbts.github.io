@@ -22,7 +22,7 @@ const entries=[
 ['손님 후기','리뷰','/#reviews','매장'],
 ['카톡으로 물어보기','상담 문의 카카오톡','https://pf.kakao.com/_nWwNT/chat','상담']
 ].map(([name,keywords,href,category])=>({name,keywords,href,category}));
-let dynamic=[],loading=null,failed=0,finished=false,limit=24,filter='all',mobilePlans=[];
+let dynamic=[],loading=null,failed=0,catalogs=0,finished=false,limit=24,filter='all',mobilePlans=[];
 const carriers=['SKT','KT','LGU+'];
 const capacity=d=>{const m=String(d.name||'').match(/\s+(\d+)\s*(GB|TB)\s*(?=\(|$)/i);return m?{label:m[1]+m[2].toUpperCase(),size:Number(m[1])*(m[2].toUpperCase()==='TB'?1024:1)}:null};
 const family=d=>String(d.name||'').replace(/\s+\d+\s*(GB|TB)\s*(?=\(|$)/i,' ').replace(/\(NEW\)/gi,'').replace(/\s+/g,' ').trim();
@@ -75,7 +75,7 @@ async function load(){
  fetchJson('/rental/data/products.json').then(data=>add((data.products||[]).filter(p=>p.name&&p.id&&!['inactive','discontinued'].includes(p.availability)&&!/접수불가|접수중지/.test(p.name)).map(p=>({name:[p.brand,p.name].filter(Boolean).join(' '),keywords:[p.model,p.category,p.brand,p.shortDescription,'렌탈'].join(' '),href:'/rental/product.html?id='+encodeURIComponent(p.id),category:'렌탈',detail:[p.category,p.model].filter(Boolean).join(' · ')})))),
  api('/catalog/mvno').then(data=>{const c=data.catalog;if(!data.ok||!c)throw Error('mvno');add((c.plans||[]).filter(p=>p.name&&p.id&&p.provider_id).map(p=>planEntry(p,'알뜰폰',rate({tab:'mvno',mp:p.id,mprov:p.provider_id}),c.providers?.find(x=>x.id===p.provider_id)?.name)));}),
  api('/quote/studyphone').then(data=>{if(!data.ok)throw Error('studyphone');add((data.items||[]).map(x=>x.plan).filter(p=>p?.name&&p.id).map(p=>planEntry(p,'공신폰',rate({tab:'studyphone',sp:p.id}))));})
- ]).then(out=>{failed=out.filter(x=>x.status==='rejected').length;finished=true;render()});
+ ]).then(out=>{catalogs=out.length;failed=out.filter(x=>x.status==='rejected').length;finished=true;render()});
  return loading;
 }
 const categoryOf=item=>item.kind==='phone'?'휴대폰':item.category==='요금제'?(item.name.includes('알뜰폰')?'알뜰폰':item.name.includes('선불폰')?'선불폰':'통신사 요금제'):item.category;
@@ -107,17 +107,30 @@ function render(){
   if(item.kind==='phone'){
    const title=document.createElement('strong');title.textContent=item.name;row.append(title);
    const meta=document.createElement('small');const caps=[...new Map(item.variants.map(d=>capacity(d)).filter(Boolean).sort((a,b)=>a.size-b.size).map(x=>[x.size,x.label])).values()];meta.textContent=['휴대폰',caps.join(' / ')].filter(Boolean).join(' · ');row.append(meta);
-   const actions=document.createElement('div');actions.className='wb-search-carriers';const links=phoneLinks(item,raw);
+   const actions=document.createElement('div');actions.className='wb-search-carriers';actions.setAttribute('role','group');actions.setAttribute('aria-label',item.name+' 통신사 선택');const links=phoneLinks(item,raw);
    for(const x of links)actions.append(link(x.href,x.label+' →','wb-search-carrier'));
-   row.append(actions);if(links.length){row.addEventListener('click',e=>{if(!e.target.closest('a'))location.assign(links[0].href)});}
+   row.append(actions);
   }else{
    const a=link(item.href,'','wb-search-result-link');const title=document.createElement('strong');title.textContent=item.name;const small=document.createElement('small');small.textContent=[categoryOf(item),item.detail].filter(Boolean).join(' · ');a.append(title,small);row.append(a);
   }
   results.append(row);
  }
  if(candidates.length>limit){const more=document.createElement('button');more.type='button';more.className='wb-search-more';more.textContent='검색 결과 더 보기 ('+(candidates.length-limit)+'개 남음)';more.addEventListener('click',()=>{limit+=24;render()});results.append(more);}
- status.textContent=raw?(candidates.length?'검색어: '+raw+' · '+candidates.length+'개 결과':finished?'검색 결과가 없어요. 다른 검색어를 입력해 주세요.':'상품을 검색하고 있어요…'):'찾으시는 상품이나 서비스를 검색해 보세요.';
- if(!finished)status.textContent+=' 상품 목록 불러오는 중…';else if(failed)status.textContent+=' 일부 상품 목록은 불러오지 못했습니다.';
+ if(!raw)status.textContent='찾으시는 상품이나 서비스를 검색해 보세요.';
+ else if(candidates.length)status.textContent='검색어: '+raw+' · '+candidates.length+'개 결과';
+ else if(!finished)status.textContent='상품을 검색하고 있어요…';
+ else if(failed===catalogs)status.textContent='상품 목록을 불러오지 못했어요. 아래 메뉴에서 직접 찾아보세요.';
+ else if(failed)status.textContent='불러온 상품 목록에서는 일치하는 결과가 없어요. 일부 목록은 확인하지 못했어요.';
+ else status.textContent='검색 결과가 없어요. 기종명 일부나 다른 검색어로 다시 찾아보세요.';
+ if(!finished&&!raw)status.textContent+=' 상품 목록 불러오는 중…';
+ else if(finished&&failed&&(!raw||candidates.length))status.textContent+=failed===catalogs?' 상품 목록을 불러오지 못했습니다.':' 일부 상품 목록을 불러오지 못했습니다.';
+ if(raw&&finished&&!candidates.length){
+  const fallback=document.createElement('nav');fallback.className='wb-search-item wb-search-no-results';fallback.setAttribute('aria-label','다른 방법으로 찾기');
+  const title=document.createElement('strong');title.textContent='다른 방법으로 찾기';fallback.append(title);
+  const links=document.createElement('div');links.className='wb-search-carriers';
+  links.append(link('/rates.html?tab=mobile&mode=direct&src=store-search-empty','전체 기종 보기','wb-search-carrier'),link('/rates.html?tab=mvno&src=store-search-empty','알뜰폰 요금제','wb-search-carrier'),link('https://pf.kakao.com/_nWwNT/chat','카톡으로 물어보기','wb-search-carrier'));
+  fallback.append(links);results.append(fallback);
+ }
 }
 open.addEventListener('click',()=>{if(!dialog.open){dialog.showModal();input.focus();render();load();}});
 document.getElementById('wb-search-close').addEventListener('click',()=>dialog.close());

@@ -28,9 +28,9 @@ async function wireFixtures(context) {
     if (url.hostname==='woongbi-quote-api.woongbts.workers.dev') {
       let data;
       if (url.pathname==='/quote/mobile') {
-        quoteRequests.push(req.postDataJSON());
+        const requested=req.postDataJSON();quoteRequests.push(requested);
         if(!mobileAvailable)return route.fulfill({status:503,json:{ok:false},headers:cors});
-        data={ok:true,quote};
+        data={ok:true,quote:requested?.plan_id==='SKT-XP-969'?{...quote,planFee:33000,monthly:requested.method==='contract'?43598:39894}:quote};
       } else if (url.pathname==='/catalog/mvno') {
         data={ok:true,catalog:mvno};
       } else if (url.pathname==='/quote/internet') {
@@ -66,6 +66,14 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   const carrier=result.locator('a.wb-search-carrier').first();
   await carrier.waitFor({state:'visible'});
   const link=new URL(await carrier.getAttribute('href'),origin);
+  await result.locator('strong').click();
+  assert.equal(new URL(page.url()).pathname,'/','기종명만 눌렀을 때 통신사를 대신 선택하면 안 됩니다.');
+  assert(await page.locator('#wb-search-dialog').evaluate(node=>node.open));
+  await page.locator('#wb-search-input').fill('해당없음테스트123456');
+  const fallbackLink=page.getByRole('link',{name:'전체 기종 보기'});
+  await fallbackLink.waitFor();
+  assert.match(await fallbackLink.getAttribute('href'),/tab=mobile&mode=direct/);
+  await page.locator('#wb-search-input').fill('S26');
   const device=link.searchParams.get('d'), plan=link.searchParams.get('p');
   assert(device&&plan,'S26 결과 링크에 기종과 요금제가 필요합니다.');
   setMobileAvailable(false);
@@ -86,6 +94,36 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   await page.waitForFunction(amount=>document.getElementById('monthly-total')?.textContent.trim()===amount,quotedMonthly.toLocaleString('ko-KR')+'원');
   assert(await recovery.isHidden());
   assert(quoteRequests.some(q=>q.device_id===device&&q.plan_id===plan),'선택한 S26 견적 조건이 서버 요청에 전달되지 않았습니다.');
+  const sources=await page.evaluate(()=>Object.fromEntries(Object.entries({c:'carrier',j:'join-type',d:'device-select',p:'plan-select',m:'discount-method',mo:'installment-months',w:'welfare-type'}).map(([key,id])=>[key,document.getElementById(id).value])));
+  await page.locator('#mobile-quote-choice [data-rate-quote-action="visit"]').click();
+  await page.waitForURL(u=>u.pathname==='/visit.html');
+  const back=page.getByRole('link',{name:/방금 본 견적으로 돌아가기/});
+  await back.waitFor();
+  assert.match(await page.locator('#visit-product').textContent(),/S26/i);
+  const restored=new URL(await back.getAttribute('href'),origin);
+  for(const [key,value] of Object.entries(sources))if(value)assert.equal(restored.searchParams.get(key),value,key);
+  await back.click();
+  await page.waitForURL(u=>u.pathname==='/rates.html');
+  await page.waitForFunction(({device,plan})=>document.getElementById('device-select')?.value===device&&document.getElementById('plan-select')?.value===plan,{device,plan});
+  await page.goto(origin+'/visit.html',{waitUntil:'domcontentloaded'});
+  assert(await page.locator('#visit-return').isHidden(),'일반 방문 링크에서 이전 견적을 자동 노출하지 않습니다.');
+}
+
+async function checkFamilyShare(page,quoteRequests) {
+  await page.goto(origin+'/rates.html?tab=mobile&purpose=senior',{waitUntil:'domcontentloaded'});
+  const pin=page.locator('[data-senior-a17-pin="SKT"]:visible').first();
+  await pin.locator('.purpose-card-total b').getByText('39,894원',{exact:true}).waitFor();
+  await pin.locator('.purpose-family-share button').click();
+  const manual=pin.locator('.purpose-family-copy input[readonly]');
+  await manual.waitFor();
+  const shared=new URL(await manual.inputValue());
+  assert.equal(shared.origin,origin);
+  assert.deepEqual(Object.fromEntries(shared.searchParams),{tab:'mobile',mode:'direct',src:'family-purpose-share',c:'SKT',j:await page.locator('#purpose-join').inputValue(),d:'SKT-XD-3065',p:'SKT-XP-969',m:'support',mo:'24'});
+  const mark=quoteRequests.length;
+  await page.goto(shared.toString(),{waitUntil:'domcontentloaded'});
+  await page.locator('#mobile-result').getByText(/가족이 보낸 조건으로 최신 예상 금액을 다시 계산했어요/).waitFor();
+  assert.equal(await page.locator('#monthly-total').textContent(),'39,894원');
+  assert(quoteRequests.slice(mark).some(q=>q.device_id==='SKT-XD-3065'&&q.plan_id==='SKT-XP-969'&&q.method==='support'&&q.welfare_type==='none'));
 }
 
 async function checkLowData(page) {
@@ -136,6 +174,7 @@ async function main() {
       try {
         await context.addInitScript(()=>{
           window.wbMockKakaoOpen=[];
+          Object.defineProperty(navigator,'share',{value:undefined});
           window.open=url=>{window.wbMockKakaoOpen.push(url);return null;};
           Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw Error('test denied');}}});
         });
@@ -143,10 +182,11 @@ async function main() {
         const page=await context.newPage();
         page.setDefaultTimeout(15000);
         await checkS26(page,quoteRequests,setMobileAvailable);
+        await checkFamilyShare(page,quoteRequests);
         await checkLowData(page);
         await checkRentInstall(page);
         assert.deepEqual(blockedForms,[],'화면 검사가 신청 POST를 시도해서는 안 됩니다.');
-        console.log(profile+': S26 quotation, Deokcheon under-5GB MVNO, rental comparison to install dialog passed.');
+        console.log(profile+': S26 search/quote/visit return, family share, Deokcheon under-5GB MVNO, and rental install passed.');
       } finally { await context.close(); }
     }
   } finally { await browser.close(); }

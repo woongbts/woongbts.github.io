@@ -4,10 +4,31 @@ const product=document.getElementById('visit-product');
 const detail=document.getElementById('visit-detail');
 const message=document.getElementById('visit-status');
 const copy=document.getElementById('visit-copy');
+const back=document.getElementById('visit-return');
 let choice=null;
-try{choice=JSON.parse(sessionStorage.getItem('wb_visit_selection_v1')||'null')}catch{}
+try{
+ const selection=new URLSearchParams(location.search).get('selection');
+ const saved=JSON.parse(sessionStorage.getItem('wb_visit_selection_v1')||'null');
+ if(selection&&saved?.handoff_id===selection)choice=saved;
+}catch{}
 if(choice&&typeof choice==='object'&&String(choice.product_name||'').trim()){
   if(copy)copy.hidden=false;
+  if(back&&typeof choice.return_url==='string'){
+   try{
+    const target=new URL(choice.return_url,location.origin);
+    if(target.origin===location.origin&&target.pathname==='/rates.html'&&['mobile','mvno','internet','studyphone','prepaid'].includes(target.searchParams.get('tab'))){
+     back.href=target.pathname+target.search+target.hash;
+     back.hidden=false;
+     if(choice.restore_history&&history.length>1){
+      const ref=new URL(document.referrer);
+      if(ref.origin===location.origin&&ref.pathname==='/rates.html')back.addEventListener('click',event=>{
+       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+       event.preventDefault();history.back();
+      });
+     }
+    }
+   }catch{}
+  }
   product.textContent=String(choice.product_name).slice(0,150);
   detail.textContent=[choice.provider,choice.detail,choice.monthly!=null&&Number.isFinite(Number(choice.monthly))?'예상 월요금: '+Number(choice.monthly).toLocaleString('ko-KR')+'원':''].filter(Boolean).join('\n')||'상품을 확인한 뒤 매장에서 상담해 드립니다.';
 }
