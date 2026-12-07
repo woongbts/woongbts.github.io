@@ -62,7 +62,7 @@ const sellableOption=o=>{
 };
 const roundGift=v=>{
   const n=Number(v);
-  return v==null||v===''||!Number.isFinite(n)?null:Math.floor(n/1000)*1000;
+  return v==null||v===''||!Number.isFinite(n)||n<0?null:Math.floor(n/1000)*1000;
 };
 const warnings=[];
 let checkedCategoryOffers=0;
@@ -76,23 +76,33 @@ for(const dir of categoryGuides){
     const age=Math.floor((Date.now()-new Date(sourceDate+'T00:00:00Z').getTime())/86400000);
     if(Number.isFinite(age)&&age>45)warnings.push('Old category price policy '+page+': '+sourceDate+' ('+age+' days)');
   }
-  // Cards show the cheapest matched contract option and the largest same-option gift for
-  // the linked product, so each advertised figure must equal a figure that really exists in
-  // the catalogue (scripts/build-rental-category-pages.py builds the cards from products.json).
+  // Compare the displayed values and the preselection URL with one actual option.
   const cards=[...html.matchAll(/<article class="category-product">([\s\S]*?)<\/article>/g)];
   for(const [,card] of cards){
-    const link=card.match(/href="product\/([^/"]+)\/"/);
-    const monthly=card.match(/월 렌탈료<strong>(?:([\d,]+)원부터|상담 확인)<\/strong>/);
-    const gift=card.match(/고객사은품<strong>(?:최대 ([\d,]+)원|상담 확인)<\/strong>/);
-    if(!link||!monthly||!gift){assert(false,'Incomplete price/benefit card on '+page);continue;}
-    const id=decodeURIComponent(link[1]);
+    const link=card.match(/href="(product\/([^/"?]+)\/[^"\s]*)"/);
+    const monthly=card.match(/월 렌탈료<strong>(?:([\d,]+)원|상담 확인)<\/strong>/);
+    const gift=card.match(/고객사은품<strong>(?:([\d,]+)원|상담 확인)<\/strong>/);
+    const condition=card.match(/class="category-product-option">([^<]+) 기준<\/p>/);
+    if(!link||!monthly||!gift||!condition){assert(false,'Incomplete price/benefit card on '+page);continue;}
+    const id=decodeURIComponent(link[2]);
     const p=productIndex.get(id);
     if(!p){assert(false,'Card links unknown product: '+page+' / '+id);continue;}
-    const options=(p.options||[]).filter(o=>sellableOption(o));
-    const monthlies=options.map(o=>Number(o.monthly)).filter(Number.isFinite);
-    const gifts=options.map(o=>roundGift(o.gift)).filter(v=>v!=null);
-    const expectedMonthly=monthlies.length?Math.min(...monthlies):null;
-    const expectedGift=gifts.length?Math.max(...gifts):null;
+    const selectable=new Map();
+    for(const o of (p.options||[]).filter(sellableOption)){
+      const key=JSON.stringify([o.management,String(o.term)]);
+      if(!selectable.has(key))selectable.set(key,o);
+    }
+    const chosen=[...selectable.values()].sort((a,b)=>Number(a.monthly)-Number(b.monthly)||(roundGift(b.gift)??-1)-(roundGift(a.gift)??-1))[0];
+    const expectedMonthly=chosen?Number(chosen.monthly):null;
+    const expectedGift=chosen?roundGift(chosen.gift):null;
+    const escapeHtml=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x27;'})[ch]);
+    const label=chosen?.managementLabel||chosen?.management||'관리방식 상세 확인';
+    const expectedLabel=escapeHtml(chosen?.term?`${label} · ${chosen.term}개월`:`${label} · 기간 상세 확인`);
+    assert(condition[1]===expectedLabel,'Rental option label mismatch: '+page+' / '+id);
+    if(chosen?.management&&chosen?.term){
+      const query=new URL(link[1].replaceAll('&amp;','&'),'https://woongbts.kr/rental/').searchParams;
+      assert(query.get('mgmt')===chosen.management&&query.get('term')===String(chosen.term),'Rental preselection mismatch: '+page+' / '+id);
+    }
     const shownMonthly=monthly[1]?Number(monthly[1].replaceAll(',','')):null;
     const shownGift=gift[1]?Number(gift[1].replaceAll(',','')):null;
     assert(shownMonthly===expectedMonthly,'Rental price mismatch: '+page+' / '+id+' (shown '+shownMonthly+', catalogue '+expectedMonthly+')');

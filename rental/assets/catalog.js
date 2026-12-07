@@ -519,6 +519,25 @@
     else { alert('비교는 최대 3개까지 담을 수 있습니다.'); return; }
     saveCompareIds(ids); updateCompareUi();
   }
+  // Keep gifts and optional card discounts outside the contract total.
+  function compareRentTotal(product, option) {
+    const amount = value => value == null || String(value).trim() === '' ? NaN : Number(value);
+    const term = amount(option.term), monthly = amount(option.monthly);
+    if (!Number.isSafeInteger(term) || term < 1 || !Number.isSafeInteger(monthly) || monthly < 0) return null;
+    const regular = amount(option.regularMonthly ?? option.regular_monthly_fee ?? option.postPromoMonthly);
+    const promoMonths = amount(option.promotionMonths ?? option.promotion_months ?? option.promoMonths ?? option.promo_months ?? option.discount_months);
+    const notes = [product.name, product.promo, option.promo, option.sourceOption, option.managementLabel, option.care, option.note, option.description].filter(Boolean).join(' ');
+    const variable = /반값|렌탈료\s*면제|면제\s*회차|무료\s*개월|무상\s*개월|\d+\s*개월\s*(?:간\s*)?(?:추가\s*)?(?:할인|무료|무상)|할인\s*기간|프로모션\s*요금|이후\s*월|첫\s*\d+\s*개월/i.test(notes);
+    if (Number.isFinite(regular) && (!Number.isSafeInteger(regular) || regular < monthly)) return null;
+    if (Number.isSafeInteger(regular) && regular > monthly) {
+      if (!Number.isSafeInteger(promoMonths) || promoMonths < 1 || promoMonths > term) return null;
+      const total = monthly * promoMonths + regular * (term - promoMonths);
+      return Number.isSafeInteger(total) ? {total, basis: promoMonths + '개월 할인 반영'} : null;
+    }
+    if (variable || (Number.isFinite(promoMonths) && promoMonths !== 0)) return null;
+    const total = monthly * term;
+    return Number.isSafeInteger(total) ? {total, basis:'월요금 × ' + term + '개월'} : null;
+  }
   let compareContracts;
   function openCompareModal(){
     const rows=loadCompareIds().map(productById).filter(Boolean);
@@ -538,7 +557,7 @@
     const conditions=terms.flatMap(term=>modes.map(([mode,label])=>({
       term,mode,label,coverage:options.filter(list=>list.some(o=>Number(o.term)===term&&matchesMode(o,mode))).length
     }))).filter(condition=>condition.coverage).sort((a,b)=>b.coverage-a.coverage||a.term-b.term);
-    const content='<div class="compare-backdrop" data-close-compare></div><section class="compare-panel" role="dialog" aria-modal="true" aria-label="렌탈상품 비교"><button class="compare-close" data-close-compare type="button" aria-label="비교 닫기">×</button><div class="compare-title-row"><div><h2>같은 계약 조건으로 비교하세요.</h2><p>월 렌탈료는 제휴카드 미적용 기준입니다.</p></div></div><label for="compare-condition">계약기간 · 관리방식</label> <select id="compare-condition">'+(conditions.map((c,i)=>'<option value="'+i+'">'+c.term+'개월 · '+escape(c.label)+' ('+c.coverage+'/'+rows.length+'개)</option>').join('')||'<option value="">조건 선택 불가</option>')+'</select> <button id="compare-diff-toggle" type="button" aria-expanded="false">상품 특징도 보기</button><div class="compare-strengths"></div><div class="compare-table-wrap"><table><thead><tr><th scope="col">항목</th>'+rows.map(p=>'<th scope="col">'+escape(p.name)+'</th>').join('')+'</tr></thead><tbody id="compare-table-body"></tbody></table></div><p class="compare-contract-date"></p><div class="compare-links"></div></section>';
+    const content='<div class="compare-backdrop" data-close-compare></div><section class="compare-panel" role="dialog" aria-modal="true" aria-label="렌탈상품 비교"><button class="compare-close" data-close-compare type="button" aria-label="비교 닫기">×</button><div class="compare-title-row"><div><h2>같은 계약 조건으로 비교하세요.</h2><p>월·총 렌탈료는 제휴카드 미적용 기준입니다. 총 렌탈료에는 사은품과 별도 설치비를 반영하지 않습니다.</p></div></div><label for="compare-condition">계약기간 · 관리방식</label> <select id="compare-condition">'+(conditions.map((c,i)=>'<option value="'+i+'">'+c.term+'개월 · '+escape(c.label)+' ('+c.coverage+'/'+rows.length+'개)</option>').join('')||'<option value="">조건 선택 불가</option>')+'</select> <button id="compare-diff-toggle" type="button" aria-expanded="false">상품 특징도 보기</button><div class="compare-strengths"></div><div class="compare-table-wrap"><table><thead><tr><th scope="col">항목</th>'+rows.map(p=>'<th scope="col">'+escape(p.name)+'</th>').join('')+'</tr></thead><tbody id="compare-table-body"></tbody></table></div><p class="compare-contract-date"></p><div class="compare-links"></div></section>';
     modal.innerHTML=content;
     const picker=modal.querySelector('#compare-condition');
     const body=modal.querySelector('#compare-table-body'),links=modal.querySelector('.compare-links'),date=modal.querySelector('.compare-contract-date');
@@ -560,6 +579,10 @@
         ['프로모션 종료 후 월요금',(_p,o)=>price(o.regularMonthly ?? o.regular_monthly_fee ?? o.postPromoMonthly)],
         ['의무사용기간',(p,o)=>contracts?.products?.[p.id]?.mandatoryTerms?.includes(Number(o.term))?o.term+'개월':'상담 확인'],
         ['소유권 이전',(p)=>contracts?.products?.[p.id]?.ownershipText||'상담 확인'],
+        ['계약기간 총 예상 렌탈료',(p,o)=>{
+          const estimate=compareRentTotal(p,o);
+          return estimate ? won(estimate.total)+' ('+estimate.basis+')' : '상담 확인';
+        }],
         ['선택한 계약 조건',(_p,o)=>o.term+'개월 · '+(o.managementLabel||o.management||'관리방식 상담 확인')],
         ['고객 사은품',(_p,o)=>price(o.gift)]
       ];

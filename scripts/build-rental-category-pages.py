@@ -16,7 +16,7 @@ import json
 import re
 import shutil
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 from rental_taxonomy import category_nav_html
 
@@ -274,18 +274,31 @@ def apply_overrides(products, gift_data, override_data):
             product.update(gifts[pid])
 
 
-def metrics(product):
-    options = [o for o in product.get("options", []) if sellable(o)]
-    if not options:
-        return None, None
-    monthly = [int(o["monthly"]) for o in options]
-    gifts = []
-    for o in options:
-        try:
-            gifts.append((int(o.get("gift")) // 1000) * 1000)
-        except (TypeError, ValueError):
-            pass
-    return min(monthly), max(gifts) if gifts else None
+def rounded_gift(option):
+    try:
+        value = int(option.get("gift"))
+    except (TypeError, ValueError):
+        return None
+    return (value // 1000) * 1000 if value >= 0 else None
+
+
+def paired_option(product):
+    # Details expose the first sellable variant per management/term pair.
+    selectable = {}
+    for option in product.get("options") or []:
+        if sellable(option):
+            key = (option.get("management"), str(option.get("term")))
+            selectable.setdefault(key, option)
+
+    def rank(option):
+        gift = rounded_gift(option)
+        return int(option["monthly"]), -(gift if gift is not None else -1)
+
+    return min(selectable.values(), key=rank, default=None)
+
+
+def minimum_monthly(product):
+    return min((int(o["monthly"]) for o in product.get("options") or [] if sellable(o)), default=None)
 
 
 def image_url(product):
@@ -301,7 +314,14 @@ def brand_label(value):
 
 def product_card(product):
     pid = quote(str(product.get("id") or ""), safe="-_")
-    minimum, maximum = metrics(product)
+    option = paired_option(product) or {}
+    monthly = int(option["monthly"]) if option else None
+    gift = rounded_gift(option)
+    management = option.get("management")
+    management_label = str(option.get("managementLabel") or management or "관리방식 상세 확인")
+    term = option.get("term")
+    condition = html.escape(f"{management_label} · {term}개월" if term else f"{management_label} · 기간 상세 확인")
+    query = "?" + urlencode({"mgmt": management, "term": term}) if management and term else ""
     img = image_url(product)
     model = str(product.get("model") or "")
     brand = brand_label(product.get("brand"))
@@ -312,10 +332,11 @@ def product_card(product):
       <h3>{html.escape(str(product.get("name") or "상품"))}</h3>
       <p>{html.escape(str(product.get("shortDescription") or product.get("category") or ""))}</p>
       <div class="category-product-price">
-        <span>월 렌탈료<strong>{(f"{minimum:,}원부터" if minimum is not None else "상담 확인")}</strong></span>
-        <span>고객사은품<strong>{(f"최대 {maximum:,}원" if maximum is not None else "상담 확인")}</strong></span>
+        <span>월 렌탈료<strong>{(f"{monthly:,}원" if monthly is not None else "상담 확인")}</strong></span>
+        <span>고객사은품<strong>{(f"{gift:,}원" if gift is not None else "상담 확인")}</strong></span>
       </div>
-      <a href="product/{pid}/">조건 자세히 보기 →</a>
+      <p class="category-product-option">{condition} 기준</p>
+      <a href="product/{pid}/{html.escape(query, quote=True)}">조건 자세히 보기 →</a>
     </article>"""
 
 
@@ -328,7 +349,7 @@ def all_products_html(products):
     rows = []
     for product in ordered:
         pid = quote(str(product.get("id") or ""), safe="-_")
-        minimum, _ = metrics(product)
+        minimum = minimum_monthly(product)
         price = f"{minimum:,}원부터" if minimum is not None else "상담 확인"
         subtitle = " ".join(
             x for x in (brand_label(product.get("brand")), str(product.get("model") or "")) if x.strip()
@@ -364,7 +385,7 @@ def guide_html(category, title):
 def page(category, slug, title, desc, products, policy_date):
     canonical = f"https://woongbts.kr/rental/{slug}/"
     page_title = f"{title} | 월요금·사은품 비교 | 웅비렌탈"
-    top = sorted(products, key=lambda p:(BRAND_RANK.get(str(p.get("brand") or ""),99), metrics(p)[0] or 999999999, str(p.get("name") or "")))[:12]
+    top = sorted(products, key=lambda p:(BRAND_RANK.get(str(p.get("brand") or ""),99), minimum_monthly(p) or 999999999, str(p.get("name") or "")))[:12]
     cards = "\n".join(product_card(p) for p in top)
     items = [
         {"@type":"ListItem","position":i+1,"url":f"https://woongbts.kr/rental/product/{quote(str(p.get('id') or ''),safe='-_')}/","name":str(p.get("name") or "")}

@@ -7,6 +7,39 @@
     link.href = 'https://pf.kakao.com/_xbrVrxb';
   });
 
+  // Quote and installation are different actions. Keep the existing
+  // links, event handlers and form validation; clarify both before they open.
+  function labelRentalActions() {
+    const actions = [
+      ['rental-kakao-consult', '카톡 견적 문의', '주소 입력 없이'],
+      ['rental-kakao-sticky', '카톡 견적 문의', '주소 입력 없이'],
+      ['rental-apply-open', '설치 신청', '설치주소 필요'],
+      ['rental-apply-sticky', '설치 신청', '설치주소 필요']
+    ];
+    for (const [id, label, hint] of actions) {
+      const action = document.getElementById(id);
+      if (!action) continue;
+      const title = document.createElement('span');
+      const note = document.createElement('small');
+      title.textContent = label;
+      note.textContent = hint;
+      action.classList.add('rental-intent-cta');
+      action.replaceChildren(title, document.createTextNode(' '), note);
+    }
+    const help = document.querySelector('.detail-actions .consult-copy-help');
+    if (help) help.textContent = '견적만 궁금하시면 주소 입력 없이 카톡으로 물어보세요. 선택한 조건을 복사해 드려요. 설치 신청에는 설치주소가 필요합니다. 계좌번호·카드번호 전체는 받지 않으며, 결제정보는 렌탈사 공식 계약 단계에서 입력합니다.';
+    const dialog = document.getElementById('rental-apply-dialog');
+    const heading = dialog?.querySelector('.rental-apply-head strong');
+    if (heading) {
+      heading.id = 'rental-apply-title';
+      heading.textContent = '설치 신청';
+      dialog.setAttribute('aria-labelledby', heading.id);
+    }
+    const submit = document.getElementById('rental-apply-submit');
+    if (submit) submit.textContent = '설치 신청 접수하기';
+  }
+  labelRentalActions();
+
   const params = new URLSearchParams(location.search);
   const cleanMatch = location.pathname.match(/^\/rental\/product\/([^/]+)\/?$/);
   let cleanId = '';
