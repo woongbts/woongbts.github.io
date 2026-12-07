@@ -1,0 +1,33 @@
+name: Customer journey smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  customer-journeys:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/customer-journey" playwright@1.56.1
+          "$RUNNER_TEMP/customer-journey/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify desktop and iPhone customer journeys
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/customer-journey/node_modules"
+          python3 -m http.server 4173 --bind 127.0.0.1 >"$RUNNER_TEMP/customer-site.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --fail --retry 6 --retry-connrefused --silent --show-error http://127.0.0.1:4173/ -o /dev/null
+          node scripts/customer-journey-smoke.cjs
