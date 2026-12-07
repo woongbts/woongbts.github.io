@@ -45,6 +45,22 @@ body.rate-page #purpose-results .recommend-details[open]>summary,
 body.rate-page #purpose-results .customer-card-more[open]>summary{background:#103f53!important;border-color:#103f53!important}
 body.rate-page #device-browser-reveal,body.rate-page #device-browser-more{background:#0e756c!important;color:#fff!important;border-color:#0e756c!important}
 </style>
+<style id="wb-monthly-bill-compare-style">
+body.rate-page #mobile-current-compare{margin:12px 0 16px;border:1px solid #bfd8d3;border-radius:12px;background:#f4faf8;color:#193d46;padding:0}
+body.rate-page #mobile-current-compare>summary{box-sizing:border-box;min-height:48px;padding:11px 12px;font-size:17px;line-height:1.5;font-weight:850;cursor:pointer}
+body.rate-page #mobile-current-compare>summary:focus-visible{outline:2px solid #0a7468;outline-offset:3px;border-radius:10px}
+body.rate-page #mobile-current-compare [hidden],body.rate-page #mobile-current-compare[hidden]{display:none!important}
+body.rate-page #mobile-current-compare .current-compare-body{display:grid;gap:8px;padding:0 12px 13px}
+body.rate-page #mobile-current-compare label{font-size:16px;line-height:1.5;font-weight:800}
+body.rate-page #mobile-current-compare input{display:block;width:100%;box-sizing:border-box;min-height:46px;border:1px solid #96b9b6;border-radius:9px;padding:7px 10px;background:#fff;color:#173842;font:inherit;font-size:17px}
+body.rate-page #mobile-current-compare input[aria-invalid=true]{border-color:#a4323b}
+body.rate-page #mobile-current-compare .current-compare-body>p{margin:0;font-size:15px;line-height:1.6;color:#405b65}
+body.rate-page #mobile-current-compare dl{display:grid;gap:5px;margin:4px 0 0}
+body.rate-page #mobile-current-compare dl div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;font-size:16px}
+body.rate-page #mobile-current-compare dd{margin:0 0 0 auto;font-weight:850;overflow-wrap:anywhere}
+body.rate-page #mobile-current-compare #mobile-current-difference{color:#124d48;font-size:17px;font-weight:850}
+body.rate-page #mobile-current-compare #mobile-current-difference:empty{display:none}
+</style>
 <style id="wb-purpose-quote-type">
 body.rate-page #purpose-results .purpose-family-share{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding-top:8px}
 body.rate-page #purpose-results .purpose-family-share[hidden]{display:none!important}
@@ -422,6 +438,17 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <span class="result-label">예상 월 납부액</span>
               <strong id="monthly-total">—</strong>
               <p class="monthly-total-help">월 단말기 할부금 + 월 통신요금 · 제휴카드 미반영</p>
+              <details id="mobile-current-compare" hidden>
+                <summary>지금 월요금과 비교하기 (선택)</summary>
+                <div class="current-compare-body">
+                  <label for="mobile-current-bill">지금 이 휴대폰으로 매달 내는 금액</label>
+                  <input id="mobile-current-bill" type="text" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="예: 58,000원" aria-describedby="mobile-current-bill-help mobile-current-bill-scope">
+                  <p id="mobile-current-bill-help">이 휴대폰의 통신요금과 매달 내는 기기 할부금만 합쳐 적어주세요. 다른 회선·인터넷·일회성 요금은 빼 주세요.</p>
+                  <dl id="mobile-current-values" hidden><div><dt>지금 내는 월요금</dt><dd id="mobile-current-before"></dd></div><div><dt>새 견적 월 납부액</dt><dd id="mobile-current-after"></dd></div></dl>
+                  <p id="mobile-current-difference" role="status" aria-live="polite"></p>
+                  <p id="mobile-current-bill-scope">월 납부액만 비교해요. 남은 기기 할부 원금·위약금·결합 할인 변경은 별도로 확인해 주세요. 입력한 금액은 저장하거나 전송하지 않아요.</p>
+                </div>
+              </details>
               <div class="quote-payment-terms" aria-label="기기값 할부와 요금제 유지기간">
                 <div><span>기기값 할부기간</span><strong id="mobile-payment-term">기기값을 나눠 내는 기간</strong></div>
                 <div><span>요금제 유지기간</span><strong>가입 조건별 상담 확인</strong></div>
@@ -967,7 +994,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   </div>
   <script src="/assets/freet-enrollment.js?v=20261207-payment1" defer></script>
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261207-source1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
-<script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><script src="/assets/purpose-quote-share.js?v=20261207-1" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
+<script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><script src="/assets/purpose-quote-share.js?v=20261207-1" defer></script><script src="/assets/current-bill-compare.js?v=20261207-1" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
 <script>
   // Open the existing consent-based mobile enquiry form only for the CSAT event link.
   window.addEventListener('load', function () {
