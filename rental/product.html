@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" id="product-meta-description" content="웅비렌탈 상품별 월 렌탈료와 사은품 조건을 확인하세요.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="robots" id="product-robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" id="product-canonical" href="https://woongbts.kr/rental/product.html">
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="웅비렌탈">
@@ -18,6 +18,7 @@
   <meta name="twitter:description" id="product-twitter-description" content="월 렌탈료와 고객사은품 조건을 확인하세요.">
   <meta name="twitter:image" id="product-twitter-image" content="https://woongbts.kr/rental/assets/woongbi-rental-icon-180.png">
   <script type="application/ld+json" id="product-jsonld">{}</script>
+  <script type="application/ld+json" id="product-breadcrumb-jsonld">{}</script>
   <title>상품 상세 | 웅비렌탈</title>
     <meta name="theme-color" content="#168FD1">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,6 +30,7 @@
   <link rel="manifest" href="manifest.webmanifest?v=20261003-blue3">
 <link rel="stylesheet" href="assets/rental.css?v=20261017-card-picker1">
 <link rel="stylesheet" href="assets/readability-20261007.css?v=20261007-2">
+<link rel="stylesheet" href="assets/seo-index-structure.css?v=20261207-1">
 
   <style>
     /* Product page: keep the optional card comparison compact until requested. */
@@ -90,7 +92,7 @@
   </header>
 
   <main class="product-page">
-    <div class="wrap breadcrumb"><a href="./">홈</a><span>›</span><a href="./#products">제품</a><span>›</span><b id="breadcrumb-model">상품 상세</b></div>
+    <div class="wrap breadcrumb" id="product-breadcrumb"><a href="./">홈</a><span>›</span><b id="breadcrumb-model">상품 상세</b></div>
 
     <section class="detail-grid generic-detail-grid" id="quote">
       <div class="detail-visual generic-detail-visual">
@@ -282,6 +284,14 @@
       </div>
     </section>
 
+    <section class="section related-products-section" id="related-products-section">
+      <div class="wrap">
+        <p class="eyebrow dark">같은 품목 다른 상품</p>
+        <div class="section-title-row"><h2>같은 카테고리의 다른 상품도 비교해 보세요.</h2><p>지금 보고 있는 상품과 같은 품목에서 월요금대가 가까운 상품을 먼저 모았습니다. 조건은 상품마다 다시 확인해 주세요.</p></div>
+        <ul class="related-product-list" id="related-products" aria-label="같은 카테고리 상품"></ul>
+      </div>
+    </section>
+
     <section class="section rental-cross-sell-section">
       <div class="wrap">
         <p class="eyebrow dark">웅비통신도 함께</p>
@@ -419,6 +429,7 @@
   </dialog>
 
   <footer class="footer">
+    <!--RENTAL_CATEGORY_NAV-->
     <div class="wrap footer-inner"><div><strong>웅비렌탈</strong><span>웅비통신 덕천만덕점</span></div><div><a href="tel:0513437677">051-343-7677</a></div></div>
     <div class="wrap footer-note">상품·요금·프로모션·제휴카드·사은품 조건은 변경될 수 있으며 최종 접수 전 상담을 통해 확인합니다.</div>
   </footer>
