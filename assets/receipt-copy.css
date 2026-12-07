@@ -1,0 +1,7 @@
+.wb-receipt-copy{margin:10px 0;text-align:left;color:#204b50}
+.wb-receipt-copy .wb-receipt-copy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.wb-receipt-copy .wb-receipt-copy-actions>button{margin:0;width:100%;padding:7px;min-height:46px;border:1px solid #a9cfca;border-radius:10px;background:#fff;color:#155c55;font:inherit;font-size:.88rem;font-weight:800;word-break:keep-all}
+.wb-receipt-copy small,.wb-receipt-copy [role="status"]{display:block;margin:6px 0 0;font-size:.8rem;line-height:1.45;color:#355d61}
+.wb-receipt-copy [role="status"]:empty{display:none}
+.wb-receipt-copy textarea{width:100%;margin-top:6px;resize:vertical;padding:8px;font:inherit;font-size:16px}
+.wb-receipt-copy textarea[hidden]{display:none}

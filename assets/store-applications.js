@@ -127,6 +127,7 @@
     document.querySelectorAll('input[name="store_billing_method"]').forEach(input=>{input.checked=false;input.required=false;});
     $('store-application-consent').checked=false;
     $('store-application-honeypot').value='';
+    clearQuoteFallback($('store-application-status'));
     $('store-application-status').textContent=policy?'':'개인정보 처리 안내를 확인하는 중입니다.';
     openedAt=Date.now();
     if(typeof dialog.showModal==='function')dialog.showModal(); else dialog.setAttribute('open','');
@@ -150,6 +151,11 @@
         statusLink.removeAttribute('href');
       }
     }
+    const number=String(receipt?.id||'').slice(0,8);
+    const lookup=statusLink?.getAttribute('href')||'';
+    import('/assets/receipt-copy.js?v=20261207-1').then(({mountReceiptCopy})=>{
+      if((statusLink?.getAttribute('href')||'')===lookup&&id?.textContent===(number?'신청번호 '+number:''))mountReceiptCopy(statusLink,number);
+    }).catch(()=>{});
     if(typeof dialog?.showModal==='function')dialog.showModal(); else dialog?.setAttribute('open','');
   }
 
@@ -678,19 +684,82 @@
   function mobileTotal24(monthly){
     return monthly!=null&&Number.isFinite(monthly)&&$('installment-months')?.value==='24'?monthly*24:null;
   }
-  function openQuoteKakao(ctx, status){
+  const quoteFallbacks=new WeakMap();
+  function clearQuoteFallback(status){
+    if(!status)return;
+    quoteFallbacks.get(status)?.remove();
+    quoteFallbacks.delete(status);
+  }
+  async function copyQuickQuote(quote){
+    try{
+      if(!navigator.clipboard?.writeText)return false;
+      await navigator.clipboard.writeText(quote);
+      return true;
+    }catch{return false;}
+  }
+  function openQuoteKakao(ctx,status){
     trackStore('kakao_click',ctx);
     const quote=quoteLines(ctx,true);
-    // Copy only the quote, never customer information from the application.
-    const copying=navigator.clipboard?.writeText ? navigator.clipboard.writeText(quote).then(()=>true,()=>false) : Promise.resolve(false);
+    clearQuoteFallback(status);
+    let fallback,area;
+    if(status){
+      status.textContent='';
+      fallback=document.createElement('div');
+      fallback.className='quick-quote-manual-copy';
+      fallback.hidden=true;
+      fallback.style.cssText='width:100%;flex:1 0 100%;margin-top:.4rem;grid-column:1/-1';
+      area=document.createElement('textarea');
+      area.readOnly=true;
+      area.rows=5;
+      area.setAttribute('aria-label','직접 복사할 견적 내용');
+      area.style.cssText='box-sizing:border-box;width:100%;min-height:6rem;font-size:16px';
+      fallback.append(area);
+      status.after(fallback);
+      quoteFallbacks.set(status,fallback);
+    }
+    // Invoke copy and open during the original click, before the other tab takes focus.
+    const copying=copyQuickQuote(quote);
     window.open('https://pf.kakao.com/_nWwNT/chat','_blank','noopener,noreferrer');
-    copying.then(ok=>{if(status)status.textContent=ok?'견적을 복사했어요. 카카오톡 대화창에 붙여 넣어 주세요.':'견적을 복사하지 못했어요. 카카오톡에서 상품과 원하는 조건을 알려주세요.';});
+    copying.then(ok=>{
+      if(!status||quoteFallbacks.get(status)!==fallback)return;
+      if(ok){
+        clearQuoteFallback(status);
+        status.textContent='견적을 복사했어요. 카카오톡 대화창에 붙여 넣어 주세요.';
+      }else{
+        area.value=quote;
+        fallback.hidden=false;
+        status.textContent='자동 복사가 되지 않았어요. 아래 견적을 길게 누르거나 선택해 직접 복사한 뒤 카카오톡에 붙여 넣어 주세요.';
+      }
+    });
   }
   function setupDirectQuoteChoices(){
+    const mobileFields=new Set(['carrier','device-select','plan-select','join-type','discount-method','installment-months','welfare-type']);
+    const internetFields=new Set(['internet-carrier','internet-product','tv-product','tv-count','wired-bundle','mobile-bundle']);
+    document.addEventListener('change',event=>{
+      const id=event.target?.id;
+      const ids=mobileFields.has(id)?['mobile-quick-quote-status']:internetFields.has(id)?['wired-quote-status','internet-quick-quote-status']:[];
+      for(const name of ids){
+        const node=$(name);
+        if(node&&quoteFallbacks.has(node)){clearQuoteFallback(node);node.textContent='';}
+      }
+    });
+    const recoveryStatus=$('mobile-quote-recovery-status');
+    window.addEventListener('woongbi:quote-recovery-change',()=>clearQuoteFallback(recoveryStatus));
+    $('mobile-quote-fallback-kakao')?.addEventListener('click',()=>{
+      if(!window.WoongbiQuoteApi?.canRecover?.())return;
+      const model=$('device-select'),plan=$('plan-select');
+      if(!model?.value||!plan?.value)return;
+      const noMoney=value=>String(value||'').replace(/\s*(?:[·/|–-]\s*)?(?:월\s*)?[0-9,]+\s*원(?:\s*\/\s*월)?/g,'').trim();
+      const provider=noMoney(selectedText('carrier')),productName=noMoney(selectedText('device-select'));
+      const detail=['가입유형: '+noMoney(selectedText('join-type')),'요금제: '+noMoney(selectedText('plan-select')),'할인방식: '+noMoney(selectedText('discount-method')),'할부: '+noMoney(selectedText('installment-months')),'금액은 상담에서 확인해 주세요.'].join(' · ');
+      openQuoteKakao({category:'mobile',product_id:'mobile:'+provider+':'+model.value+':'+plan.value,product_name:productName||'휴대폰',provider,monthly:null,gift:null,detail},recoveryStatus);
+    });
     $('internet-quick-kakao')?.addEventListener('click',()=>{
       const ctx=selectedInternetContext(),status=$('wired-quote-status');
       if(!ctx){if(status)status.textContent='상품을 먼저 선택해 주세요.';return;}
-      openQuoteKakao(ctx,status);
+      const choiceOnly=ctx.monthly==null;
+      const extras=[selectedText('wired-bundle'),selectedText('mobile-bundle')].filter(v=>v&&!/^미적용|^선택해/.test(v)).map(v=>v.replace(/[-+]?\s*[0-9,]+원(?:\s*할인)?/g,'').trim()).filter(Boolean);
+      openQuoteKakao(choiceOnly?{...ctx,monthly:null,gift:null,detail:extras.join(' · ')||'금액 조회 전 · 조건만 문의'}:ctx,status);
     });
     for(const kind of ['mobile','internet']){
       const box=$(kind+'-quote-choice');

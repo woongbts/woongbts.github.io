@@ -38,11 +38,6 @@
   };
 
   if (typeof location !== 'undefined' && /\/rates\.html$/.test(location.pathname)) {
-    const quoteBridge = document.createElement('script');
-    quoteBridge.src = '/assets/quote-api-bridge.min.js?v=20261012-benefit1';
-    quoteBridge.async = false;
-    document.head.appendChild(quoteBridge);
-
     const recommendBridge = document.createElement('script');
     recommendBridge.src = '/assets/recommend-api-bridge.min.js?v=20261001-2';
     recommendBridge.async = false;

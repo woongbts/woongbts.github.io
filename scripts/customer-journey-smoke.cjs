@@ -19,6 +19,7 @@ const quote = {known:true,monthly:quotedMonthly,planFee:55000,price:900000,suppo
 
 async function wireFixtures(context) {
   const quoteRequests = [], blockedForms = [];
+  let mobileAvailable=true;
   await context.route('**/*', route => {
     const req=route.request(), url=new URL(req.url());
     if (url.origin===origin) return route.continue();
@@ -28,6 +29,7 @@ async function wireFixtures(context) {
       let data;
       if (url.pathname==='/quote/mobile') {
         quoteRequests.push(req.postDataJSON());
+        if(!mobileAvailable)return route.fulfill({status:503,json:{ok:false},headers:cors});
         data={ok:true,quote};
       } else if (url.pathname==='/catalog/mvno') {
         data={ok:true,catalog:mvno};
@@ -52,10 +54,10 @@ async function wireFixtures(context) {
     }
     return route.abort('blockedbyclient');
   });
-  return {quoteRequests,blockedForms};
+  return {quoteRequests,blockedForms,setMobileAvailable:value=>{mobileAvailable=value;}};
 }
 
-async function checkS26(page, quoteRequests) {
+async function checkS26(page, quoteRequests, setMobileAvailable) {
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   await page.locator('#wb-search-open').click();
   await page.locator('#wb-search-input').fill('S26');
@@ -66,10 +68,23 @@ async function checkS26(page, quoteRequests) {
   const link=new URL(await carrier.getAttribute('href'),origin);
   const device=link.searchParams.get('d'), plan=link.searchParams.get('p');
   assert(device&&plan,'S26 결과 링크에 기종과 요금제가 필요합니다.');
+  setMobileAvailable(false);
   await carrier.click();
   await page.waitForURL(u=>u.pathname==='/rates.html');
   await page.waitForFunction(({device,plan})=>document.getElementById('device-select')?.value===device&&document.getElementById('plan-select')?.value===plan,{device,plan});
+  const recovery=page.locator('#mobile-quote-recovery');
+  await recovery.waitFor({state:'visible'});
+  await recovery.getByRole('button',{name:/선택조건만 복사/}).click();
+  const fallback=recovery.getByRole('textbox',{name:'직접 복사할 견적 내용'});
+  await fallback.waitFor({state:'visible'});
+  const choice=await fallback.inputValue();
+  assert.match(choice,/S26/i);
+  assert.doesNotMatch(choice,/\d[\d,]*\s*원/,'가격이 조회되지 않으면 복사한 견적에 금액을 넣지 않습니다.');
+  assert.equal(await page.evaluate(()=>window.wbMockKakaoOpen.length),1);
+  setMobileAvailable(true);
+  await recovery.getByRole('button',{name:'같은 조건으로 다시 계산'}).click();
   await page.waitForFunction(amount=>document.getElementById('monthly-total')?.textContent.trim()===amount,quotedMonthly.toLocaleString('ko-KR')+'원');
+  assert(await recovery.isHidden());
   assert(quoteRequests.some(q=>q.device_id===device&&q.plan_id===plan),'선택한 S26 견적 조건이 서버 요청에 전달되지 않았습니다.');
 }
 
@@ -119,10 +134,15 @@ async function main() {
     for (const profile of ['Desktop Chrome','iPhone 14']) {
       const context=await browser.newContext({...devices[profile],serviceWorkers:'block'});
       try {
-        const {quoteRequests,blockedForms}=await wireFixtures(context);
+        await context.addInitScript(()=>{
+          window.wbMockKakaoOpen=[];
+          window.open=url=>{window.wbMockKakaoOpen.push(url);return null;};
+          Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw Error('test denied');}}});
+        });
+        const {quoteRequests,blockedForms,setMobileAvailable}=await wireFixtures(context);
         const page=await context.newPage();
         page.setDefaultTimeout(15000);
-        await checkS26(page,quoteRequests);
+        await checkS26(page,quoteRequests,setMobileAvailable);
         await checkLowData(page);
         await checkRentInstall(page);
         assert.deepEqual(blockedForms,[],'화면 검사가 신청 POST를 시도해서는 안 됩니다.');

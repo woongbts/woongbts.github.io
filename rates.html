@@ -88,6 +88,8 @@ body.rate-page .rate-nav .wb-search-open{display:inline-flex;align-items:center;
 body.rate-page .rate-nav .wb-search-open:focus-visible{outline:3px solid #154b63;outline-offset:3px}
 body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space:nowrap}
 @media(max-width:640px){body.rate-page .rate-nav .wb-rate-header-actions{gap:7px}body.rate-page .rate-nav .wb-search-open{width:44px;padding:0}body.rate-page .rate-nav .wb-search-open span{display:none}body.rate-page .rate-nav .rate-brand{min-width:0}}
+#mobile-result.quote-recovery-active :is(.quote-tools,.quote-next-step,#quote-memory,#quote-advice,#customer-quote-preview){display:none!important}
+#mobile-quote-recovery .rate-quote-choice-links{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 </style></head>
 <body class="rate-page">
   <header class="rate-top">
@@ -359,6 +361,12 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 <div class="rate-quote-choice-links"><button type="button" class="primary" data-rate-quote-action="kakao" data-rate-kind="mobile">견적 복사하고 카톡 열기</button><button type="button" class="secondary" data-rate-quote-action="visit" data-rate-kind="mobile">이 조건으로 방문 예약</button><a class="phone" href="tel:0513437677" data-rate-quote-action="phone" data-rate-kind="mobile">전화 상담</a></div>
                 <small id="mobile-quick-quote-status" role="status"></small>
                 <small>통신업 16년 · 만덕 한자리 7년째 · 개통 후 데이터 이전 상담</small>
+              </section>
+              <section class="rate-quote-choice" id="mobile-quote-recovery" hidden aria-label="휴대폰 견적 다시 계산">
+                <strong>자동 계산을 불러오지 못했어요</strong>
+                <p>선택한 조건은 그대로예요. 다시 계산하거나 금액 없이 선택조건만 카톡으로 복사할 수 있어요.</p>
+                <div class="rate-quote-choice-links"><button type="button" class="primary" id="mobile-quote-retry">같은 조건으로 다시 계산</button><button type="button" class="secondary" id="mobile-quote-fallback-kakao">선택조건만 복사하고 카톡 열기</button></div>
+                <small id="mobile-quote-recovery-status" role="status"></small>
               </section>
               <section class="mobile-compare result-method-compare" id="mobile-compare" aria-live="polite">
                 <div class="compare-head"><div><strong>할인방식 바로 비교</strong><span>같은 기종·요금제에서 공시지원금과 선택약정의 월 납부액을 비교하세요.</span></div><b id="compare-best">조건을 선택해 주세요</b></div>
@@ -751,6 +759,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 <button type="button" id="copy-wired-quote">견적 복사</button>
                 <button type="button" id="share-wired-quote">견적 공유</button>
                 <button type="button" class="primary" id="internet-quick-kakao">간단히 카톡 상담</button>
+                <button type="button" id="internet-quote-retry" hidden>같은 조건으로 다시 계산</button>
                 <button type="button" id="add-mobile-to-wired">휴대폰도 같이 계산</button>
                 <small id="wired-quote-status" aria-live="polite"></small>
               </div>
@@ -862,13 +871,13 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   <script src="/assets/device-images.js?v=20261129-storage1" defer></script>
   <script src="/assets/device-browser.js?v=20261205-quote1" defer></script>
   <script src="/assets/prepaid-recommend.js?v=20261104-freet-apply1" defer></script>
-  <script src="assets/quote-handoff.js?v=20261012-benefit1" defer></script>
+  <script src="assets/quote-handoff.js?v=20261207-single-bridge1" defer></script>
   <script src="/assets/plan-eligibility.js?v=20260930-3" defer></script>
 <script src="/assets/mvno-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/mvno-display.js?v=20261001-1" defer></script><script src="/assets/studyphone-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/wired-master.js?v=20261021-lgutv3-1"></script>
-<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261018-premium-line1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261207-mvno-light1" defer></script>
+<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261207-mvno-light1" defer></script>
 <script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261013-policyage1" defer></script><script src="/assets/rates-deeplink.js?v=20261207-local1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261205-consult1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-recovery1" defer></script><script src="/assets/rates-deeplink.js?v=20261207-local1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261207-recovery1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>

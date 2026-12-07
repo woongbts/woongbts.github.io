@@ -1094,6 +1094,10 @@
           statusLink.removeAttribute('href');
         }
       }
+      const lookup=statusLink?.getAttribute('href')||'';
+      import('/assets/receipt-copy.js?v=20261207-1').then(({mountReceiptCopy})=>{
+        if((statusLink?.getAttribute('href')||'')===lookup&&receiptEl?.textContent===(receipt?'신청번호 '+receipt:''))mountReceiptCopy(statusLink,receipt);
+      }).catch(()=>{});
       const successProduct=$('#rental-success-product'),successCondition=$('#rental-success-condition');
       if(successProduct)successProduct.textContent=[brandLabel(product.brand),product.name,product.model].filter(Boolean).join(' · ');
       if(successCondition)successCondition.textContent=[
