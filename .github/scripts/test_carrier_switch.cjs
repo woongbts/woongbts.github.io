@@ -17,10 +17,10 @@ assert.equal(context.wbComparableCarrierPlan({monthly_fee:33000,age_limit:'O_65'
 assert.equal(context.wbComparableCarrierPlan({monthly_fee:33000,age_limit:'U_12'},plans),null);
 
 (async()=>{
- const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{value:'',textContent:'OLD',hidden:false,addEventListener(){}});return nodes.get(id)};
+ const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{value:'',textContent:'OLD',hidden:false,classList:{toggle(){}},addEventListener(){}});return nodes.get(id)};
  Object.entries({'device-select':'lg','plan-select':'lg-plan','join-type':'번호이동','discount-method':'support','installment-months':'24','welfare-type':'none'}).forEach(([k,v])=>node(k).value=v);
  const deferred=[];
- const ctx={window:{dispatchEvent(){}},document:{readyState:'loading',addEventListener(){},getElementById:node,documentElement:{dataset:{}},body:{classList:{remove(){}}},querySelectorAll:()=>[]},CustomEvent:function(){},fetch:()=>new Promise(resolve=>deferred.push(resolve)),setTimeout,clearTimeout,console};
+ const ctx={window:{dispatchEvent(){}},document:{readyState:'loading',addEventListener(){},getElementById:node,documentElement:{dataset:{}},body:{classList:{remove(){}}},querySelectorAll:()=>[]},AbortController,CustomEvent:function(){},fetch:()=>new Promise(resolve=>deferred.push(resolve)),setTimeout,clearTimeout,console};
  vm.createContext(ctx);vm.runInContext(fs.readFileSync('assets/quote-api-bridge.min.js','utf8'),ctx);
  const api=ctx.window.WoongbiQuoteApi;
  const old=api.sync();assert.equal(deferred.length,2);
