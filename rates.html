@@ -44,7 +44,62 @@ body.rate-page #mobile-easy-advanced[open]>summary,
 body.rate-page #purpose-results .recommend-details[open]>summary,
 body.rate-page #purpose-results .customer-card-more[open]>summary{background:#103f53!important;border-color:#103f53!important}
 body.rate-page #device-browser-reveal,body.rate-page #device-browser-more{background:#0e756c!important;color:#fff!important;border-color:#0e756c!important}
-</style><style id="wb-rates-search">
+</style>
+<style id="wb-purpose-quote-type">
+/* Keep the recommendation readable without pinch zoom; preserve price hierarchy. */
+body.rate-page #purpose-results .wb-server-specs small,
+body.rate-page #purpose-results .wb-server-compare button small,
+body.rate-page #purpose-results .wb-server-compare button span{
+  color:#405b65;
+  font-size:16px!important;
+  line-height:1.5;
+}
+body.rate-page #purpose-results .wb-server-specs b,
+body.rate-page #purpose-results .recommend-details>summary,
+body.rate-page #purpose-results .wb-server-why strong,
+body.rate-page #purpose-results .purpose-card-actions button,
+body.rate-page #purpose-results .purpose-card-actions [data-store-purpose-apply]{
+  font-size:18px!important;
+  line-height:1.4;
+}
+body.rate-page #purpose-results .recommend-details>summary{min-height:48px!important}
+body.rate-page #purpose-results .wb-server-specs>span{min-width:0;overflow-wrap:anywhere}
+body.rate-page #purpose-results .purpose-card-detail>div{
+  align-items:baseline;
+  flex-wrap:wrap;
+  column-gap:8px;
+  row-gap:2px;
+  padding-block:8px;
+}
+body.rate-page #purpose-results .purpose-card-detail>div>span,
+body.rate-page #purpose-results .wb-server-reason,
+body.rate-page #purpose-results .wb-server-why{
+  color:#405b65;
+  font-size:17px!important;
+  line-height:1.55;
+}
+body.rate-page #purpose-results .purpose-card-detail>div>b,
+body.rate-page #purpose-results .wb-server-compare button b{
+  font-size:19px!important;
+  line-height:1.35;
+  font-variant-numeric:tabular-nums;
+}
+body.rate-page #purpose-results .purpose-card-detail>div>b{
+  margin-inline-start:auto;
+  text-align:end;
+}
+body.rate-page #purpose-results .wb-server-compare{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,122px),1fr));
+}
+body.rate-page #purpose-results .wb-server-compare button{
+  min-width:0;
+  min-height:48px;
+  overflow-wrap:anywhere;
+}
+body.rate-page #purpose-results .wb-server-compare button:disabled{opacity:1;background:#f4f8f8}
+body.rate-page #purpose-results .wb-server-why strong{margin-bottom:5px}
+</style>
+<style id="wb-rates-search">
 #wb-search-dialog{width:min(94vw,620px);max-height:85vh;max-height:85dvh;padding:0;border:1px solid #cbdcdf;border-radius:17px;background:#fff;color:#173842;box-shadow:0 16px 55px #0b34484d;overflow:auto;box-sizing:border-box}
 #wb-search-dialog::backdrop{background:rgba(15,38,47,.55)}
 .wb-search-panel{padding:20px}
