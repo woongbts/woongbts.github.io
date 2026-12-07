@@ -90,17 +90,57 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert.doesNotMatch(choice,/\d[\d,]*\s*원/,'가격이 조회되지 않으면 복사한 견적에 금액을 넣지 않습니다.');
   assert.equal(await page.evaluate(()=>window.wbMockKakaoOpen.length),1);
   assert(await page.locator('#mobile-current-compare').isHidden(),'새 견적 금액 없이 월요금 차이를 표시하지 않습니다.');
+  assert.equal(await page.locator('#s26-pilot-price').textContent(),'금액 확인 필요');
+  assert(await page.locator('#s26-actions').isHidden());
   setMobileAvailable(true);
   await recovery.getByRole('button',{name:'같은 조건으로 다시 계산'}).click();
   await page.waitForFunction(amount=>document.getElementById('monthly-total')?.textContent.trim()===amount,quotedMonthly.toLocaleString('ko-KR')+'원');
   assert(await recovery.isHidden());
   assert(quoteRequests.some(q=>q.device_id===device&&q.plan_id===plan),'선택한 S26 견적 조건이 서버 요청에 전달되지 않았습니다.');
+  const pilot=page.locator('#s26-pilot');
+  await pilot.waitFor({state:'visible'});
+  assert.match(await pilot.locator('#s26-title').textContent(),/갤럭시 S26/);
+  assert.equal(await pilot.locator('#s26-pilot-price').textContent(),'88,765원');
+  assert.equal(await pilot.locator('#s26-device-month').textContent(),'33,765원');
+  assert.equal(await pilot.locator('#s26-service-month').textContent(),'55,000원');
+  assert.match(await pilot.locator('#s26-summary-breakdown').textContent(),/요금제 유지기간\s*상담 확인/);
+  assert(await page.locator('#mobile-form').isHidden());
+  await pilot.getByRole('button',{name:'조건 바꾸기',exact:true}).click();
+  await page.locator('#mobile-form').waitFor({state:'visible'});
+  await page.getByRole('button',{name:/견적으로 돌아가기/}).click();
+  assert(await page.locator('#mobile-form').isHidden());
+  const alternate=pilot.locator('#s26-alternate-plan');
+  const choicePlan=await alternate.locator('option').evaluateAll(ops=>ops.find(o=>o.value)?.value);
+  assert(choicePlan);
+  await alternate.selectOption(choicePlan);
+  await pilot.getByRole('button',{name:'같은 조건으로 비교'}).click();
+  await pilot.locator('.s26-plan-compare-card').last().waitFor();
+  assert.equal(await pilot.locator('.s26-plan-compare-card').count(),2);
+  assert.equal(await page.locator('#plan-select').inputValue(),plan);
+  const original=quoteRequests.find(q=>q.device_id===device&&q.plan_id===plan);
+  const alternative=quoteRequests.find(q=>q.device_id===device&&q.plan_id===choicePlan&&q.method===original.method);
+  assert.deepEqual(alternative,{...original,plan_id:choicePlan});
+  await pilot.getByRole('button',{name:'이 견적으로 상담하기'}).click();
+  const consult=page.locator('#store-application-dialog[open]');
+  await consult.waitFor();
+  assert.match(await consult.locator('#store-application-title').textContent(),/S26/i);
+  await consult.locator('#store-application-close').click();
+  await pilot.getByRole('button',{name:'견적 공유',exact:true}).click();
+  const shareField=pilot.locator('#s26-share-url');
+  await shareField.waitFor({state:'visible'});
+  const publicQuote=new URL(await shareField.inputValue());
+  assert.equal(publicQuote.searchParams.get('d'),device);
+  assert.equal(publicQuote.searchParams.get('p'),plan);
+  assert(!publicQuote.searchParams.has('w')&&!publicQuote.searchParams.has('qid'));
+
+  await pilot.getByRole('button',{name:'지금 월요금 비교',exact:true}).click();
   const currentBill=page.locator('#mobile-current-compare');
+  assert(await currentBill.evaluate(el=>el.open));
+
   const billInput=currentBill.locator('input');
   const billOutput=currentBill.locator('[role="status"]');
   const recorded=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
   const compareRequestCount=quoteRequests.length;
-  await currentBill.locator('summary').click();
   await billInput.fill('80,765원');
   assert.equal(await billOutput.textContent(),'새 견적이 월 8,000원 더 높아요.');
   assert.equal(await currentBill.locator('#mobile-current-before').textContent(),'80,765원');
@@ -119,7 +159,7 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert.deepEqual(await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]),recorded);
   assert(!page.url().includes('80765'));
   const sources=await page.evaluate(()=>Object.fromEntries(Object.entries({c:'carrier',j:'join-type',d:'device-select',p:'plan-select',m:'discount-method',mo:'installment-months',w:'welfare-type'}).map(([key,id])=>[key,document.getElementById(id).value])));
-  await page.locator('#mobile-quote-choice [data-rate-quote-action="visit"]').click();
+  await pilot.getByRole('button',{name:'방문 예약',exact:true}).click();
   await page.waitForURL(u=>u.pathname==='/visit.html');
   const back=page.getByRole('link',{name:/방금 본 견적으로 돌아가기/});
   await back.waitFor();
@@ -149,6 +189,7 @@ async function checkFamilyShare(page,quoteRequests) {
   await page.goto(shared.toString(),{waitUntil:'domcontentloaded'});
   await page.locator('#mobile-result').getByText(/가족이 보낸 조건으로 최신 예상 금액을 다시 계산했어요/).waitFor();
   assert.equal(await page.locator('#monthly-total').textContent(),'39,894원');
+  assert(await page.locator('#s26-pilot').isHidden());
   assert(quoteRequests.slice(mark).some(q=>q.device_id==='SKT-XD-3065'&&q.plan_id==='SKT-XP-969'&&q.method==='support'&&q.welfare_type==='none'));
 }
 
@@ -212,7 +253,7 @@ async function main() {
         await checkLowData(page);
         await checkRentInstall(page);
         assert.deepEqual(blockedForms,[],'화면 검사가 신청 POST를 시도해서는 안 됩니다.');
-        console.log(profile+': S26 search/quote/visit return, family share, Deokcheon under-5GB MVNO, and rental install passed.');
+        console.log(profile+': S26 pilot/plan comparison/search/quote/visit return, family share, Deokcheon under-5GB MVNO, and rental install passed.');
       } finally { await context.close(); }
     }
   } finally { await browser.close(); }

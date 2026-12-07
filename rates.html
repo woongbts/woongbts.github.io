@@ -61,6 +61,7 @@ body.rate-page #mobile-current-compare dd{margin:0 0 0 auto;font-weight:850;over
 body.rate-page #mobile-current-compare #mobile-current-difference{color:#124d48;font-size:17px;font-weight:850}
 body.rate-page #mobile-current-compare #mobile-current-difference:empty{display:none}
 </style>
+<link rel="stylesheet" href="/assets/s26-quote-pilot.css?v=20261207-1">
 <style id="wb-purpose-quote-type">
 body.rate-page #purpose-results .purpose-family-share{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding-top:8px}
 body.rate-page #purpose-results .purpose-family-share[hidden]{display:none!important}
@@ -205,6 +206,32 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
         <section class="rate-panel active" data-panel="mobile">
           <div class="rate-panel-head"><div><span class="eyebrow">휴대폰</span><h2>휴대폰 요금 계산하기</h2></div><span class="updated" id="catalog-updated">데이터 기준 확인 중</span></div>
 <p id="store-price-period" class="store-price-period" hidden></p>
+<section id="s26-pilot" hidden aria-labelledby="s26-title">
+  <div class="s26-product">
+    <img src="/assets/device-images/galaxys26.png" alt="" width="144" height="144">
+    <div><span class="s26-kicker">선택한 휴대폰 견적</span><h2 id="s26-title">갤럭시 S26</h2><p id="s26-context"></p><p id="s26-plan-name"></p><button id="s26-edit" type="button" aria-expanded="false" aria-controls="mobile-form">조건 바꾸기</button></div>
+  </div>
+  <div class="s26-money-card">
+    <span class="s26-label">예상 월 납부액</span><strong id="s26-pilot-price" aria-live="polite">계산 중…</strong>
+    <dl id="s26-summary-breakdown" hidden>
+      <div><dt>월 기기값 (할부이자 포함)</dt><dd id="s26-device-month"></dd></div>
+      <div><dt>월 통신요금</dt><dd id="s26-service-month"></dd></div>
+      <div><dt>기기값 할부기간</dt><dd id="s26-installment-term"></dd></div>
+      <div><dt>요금제 유지기간</dt><dd>상담 확인</dd></div>
+      <div><dt>부가서비스 가입·유지 여부</dt><dd>상담 확인</dd></div>
+    </dl>
+    <p>제휴카드·가족/인터넷 결합·매장 추가지원금은 넣지 않았어요.</p>
+    <p id="s26-quote-not-ready">선택한 조건으로 금액을 확인 중이에요. 조건은 위에서 바꿀 수 있어요.</p>
+    <button type="button" id="s26-recovery" hidden>다시 계산 안내 보기</button>
+  </div>
+  <div id="s26-actions" class="s26-next" hidden>
+    <button class="s26-primary" type="button" id="s26-consult">이 견적으로 상담하기</button>
+    <button type="button" id="s26-visit">방문 예약</button><button type="button" id="s26-share">견적 공유</button><button type="button" id="s26-current">지금 월요금 비교</button>
+  </div>
+  <p id="s26-share-status" role="status"></p>
+  <label id="s26-share-fallback" hidden>직접 복사할 견적 조건 링크 <input type="url" id="s26-share-url" readonly autocomplete="off"></label>
+  <div id="s26-plan-comparison"></div>
+</section>
 <section class="mobile-easy-intro" id="mobile-easy-intro" aria-label="쉬운 휴대폰 찾기">
   <div class="mobile-easy-intro-top"><span>간편 휴대폰 찾기</span><strong>휴대폰은 이렇게 골라보세요.</strong></div>
   <ol class="mobile-easy-steps">
@@ -313,6 +340,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <button class="device-browser-more" id="device-browser-more" type="button" hidden>기종 더 보기</button>
             </section>
             <form class="rate-card rate-form" id="mobile-form" onsubmit="return false">
+              <button type="button" id="s26-close-edit">← 견적으로 돌아가기</button>
               <p id="store-search-quote-note" class="data-note" hidden>검색에서 고른 기종으로 계산한 예시입니다. 가입유형과 요금제, 할부기간을 바꿔 비교해 보세요.</p>
               <div class="field-row two">
                 <label>통신사<select id="carrier"><option>SKT</option><option>KT</option><option>LGU+</option></select></label>
@@ -984,7 +1012,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 <script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261207-mvno-facts1" defer></script>
 <script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261207-local1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261207-visit-return1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261207-s26pilot1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261207-visit-return1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>
@@ -994,7 +1022,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   </div>
   <script src="/assets/freet-enrollment.js?v=20261207-payment1" defer></script>
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261207-source1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
-<script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><script src="/assets/purpose-quote-share.js?v=20261207-1" defer></script><script src="/assets/current-bill-compare.js?v=20261207-1" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
+<script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><script src="/assets/purpose-quote-share.js?v=20261207-1" defer></script><script src="/assets/current-bill-compare.js?v=20261207-1" defer></script><script src="/assets/s26-quote-pilot.js?v=20261207-1" defer></script><script src="/assets/s26-plan-compare.js?v=20261207-1" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
 <script>
   // Open the existing consent-based mobile enquiry form only for the CSAT event link.
   window.addEventListener('load', function () {

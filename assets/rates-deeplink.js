@@ -211,7 +211,7 @@
             setSelect('welfare-type',welfare);
           return device.value===requestedDevice&&plan.value===requestedPlan;
         };
-        waitFor(restoreQuote,()=>setTimeout(()=>document.getElementById('mobile-form')?.scrollIntoView({behavior:'auto',block:'start'}),100),120);
+        waitFor(restoreQuote,()=>setTimeout(()=>(document.querySelector('#s26-pilot:not([hidden])')||document.getElementById('mobile-form'))?.scrollIntoView({behavior:'auto',block:'start'}),100),120);
         return;
       }
       if(['apple','samsung','other','all'].includes(brand)){
