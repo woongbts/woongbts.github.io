@@ -4,6 +4,9 @@
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const prepaid = params.get('type') === 'prepaid';
+  $('freet-official-apply')?.addEventListener('click', () => {
+    window.woongbiTrackConversion?.('freet_apply_outbound_click', {category:prepaid ? 'prepaid' : 'mvno'});
+  });
   const title = prepaid ? '프리티 선불폰 온라인 개통 신청' : '프리티 후불 알뜰폰 온라인 개통 신청';
   $('apply-heading').textContent = title;
   document.title = title + ' | 웅비통신 덕천만덕점';

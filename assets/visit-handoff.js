@@ -21,7 +21,9 @@ copy?.addEventListener('click',async ()=>{
  try{await navigator.clipboard.writeText(text());message.textContent='선택한 조건이 복사됐어요. 네이버 예약 요청사항에 붙여넣으세요.';}
  catch{message.textContent='기기에서 복사를 허용하지 않았어요. 위 내용을 직접 참고하여 예약해 주세요.';}
 });
-document.getElementById('visit-book')?.addEventListener('click',()=>{
- try{window.woongbiTrackConversion?.('booking_click',{category:choice?.category||'visit',product_id:choice?.product_id||''})}catch{}
-});
+const booking=document.getElementById('visit-book');
+if(booking){
+ booking.dataset.bookingCategory=String(choice?.category||'visit');
+ booking.dataset.bookingProductId=String(choice?.product_id||'');
+}
 })();
