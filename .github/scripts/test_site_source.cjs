@@ -16,6 +16,17 @@ for (const channel of ['naver-place','naver-blog','daangn','kakao-channel','kaka
 }
 assert.equal(source('?utm_source=private-arbitrary-value','https://search.naver.com/',null).sent.source,'search.naver.com');
 assert.equal(source('', '', null).sent.source,'direct');
+const google=source('', 'https://www.google.com/', null);
+assert.equal(google.sent.source,'google-search');
+const hwamyeong=source('?tab=internet&src=seo-hwamyeong&utm_campaign=hwamyeong-tv','https://woongbts.kr/hwamyeong-internet.html',google.saved.get('wb_site_source_v1'));
+assert.equal(hwamyeong.sent.source,'google-search','Internal regional link must keep the traffic channel');
+assert.equal(hwamyeong.sent.campaign,'hwamyeong-tv','Keep the clicked regional campaign as a separate field');
+const naver=source('?src=seo-deokcheon','https://m.search.naver.com/',null);
+assert.equal(naver.sent.source,'m.search.naver.com');
+assert.equal(naver.sent.campaign,'seo-deokcheon');
+assert.equal(source('?src=seo-deokcheon','https://woongbts.kr/', 'naver-place').sent.source,'naver-place');
+assert.equal(source('?src=seo-deokcheon','https://woongbts.kr/', 'seo-hwamyeong').sent.source,'other','Do not assign stale internal tags to a search engine');
+assert.equal(source('?src=seo-deokcheon&utm_source=google','', 'naver-place').sent.source,'google-search');
 // The public site only measures its production domain; previews and old hosts stay silent.
 assert.equal(source('?utm_source=naver-place','',null,'woongbts.github.io').sent,undefined,'non-production host must not send analytics');
 console.log('Platform source tagging and session continuity passed.');

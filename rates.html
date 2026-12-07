@@ -595,7 +595,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 <div class="mvno-filter-head"><div><strong>요금제 빠른 필터</strong><span>특별할인가 기준으로 원하는 조건을 빠르게 좁혀보세요.</span></div><button type="button" id="mvno-filter-reset">초기화</button></div>
                 <div class="mvno-filter-group"><span>통신망</span><div><button type="button" class="active" data-mvno-filter-group="network" data-mvno-filter-value="all">전체</button><button type="button" data-mvno-filter-group="network" data-mvno-filter-value="SKT">SKT망</button><button type="button" data-mvno-filter-group="network" data-mvno-filter-value="KT">KT망</button><button type="button" data-mvno-filter-group="network" data-mvno-filter-value="LGU+">LGU+망</button></div></div>
                 <div class="mvno-filter-group"><span>빠른 구간</span><div><button type="button" class="active" data-mvno-filter-group="price" data-mvno-filter-value="all">전체</button><button type="button" data-mvno-filter-group="price" data-mvno-filter-value="under10">1만원 미만</button><button type="button" data-mvno-filter-group="price" data-mvno-filter-value="10to20">1만원 이상 · 2만원 미만</button><button type="button" data-mvno-filter-group="price" data-mvno-filter-value="20to30">2만원 이상 · 3만원 미만</button><button type="button" data-mvno-filter-group="price" data-mvno-filter-value="unlimited">무제한</button></div><small class="field-help">가격 구간은 특별할인가 기준이며, 무제한은 데이터 제공 표기에 ‘무제한’이 있는 요금제를 모아 보여줍니다.</small></div>
-                <div class="mvno-filter-group"><span>데이터</span><div><button type="button" class="active" data-mvno-filter-group="data" data-mvno-filter-value="all">전체</button><button type="button" data-mvno-filter-group="data" data-mvno-filter-value="5">5GB 이상</button><button type="button" data-mvno-filter-group="data" data-mvno-filter-value="10">10GB 이상</button></div></div>
+                <div class="mvno-filter-group"><span>데이터</span><div><button type="button" class="active" data-mvno-filter-group="data" data-mvno-filter-value="all">전체</button><button type="button" data-mvno-filter-group="data" data-mvno-filter-value="lt5" aria-pressed="false">5GB 미만</button><button type="button" data-mvno-filter-group="data" data-mvno-filter-value="5">5GB 이상</button><button type="button" data-mvno-filter-group="data" data-mvno-filter-value="10">10GB 이상</button></div></div>
                 <div class="mvno-filter-group"><span>통화</span><div><button type="button" class="active" data-mvno-filter-group="voice" data-mvno-filter-value="all">전체</button><button type="button" data-mvno-filter-group="voice" data-mvno-filter-value="unlimited">무제한·기본제공</button></div></div>
                 <label class="mvno-sort-label">정렬<select id="mvno-sort"><option value="source">기본 순서</option><option value="price">요금 낮은 순</option><option value="data">데이터 많은 순</option></select></label>
                 <div class="mvno-filter-count" id="mvno-filter-count">통신사 또는 필터를 선택해 주세요.</div>
@@ -617,7 +617,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                     <label class="plan-picker-search">요금제 검색<input id="mvno-plan-picker-search" type="search" autocomplete="off" placeholder="통신사, 요금제명, 데이터·통화로 검색"></label>
                     <div class="plan-picker-toolbar"><strong id="mvno-plan-picker-count">요금제를 불러오는 중입니다.</strong><small>위 빠른 필터와 정렬이 그대로 적용됩니다.</small></div>
                     <div class="plan-picker-list" id="mvno-plan-picker-list"></div>
-                    <small class="plan-picker-note">월요금은 현재 등록된 특별할인가 기준입니다. 유심비·개통 가능 여부·프로모션 변경 여부는 최종 상담 시 확인해 주세요.</small>
+                    <small class="plan-picker-note">월요금은 현재 등록된 특별할인가 기준입니다. 할인기간과 할인 종료 후 월요금, 유심비·개통 가능 여부는 최종 신청 전에 확인해 주세요.</small>
                   </section>
                 </div>
               </div>
@@ -865,10 +865,10 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   <script src="assets/quote-handoff.js?v=20261012-benefit1" defer></script>
   <script src="/assets/plan-eligibility.js?v=20260930-3" defer></script>
 <script src="/assets/mvno-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/mvno-display.js?v=20261001-1" defer></script><script src="/assets/studyphone-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/wired-master.js?v=20261021-lgutv3-1"></script>
-<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261018-premium-line1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261129-search3" defer></script>
+<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261018-premium-line1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261207-mvno-light1" defer></script>
 <script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261013-policyage1" defer></script><script src="/assets/rates-deeplink.js?v=20261104-mvno-cta" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261205-consult1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261013-policyage1" defer></script><script src="/assets/rates-deeplink.js?v=20261207-local1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261205-consult1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>
@@ -877,7 +877,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
     <button type="button" class="primary" id="mobile-quote-consult">상담</button>
   </div>
   <script src="/assets/freet-enrollment.js?v=20261129-quote1" defer></script>
-  <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261009-owner1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
+  <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261207-source1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
 <script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
 <script>
   // Open the existing consent-based mobile enquiry form only for the CSAT event link.

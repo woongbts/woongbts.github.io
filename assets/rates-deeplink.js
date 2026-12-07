@@ -118,6 +118,36 @@
       },250);
     }
   }
+  function restoreMvnoLowData(){
+    if(requested!=='mvno'||params.get('mvnoData')!=='lt5'||params.has('mp'))return;
+    const get=id=>document.getElementById(id);
+    const grid=get('mvno-all-grid'),picker=get('mvno-plan-picker-open'),provider=get('mvno-provider');
+    const mode=document.querySelector('[data-mvno-mode="all"]');
+    const low=document.querySelector('[data-mvno-filter-group="data"][data-mvno-filter-value="lt5"]');
+    if(!grid||!picker||!provider||!mode||!low)return;
+    let cancelled=false;
+    const cancel=event=>{if(event.isTrusted)cancelled=true;};
+    document.addEventListener('click',cancel,true);
+    document.addEventListener('change',cancel,true);
+    const cleanup=()=>{document.removeEventListener('click',cancel,true);document.removeEventListener('change',cancel,true);};
+    setTimeout(cleanup,16500);
+    waitFor(()=>{
+      if(cancelled)return true;
+      if(grid.hidden)mode.click();
+      if(!low.classList.contains('active'))low.click();
+      return !grid.hidden&&low.classList.contains('active');
+    },()=>{
+      if(cancelled)return cleanup();
+      waitFor(()=>{
+        if(cancelled||grid.hidden||!low.classList.contains('active'))return true;
+        if(provider.value!=='all')setSelect('mvno-provider','all');
+        return provider.value==='all'&&!picker.disabled;
+      },()=>{
+        cleanup();
+        if(!cancelled&&!grid.hidden&&low.classList.contains('active')&&!picker.disabled)picker.click();
+      },80);
+    },25);
+  }
   function restoreMobilePurpose(){
     if(requested!=='mobile')return;
     const purpose=params.get('purpose');
@@ -197,14 +227,30 @@
   }
   function restoreInternetQuick(){
     if(requested!=='internet')return;
-    const speed=params.get('qs'),tv=params.get('qt');
-    if(!['100','500','1000'].includes(speed)&&!['none','basic'].includes(tv))return;
-    const apply=()=>{
-      if(['100','500','1000'].includes(speed))setSelect('wired-compare-speed',speed);
-      if(['none','basic'].includes(tv))setSelect('wired-compare-tv',tv);
-    };
-    setTimeout(apply,140);
-    waitFor(()=>document.querySelector('.wired-compare-card'),apply,60);
+    const speed=params.get('qs'),tv=params.get('qt'),count=params.get('qc'),focus=params.get('qfocus');
+    const values=[['wired-compare-speed',['100','500','1000'].includes(speed)?speed:null],['wired-compare-tv',['none','basic'].includes(tv)?tv:null],['wired-compare-count',tv==='basic'&&['1','2','3'].includes(count)?count:null]].filter(([,value])=>value!==null);
+    const focusCompare=focus==='speed'||focus==='compare';
+    if(!values.length&&!focusCompare)return;
+    waitFor(()=>{
+      const tool=document.getElementById('wired-compare-tool');
+      return tool&&tool.getClientRects().length&&tool;
+    },tool=>{
+      let changed=null;
+      for(const [id,value] of values){
+        const select=document.getElementById(id);
+        if(!select||select.value===value||![...select.options].some(option=>option.value===value))continue;
+        select.value=value;changed=select;
+      }
+      // The comparison handler reads speed, TV and quantity together.
+      changed?.dispatchEvent(new Event('change',{bubbles:true}));
+      if(focusCompare)requestAnimationFrame(()=>{
+        const target=focus==='speed'?document.getElementById('wired-compare-speed'):tool;
+        if(!target)return;
+        if(target===tool)tool.setAttribute('tabindex','-1');
+        target.focus({preventScroll:true});
+        tool.scrollIntoView({behavior:'auto',block:'start'});
+      });
+    },60);
   }
   function showQuickJourney(){
     const src=params.get('src')||'';
@@ -218,8 +264,8 @@
     if(!tab||!panel)return;
     showQuickJourney();
     tab.click();
-    setTimeout(()=>{restoreSelection();restoreMobilePurpose();restoreMobileDirect();restoreInternetQuick();},120);
-    if(requested!=='mobile')requestAnimationFrame(()=>{
+    setTimeout(()=>{restoreSelection();restoreMvnoLowData();restoreMobilePurpose();restoreMobileDirect();restoreInternetQuick();},120);
+    if(requested!=='mobile'&&!(requested==='internet'&&['speed','compare'].includes(params.get('qfocus'))))requestAnimationFrame(()=>{
       const feature=requested==='mvno'&&location.hash==='#freet-postpaid-feature'
         ?document.getElementById('freet-postpaid-feature'):null;
       const target=feature||panel;
