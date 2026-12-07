@@ -1,0 +1,61 @@
+/* 웅비렌탈 · 구글 색인 구조 개선 (품목 내비 · 브레드크럼 · 관련상품 · 전체 상품 목록) 2026-12-07 */
+.rental-category-nav{background:#102c30;border-top:1px solid rgba(255,255,255,.10);padding:20px 0 22px}
+.rental-category-nav-inner{width:min(1160px,calc(100% - 36px));margin:0 auto}
+.rental-category-nav-title{margin:0 0 10px;color:#9eb6b4;font-size:13.5px;font-weight:900;letter-spacing:.01em}
+.rental-category-nav ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.rental-category-nav li{margin:0}
+.rental-category-nav a{display:inline-block;padding:7px 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:#d9e7e5;font-size:13.5px;font-weight:800;line-height:1.45;text-decoration:none}
+.rental-category-nav a:hover,.rental-category-nav a:focus-visible{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.09);color:#fff}
+
+.related-products-section{background:#f7faf9}
+.related-product-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.related-product-list li{display:flex;min-width:0}
+.related-product-list a{display:flex;flex-direction:column;width:100%;height:100%;padding:16px;border:1px solid #dbe7e5;border-radius:16px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 6px 18px rgba(21,55,59,.04)}
+.related-product-list a:hover,.related-product-list a:focus-visible{border-color:#9dcfc8;box-shadow:0 10px 26px rgba(15,118,110,.10)}
+.related-product-list strong{font-size:16px;font-weight:900;line-height:1.45;color:#1a4b50;letter-spacing:-.02em;word-break:keep-all}
+.related-product-list span{margin-top:5px;color:#647e81;font-size:13.5px;line-height:1.5}
+.related-product-list em{margin-top:auto;padding-top:12px;color:#08766e;font-size:15px;font-style:normal;font-weight:900}
+
+.category-all-products{margin-top:28px;padding:24px;border:1px solid #d9e6e3;border-radius:20px;background:#fff}
+.category-all-products h2{margin:0;font-size:clamp(21px,2.3vw,27px);line-height:1.4;color:#174f51;letter-spacing:-.03em}
+.category-all-products h2 small{margin-left:6px;color:#0f766e;font-size:15px;font-weight:900}
+.category-all-products p{margin:8px 0 0;color:#4c6b6f;font-size:15.5px;line-height:1.75}
+.category-all-products ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;margin:16px 0 0;padding:0;list-style:none}
+.category-all-products li{min-width:0}
+.category-all-products a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid #eef3f2;color:#1a4b50;text-decoration:none;font-size:15px;font-weight:800;line-height:1.5}
+.category-all-products a:hover,.category-all-products a:focus-visible{color:#08766e;text-decoration:underline}
+.category-all-products a span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.category-all-products a small{margin-left:6px;color:#647e81;font-size:13px;font-weight:700}
+.category-all-products a em{flex:0 0 auto;color:#08766e;font-style:normal;font-size:14px;font-weight:900}
+
+.category-guide{margin-top:26px;padding:26px;border:1px solid #d9e6e3;border-radius:20px;background:#fff}
+.category-guide h2{margin:0 0 10px;font-size:clamp(21px,2.3vw,27px);line-height:1.4;color:#174f51;letter-spacing:-.03em}
+.category-guide>p{margin:0;color:#4c6b6f;font-size:16px;line-height:1.8}
+.category-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.category-guide-grid article{padding:16px;border:1px solid #e2efec;border-radius:14px;background:#f3f9f7}
+.category-guide-grid span{display:block;color:#168fd1;font-size:13px;font-weight:1000;letter-spacing:.02em}
+.category-guide-grid strong{display:block;margin-top:5px;color:#1a4b50;font-size:16.5px;font-weight:900}
+.category-guide-grid p{margin:6px 0 0;color:#506e71;font-size:15px;line-height:1.7}
+.category-faq{margin-top:24px}
+.category-faq h2{margin:0 0 6px}
+.category-faq details{padding:13px 0;border-bottom:1px solid #edf1f0}
+.category-faq details:last-child{border-bottom:0}
+.category-faq summary{cursor:pointer;color:#1a4b50;font-size:16.5px;font-weight:900;line-height:1.55}
+.category-faq summary:focus-visible{outline:3px solid #dba142;outline-offset:2px}
+.category-faq p{margin:8px 0 0;color:#4c6b6f;font-size:15.5px;line-height:1.78}
+
+@media(max-width:900px){
+  .related-product-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .category-all-products ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .category-guide-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .rental-category-nav{padding:16px 0 18px}
+  .rental-category-nav-inner{width:calc(100% - 24px)}
+  .rental-category-nav a{padding:7px 10px;font-size:13px}
+  .related-product-list{grid-template-columns:1fr}
+  .category-all-products{padding:18px}
+  .category-all-products ul{grid-template-columns:1fr}
+  .category-guide{padding:18px}
+  .category-guide>p{font-size:15.5px}
+}

@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+"""Build the root and rental sitemaps.
+
+Rules (2026-12):
+* A URL is listed only when its generated HTML file exists — 404 leftovers never ship.
+* Placeholder product pages (clover-import entries that still carry the boilerplate
+  shortDescription) are ``noindex,follow`` on the page itself, so they are kept out of
+  the sitemap. The moment real specs/descriptions are imported they are listed again.
+* ``lastmod`` is the commit date of that page's own file (falling back to the product
+  data commit date, then omitted) so hundreds of unchanged pages no longer share one
+  blanket date.
+"""
 from pathlib import Path
 import html
 import json
@@ -10,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SITEMAP = ROOT / "sitemap.xml"
 RENTAL_SITEMAP = ROOT / "rental/sitemap.xml"
 PRODUCTS = ROOT / "rental/data/products.json"
+
+PLACEHOLDER_DESCRIPTION = "공개된 최저 월 렌탈료를 먼저 확인해 보세요"
 
 CATEGORY_SLUGS = {
   "정수기":"water-purifier",
@@ -51,16 +64,56 @@ STATIC = {
     "https://woongbts.kr/rental/hwamyeong/": ["rental/hwamyeong/index.html","assets/local-seo.css"],
 }
 
-def latest_date(paths):
+def git_date(paths):
+    """Commit date (YYYY-MM-DD) of the newest commit touching any of the paths."""
     existing=[p for p in paths if (ROOT/p).exists()]
+    if not existing:
+        return None
     cmd=["git","log","-1","--format=%cs","--",*existing]
-    out=subprocess.run(cmd,cwd=ROOT,check=True,text=True,capture_output=True).stdout.strip()
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",out):
+    out=subprocess.run(cmd,cwd=ROOT,text=True,capture_output=True).stdout.strip()
+    return out if re.fullmatch(r"\d{4}-\d{2}-\d{2}",out) else None
+
+def latest_date(paths):
+    out = git_date(paths)
+    if not out:
         raise SystemExit(f"Could not determine lastmod: {paths}")
     return out
 
-def entry(loc,lastmod,changefreq="weekly",priority="0.5"):
-    return f"  <url><loc>{html.escape(loc,quote=False)}</loc><lastmod>{lastmod}</lastmod><changefreq>{changefreq}</changefreq><priority>{priority}</priority></url>"
+def entry(loc,lastmod=None,changefreq="weekly",priority="0.5"):
+    parts=[f"<loc>{html.escape(loc,quote=False)}</loc>"]
+    if lastmod:
+        parts.append(f"<lastmod>{lastmod}</lastmod>")
+    parts.append(f"<changefreq>{changefreq}</changefreq>")
+    parts.append(f"<priority>{priority}</priority>")
+    return "  <url>" + "".join(parts) + "</url>"
+
+def exists(url_path):
+    relative = url_path.lstrip("/")
+    if not relative or relative.endswith("/"):
+        relative += "index.html"
+    return (ROOT/relative).is_file()
+
+def is_placeholder(product):
+    description = str(product.get("shortDescription") or "").strip()
+    if not description:
+        return True
+    return PLACEHOLDER_DESCRIPTION in description
+
+def product_entries(products, priority="0.4"):
+    rows=[]
+    fallback=git_date(["rental/data/products.json","rental/data/appliance-gift-options.json","rental/product.html","rental/assets/product-generic.js"])
+    for p in sorted(products,key=lambda x:str(x.get("id") or "")):
+        pid=quote(str(p.get("id") or ""),safe="-_")
+        if not pid:
+            continue
+        path=f"/rental/product/{pid}/"
+        if is_placeholder(p):
+            continue  # page is noindex,follow — keep it out of the sitemap
+        file_rel=f"rental/product/{pid}/index.html"
+        if not (ROOT/file_rel).is_file():
+            continue  # 404 leftover from an older catalogue
+        rows.append(entry("https://woongbts.kr"+path,git_date([file_rel]) or fallback,"monthly",priority))
+    return rows
 
 def main():
     rows=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -87,11 +140,12 @@ def main():
       "https://woongbts.kr/rental/hwamyeong/":("weekly","0.75"),
     }
     for loc,paths in STATIC.items():
+      if not exists(loc[len("https://woongbts.kr"):]):
+        continue
       freq,prio=priorities[loc]
       rows.append(entry(loc,latest_date(paths),freq,prio))
 
     data=json.loads(PRODUCTS.read_text(encoding="utf-8"))
-    product_date=latest_date(["rental/data/products.json","rental/data/appliance-gift-options.json","rental/product.html","rental/assets/product-generic.js"])
     products=[
       p for p in data.get("products",[])
       if p.get("availability")!="inactive" and not re.search(r"접수불가|접수중지|단종",str(p.get("name") or ""))
@@ -102,10 +156,7 @@ def main():
       slug=CATEGORY_SLUGS[category]
       if not (ROOT/f"rental/{slug}/index.html").exists(): continue
       rows.append(entry(f"https://woongbts.kr/rental/{slug}/",category_date,"weekly","0.75"))
-    for p in sorted(products,key=lambda x:str(x.get("id") or "")):
-      pid=quote(str(p.get("id") or ""),safe="-_")
-      if not pid: continue
-      rows.append(entry(f"https://woongbts.kr/rental/product/{pid}/",product_date,"weekly","0.6"))
+    rows.extend(product_entries(products))
     rows.append("</urlset>")
     SITEMAP.write_text("\n".join(rows)+"\n",encoding="utf-8")
 
@@ -118,10 +169,7 @@ def main():
       slug=CATEGORY_SLUGS[category]
       if not (ROOT/f"rental/{slug}/index.html").exists(): continue
       rental_rows.append(entry(f"https://woongbts.kr/rental/{slug}/",category_date,"weekly","0.75"))
-    for p in sorted(products,key=lambda x:str(x.get("id") or "")):
-      pid=quote(str(p.get("id") or ""),safe="-_")
-      if not pid: continue
-      rental_rows.append(entry(f"https://woongbts.kr/rental/product/{pid}/",product_date,"weekly","0.6"))
+    rental_rows.extend(product_entries(products))
     rental_rows.append("</urlset>")
     RENTAL_SITEMAP.write_text("\n".join(rental_rows)+"\n",encoding="utf-8")
 
