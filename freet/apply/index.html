@@ -41,6 +41,7 @@
     #chosen-name{font-size:20px;overflow-wrap:anywhere}
     #copy-plan{padding:10px 15px;min-height:44px;border:1px solid #729d91;border-radius:9px;background:#fff;color:#164e46;font:inherit;font-weight:750;cursor:pointer}
     #copy-status:empty{display:none}
+    .chosen-plan:not([hidden]) + .apply{margin-top:8px}
     .next-step{font-size:15px;line-height:1.7;word-break:keep-all}
     .process{margin-top:22px;border-top:1px solid #dbe8e2;padding-top:15px}
     summary{cursor:pointer;font-weight:750;line-height:1.6;padding:7px 0;min-height:40px}
@@ -109,16 +110,6 @@
     <span class="eyebrow">웅비통신 × 프리티(프리텔레콤)</span>
     <h1 id="apply-heading">프리티 온라인 개통 신청</h1>
     <p class="lead" id="apply-lead">웅비통신을 통해 신청서를 작성하시면 매장에서 접수 현황을 확인한 뒤 유심 배송 및 개통 절차를 안내합니다.</p>
-    <section id="chosen-plan" class="chosen-plan" hidden aria-labelledby="chosen-heading">
-      <h2 id="chosen-heading">확인하신 추천요금제</h2>
-      <p id="chosen-status" role="status">선택하신 요금제를 확인하고 있습니다.</p>
-      <div id="chosen-content" hidden>
-        <strong id="chosen-name"></strong><p id="chosen-facts"></p>
-        <button id="copy-plan" type="button">요금제명 복사</button>
-        <p id="copy-status" role="status"></p>
-      </div>
-      <p class="selection-note">다음 프리티 신청서에서 같은 통신망과 요금제를 다시 선택해 주세요. 자동 선택되지는 않습니다.</p>
-    </section>
     <section class="prepare" aria-labelledby="prepare-heading">
       <h2 id="prepare-heading">신청 전 준비해 주세요</h2>
       <p>신분증 또는 전자신분증 · 본인인증 수단 · 카메라가 있는 휴대폰</p>
@@ -136,6 +127,16 @@
       <p><strong>미충전으로 인한 해지는 가능하지만, 개통 후 90일 이내 일반해지는 제한됩니다.</strong></p>
       <p>90일 이내 직접 해지 신청이 필요하시면 먼저 웅비통신에 문의해 주세요. 미충전 시 이용 정지·해지 시점은 통신망·상품별 조건을 확인해 주세요.</p>
     </section>
+    <section id="chosen-plan" class="chosen-plan" hidden aria-labelledby="chosen-heading">
+      <h2 id="chosen-heading">프리티 신청서에서 다시 고를 요금제</h2>
+      <p id="chosen-status" role="status">선택하신 요금제를 확인하고 있습니다.</p>
+      <div id="chosen-content" hidden>
+        <strong id="chosen-name"></strong><p id="chosen-facts"></p>
+        <button id="copy-plan" type="button">요금제명 복사</button>
+        <p id="copy-status" role="status"></p>
+      </div>
+      <p class="selection-note">신청서가 열리면 위에 적힌 통신망과 요금제명을 선택하세요. 자동으로 선택되지는 않아요.</p>
+    </section>
     <a id="freet-official-apply" class="apply" href="https://agent.freet.co.kr/self/custSel?usimType=U&amp;storeAgentIdKey=PS2200532" target="_blank" rel="noopener noreferrer">개통 신청하기</a>
     <small class="sub">프리티 신청 사이트로 이동합니다. 웅비통신에서 접수 확인 후 유심 발송과 개통 절차를 안내합니다. 신청서 접수만으로 즉시 개통되지 않습니다.</small>
     <details class="process"><summary>신청 후 진행 과정 · 유심 안내</summary>
@@ -152,6 +153,6 @@
   <p class="footer">웅비통신 덕천만덕점 · 부산광역시 북구 만덕대로178번길 17</p>
 </main>
 <script src="/assets/mvno-api-bridge.min.js?v=20261104-application" defer></script>
-<script src="/assets/freet-apply-guide.js?v=20261104-prepaid90" defer></script>
+<script src="/assets/freet-apply-guide.js?v=20261207-plan1" defer></script>
 </body>
 </html>

@@ -47,8 +47,17 @@
       if (!plan.name || !network) throw Error('incomplete plan');
       copyText = '프리티 ' + network + '망 · ' + plan.name;
       $('chosen-name').textContent = copyText;
-      const fee = Number(plan.special_monthly_fee ?? plan.monthly_fee);
-      $('chosen-facts').textContent = (prepaid ? '선불' : '후불') + (Number.isFinite(fee) && fee > 0 ? ' · 월 ' + fee.toLocaleString('ko-KR') + '원' : ' · 요금은 신청서에서 확인해 주세요');
+      const rawFee = plan.special_monthly_fee ?? plan.monthly_fee;
+      const fee = Number(rawFee);
+      const regular = Number(plan.regular_monthly_fee ?? plan.base_monthly_fee ?? plan.monthly_fee);
+      const duration = Number(plan.promotion_months ?? plan.promo_months ?? plan.discount_months);
+      const won = n => n.toLocaleString('ko-KR') + '원';
+      const hasFee = rawFee != null && rawFee !== '' && Number.isFinite(fee) && fee >= 0;
+      const hasPromo = hasFee && Number.isFinite(regular) && regular > fee;
+      const price = !hasFee ? '요금은 신청서에서 확인' : hasPromo
+        ? (Number.isInteger(duration) && duration > 0 ? duration + '개월간 ' : '할인 시 ') + '월 ' + won(fee) + ' · 할인 후 월 ' + won(regular)
+        : '월 ' + won(fee);
+      $('chosen-facts').textContent = (prepaid ? '선불' : '후불') + ' · ' + price;
       $('chosen-status').textContent = '비교하신 상품을 다시 찾기 위한 메모입니다. 최종 요금과 가입 가능 여부는 프리티 신청서에서 확인해 주세요.';
       $('chosen-content').hidden = false;
     } catch {
