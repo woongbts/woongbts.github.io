@@ -34,12 +34,14 @@
     try{window.woongbiTrackConversion?.(type,{product_id:ctx.product_id||'',category:ctx.category||''});}catch{}
   }
   function quoteLines(ctx, quick=false){
+    const isInternet=ctx.category==='internet';
     return [
       '[웅비통신 '+categoryLabel(ctx.category)+(quick?' 견적 문의]':' 상담 신청]'),
       '상품: '+ctx.product_name,
       ctx.provider?'통신사/사업자: '+ctx.provider:'',
-      ctx.monthly!=null?'예상 월요금: '+Number(ctx.monthly).toLocaleString('ko-KR')+'원':'',
-      ctx.gift!=null?'고객사은품: '+Number(ctx.gift).toLocaleString('ko-KR')+'원':'',
+      ctx.monthly!=null?(isInternet?'예상 월요금(매달): ':'예상 월요금: ')+Number(ctx.monthly).toLocaleString('ko-KR')+'원':'',
+      isInternet?'첫 청구서 설치·출동비: 발생 시 별도 · 주소, 시간대와 추가 작업 확인 후 안내':'',
+      ctx.gift!=null?'고객사은품: '+Number(ctx.gift).toLocaleString('ko-KR')+'원'+(isInternet?' (별도 지급 · 요금 차감 아님)':''):'',
       ctx.detail?'조건: '+ctx.detail:'',
       (quick?'※ 실제 가입 조건은 상담 시 확인합니다.':'※ 신청 후 웅비통신 덕천만덕점에서 확인 후 연락드립니다.')
     ].filter(Boolean).join('\n');
@@ -173,11 +175,12 @@
     const join=selectedText('join-type');
     const discount=selectedText('discount-method');
     const monthly=moneyValue(safeText($('monthly-total')));
-    const detail=[join,selectedText('plan-select'),discount,selectedText('installment-months')||'',safeText($('quote-action-status'))].filter(Boolean).join(' · ');
+    const term=selectedText('installment-months');
+    const detail=[join,selectedText('plan-select'),discount,term?'기기값 '+term+' 할부':'','요금제 유지기간: 가입 조건별 상담 확인',safeText($('quote-action-status'))].filter(Boolean).join(' · ');
     const total24=mobileTotal24(monthly);
     return {
       category:'mobile',product_id:'mobile:'+provider+':'+model.value+':'+plan.value,
-      product_name:selectedText('device-select')||'휴대폰',provider,monthly,gift:null,detail:[detail,total24===null?'':'24개월 예상 총액 '+total24.toLocaleString('ko-KR')+'원 (카드 미적용)'].filter(Boolean).join(' · ')
+      product_name:selectedText('device-select')||'휴대폰',provider,monthly,gift:null,detail:[detail,total24===null?'':'24개월 예상 총액 '+total24.toLocaleString('ko-KR')+'원 (현재 요금제 유지 가정 · 카드 미적용)'].filter(Boolean).join(' · ')
     };
   }
   function purposeMobileContext(card){
@@ -204,7 +207,7 @@
     if(!id)return null;
     const planName=cleanPlanName(selectedText('mvno-plan'));
     const provider=selectedText('mvno-provider').replace(/^전체 통신사$/,'')||safeText(document.querySelector('#mvno-plan-picker-selected-detail'))?.split(' · ')[0];
-    return {category:'mvno',product_id:'mvno:'+id,product_name:planName||'알뜰폰 요금제',provider,monthly:moneyValue(safeText($('mvno-total'))),gift:null,detail:safeText($('mvno-detail'))||safeText($('mvno-summary'))};
+    return {category:'mvno',product_id:'mvno:'+id,product_name:planName||'알뜰폰 요금제',provider,monthly:moneyValue(safeText($('mvno-total'))),gift:null,detail:[safeText($('mvno-detail'))||safeText($('mvno-summary')),$('mvno-price-breakdown')?.dataset.quoteFacts].filter(Boolean).join(' · ')};
   }
   function mvnoCardContext(card,planId){
     const provider=safeText(card.querySelector('.mvno-recommend-card-head small'));
@@ -770,11 +773,15 @@
         const ctx=kind==='mobile'?selectedMobileContext():selectedInternetContext();
         box.hidden=!(ctx&&ctx.product_name&&ctx.monthly!=null&&/^[0-9,]+원$/.test(value));
         const total=kind==='mobile'&&!box.hidden?mobileTotal24(ctx.monthly):null;
+        if(kind==='mobile'){
+          const term=$('mobile-payment-term'),months=$('installment-months')?.value;
+          if(term)term.textContent=ctx&&/^[1-9][0-9]*$/.test(months||'')?months+'개월 분할 납부':'기기값을 나눠 내는 기간';
+        }
         const totalNode=kind==='mobile'?$('mobile-total-24'):null;
-        if(totalNode){totalNode.hidden=total===null;totalNode.textContent=total===null?'':'24개월 예상 총액 '+total.toLocaleString('ko-KR')+'원';}
+        if(totalNode){totalNode.hidden=total===null;totalNode.textContent=total===null?'':'24개월 예상 총액 '+total.toLocaleString('ko-KR')+'원 (현재 요금제 유지 가정)';}
       };
       new MutationObserver(update).observe(amount,{childList:true,subtree:true,characterData:true});
-      for(const id of (kind==='mobile'?['device-select','plan-select']:['internet-carrier','internet-product','tv-product','tv-count'])){
+      for(const id of (kind==='mobile'?['device-select','plan-select','installment-months']:['internet-carrier','internet-product','tv-product','tv-count'])){
         $(id)?.addEventListener('change',update);
       }
       update();

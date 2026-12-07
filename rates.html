@@ -90,6 +90,15 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 @media(max-width:640px){body.rate-page .rate-nav .wb-rate-header-actions{gap:7px}body.rate-page .rate-nav .wb-search-open{width:44px;padding:0}body.rate-page .rate-nav .wb-search-open span{display:none}body.rate-page .rate-nav .rate-brand{min-width:0}}
 #mobile-result.quote-recovery-active :is(.quote-tools,.quote-next-step,#quote-memory,#quote-advice,#customer-quote-preview){display:none!important}
 #mobile-quote-recovery .rate-quote-choice-links{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.quote-payment-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0;padding:11px;border:1px solid #c6dcd8;border-radius:12px;background:#f4faf8;color:#234e51;text-align:left}
+.quote-payment-terms span,.quote-payment-terms strong{display:block;word-break:keep-all;overflow-wrap:anywhere}
+.quote-payment-terms span{font-size:.79rem;font-weight:700}
+.quote-payment-terms strong{font-size:.93rem;font-weight:850}
+.quote-payment-terms p{grid-column:1/-1;margin:0;font-size:.85rem;line-height:1.5;word-break:keep-all}
+.mvno-price-breakdown dl{display:grid;gap:6px;margin:0}
+.mvno-price-breakdown dl>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 12px}
+.mvno-price-breakdown dt{font-weight:700}.mvno-price-breakdown dd{margin:0}
+.mvno-price-breakdown[hidden]{display:none!important}
 </style></head>
 <body class="rate-page">
   <header class="rate-top">
@@ -331,7 +340,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 </div>
               </div>
               <div class="field-row two mobile-term-welfare-row">
-                <label>할부개월<select id="installment-months" disabled><option value="24">24개월</option></select></label>
+                <label>기기값 할부기간<select id="installment-months" disabled><option value="24">24개월</option></select></label>
                 <label>복지할인 유형<select id="welfare-type">
                   <option value="none">미적용</option>
                   <option value="disabled_veteran">장애인·국가유공자</option>
@@ -353,7 +362,12 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
             <div class="rate-card rate-result" id="mobile-result">
               <span class="result-label">예상 월 납부액</span>
               <strong id="monthly-total">—</strong>
-              <p class="monthly-total-help">월 단말기 할부금 + 월 통신요금 · 제휴카드 미반영</p><button type="button" id="customer-quote-preview" class="customer-quote-preview" hidden>고객용 견적서 보기 <span aria-hidden="true">↗</span></button>
+              <p class="monthly-total-help">월 단말기 할부금 + 월 통신요금 · 제휴카드 미반영</p>
+              <div class="quote-payment-terms" aria-label="기기값 할부와 요금제 유지기간">
+                <div><span>기기값 할부기간</span><strong id="mobile-payment-term">기기값을 나눠 내는 기간</strong></div>
+                <div><span>요금제 유지기간</span><strong>가입 조건별 상담 확인</strong></div>
+                <p>할부기간만큼 같은 요금제를 써야 한다는 뜻은 아니에요.</p>
+              </div><button type="button" id="customer-quote-preview" class="customer-quote-preview" hidden>고객용 견적서 보기 <span aria-hidden="true">↗</span></button>
               <p class="quote-amount-note">위 금액은 매장 추가지원금·가족/인터넷 결합 미반영 예상치입니다.<br>추가 혜택 적용 여부와 최종 금액은 아래에서 확인할 수 있습니다.</p>
               <section class="rate-quote-choice" id="mobile-quote-choice" hidden aria-label="휴대폰 견적 다음 단계">
                 <strong id="mobile-total-24"></strong>
@@ -636,9 +650,10 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <div id="mvno-detail" class="data-note">알뜰폰은 복지할인을 적용하지 않습니다.</div>
             </form>
             <div class="rate-card rate-result">
-              <span class="result-label">알뜰폰 월요금</span>
+              <span class="result-label" id="mvno-price-label">알뜰폰 월요금</span>
               <strong id="mvno-total">—</strong>
               <p id="mvno-summary">통신사와 요금제를 선택하면 자동으로 반영됩니다.</p>
+              <section class="quote-condition-note mvno-price-breakdown" id="mvno-price-breakdown" aria-label="알뜰폰 할인 조건과 첫 12개월 요금" hidden><dl id="mvno-price-breakdown-list"></dl></section>
               <div class="consult-copy-tools">
                 <button type="button" id="copy-mvno-quote">선택내용 복사</button>
                 <button type="button" id="share-mvno-quote">공유</button>
@@ -646,7 +661,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 <small id="mvno-quote-status" aria-live="polite"></small>
               </div>
               <div class="freet-selected-apply" id="freet-postpaid-selected" hidden><a class="freet-apply-link" id="freet-postpaid-selected-link" href="/freet/apply/?type=postpaid">프리티 후불 개통 신청 →</a><small>신청서 접수 후 웅비통신 확인 · 유심 발송</small></div>
-              <div class="rate-warning">표시 월요금은 현재 등록된 요금제의 기본료 기준입니다. 유심비·개통 가능 여부·프로모션 변경 여부는 매장에서 최종 확인해 주세요.</div>
+              <div class="rate-warning">월요금은 현재 등록된 조건 기준입니다. 할인기간·종료 후 요금이 미등록이면 상담에서 확인해 드립니다. 개통 가능 여부와 유심비·가입비는 신청 전에 확인해 주세요.</div>
               <div class="rate-actions"><a href="tel:0513437677">전화로 확인</a><a class="kakao" href="http://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div>
             </div>
           </div>
@@ -742,13 +757,19 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
             <div class="rate-card rate-result">
               <span class="result-label">예상 월 납부액</span>
               <strong id="internet-total">—</strong>
+              <p class="monthly-total-help">매달 내는 금액입니다. 설치·출동비와 사은품은 이 금액에 포함되지 않아요.</p>
               <div class="result-breakdown">
                 <div><span>기본 월정액</span><b id="internet-result-base">—</b></div>
                 <div><span>유선결합 할인</span><b id="internet-result-wired-discount">—</b></div>
                 <div><span>모바일 결합 할인</span><b id="internet-result-mobile-discount">—</b></div>
                 <div><span>추가 TV 월요금</span><b id="internet-result-extra-tv">미적용</b></div>
-                <div><span>고객 사은품 (현금+상품권)</span><b id="internet-customer-gift">—</b></div>
+                </div>
+              <span class="result-label">월요금과 별도</span>
+              <div class="result-breakdown" aria-label="설치비와 사은품">
+                <div><span>첫 청구서 설치·출동비</span><b>발생 여부·금액 상담 확인</b></div>
+                <div><span>고객 사은품 (별도 지급)</span><b id="internet-customer-gift">—</b></div>
               </div>
+              <p class="data-note">설치·출동비는 주소·설치 시간·추가 작업에 따라 달라요. 발생하면 첫 청구서에 별도로 청구될 수 있어 접수 전에 확인해 드려요. 사은품은 월요금에서 차감되지 않아요.</p>
               <p id="internet-summary">통신사와 상품을 선택하면 자동으로 반영됩니다.</p>
               <section class="wired-quote-memory" id="wired-quote-memory">
                 <div class="wired-quote-head"><div><span>유선 견적번호</span><strong id="wired-quote-number">견적 생성 전</strong></div><button type="button" id="save-wired-quote">이 견적 저장</button></div>
@@ -874,10 +895,10 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   <script src="assets/quote-handoff.js?v=20261207-single-bridge1" defer></script>
   <script src="/assets/plan-eligibility.js?v=20260930-3" defer></script>
 <script src="/assets/mvno-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/mvno-display.js?v=20261001-1" defer></script><script src="/assets/studyphone-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/wired-master.js?v=20261021-lgutv3-1"></script>
-<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261207-mvno-light1" defer></script>
+<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261207-mvno-facts1" defer></script>
 <script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-recovery1" defer></script><script src="/assets/rates-deeplink.js?v=20261207-local1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261207-recovery1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261207-local1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261207-payment1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>
@@ -885,7 +906,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
     <button type="button" id="mobile-quote-detail">상세</button>
     <button type="button" class="primary" id="mobile-quote-consult">상담</button>
   </div>
-  <script src="/assets/freet-enrollment.js?v=20261129-quote1" defer></script>
+  <script src="/assets/freet-enrollment.js?v=20261207-payment1" defer></script>
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261207-source1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
 <script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
 <script>

@@ -76,12 +76,16 @@
     const duration = numeric(plan.promotion_months ?? plan.promo_months ?? plan.discount_months);
     const valid = value => Number.isFinite(value) && value >= 0;
     const format = value => value.toLocaleString('ko-KR')+'원';
-    if (!valid(current) || !valid(regular) || regular < current) return '할인 기간·이후 요금은 개통 전 확인';
-    if (regular === current) return '같은 월요금 기준 12개월 '+format(current * 12)+' · 유심비 별도';
-    const after = '할인 종료 후 월 '+format(regular);
-    if (!Number.isInteger(duration) || duration <= 0) return after+' · 할인 기간 확인 필요';
-    const discounted = Math.min(duration,12);
-    return '첫 '+duration+'개월 할인 · '+after+' · 12개월 '+format(current*discounted+regular*(12-discounted))+' (유심비 별도)';
+    const verifiedAfter=numeric(plan.post_promo_monthly_fee ?? plan.post_promotion_monthly_fee ?? plan.after_promotion_monthly_fee);
+    const knownDuration=Number.isInteger(duration) && duration>0;
+    const parts=[knownDuration?'첫 '+duration+'개월 할인':'할인 기간 상담 확인',
+      valid(verifiedAfter)?'할인 종료 후 월 '+format(verifiedAfter):'할인 종료 후 요금 상담 확인'];
+    if(valid(regular) && regular!==current && regular!==verifiedAfter)parts.push('등록 정상가 월 '+format(regular)+' (참고)');
+    if(valid(current) && knownDuration && (duration>=12||valid(verifiedAfter))){
+      const discounted=Math.min(duration,12);
+      parts.push('첫 12개월 '+format(current*discounted+(verifiedAfter??0)*(12-discounted))+' (유심비 별도)');
+    }
+    return parts.join(' · ');
   }
 
   async function showPostpaid() {
