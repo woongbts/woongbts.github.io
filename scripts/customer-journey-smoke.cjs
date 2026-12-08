@@ -120,10 +120,12 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   const original=quoteRequests.find(q=>q.device_id===device&&q.plan_id===plan);
   const alternative=quoteRequests.find(q=>q.device_id===device&&q.plan_id===choicePlan&&q.method===original.method);
   assert.deepEqual(alternative,{...original,plan_id:choicePlan});
-  await pilot.getByRole('button',{name:'이 견적으로 상담하기'}).click();
+  await pilot.getByRole('button',{name:'이 견적으로 신청하기'}).click();
   const consult=page.locator('#store-application-dialog[open]');
   await consult.waitFor();
   assert.match(await consult.locator('#store-application-title').textContent(),/S26/i);
+  assert.match(await consult.locator('#store-application-summary').textContent(),/88,765원.*매장 추가지원금 미반영/);
+  assert.equal(await consult.locator('#store-application-submit').textContent(),'이 견적 접수하기');
   await consult.locator('#store-application-close').click();
   await pilot.getByRole('button',{name:'견적 공유',exact:true}).click();
   const shareField=pilot.locator('#s26-share-url');
@@ -175,7 +177,7 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert(await page.locator('#visit-return').isHidden(),'일반 방문 링크에서 이전 견적을 자동 노출하지 않습니다.');
 }
 
-async function checkFamilyShare(page,quoteRequests) {
+async function checkFamilyShare(page,quoteRequests,setMobileAvailable) {
   await page.goto(origin+'/rates.html?tab=mobile&purpose=senior',{waitUntil:'domcontentloaded'});
   const pin=page.locator('[data-senior-a17-pin="SKT"]:visible').first();
   await pin.locator('.purpose-card-total b').getByText('39,894원',{exact:true}).waitFor();
@@ -191,6 +193,26 @@ async function checkFamilyShare(page,quoteRequests) {
   assert.equal(await page.locator('#monthly-total').textContent(),'39,894원');
   assert(await page.locator('#s26-pilot').isHidden());
   assert(quoteRequests.slice(mark).some(q=>q.device_id==='SKT-XD-3065'&&q.plan_id==='SKT-XP-969'&&q.method==='support'&&q.welfare_type==='none'));
+  const app=page.locator('#mobile-online-application');
+  await app.waitFor();
+  assert.match(await app.textContent(),/전화·카톡 없이 온라인 접수/);
+  assert.match(await app.textContent(),/매장 추가지원금은 이 견적에 포함하지 않았어요/);
+  await app.getByRole('button',{name:'이 견적으로 신청하기'}).click();
+  const form=page.locator('#store-application-dialog[open]');
+  await form.waitFor();
+  assert.match(await form.locator('#store-application-summary').textContent(),/39,894원.*매장 추가지원금 미반영/);
+  assert.equal(await form.locator('#store-application-inquiry').inputValue(),'');
+  await form.locator('#store-application-close').click();
+  await app.getByRole('link',{name:'매장 추가지원금 문의 (선택)'}).click();
+  await page.locator('#store-benefit-request').click();
+  await form.waitFor();
+  assert.match(await form.locator('#store-application-inquiry').inputValue(),/매장 추가혜택 및 최종 납부금액 확인 요청/);
+  await form.locator('#store-application-close').click();
+  setMobileAvailable(false);
+  await page.goto(shared.toString(),{waitUntil:'domcontentloaded'});
+  await page.locator('#mobile-quote-recovery').waitFor();
+  assert(await app.isHidden(),'금액을 못 불러오면 기본 견적 신청 버튼을 숨깁니다.');
+  setMobileAvailable(true);
 }
 
 async function checkLowData(page) {
@@ -249,7 +271,7 @@ async function main() {
         const page=await context.newPage();
         page.setDefaultTimeout(15000);
         await checkS26(page,quoteRequests,setMobileAvailable);
-        await checkFamilyShare(page,quoteRequests);
+        await checkFamilyShare(page,quoteRequests,setMobileAvailable);
         await checkLowData(page);
         await checkRentInstall(page);
         assert.deepEqual(blockedForms,[],'화면 검사가 신청 POST를 시도해서는 안 됩니다.');

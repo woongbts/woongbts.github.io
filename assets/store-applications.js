@@ -106,13 +106,14 @@
     $('store-application-phone').value='';
     $('store-application-inquiry').value='';
     const easyTitle=$('store-application-intro-title'),easyDescription=$('store-application-intro-description');
-    if(easyTitle)easyTitle.textContent='먼저 연락받으실 정보를 입력하세요.';
+    if(easyTitle)easyTitle.textContent=ctx.onlineQuote?'이 견적으로 온라인 접수':'먼저 연락받으실 정보를 입력하세요.';
     if(easyDescription)easyDescription.textContent=ctx.category==='internet'
       ?'가입·설치 상담에는 연락처, 이메일, 설치주소와 자동이체 방식이 필요합니다. 요금만 궁금하면 아래 카톡 상담으로 개인정보 입력 없이 문의할 수 있어요.'
+      :ctx.onlineQuote?'선택한 조건과 예상 금액을 접수해요. 매장 추가지원금 문의는 필수가 아니에요. 매장에서 최종 조건과 재고를 확인한 뒤 안내하며, 접수만으로 개통·결제되지 않아요.'
       :'매장에서 정확한 요금·재고·가입조건을 확인하고 연락드립니다. 개통·결제는 확정되지 않습니다.';
     const internetFields=$('store-internet-fields');
     const submitBtn=$('store-application-submit');
-    if(submitBtn)submitBtn.textContent=ctx.category==='internet'?'다음 · 정식 설치정보 입력':'이 조건으로 상담 신청';
+    if(submitBtn)submitBtn.textContent=ctx.category==='internet'?'다음 · 정식 설치정보 입력':ctx.onlineQuote?'이 견적 접수하기':'이 조건으로 상담 신청';
     const quickKakao=$('store-application-quick-kakao');
     if(quickKakao)quickKakao.hidden=ctx.category!=='internet';
     const fallback=$('store-application-fallback');if(fallback)fallback.hidden=true;
@@ -761,6 +762,39 @@
       }
     });
   }
+  function currentOnlineMobileContext(){
+    const api=window.WoongbiQuoteApi;
+    const state=api?.state?.(), status=api?.status?.();
+    if(!state?.device_id||!state.plan_id||!status?.ready)return null;
+    if(!['device_id','plan_id','join_type','method','months','welfare_type'].every(key=>state[key]===status.state?.[key]))return null;
+    const quote=api.getCurrent?.(state.method);
+    const amount=quote?.monthly;
+    if(quote?.known!==true||amount==null||amount===''||!Number.isFinite(Number(amount))||Number(amount)<0)return null;
+    const ctx=selectedMobileContext();
+    if(!ctx||ctx.monthly!==Math.round(Number(amount)))return null;
+    return {...ctx,onlineQuote:true,detail:'온라인 견적 접수 (매장 추가지원금 미반영) · '+ctx.detail};
+  }
+  function setupMobileOnlineApplication(){
+    const section=$('mobile-online-application'), total=$('monthly-total'), sticky=$('mobile-quote-online-bar');
+    if(!section||!total)return;
+    const refresh=()=>{
+      const ready=Boolean(currentOnlineMobileContext());
+      section.hidden=!ready;
+      if(sticky)sticky.disabled=!ready;
+    };
+    const open=()=>{
+      const ctx=currentOnlineMobileContext();
+      if(ctx)openApplication(ctx);
+      else refresh();
+    };
+    $('mobile-quote-apply')?.addEventListener('click',open);
+    sticky?.addEventListener('click',open);
+    const fields=['carrier','device-select','plan-select','join-type','discount-method','installment-months','welfare-type'];
+    document.addEventListener('change',event=>{if(fields.includes(event.target?.id))refresh();});
+    for(const event of ['woongbi:quote-ready','woongbi:quote-unavailable','woongbi:quote-api-loaded','woongbi:quote-recovery-change'])window.addEventListener(event,refresh);
+    new MutationObserver(refresh).observe(total,{childList:true,subtree:true,characterData:true});
+    refresh();
+  }
   function setupDirectQuoteChoices(){
     const mobileFields=new Set(['carrier','device-select','plan-select','join-type','discount-method','installment-months','welfare-type']);
     const internetFields=new Set(['internet-carrier','internet-product','tv-product','tv-count','wired-bundle','mobile-bundle']);
@@ -871,12 +905,7 @@
         detail:'희망 기종·통신사·가입유형은 상담 시 확인'
       });
     });
-    // Preserve the calculated handset and rate plan on the application.
-    $('mobile-quote-apply')?.addEventListener('click',()=>{
-      const ctx=selectedMobileContext();
-      if(!ctx){alert('기종과 요금제를 먼저 선택해 주세요. 일반 상담은 상단의 휴대폰 상담신청을 이용하실 수 있습니다.');return;}
-      openApplication(ctx);
-    });
+    setupMobileOnlineApplication();
     ensureInternetSelectionBar();
     setupDirectQuoteChoices();
 

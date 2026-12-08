@@ -62,6 +62,17 @@ body.rate-page #mobile-current-compare #mobile-current-difference{color:#124d48;
 body.rate-page #mobile-current-compare #mobile-current-difference:empty{display:none}
 </style>
 <link rel="stylesheet" href="/assets/s26-quote-pilot.css?v=20261207-1">
+<style>
+.quote-online{margin:12px 0 16px;padding:14px;border:1px solid #b6d9d1;border-radius:13px;background:#f4faf8;color:#173c49}
+.quote-online[hidden],.s26-pilot-active #mobile-online-application{display:none!important}
+.quote-online strong,.s26-online-head strong{display:block;color:#124e4a;font-size:18px;line-height:1.4}
+.quote-online p,#s26-pilot .s26-online-head p{margin:5px 0 8px;font-size:16px;line-height:1.5}
+.quote-online #mobile-quote-apply{display:block;width:100%;white-space:normal;margin-top:10px}
+.quote-online a,#s26-pilot .s26-benefit-link{display:inline-flex;align-items:center;min-height:44px;color:#154d59;text-decoration:underline;text-underline-offset:3px;font-size:16px}
+#s26-pilot .s26-online-head{flex:0 0 100%}
+#s26-pilot .s26-benefit-link{flex:0 0 100%}
+#store-extra-benefits{scroll-margin-top:100px}
+</style>
 <style id="wb-purpose-quote-type">
 body.rate-page #purpose-results .purpose-family-share{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding-top:8px}
 body.rate-page #purpose-results .purpose-family-share[hidden]{display:none!important}
@@ -220,12 +231,14 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
       <div><dt>요금제 유지기간</dt><dd>상담 확인</dd></div>
       <div><dt>부가서비스 가입·유지 여부</dt><dd>상담 확인</dd></div>
     </dl>
-    <p>제휴카드·가족/인터넷 결합·매장 추가지원금은 넣지 않았어요.</p>
+    <p>매장 추가지원금은 이 견적에 포함하지 않았어요. 제휴카드와 가족·인터넷 결합도 미반영이에요.</p>
     <p id="s26-quote-not-ready">선택한 조건으로 금액을 확인 중이에요. 조건은 위에서 바꿀 수 있어요.</p>
     <button type="button" id="s26-recovery" hidden>다시 계산 안내 보기</button>
   </div>
   <div id="s26-actions" class="s26-next" hidden>
-    <button class="s26-primary" type="button" id="s26-consult">이 견적으로 상담하기</button>
+    <div class="s26-online-head"><strong>전화·카톡 없이 온라인 접수</strong><p>지금 본 조건을 그대로 보내요. 매장에서 재고와 최종 조건을 확인한 뒤 안내해 드려요.</p></div>
+    <button class="s26-primary" type="button" id="s26-consult">이 견적으로 신청하기</button>
+    <a class="s26-benefit-link" href="#store-extra-benefits">매장 추가지원금 문의 (선택)</a>
     <button type="button" id="s26-visit">방문 예약</button><button type="button" id="s26-share">견적 공유</button><button type="button" id="s26-current">지금 월요금 비교</button>
   </div>
   <p id="s26-share-status" role="status"></p>
@@ -466,6 +479,12 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <span class="result-label">예상 월 납부액</span>
               <strong id="monthly-total">—</strong>
               <p class="monthly-total-help">월 단말기 할부금 + 월 통신요금 · 제휴카드 미반영</p>
+              <section id="mobile-online-application" class="quote-online" aria-label="휴대폰 견적 온라인 접수" hidden>
+                <strong>전화·카톡 없이 온라인 접수</strong>
+                <p>매장 추가지원금은 이 견적에 포함하지 않았어요. 지금 본 조건을 그대로 보내면 매장에서 재고와 최종 조건을 확인한 뒤 안내해 드려요.</p>
+                <button type="button" id="mobile-quote-apply">이 견적으로 신청하기</button>
+                <a href="#store-extra-benefits">매장 추가지원금 문의 (선택)</a>
+              </section>
               <details id="mobile-current-compare" hidden>
                 <summary>지금 월요금과 비교하기 (선택)</summary>
                 <div class="current-compare-body">
@@ -482,7 +501,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 <div><span>요금제 유지기간</span><strong>가입 조건별 상담 확인</strong></div>
                 <p>할부기간만큼 같은 요금제를 써야 한다는 뜻은 아니에요.</p>
               </div><button type="button" id="customer-quote-preview" class="customer-quote-preview" hidden>고객용 견적서 보기 <span aria-hidden="true">↗</span></button>
-              <p class="quote-amount-note">위 금액은 매장 추가지원금·가족/인터넷 결합 미반영 예상치입니다.<br>추가 혜택 적용 여부와 최종 금액은 아래에서 확인할 수 있습니다.</p>
+              <p class="quote-amount-note">예상 금액에는 매장 추가지원금과 가족·인터넷 결합을 포함하지 않아요. 금액이 아직 표시되지 않으면 조건을 다시 계산하거나 문의해 주세요.</p>
               <section class="rate-quote-choice" id="mobile-quote-choice" hidden aria-label="휴대폰 견적 다음 단계">
                 <strong id="mobile-total-24"></strong>
                 <p>카드 미적용 예상 견적입니다. 매장 추가지원금·결합·요금제 유지기간·부가서비스는 상담에서 확인해요.</p>
@@ -549,20 +568,19 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <section class="store-extra-benefits" id="store-extra-benefits" aria-labelledby="store-extra-benefits-title">
                 <div class="store-extra-benefits-heading">
                   <span>매장 추가 할인 혜택</span>
-                  <h3 id="store-extra-benefits-title"><mark>매장 추가 할인</mark>도 확인해 보세요.</h3>
-                  <p>기종과 가입조건에 따라 매장 할인 적용 여부가 달라집니다. 실제 가능한 조건은 상담 시 확인해 드릴게요.</p>
+                  <h3 id="store-extra-benefits-title">매장 추가지원금 문의 (선택)</h3>
+                  <p>추가지원금을 확인하지 않아도 견적을 접수할 수 있어요. 적용 여부는 기종과 가입 조건에 따라 다르고, 지원금이 없을 수도 있어요.</p>
                 </div>
                 <div class="store-extra-benefits-prices">
                   <div><span>현재 예상 월 납부액 <small>(매장 추가혜택 미반영)</small></span><strong id="store-benefit-base-price">기종·요금제 선택 후 표시</strong></div>
                   <div class="store-extra-benefits-final"><span>매장 추가할인 확인 후</span><strong>최종 금액 안내</strong></div>
                 </div>
-                <button type="button" id="store-benefit-request">내 조건으로 추가 할인 확인하기 →</button>
+                <button type="button" id="store-benefit-request">추가지원금 확인 요청</button>
                 <small class="store-benefit-request-status" id="store-benefit-request-status" role="status" aria-live="polite">혜택은 제공되지 않을 수도 있으며, 가입조건·부가서비스·최종 납부금액은 상담 시 확인합니다. 신청만으로 개통·결제되지 않습니다.</small>
               </section>
     <div class="quote-tools">
                 <button type="button" id="copy-quote">견적 복사</button>
                 <button type="button" id="share-quote">견적 공유</button>
-                <button type="button" id="mobile-quote-apply">이 견적으로 상담신청 →</button>
                 <button type="button" class="primary" id="consult-quote">다른 상담 방법 보기</button>
                 <small id="quote-action-status" aria-live="polite"></small>
               </div>
@@ -1012,13 +1030,13 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 <script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261207-mvno-facts1" defer></script>
 <script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261207-s26pilot1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261207-visit-return1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261207-s26pilot1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261208-mobile-online1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>
     <div class="mobile-quote-bar-value"><span>현재 예상 월 납부액</span><strong id="mobile-quote-bar-total">—</strong></div>
     <button type="button" id="mobile-quote-detail">상세</button>
-    <button type="button" class="primary" id="mobile-quote-consult">상담</button>
+    <button type="button" class="primary" id="mobile-quote-online-bar">신청</button>
   </div>
   <script src="/assets/freet-enrollment.js?v=20261207-payment1" defer></script>
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261207-source1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
