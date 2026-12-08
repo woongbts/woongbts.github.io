@@ -422,6 +422,7 @@
     const plans=[...select.options].filter(x=>x.value);
     host.hidden=!provider?.value||!plans.length;
     if(host.hidden){host.innerHTML='';return}
+    if(/^(?:FREET|EYAGIPRE)/i.test(provider.value)){host.hidden=true;host.replaceChildren();return;}
     const title=document.createElement('div');title.className='store-prepaid-head';title.innerHTML='<strong>매장 방문 상담 가능한 선불 요금제</strong><small>선불폰 가입·개통은 매장 방문으로 진행됩니다. 원하시는 요금제를 고르고 방문상담을 예약해 주세요.</small>';
     const list=document.createElement('div');list.className='store-prepaid-list';
     plans.forEach(option=>{
