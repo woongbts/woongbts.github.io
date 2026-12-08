@@ -3,7 +3,7 @@
   const API='https://woongbi-consent.woongbts.workers.dev';
   const $=id=>document.getElementById(id);
   const CATEGORY_LABEL={mobile:'휴대폰',studyphone:'공신폰',mvno:'알뜰폰',prepaid:'선불폰',internet:'인터넷·TV'};
-  const PREPAID_BOOKING_URL='https://booking.naver.com/booking/6/bizes/281910/items/3498000?area=pll&lang=ko&service-target=map-pc&startDate=2026-10-20&theme=place';
+  const PREPAID_BOOKING_URL='https://booking.naver.com/booking/6/bizes/281910/items/3498000?area=pll&lang=ko&service-target=map-pc&theme=place';
   let policy=null,current=null,openedAt=0,lastSubmit=null;
   let salesSignals=new Map();
   let selectedInternetCard=null;
@@ -422,7 +422,7 @@
     const plans=[...select.options].filter(x=>x.value);
     host.hidden=!provider?.value||!plans.length;
     if(host.hidden){host.innerHTML='';return}
-    if(/^(?:FREET|EYAGIPRE)/i.test(provider.value)){host.hidden=true;host.replaceChildren();return;}
+    // All prepaid carriers use the existing store booking flow.
     const title=document.createElement('div');title.className='store-prepaid-head';title.innerHTML='<strong>매장 방문 상담 가능한 선불 요금제</strong><small>선불폰 가입·개통은 매장 방문으로 진행됩니다. 원하시는 요금제를 고르고 방문상담을 예약해 주세요.</small>';
     const list=document.createElement('div');list.className='store-prepaid-list';
     plans.forEach(option=>{
