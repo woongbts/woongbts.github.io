@@ -442,7 +442,13 @@
             card.append(top,name,data,specs,price);
             if(p.daily_fee)card.append(make('p','prepaid-online-note','일 '+money(p.daily_fee)+' 차감'));
             if(p.customer_note)card.append(make('p','prepaid-online-note',p.customer_note));
-            const apply=make('a','prepaid-online-apply','방문상담예약 →');apply.href="https://booking.naver.com/booking/6/bizes/281910/items/3498000?area=pll&lang=ko&service-target=map-pc&theme=place";apply.target='_blank';apply.rel='noopener noreferrer';apply.setAttribute('aria-label',p.name+' 방문상담예약');card.append(apply);host.append(card);
+            const apply=make('button','prepaid-online-apply','상담신청 →');apply.type='button';apply.setAttribute('aria-label',p.name+' 상담신청');
+            apply.addEventListener('click',()=>{
+              const open=window.WoongbiStoreApplication?.open;
+              if(typeof open!=='function'){alert('상담신청 창을 불러오지 못했습니다. 새로고침 후 다시 이용해 주세요.');return;}
+              open({category:'prepaid',product_id:'prepaid:'+p.id,product_name:p.name,provider:(brand==='freet'?'프리티':'이야기모바일')+' '+networkName(p.network)+'망',monthly:p.monthly_fee,gift:null,detail:['30일 기본료','데이터 '+p.data,'통화 '+p.voice,'문자 '+p.sms,p.daily_fee?'일 차감 '+money(p.daily_fee):'',p.customer_note||''].filter(Boolean).join(' · ')});
+            });
+            card.append(apply);host.append(card);
           }
           if(!rows.length)host.append(make('p','prepaid-online-note','선택한 조건에 해당하는 요금제가 없습니다.'));
         }
