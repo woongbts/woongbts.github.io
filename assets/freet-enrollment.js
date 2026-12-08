@@ -119,27 +119,17 @@
         const price=make('div','freet-readable-price');
         price.append(make('span','','월 기본료'),make('strong','freet-plan-price',money(plan.special_monthly_fee??plan.monthly_fee)));
         const actions=make('div','freet-readable-actions');
-        const select=make('button','freet-detail-button','요금계산기');select.type='button';
-        select.addEventListener('click',()=>{
-          const provider=$('mvno-provider'),picker=$('mvno-plan');
-          if(!provider||!picker)return;
-          document.querySelector('[data-mvno-mode="all"]')?.click();
-          $('mvno-filter-reset')?.click();
-          provider.value=plan.provider_id;provider.dispatchEvent(new Event('change',{bubbles:true}));
-          if([...picker.options].some(o=>o.value===plan.id)){
-            picker.value=plan.id;picker.dispatchEvent(new Event('change',{bubbles:true}));
-            $('mvno-all-grid')?.scrollIntoView({behavior:'smooth',block:'start'});
-          }else{
-            document.querySelector('[data-mvno-mode="recommend"]')?.click();
-            select.textContent='다시 시도';
-          }
-        });
         const apply=make('a','freet-apply-link','가입신청 →');apply.href=href('postpaid',plan.id);
-        actions.append(select,apply);
-        const conditions=make('details','freet-readable-conditions');
-        conditions.append(make('summary','','할인 및 가입 조건'),make('p','',pricingNote(plan)));
-        if(plan.featuredNote)conditions.append(make('p','',plan.featuredNote));
-        card.append(top,name,dataLabel,specs,price,actions,conditions);list.append(card);
+        actions.append(apply);
+        // Preserve any verified material price changes without an expandable menu.
+        const duration=Number(plan.promotion_months??plan.promo_months??plan.discount_months);
+        const after=plan.post_promo_monthly_fee??plan.post_promotion_monthly_fee??plan.after_promotion_monthly_fee;
+        const terms=[];
+        if(Number.isInteger(duration)&&duration>0)terms.push('첫 '+duration+'개월 할인');
+        if(after!=null&&after!==''&&Number.isFinite(Number(after))&&Number(after)>=0)terms.push('할인 종료 후 월 '+Number(after).toLocaleString('ko-KR')+'원');
+        card.append(top,name,dataLabel,specs,price);
+        if(terms.length)card.append(make('p','freet-visible-price-terms',terms.join(' · ')));
+        card.append(actions);list.append(card);
       }
     } catch (err) {
       list.replaceChildren(make('p','freet-load-error',
@@ -408,28 +398,9 @@
         const price=make('div','eyagi-price');
         price.append(make('span','','월 기본료'),make('strong','',money(p.monthly_fee)));
         const actions=make('div','eyagi-card-actions');
-        const select=make('button','freet-detail-button','요금계산기');select.type='button';
-        select.addEventListener('click',async()=>{
-          try{
-            const c=await window.WoongbiMvnoApi.loadCatalog();
-            const found=c.plans.find(x=>x.eyagi_online&&x.network===p.network&&x.name===p.name);
-            if(!found)throw Error('plan unavailable');
-            const provider=$('mvno-provider'),picker=$('mvno-plan');
-            document.querySelector('[data-mvno-mode="all"]')?.click();
-            $('mvno-filter-reset')?.click();
-            for(let attempt=0;attempt<30&&!Array.from(provider.options).some(o=>o.value===found.provider_id);attempt++)await new Promise(r=>setTimeout(r,100));
-            provider.value=found.provider_id;provider.dispatchEvent(new Event('change',{bubbles:true}));
-            if(!Array.from(picker.options).some(o=>o.value===found.id))throw Error('plan selection unavailable');
-            picker.value=found.id;picker.dispatchEvent(new Event('change',{bubbles:true}));
-            $('mvno-all-grid')?.scrollIntoView({behavior:'smooth',block:'start'});
-          }catch(e){document.querySelector('[data-mvno-mode="recommend"]')?.click();select.textContent='계산기 연결 확인 필요 · 다시 시도';}
-        });
-
         const apply=make('a','freet-apply-link','가입신청 →');apply.href=api.href(p.network);
-        actions.append(select,apply);
-        const conditions=make('details','eyagi-conditions');
-        conditions.append(make('summary','','할인 및 가입 조건'),make('p','','등록 정상가 (참고) '+money(p.regular_monthly_fee)),make('p','',p.customer_note));
-        card.append(top,name,data,specs,price,actions,conditions);host.append(card);
+        actions.append(apply);
+        card.append(top,name,data,specs,price,actions);host.append(card);
       }
     };
     document.querySelectorAll('[data-eyagi-network]').forEach(btn=>btn.addEventListener('click',()=>{
