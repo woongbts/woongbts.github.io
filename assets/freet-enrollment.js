@@ -143,7 +143,7 @@
   // This is a compact discovery view, not a separate set of published prices.
   const otherState = {
     plans:[], providers:[], usage:'all', provider:'all', network:'all',
-    shown:5, ready:false, pending:null, recommendedIds:new Set()
+    shown:6, sort:'recommend', search:'', ready:false, pending:null, recommendedIds:new Set()
   };
   const otherFee = plan => {
     const fee = Number(plan?.special_monthly_fee ?? plan?.monthly_fee);
@@ -160,6 +160,11 @@
     return otherState.plans.filter(plan => {
       if (otherState.provider !== 'all' && plan.provider_id !== otherState.provider) return false;
       if (otherState.network !== 'all' && plan.network !== otherState.network) return false;
+      if(otherState.search){
+        const provider=otherState.providers.find(p=>p.id===plan.provider_id);
+        const hay=[provider?.name,plan.name,networkName(plan.network),plan.data,plan.voice,plan.sms].join(' ').toLowerCase().replace(/\s+/g,'');
+        if(!hay.includes(otherState.search.toLowerCase().replace(/\s+/g,'')))return false;
+      }
       const fee = otherFee(plan);
       const gb = otherGb(plan);
       if (otherState.usage === 'under10') return fee !== null && fee < 10000;
@@ -204,7 +209,8 @@
     const more = $('mvno-other-more');
     if (!list || !counter || !more || !otherState.ready) return;
     const providerNames = new Map(otherState.providers.map(provider => [provider.id,provider.name]));
-    const filtered = diverseOtherPlans(filteredOtherPlans());
+    const matching=filteredOtherPlans();
+    const filtered=otherState.sort==='price'?matching.sort((a,b)=>(otherFee(a)??Infinity)-(otherFee(b)??Infinity)):otherState.sort==='data'?matching.sort((a,b)=>(otherGb(b)??-1)-(otherGb(a)??-1)||(otherFee(a)??Infinity)-(otherFee(b)??Infinity)):diverseOtherPlans(matching);
     const count = filtered.length;
     const providerCount = new Set(filtered.map(plan => plan.provider_id)).size;
     counter.textContent = count ?
@@ -213,34 +219,27 @@
       '현재 선택 조건에 맞는 요금제가 없습니다. 다른 조건을 선택해 주세요.';
     list.replaceChildren();
     for (const plan of filtered.slice(0,otherState.shown)) {
-      const card = make('details','mvno-other-card');
-      const heading = make('summary','mvno-other-plan-summary');
-      const text = make('span','mvno-other-plan-copy');
-      const providerName = providerNames.get(plan.provider_id) || String(plan.provider_id || '등록 통신사');
-      text.append(make('small','mvno-other-plan-provider',providerName + (plan.network ? ' · ' + networkName(plan.network) + '망' : '')));
-      if (otherState.recommendedIds.has(String(plan.id))) text.append(make('small','mvno-other-plan-recommended','웅비통신 추천'));
-      text.append(
-        make('strong','mvno-other-plan-name',plan.name || '요금제'),
-        make('small','mvno-other-plan-data',plan.data ? '데이터 ' + String(plan.data) : '데이터 제공량 확인 필요')
-      );
-      const amount = make('strong','mvno-other-plan-price',otherFee(plan) === null ? '요금 확인 필요' : '월 ' + money(otherFee(plan)));
-      heading.append(text,amount,make('span','mvno-other-plan-arrow','⌄'));
-      heading.querySelector('.mvno-other-plan-arrow').setAttribute('aria-hidden','true');
-      const expanded = make('div','mvno-other-plan-expanded');
-      const specs = make('dl','mvno-other-plan-specs');
-      for (const [label,value] of [['데이터',plan.data],['통화',plan.voice],['문자',plan.sms]]) {
-        const row = make('div','mvno-other-plan-spec-row');
-        row.append(make('dt','',label),make('dd','',value || '확인 필요'));
-        specs.append(row);
-      }
-      expanded.append(specs);
-      if (plan.customer_note) expanded.append(make('p','mvno-other-plan-note',String(plan.customer_note)));
-      if (Number(plan.contract_months) > 0) {
-        expanded.append(make('p','mvno-other-plan-note',
-          String(plan.contract_months) + '개월 약정 조건 · 할인 기간 및 이후 요금은 최종 확인'));
-      } else if (otherFee(plan) !== null && Number(plan.regular_monthly_fee) > otherFee(plan)) {
-        expanded.append(make('p','mvno-other-plan-note','할인 적용 요금입니다. 할인 기간과 이후 요금을 확인해 주세요.'));
-      }
+      const card=make('article','mvno-other-card other-readable-card');card.dataset.network=plan.network||'';
+      const providerName=providerNames.get(plan.provider_id)||String(plan.provider_id||'등록 통신사');
+      const top=make('div','other-readable-top');
+      top.append(make('span','other-readable-provider',providerName+(plan.network?' · '+networkName(plan.network)+'망':'')));
+      if(otherState.recommendedIds.has(String(plan.id)))top.append(make('span','other-readable-recommended','웅비통신 추천'));
+      const name=make('h4','other-readable-name',plan.name||'요금제');
+      const data=make('strong','other-readable-data',plan.data||'데이터 확인 필요');
+      const specs=make('div','other-readable-specs');
+      specs.append(make('span','','통화 '+(plan.voice||'확인 필요')),make('span','','문자 '+(plan.sms||'확인 필요')));
+      const price=make('div','other-readable-price');
+      price.append(make('span','','월 기본료'),make('strong','',otherFee(plan)===null?'요금 확인 필요':money(otherFee(plan))));
+      const terms=[];
+      const duration=Number(plan.promotion_months??plan.promo_months??plan.discount_months);
+      const after=plan.post_promo_monthly_fee??plan.post_promotion_monthly_fee??plan.after_promotion_monthly_fee;
+      if(Number(plan.contract_months)>0)terms.push(Number(plan.contract_months)+'개월 약정');
+      if(Number.isInteger(duration)&&duration>0)terms.push('첫 '+duration+'개월 할인');
+      if(after!=null&&after!==''&&Number.isFinite(Number(after))&&Number(after)>=0)terms.push('할인 종료 후 월 '+Number(after).toLocaleString('ko-KR')+'원');
+      else if(Number(plan.regular_monthly_fee)>otherFee(plan)&&otherFee(plan)!==null)terms.push('할인 기간·종료 후 요금 확인 필요');
+      card.append(top,name,data,specs,price);
+      if(terms.length)card.append(make('p','other-readable-note',terms.join(' · ')));
+      if(plan.customer_note)card.append(make('p','other-readable-note',String(plan.customer_note)));
       // Keep the phone option while letting visitors request a callback for this exact plan.
       const actions = make('div','mvno-other-plan-actions');
       const apply = make('button','mvno-other-plan-apply','상담신청');
@@ -268,14 +267,7 @@
       if(plan.eyagi_online && window.WoongbiEyagi){
         const online=make('a','freet-apply-link','온라인 가입신청 →');online.href=window.WoongbiEyagi.href(plan.network);actions.append(online);
       }else actions.append(apply,action);
-      expanded.append(actions);
-      card.append(heading,expanded);
-      card.addEventListener('toggle',() => {
-        if (!card.open) return;
-        list.querySelectorAll('.mvno-other-card[open]').forEach(other => {
-          if (other !== card) other.open = false;
-        });
-      });
+      card.append(actions);
       list.append(card);
     }
     more.hidden = count <= otherState.shown;
@@ -299,7 +291,7 @@
           .map(item => item?.plan?.id ?? item?.id ?? (typeof item === 'string' ? item : null))
           .filter(Boolean).map(String));
         otherState.plans = plans.filter(plan => {
-          if (!plan?.id || !plan.provider_id || freet(plan.provider_id)) return false;
+          if (!plan?.id || !plan.provider_id || freet(plan.provider_id) || plan.eyagi_online) return false;
           const provider = map.get(plan.provider_id);
           return !/프리티|프리텔레콤/i.test(String(provider?.name || ''));
         });
@@ -334,7 +326,7 @@
     document.querySelectorAll('[data-mvno-other-usage]').forEach(button => {
       button.addEventListener('click',() => {
         otherState.usage = button.dataset.mvnoOtherUsage;
-        otherState.shown = 5;
+        otherState.shown = 6;
         document.querySelectorAll('[data-mvno-other-usage]').forEach(item => {
           const selected = item === button;
           item.classList.toggle('active',selected);
@@ -345,16 +337,24 @@
     });
     $('mvno-other-provider')?.addEventListener('change',event => {
       otherState.provider = event.target.value;
-      otherState.shown = 5;
+      otherState.shown = 6;
       renderOtherPlans();
     });
     $('mvno-other-network')?.addEventListener('change',event => {
       otherState.network = event.target.value;
-      otherState.shown = 5;
+      otherState.shown = 6;
+      renderOtherPlans();
+    });
+    $('mvno-other-sort')?.addEventListener('change',event=>{otherState.sort=event.target.value;otherState.shown=6;renderOtherPlans();});
+    $('mvno-other-search')?.addEventListener('input',event=>{otherState.search=event.target.value.trim();otherState.shown=6;renderOtherPlans();});
+    $('mvno-other-reset')?.addEventListener('click',()=>{
+      Object.assign(otherState,{usage:'all',provider:'all',network:'all',sort:'recommend',search:'',shown:6});
+      for(const [id,value] of [['mvno-other-provider','all'],['mvno-other-network','all'],['mvno-other-sort','recommend'],['mvno-other-search','']]){const el=$(id);if(el)el.value=value;}
+      document.querySelectorAll('[data-mvno-other-usage]').forEach(b=>{const active=b.dataset.mvnoOtherUsage==='all';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
       renderOtherPlans();
     });
     $('mvno-other-more')?.addEventListener('click',() => {
-      otherState.shown += 5;
+      otherState.shown += 6;
       renderOtherPlans();
     });
     $('mvno-other-full')?.addEventListener('click',() => {
