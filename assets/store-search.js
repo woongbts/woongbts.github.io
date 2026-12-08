@@ -45,7 +45,8 @@ function quoteExample(d){
   const by=d.eligible_plan_ids_by_join_type||{}, ids=Array.isArray(by[j])?by[j]:d.eligible_plan_ids;
   if(!Array.isArray(ids)||!ids.length)continue;
   const eligible=new Set(ids);
-  const p=plans.filter(p=>eligible.has(p.id)).sort((a,b)=>Math.abs(Number(a.monthly_fee)-55000)-Math.abs(Number(b.monthly_fee)-55000)||Number(a.monthly_fee)-Number(b.monthly_fee))[0];
+  const compatible=plans.filter(p=>eligible.has(p.id));
+  const p=window.WoongbiPlanEligibility?.budgetPlans?.(d,compatible,j)?.[0]||compatible.sort((a,b)=>Math.abs(Number(a.monthly_fee)-55000)-Math.abs(Number(b.monthly_fee)-55000)||Number(a.monthly_fee)-Number(b.monthly_fee))[0];
   if(p)return {j,d:d.id,p:p.id,m:'support',mo:'24'};
  }
  return {};

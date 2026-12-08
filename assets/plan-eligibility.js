@@ -17,5 +17,17 @@
     if(category==='senior')return ['ALL','O_19','B_65_74','O_65','O_75',''].includes(a);
     return !tags.length&&['ALL','O_19',''].includes(a);
   }
-  window.WoongbiPlanEligibility={labels,allowed};
+  const budgetPlanIds={
+    SKT:['SKT-XP-969'], KT:['KT-XP-2606','KT-XP-2605','KT-XP-2612'], 'LGU+':['LG-XP-2512','LG-XP-2513']
+  };
+  function budgetPlans(device,plans,join){
+    const price=Number(device?.retail_price), name=String(device?.name||'');
+    if(!(price>0&&price<=500000)&&!(/(?:갤럭시|galaxy)\s*a[0-9]{2}\b/i.test(name)))return [];
+    const by=device.eligible_plan_ids_by_join_type||{};
+    const available=Array.isArray(by[join])?by[join]:device.eligible_plan_ids;
+    if(!Array.isArray(available)||!available.length)return [];
+    return (budgetPlanIds[device.carrier]||[]).map(id=>plans.find(p=>p.id===id&&p.carrier===device.carrier))
+      .filter(p=>p&&available.includes(p.id)&&[33000,37000].includes(Number(p.monthly_fee))&&allowed(p));
+  }
+  window.WoongbiPlanEligibility={labels,allowed,budgetPlans};
 })();

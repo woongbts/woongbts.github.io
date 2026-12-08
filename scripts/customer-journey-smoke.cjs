@@ -217,7 +217,7 @@ async function checkFamilyShare(page,quoteRequests,setMobileAvailable) {
 
 async function checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable) {
   const entry=new URL(origin+'/rates.html');
-  entry.search=new URLSearchParams({tab:'mobile',mode:'direct',c:'SKT',j:'번호이동',p:'SKT-XP-969'});
+  entry.search=new URLSearchParams({tab:'mobile',mode:'direct',c:'SKT',j:'번호이동'});
   const mark=quoteRequests.length;
   await page.goto(entry.href,{waitUntil:'domcontentloaded'});
   const root=page.locator('#device-browser[data-state=ready]');
@@ -243,6 +243,28 @@ async function checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable) {
   await card.scrollIntoViewIfNeeded();
   await card.locator('.device-browser-monthly strong').getByText('금액 확인 필요',{exact:true}).waitFor();
   setMobileAvailable(true);
+}
+
+async function checkBudgetDefaults(page) {
+  const defaults={SKT:'SKT-XP-969',KT:'KT-XP-2606','LGU+':'LG-XP-2512'};
+  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await page.locator('#wb-search-open').click();
+  await page.locator('#wb-search-input').fill('A18');
+  const row=page.locator('#wb-search-results .wb-search-item').filter({has:page.locator('strong').filter({hasText:/^갤럭시 A18 LTE$/})});
+  for(const [carrier,id] of Object.entries(defaults)){
+    const link=row.getByRole('link',{name:carrier+' →',exact:true});
+    await link.waitFor();
+    assert.equal(new URL(await link.getAttribute('href'),origin).searchParams.get('p'),id);
+  }
+  const kt=new URL(await row.getByRole('link',{name:'KT →',exact:true}).getAttribute('href'),origin);
+  kt.searchParams.set('p','KT-XP-2605');
+  await page.goto(kt.href,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.getElementById('plan-select')?.value==='KT-XP-2605');
+  assert.notEqual(await page.locator('#plan-select').inputValue(),defaults.KT,'직접 고른 37,000원 요금제를 덮어쓰지 않습니다.');
+  await page.goto(origin+'/rates.html?tab=mobile&mode=direct&c=SKT',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>[...document.getElementById('device-select').options].some(o=>o.value==='SKT-XD-3065'));
+  await page.locator('#device-select').evaluate(node=>{node.value='SKT-XD-3065';node.dispatchEvent(new Event('change',{bubbles:true}));});
+  await page.waitForFunction(()=>document.getElementById('plan-select')?.value==='SKT-XP-969');
 }
 
 async function checkLowData(page) {
@@ -303,6 +325,7 @@ async function main() {
         await checkS26(page,quoteRequests,setMobileAvailable);
         await checkFamilyShare(page,quoteRequests,setMobileAvailable);
         await checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable);
+        await checkBudgetDefaults(page);
         await checkLowData(page);
         await checkRentInstall(page);
         assert.deepEqual(blockedForms,[],'화면 검사가 신청 POST를 시도해서는 안 됩니다.');

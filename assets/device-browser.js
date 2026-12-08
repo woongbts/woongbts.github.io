@@ -16,8 +16,8 @@
       }).catch(()=>{node.textContent='금액 확인 필요';}).finally(()=>{activeQuotes--;drainCardQuotes();});
     }
   }
-  function queueCardQuote(card,node,d){
-    const input={device_id:d.id,plan_id:state.planId,join_type:state.join,method:'support',months:24,welfare_type:'none'};
+  function queueCardQuote(card,node,d,planId){
+    const input={device_id:d.id,plan_id:planId,join_type:state.join,method:'support',months:24,welfare_type:'none'};
     const request=()=>{pendingQuotes.push({node,input});drainCardQuotes();};
     if(!cardObserver){request();return;}
     card.quoteRequest=request;
@@ -97,16 +97,17 @@
     const plans=carrierPlans();
     const before=preserve?state.planId:'';
     select.innerHTML='';
+    const automatic=document.createElement("option");automatic.value="";automatic.textContent="기종별 기준 요금제 (자동)";select.append(automatic);
     for(const p of plans){
       const o=document.createElement('option');o.value=p.id;o.textContent=`${p.name} · ${won(p.monthly_fee)}`;select.append(o);
     }
     const valid=plans.some(p=>p.id===before);
-    const picked=valid?before:(closestPlan(plans)?.id||plans[0]?.id||'');
+    const picked=valid?before:'';
     state.planId=picked;select.value=picked;
   }
-  function detailUrl(d){
+  function detailUrl(d,planId){
     const q=new URLSearchParams();
-    q.set('tab','mobile');q.set('mode','direct');q.set('c',d.carrier);q.set('j',state.join);q.set('m','support');q.set('d',d.id);q.set('p',state.planId);q.set('mo','24');
+    q.set('tab','mobile');q.set('mode','direct');q.set('c',d.carrier);q.set('j',state.join);q.set('m','support');q.set('d',d.id);q.set('p',planId);q.set('mo','24');
     return '/rates.html?'+q.toString();
   }
   function sortRows(rows){
@@ -121,12 +122,20 @@
   function render(){
     const list=$('device-browser-list'),count=$('device-browser-count'),more=$('device-browser-more'),note=$('device-browser-note');
     if(!list||!state.catalog)return;
-    const p=planById(state.planId);
+    const preset=planById(state.planId);
+    const plans=carrierPlans().filter(p=>window.WoongbiPlanEligibility?.allowed?.(p)??(!p.age_limit||p.age_limit==='ALL'));
     let rows=(state.catalog.devices||[])
       .filter(d=>visibleDevice(d)&&d.carrier===state.carrier)
       .filter(d=>state.brand==='all'||brandOf(d)===state.brand)
-      .filter(d=>eligiblePlans(d).includes(state.planId))
-      .map(d=>{const support=supportFor(d,state.planId);return{d,support,effective:support==null?null:Math.max(0,Number(d.retail_price||0)-support)}});
+      .map(d=>{
+        const ids=eligiblePlans(d);
+        const compatible=plans.filter(p=>ids.includes(p.id));
+        const p=preset?(ids.includes(preset.id)?preset:null):
+          window.WoongbiPlanEligibility?.budgetPlans?.(d,compatible,state.join)?.[0]||closestPlan(compatible);
+        if(!p)return null;
+        const support=supportFor(d,p.id);
+        return {d,p,support,effective:support==null?null:Math.max(0,Number(d.retail_price||0)-support)};
+      }).filter(Boolean);
     rows=groupedRows(rows);
     sortRows(rows);
     const shown=rows.slice(0,state.limit);
@@ -140,7 +149,7 @@
     },{rootMargin:'180px 0px'});
     list.innerHTML='';
     for(const row of shown){
-      const d=row.d,article=document.createElement('article');article.className='device-browser-card';
+      const d=row.d,p=row.p,article=document.createElement('article');article.className='device-browser-card';
       const image=window.woongbiDeviceImage?.(d)||'';
       const visual=document.createElement('div');visual.className='device-browser-image';
       if(image){const img=document.createElement('img');img.src=image;img.alt=d.name||'휴대폰';img.loading='lazy';img.decoding='async';visual.append(img)}
@@ -162,7 +171,7 @@
       const costsLabel=document.createElement('summary');costsLabel.textContent='기기값·지원금 상세';
       costs.append(costsLabel,facts);
       const plan=document.createElement('p');plan.className='device-browser-plan';plan.textContent=p?`기준 요금제 · ${p.name} · ${won(p.monthly_fee)}`:'기준 요금제 확인 필요';
-      const a=document.createElement('a');a.className='device-browser-calc';a.href=detailUrl(d);a.textContent='이 기종 월요금 자세히 보기';
+      const a=document.createElement('a');a.className='device-browser-calc';a.href=detailUrl(d,p.id);a.textContent='이 기종 월요금 자세히 보기';
       a.addEventListener('click',()=>{try{window.woongbiTrackConversion?.('rate_open',{label:'device-browser',product_id:d.id,category:'mobile'})}catch{}});
       article.append(visual,carrier,name,model);
       if(row.variants.length>1){
@@ -176,9 +185,9 @@
         label.append(select);article.append(label);
       }
       article.append(monthly,plan,a,costs);list.append(article);
-      queueCardQuote(article,amount,d);
+      queueCardQuote(article,amount,d,p.id);
     }
-    count.textContent=`${rows.length.toLocaleString('ko-KR')}개 기종 · ${p?p.name:'요금제 미선택'} 기준`;
+    count.textContent=`${rows.length.toLocaleString('ko-KR')}개 기종 · ${preset?preset.name:'기종별 요금제 자동 선택'} 기준`;
     more.hidden=state.limit>=rows.length;
     if(!rows.length){const empty=document.createElement('p');empty.className='device-browser-error';empty.textContent='현재 통신사·가입유형·요금제에 맞는 기종이 없습니다. 다른 조건을 선택하거나 검색어를 지워보세요.';list.append(empty);}
     if(note){
@@ -239,10 +248,8 @@
         $('device-browser-search').value=state.family;
         if(target){
           const info=storageInfo(target);if(info)chosenStorage.set(info.key,target.id);
-          if(!eligiblePlans(target).includes(state.planId)){
-            const compatible=carrierPlans().filter(p=>eligiblePlans(target).includes(p.id));
-            const pick=closestPlan(compatible.filter(p=>!p.age_limit||p.age_limit==='ALL'))||closestPlan(compatible);
-            if(pick){state.planId=pick.id;$('device-browser-plan').value=pick.id;}
+          if(state.planId&&!eligiblePlans(target).includes(state.planId)){
+            state.planId='';$('device-browser-plan').value='';
           }
         }
       }else if(search){state.query=search;$('device-browser-search').value=search;}
