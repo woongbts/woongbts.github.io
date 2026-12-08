@@ -23,15 +23,22 @@
     const link = $('freet-' + kind + '-selected-link');
     if (!area || !link || !provider) return;
     const providerId = plan?.selectedOptions?.[0]?.dataset?.providerId || provider.value;
-    const visible = freet(providerId);
+    const eyagi = kind === 'postpaid' ? window.WoongbiEyagi?.lookup(plan?.value) : null;
+    const visible = freet(providerId) || !!eyagi;
     const channel = $('mvno-enrollment-channel');
-    if (kind === 'postpaid' && channel) channel.textContent = visible
+    if (kind === 'postpaid' && channel) channel.textContent = eyagi ? '이야기모바일 · 전국 온라인 개통신청 가능 · 본사 유심 배송 및 셀프개통' : visible
       ? '프리티 요금제 · 온라인 개통신청이 가능합니다. 신청 후 접수 확인과 유심 발송을 안내합니다.'
       : providerId && providerId !== 'all'
         ? '선택하신 통신사 요금제 · 웅비통신 매장 방문 개통이 가능합니다. 방문 전 가입 가능 여부를 문의해 주세요.'
-        : '프리티는 온라인 개통신청 가능 · 다른 알뜰폰 통신사는 매장 방문 개통으로 안내합니다.';
+        : '프리티·이야기모바일은 온라인 개통신청 가능 · 그 외 통신사는 매장 방문 개통으로 안내합니다.';
     area.hidden = !visible;
-    if (visible) link.href = href(kind, plan?.value || '');
+    if (visible) {
+      link.href = eyagi ? window.WoongbiEyagi.href(eyagi.network) : href(kind, plan?.value || '');
+      if(kind==='postpaid'){
+        link.textContent=eyagi?'이야기모바일 온라인 가입신청 →':'프리티 후불 개통 신청 →';
+        const note=area.querySelector('small');if(note)note.textContent=eyagi?'공식 제휴 페이지에서 요금제 선택 · 본사 유심 배송 및 셀프개통':'신청서 접수 후 웅비통신 확인 · 유심 발송';
+      }
+    }
   }
 
   function bindSelected(kind) {
@@ -44,6 +51,7 @@
       queueMicrotask(() => updateSelected(kind));
     });
     updateSelected(kind);
+    if(kind==='postpaid')window.addEventListener('woongbi:mvno-selection',()=>updateSelected(kind));
     // Existing pricing script hydrates the dropdown asynchronously.
     const observer = new MutationObserver(() => updateSelected(kind));
     observer.observe(provider, {childList: true});
@@ -287,7 +295,9 @@
       });
       const action = make('a','mvno-other-plan-consult','전화 상담 →');
       action.href = 'tel:0513437677';
-      actions.append(apply,action);
+      if(plan.eyagi_online && window.WoongbiEyagi){
+        const online=make('a','freet-apply-link','온라인 가입신청 →');online.href=window.WoongbiEyagi.href(plan.network);actions.append(online);
+      }else actions.append(apply,action);
       expanded.append(actions);
       card.append(heading,expanded);
       card.addEventListener('toggle',() => {
@@ -395,6 +405,52 @@
     }
   }
 
+  function initEyagi(){
+    const host=$('eyagi-postpaid-list'),api=window.WoongbiEyagi;if(!host||!api)return;
+    let network='all';
+    const render=()=>{
+      host.replaceChildren();
+      const rows=api.plans.filter(p=>network==='all'||p.network===network);
+      const status=$('eyagi-postpaid-count');if(status)status.textContent=rows.length+'개 요금제';
+      for(const p of rows){
+        const card=make('details','freet-plan-card');
+        const summary=make('summary','freet-plan-summary');
+        const heading=make('span','freet-plan-summary-heading');
+        heading.append(make('small','freet-plan-tag',networkName(p.network)+'망 · 온라인 개통'),make('strong','freet-plan-name',p.name),make('small','freet-plan-billing','데이터 '+p.data));
+        summary.append(heading,make('strong','freet-plan-price','월 '+money(p.monthly_fee)),make('span','freet-plan-chevron','⌄'));
+        const expanded=make('div','freet-plan-expanded');
+        const specs=make('dl','freet-plan-specs');
+        for(const [label,value] of [['데이터',p.data],['통화',p.voice],['문자',p.sms],['월 기본료',money(p.monthly_fee)],['등록 정상가 (참고)',money(p.regular_monthly_fee)]]){
+          const row=make('div','freet-plan-spec-row');row.append(make('dt','',label),make('dd','',value));specs.append(row);
+        }
+        expanded.append(specs,make('p','freet-plan-explainer',p.customer_note));
+        const actions=make('div','freet-plan-actions');
+        const select=make('button','freet-detail-button','요금계산기');select.type='button';
+        select.addEventListener('click',async()=>{
+          try{
+            const c=await window.WoongbiMvnoApi.loadCatalog();
+            const found=c.plans.find(x=>x.eyagi_online&&x.network===p.network&&x.name===p.name);
+            if(!found)throw Error('plan unavailable');
+            const provider=$('mvno-provider'),picker=$('mvno-plan');
+            document.querySelector('[data-mvno-mode="all"]')?.click();
+            $('mvno-filter-reset')?.click();
+            for(let attempt=0;attempt<30&&!Array.from(provider.options).some(o=>o.value===found.provider_id);attempt++)await new Promise(r=>setTimeout(r,100));
+            provider.value=found.provider_id;provider.dispatchEvent(new Event('change',{bubbles:true}));
+            if(!Array.from(picker.options).some(o=>o.value===found.id))throw Error('plan selection unavailable');
+            picker.value=found.id;picker.dispatchEvent(new Event('change',{bubbles:true}));
+            $('mvno-all-grid')?.scrollIntoView({behavior:'smooth',block:'start'});
+          }catch(e){document.querySelector('[data-mvno-mode="recommend"]')?.click();select.textContent='계산기 연결 확인 필요 · 다시 시도';}
+        });
+        const apply=make('a','freet-apply-link','온라인 가입신청 →');apply.href=api.href(p.network);
+        actions.append(select,apply);expanded.append(actions);card.append(summary,expanded);host.append(card);
+      }
+    };
+    document.querySelectorAll('[data-eyagi-network]').forEach(btn=>btn.addEventListener('click',()=>{
+      network=btn.dataset.eyagiNetwork;
+      document.querySelectorAll('[data-eyagi-network]').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});render();
+    }));
+    render();
+  }
   function init() {
     const grid = $('mvno-all-grid');
     const feature = $('freet-postpaid-feature');
@@ -406,6 +462,7 @@
       const all = grid && !grid.hidden;
       if (feature) feature.hidden = !!all;
       if (otherFeature) otherFeature.hidden = !!all;
+      const eyagiFeature=$('eyagi-postpaid-feature');if(eyagiFeature)eyagiFeature.hidden=!!all;
       if (compact) compact.hidden = !all;
     };
     if (grid) new MutationObserver(syncMode).observe(grid,{attributes:true,attributeFilter:['hidden']});
@@ -446,6 +503,7 @@
       });
     });
     initOtherPlans();
+    initEyagi();
     bindSelected('postpaid');
     bindSelected('prepaid');
     showPostpaid();
