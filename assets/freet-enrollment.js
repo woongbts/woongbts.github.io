@@ -422,39 +422,39 @@
     fetch('/data/prepaid.json?v=20261208-partners1').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(data=>{
       for(const brand of ['freet','eyagi']){
         const section=$('prepaid-'+brand+'-feature'),host=$('prepaid-'+brand+'-list');if(!section||!host)continue;
-        const plans=data.plans.filter(p=>p.online_partner===brand);
-        let network='all',kind='fixed',shown=6;
+        const plans=data.plans.filter(p=>p.online_partner===brand&&p.prepaid_kind==='fixed');
+        let network='all',shown=6;
         const sort=section.querySelector('select'),more=section.querySelector('[data-prepaid-more]'),status=section.querySelector('[data-prepaid-count]');
         function render(){
-          const rows=plans.filter(p=>(network==='all'||p.network===network)&&(kind==='all'||p.prepaid_kind===kind));
+          const rows=plans.filter(p=>network==='all'||p.network===network);
           if(sort?.value==='price')rows.sort((a,b)=>a.monthly_fee-b.monthly_fee);
           host.replaceChildren();status.textContent=rows.length+'개 요금제 · '+Math.min(shown,rows.length)+'개 표시';
           more.hidden=shown>=rows.length;more.textContent='요금제 더 보기 ('+Math.max(0,rows.length-shown)+'개 남음)';
           for(const p of rows.slice(0,shown)){
             const card=make('article','prepaid-online-card');card.dataset.network=p.network;
             const top=make('div','prepaid-online-top');
-            top.append(make('span','prepaid-online-network',networkName(p.network)+'망'),make('span','prepaid-online-type',p.prepaid_kind==='metered'?'종량형 · 사용량 별도 과금':'정액형 · 30일'));
+            top.append(make('span','prepaid-online-network',networkName(p.network)+'망'),make('span','prepaid-online-type','정액형 · 30일'));
             const name=make('h4','prepaid-online-name',p.name);
-            const data=make('strong','prepaid-online-data',p.prepaid_kind==='metered'?'데이터 '+p.data:p.data);
+            const data=make('strong','prepaid-online-data',p.data);
             const specs=make('div','prepaid-online-specs');
             specs.append(make('span','','통화 '+p.voice),make('span','','문자 '+p.sms));
             const price=make('div','prepaid-online-price');price.append(make('span','','30일 기본료'),make('strong','',money(p.monthly_fee)));
             card.append(top,name,data,specs,price);
-            if(p.daily_fee)card.append(make('p','prepaid-online-note','일 '+money(p.daily_fee)+(p.prepaid_kind==='metered'?' 차감 · 통화·문자·데이터 사용료 별도':' 차감')));
+            if(p.daily_fee)card.append(make('p','prepaid-online-note','일 '+money(p.daily_fee)+' 차감'));
             if(p.customer_note)card.append(make('p','prepaid-online-note',p.customer_note));
-            const apply=make('a','prepaid-online-apply','가입신청 →');apply.href=brand==='freet'?href('prepaid',p.id):'https://www.eyagi.co.kr/shop/agent/index.php?agent_code=GHS0251';apply.setAttribute('aria-label',p.name+' 온라인 가입신청');card.append(apply);host.append(card);
+            const apply=make('a','prepaid-online-apply','방문상담예약 →');apply.href="https://booking.naver.com/booking/6/bizes/281910/items/3498000?area=pll&lang=ko&service-target=map-pc&theme=place";apply.target='_blank';apply.rel='noopener noreferrer';apply.setAttribute('aria-label',p.name+' 방문상담예약');card.append(apply);host.append(card);
           }
           if(!rows.length)host.append(make('p','prepaid-online-note','선택한 조건에 해당하는 요금제가 없습니다.'));
         }
-        for(const [selector,key] of [['[data-prepaid-network]','network'],['[data-prepaid-kind]','kind']]){
+        for(const [selector,key] of [['[data-prepaid-network]','network']]){
           section.querySelectorAll(selector).forEach(btn=>btn.addEventListener('click',()=>{
-            if(key==='network')network=btn.dataset.prepaidNetwork;else kind=btn.dataset.prepaidKind;
+            network=btn.dataset.prepaidNetwork;
             shown=6;section.querySelectorAll(selector).forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});render();
           }));
         }
         sort?.addEventListener('change',()=>{shown=6;render();});more.addEventListener('click',()=>{shown+=6;render();});render();
       }
-    }).catch(()=>{root.querySelectorAll('[data-prepaid-count]').forEach(n=>n.textContent='요금제 정보를 불러오지 못했습니다. 공식 가입 페이지에서 확인해 주세요.');});
+    }).catch(()=>{root.querySelectorAll('[data-prepaid-count]').forEach(n=>n.textContent='요금제 정보를 불러오지 못했습니다. 매장에 문의해 주세요.');});
   }
   function init() {
     const grid = $('mvno-all-grid');
@@ -510,13 +510,10 @@
     initOtherPlans();
     initEyagi();
     bindSelected('postpaid');
-    bindSelected('prepaid');
+    // Prepaid enrollment is handled through store visits.
     initPrepaidPartners();
     showPostpaid();
-    attachPrepaidButtons();
-    const root = $('prepaid-recommend-list');
-    if (root) new MutationObserver(attachPrepaidButtons)
-      .observe(root,{childList:true});
+    // Legacy prepaid online recommendations are not mounted.
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init,{once:true});
   else init();
