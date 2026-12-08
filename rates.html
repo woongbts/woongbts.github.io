@@ -198,7 +198,60 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 .mvno-price-breakdown dt{font-weight:700}.mvno-price-breakdown dd{margin:0}
 .mvno-price-breakdown[hidden]{display:none!important}
 </style><style>.eyagi-filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.eyagi-filters button{font:inherit;font-size:17px;font-weight:750;padding:10px 16px;min-height:46px;border:1px solid #a9bacb;border-radius:12px;color:#16344d;background:white}.eyagi-filters button.active{background:#173e69;color:white;border-color:#173e69}#eyagi-postpaid-feature .freet-plan-name{font-size:18px;line-height:1.4}#eyagi-postpaid-feature .freet-plan-price{font-size:20px}#eyagi-postpaid-feature .freet-plan-billing{font-size:15px}#eyagi-postpaid-feature .freet-disclosure-copy strong{font-size:19px}#eyagi-postpaid-feature .freet-plan-explainer{line-height:1.6}#eyagi-postpaid-feature .freet-apply-link{font-size:17px;min-height:46px}#eyagi-postpaid-count{font-weight:750;color:#334155}</style>
-</head>
+<style id="mvno-online-redesign-20261208">
+#mvno-online-choose{scroll-margin-top:120px;margin:18px 0 22px;padding:20px;background:#f5f8fc;border:1px solid #c9d7e5;border-radius:18px}
+#mvno-online-choose h3{margin:0 0 6px;font-size:24px;color:#142d49;font-weight:900;line-height:1.4}
+#mvno-online-choose p{margin:0 0 15px;font-size:17px;line-height:1.6;color:#3e5268}
+#mvno-online-choose .mvno-online-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#mvno-online-choose .mvno-online-tile{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:145px;padding:18px;border-radius:15px;text-decoration:none;background:var(--bg);color:#fff;border:1px solid var(--bg);box-shadow:0 4px 12px #102b5012}
+#mvno-online-choose .tone-freet{--bg:#086c61}#mvno-online-choose .tone-eyagi{--bg:#2459a7}#mvno-online-choose .tone-direct{--bg:#3e316b}
+#mvno-online-choose .mvno-online-tile span,#mvno-online-choose .mvno-online-tile small{display:block;font-size:15px;line-height:1.5;color:#fff}
+#mvno-online-choose .mvno-online-tile strong{display:block;color:#fff;font-size:25px;line-height:1.4;font-weight:900;word-break:keep-all}
+#mvno-online-choose .mvno-online-tile b{display:block;color:#fff;font-size:17px;margin-top:auto;padding-top:5px}
+#mvno-online-choose .mvno-online-tile:hover{filter:brightness(1.1)}
+#eyagi-postpaid-feature{padding:8px!important;margin:14px 0 18px!important;background:#edf3fb;border:1px solid #b8cce5;border-radius:17px;scroll-margin-top:120px}
+#eyagi-postpaid-feature[hidden]{display:none!important}
+#eyagi-postpaid-disclosure>summary{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:80px;background:#224d8c;color:#fff;padding:15px 18px;border-radius:12px;cursor:pointer;list-style:none}
+#eyagi-postpaid-disclosure>summary::-webkit-details-marker{display:none}#eyagi-postpaid-disclosure>summary::marker{content:""}
+#eyagi-postpaid-disclosure .freet-disclosure-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+#eyagi-postpaid-disclosure .freet-disclosure-copy>strong{display:block;font-size:22px;font-weight:900;line-height:1.35;color:#fff;word-break:keep-all}
+#eyagi-postpaid-disclosure .freet-disclosure-copy>small{display:block;font-size:15px;font-weight:650;color:#eaf2ff;line-height:1.5}
+#eyagi-postpaid-disclosure .freet-disclosure-arrow{font-size:27px;color:white;line-height:1}
+#eyagi-postpaid-disclosure[open]>summary .freet-disclosure-arrow{transform:rotate(180deg)}
+#eyagi-postpaid-feature .freet-disclosure-content{padding:20px 12px 12px}
+#eyagi-postpaid-feature .freet-feature-head h3{color:#183e70;font-size:26px}
+#eyagi-postpaid-feature .freet-feature-head p{font-size:17px;color:#31455e;line-height:1.65}
+#eyagi-postpaid-feature .freet-online-badge{display:inline-block;padding:5px 10px;margin:3px 0 8px;background:#dae8fb;border-radius:8px;color:#19477f;font-weight:800}
+#eyagi-postpaid-feature .freet-feature-head>.freet-apply-link{background:#224d8c;border-color:#224d8c}
+#eyagi-postpaid-feature .eyagi-filters button{font-size:18px;padding:11px 20px}
+#eyagi-postpaid-feature .eyagi-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 10px}
+#eyagi-postpaid-feature .eyagi-list-toolbar p{margin:0;font-size:17px}
+#eyagi-postpaid-feature .eyagi-list-toolbar label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#233e5c}
+#eyagi-postpaid-feature .eyagi-list-toolbar select{font:inherit;min-height:44px;border:1px solid #b4c6dd;border-radius:9px;background:white;color:#1d3859;padding:6px 9px}
+#eyagi-postpaid-feature #eyagi-postpaid-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0}
+#eyagi-postpaid-feature .eyagi-plan-card{--accent:#a43a20;--soft:#fff0e8;display:flex;flex-direction:column;gap:10px;min-width:0;padding:19px;border:1px solid #c4d4e6;border-top:4px solid var(--accent);border-radius:14px;background:white;box-shadow:0 3px 12px #16395b08}
+#eyagi-postpaid-feature .eyagi-plan-card[data-network="LGU+"]{--accent:#a12c70;--soft:#fcebf5}
+#eyagi-postpaid-feature .eyagi-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#eyagi-postpaid-feature .eyagi-network{display:inline-flex;padding:4px 9px;border-radius:6px;color:var(--accent);background:var(--soft);font-size:14px;font-weight:900;line-height:1.5}
+#eyagi-postpaid-feature .eyagi-online-label{font-size:14px;font-weight:750;color:#40536c}
+#eyagi-postpaid-feature .eyagi-name{display:block;font-size:19px;font-weight:800;color:#233b56;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;margin:0}
+#eyagi-postpaid-feature .eyagi-data{display:block;font-size:26px;font-weight:900;letter-spacing:-.04em;line-height:1.35;color:#162c49;word-break:keep-all;overflow-wrap:anywhere}
+#eyagi-postpaid-feature .eyagi-specs{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:16px;line-height:1.55;color:#33465c}
+#eyagi-postpaid-feature .eyagi-price{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:1px solid #d9e3ef;padding-top:12px;margin-top:auto}
+#eyagi-postpaid-feature .eyagi-price span{font-size:15px;font-weight:750;color:#495c73}
+#eyagi-postpaid-feature .eyagi-price strong{font-size:30px;font-weight:950;color:#194b92;letter-spacing:-.04em;white-space:nowrap;line-height:1.25}
+#eyagi-postpaid-feature .eyagi-card-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px}
+#eyagi-postpaid-feature .eyagi-card-actions a,#eyagi-postpaid-feature .eyagi-card-actions button{min-height:48px;font-size:17px;line-height:1.35;padding:9px 5px;border-radius:10px;font-weight:850}
+#eyagi-postpaid-feature .eyagi-card-actions .freet-apply-link{background:#224d8c;border-color:#224d8c}
+#eyagi-postpaid-feature .eyagi-conditions{color:#40536c;font-size:14px;line-height:1.6}
+#eyagi-postpaid-feature .eyagi-conditions summary{cursor:pointer;font-size:14px;font-weight:750;color:#38567a;padding:6px 0}
+#eyagi-postpaid-feature .eyagi-conditions p{margin:6px 0 0}
+#eyagi-postpaid-feature .eyagi-more{width:100%;min-height:48px;border:1px solid #96adcc;border-radius:10px;background:#fff;color:#224d8c;font:inherit;font-size:17px;font-weight:850;cursor:pointer;margin-top:8px}
+#eyagi-postpaid-feature .eyagi-more[hidden]{display:none!important}
+#eyagi-postpaid-feature .freet-feature-note{font-size:14px;color:#40536c;line-height:1.7}
+#mvno-online-choose a:focus-visible,#eyagi-postpaid-feature a:focus-visible,#eyagi-postpaid-feature button:focus-visible,#eyagi-postpaid-feature summary:focus-visible{outline:3px solid #d69b30;outline-offset:3px}
+@media(max-width:760px){#mvno-online-choose .mvno-online-grid{grid-template-columns:1fr}#mvno-online-choose .mvno-online-tile{min-height:100px;padding:14px 16px}#mvno-online-choose .mvno-online-tile strong{font-size:22px}#eyagi-postpaid-feature #eyagi-postpaid-list{grid-template-columns:1fr}#eyagi-postpaid-feature .freet-disclosure-content{padding:15px 5px 7px}#eyagi-postpaid-disclosure .freet-disclosure-copy>strong{font-size:19px}#eyagi-postpaid-disclosure .freet-disclosure-copy>small{font-size:14px}#eyagi-postpaid-feature .eyagi-plan-card{padding:16px}#eyagi-postpaid-feature .eyagi-data{font-size:24px}#eyagi-postpaid-feature .eyagi-price strong{font-size:28px}#eyagi-postpaid-feature .eyagi-card-actions a,#eyagi-postpaid-feature .eyagi-card-actions button{font-size:16px}}
+</style></head>
 <body class="rate-page">
   <header class="rate-top">
     <div class="rate-wrap rate-nav">
@@ -709,6 +762,15 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 
         <section class="rate-panel" data-panel="mvno">
           <div class="rate-panel-head"><div><span class="eyebrow">알뜰폰 · 후불</span><h2>통신사와 요금제를 선택</h2></div><span class="updated" id="mvno-updated">데이터 기준 확인 중</span></div>
+          <section id="mvno-online-choose" aria-labelledby="mvno-online-title">
+            <h3 id="mvno-online-title">알뜰폰 온라인 개통신청</h3>
+            <p>가입하실 통신사 또는 온라인 특가를 선택하세요.</p>
+            <div class="mvno-online-grid">
+              <a class="mvno-online-tile tone-freet" href="/freet/apply/?type=postpaid"><span>후불 온라인 신청</span><strong>프리티</strong><small>SKT · KT · LG U+망</small><b>가입신청 →</b></a>
+              <a class="mvno-online-tile tone-eyagi" href="https://www.eyagi.co.kr/shop/agent/index.php?agent_code=GHS0251"><span>본사 유심 배송 · 셀프개통</span><strong>이야기모바일</strong><small>SKT · LG U+망</small><b>가입신청 →</b></a>
+              <a class="mvno-online-tile tone-direct" href="/direct/?src=mvno-apply"><span>온라인 전용 특가</span><strong>웅비다이렉트</strong><small>알뜰폰 특가요금제 모아보기</small><b>특가 확인 →</b></a>
+            </div>
+          </section>
           <div class="mvno-mode-switch" role="tablist" aria-label="알뜰폰 요금제 보기 방식">
             <button type="button" class="active" data-mvno-mode="recommend">간편 요금제 찾기</button>
             <button type="button" data-mvno-mode="all">전체 요금제 상세 검색</button>
@@ -733,7 +795,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <div class="freet-disclosure-content">
                 <div class="freet-feature-head"><div><span class="eyebrow">2026년 12월 · 이야기모바일</span><h3>이야기모바일 후불 일반 요금제</h3><p class="freet-online-badge">온라인 가입신청 가능 · 본사 유심 배송</p><p>쓰던 휴대폰 그대로. 가입할 통신망과 요금제를 선택하세요.</p></div><a class="freet-apply-link" href="https://www.eyagi.co.kr/shop/agent/index.php?agent_code=GHS0251">전체 온라인 가입신청 →</a></div>
                 <div class="eyagi-filters" role="group" aria-label="이야기모바일 통신망"><button type="button" data-eyagi-network="all" class="active" aria-pressed="true">전체</button><button type="button" data-eyagi-network="SKT" aria-pressed="false">SKT망</button><button type="button" data-eyagi-network="LGU+" aria-pressed="false">LG U+망</button></div>
-                <p id="eyagi-postpaid-count" aria-live="polite"></p><div class="freet-feature-list" id="eyagi-postpaid-list"></div>
+                <div class="eyagi-list-toolbar"><p id="eyagi-postpaid-count" aria-live="polite"></p><label>정렬 <select id="eyagi-sort"><option value="source">기본 순서</option><option value="price">낮은 요금순</option><option value="data">데이터 많은 순</option></select></label></div><div class="freet-feature-list" id="eyagi-postpaid-list"></div><button type="button" id="eyagi-more" class="eyagi-more">요금제 더 보기</button>
                 <small class="freet-feature-note">2026년 12월 제공 정책표의 월 기본료(부가세 포함) 기준입니다. 할인 기간·종료 후 요금 및 유심 비용·가입 가능 여부는 공식 신청 페이지에서 확인해 주세요. 온라인 초저가 특가는 <a href="/direct/">웅비다이렉트</a>에서 확인하세요.</small>
               </div>
             </details>
@@ -1061,7 +1123,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
     <button type="button" id="mobile-quote-detail">상세</button>
     <button type="button" class="primary" id="mobile-quote-online-bar">신청</button>
   </div>
-  <script src="/assets/freet-enrollment.js?v=20261208-eyagi1" defer></script>
+  <script src="/assets/freet-enrollment.js?v=20261208-eyagi2" defer></script>
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261207-source1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
 <script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><script src="/assets/purpose-quote-share.js?v=20261207-1" defer></script><script src="/assets/current-bill-compare.js?v=20261207-1" defer></script><script src="/assets/s26-quote-pilot.js?v=20261207-1" defer></script><script src="/assets/s26-plan-compare.js?v=20261207-1" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
 <script>
