@@ -202,9 +202,9 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 #mvno-online-choose{scroll-margin-top:120px;margin:18px 0 22px;padding:20px;background:#f5f8fc;border:1px solid #c9d7e5;border-radius:18px}
 #mvno-online-choose h3{margin:0 0 6px;font-size:24px;color:#142d49;font-weight:900;line-height:1.4}
 #mvno-online-choose p{margin:0 0 15px;font-size:17px;line-height:1.6;color:#3e5268}
-#mvno-online-choose .mvno-online-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#mvno-online-choose .mvno-online-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #mvno-online-choose .mvno-online-tile{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:145px;padding:18px;border-radius:15px;text-decoration:none;background:var(--bg);color:#fff;border:1px solid var(--bg);box-shadow:0 4px 12px #102b5012}
-#mvno-online-choose .tone-freet{--bg:#086c61}#mvno-online-choose .tone-eyagi{--bg:#2459a7}#mvno-online-choose .tone-direct{--bg:#3e316b}
+#mvno-online-choose .tone-freet{--bg:#086c61}#mvno-online-choose .tone-eyagi{--bg:#2459a7}
 #mvno-online-choose .mvno-online-tile span,#mvno-online-choose .mvno-online-tile small{display:block;font-size:15px;line-height:1.5;color:#fff}
 #mvno-online-choose .mvno-online-tile strong{display:block;color:#fff;font-size:25px;line-height:1.4;font-weight:900;word-break:keep-all}
 #mvno-online-choose .mvno-online-tile b{display:block;color:#fff;font-size:17px;margin-top:auto;padding-top:5px}
@@ -281,6 +281,11 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 #freet-postpaid-feature .freet-readable-conditions p{margin:6px 0 0}
 #freet-postpaid-feature .freet-feature-note{font-size:14px;line-height:1.7}
 @media(max-width:760px){#freet-postpaid-feature #freet-postpaid-list{grid-template-columns:1fr!important}#freet-postpaid-disclosure .freet-disclosure-content{padding:15px 5px 7px}#freet-postpaid-disclosure .freet-disclosure-copy>strong{font-size:19px}#freet-postpaid-disclosure .freet-disclosure-copy>small{font-size:14px}#freet-postpaid-feature .freet-readable-card{padding:16px!important}#freet-postpaid-feature .freet-readable-data{font-size:24px}#freet-postpaid-feature .freet-readable-price strong{font-size:28px}#freet-postpaid-feature .freet-readable-actions a,#freet-postpaid-feature .freet-readable-actions button{font-size:16px}}
+</style><style id="mvno-simple-signup-20261208">
+#freet-postpaid-feature .freet-readable-actions,#eyagi-postpaid-feature .eyagi-card-actions{display:block}
+#freet-postpaid-feature .freet-readable-actions .freet-apply-link,#eyagi-postpaid-feature .eyagi-card-actions .freet-apply-link{display:flex;width:100%;min-height:52px;justify-content:center;align-items:center;font-size:18px;font-weight:900;box-sizing:border-box}
+#freet-postpaid-feature .freet-visible-price-terms{font-size:15px;line-height:1.55;margin:0;color:#314b49;font-weight:700}
+#freet-postpaid-feature .freet-feature-note,#eyagi-postpaid-feature .freet-feature-note{font-size:14px;line-height:1.65;display:block}
 </style></head>
 <body class="rate-page">
   <header class="rate-top">
@@ -794,11 +799,10 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
           <div class="rate-panel-head"><div><span class="eyebrow">알뜰폰 · 후불</span><h2>통신사와 요금제를 선택</h2></div><span class="updated" id="mvno-updated">데이터 기준 확인 중</span></div>
           <section id="mvno-online-choose" aria-labelledby="mvno-online-title">
             <h3 id="mvno-online-title">알뜰폰 온라인 개통신청</h3>
-            <p>가입하실 통신사 또는 온라인 특가를 선택하세요.</p>
+            <p>가입하실 알뜰폰 통신사를 선택하세요.</p>
             <div class="mvno-online-grid">
               <a class="mvno-online-tile tone-freet" href="/freet/apply/?type=postpaid"><span>후불 온라인 신청</span><strong>프리티</strong><small>SKT · KT · LG U+망</small><b>가입신청 →</b></a>
               <a class="mvno-online-tile tone-eyagi" href="https://www.eyagi.co.kr/shop/agent/index.php?agent_code=GHS0251"><span>본사 유심 배송 · 셀프개통</span><strong>이야기모바일</strong><small>SKT · LG U+망</small><b>가입신청 →</b></a>
-              <a class="mvno-online-tile tone-direct" href="/direct/?src=mvno-apply"><span>온라인 전용 특가</span><strong>웅비다이렉트</strong><small>알뜰폰 특가요금제 모아보기</small><b>특가 확인 →</b></a>
             </div>
           </section>
           <div class="mvno-mode-switch" role="tablist" aria-label="알뜰폰 요금제 보기 방식">
@@ -815,7 +819,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <div class="freet-disclosure-content">
             <div class="freet-feature-head"><div><span class="eyebrow">2026년 11월 · 웅비통신 선정</span><h3>프리티 후불 요금제 추천 5개</h3><p class="freet-online-badge">프리텔레콤(프리티) · 온라인 개통신청 가능</p><p>데이터와 월요금을 비교하고 온라인으로 신청하세요. 접수 후 웅비통신에서 유심 발송 및 개통 절차를 안내합니다.</p></div><a class="freet-apply-link" href="/freet/apply/?type=postpaid">온라인으로 개통신청 →</a></div>
             <div class="freet-feature-list" id="freet-postpaid-list"><p>프리티 후불 요금제를 확인하고 있습니다.</p></div>
-            <small class="freet-feature-note">2026년 11월 프리텔레콤 정책표 기준. 데이터 제공량에는 추가 프로모션 데이터가 포함되지 않았습니다. SKT·KT 데이터 추가 혜택은 대상·신청 기간·지급 방식 확인이 필요합니다. 가입 가능 여부, 가격 변경, 유심 발송 조건은 신청 시 다시 확인합니다. 접수만으로 개통이 완료되지 않습니다.</small>
+            <small class="freet-feature-note">2026년 11월 프리티 정책표 기준. 할인 기간·종료 후 요금·추가 데이터·유심 비용 및 개통 조건은 신청 시 확인해 주세요. 신청 접수 후 개통이 진행됩니다.</small>
               </div>
             </details>
           </section>
@@ -826,7 +830,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 <div class="freet-feature-head"><div><span class="eyebrow">2026년 12월 · 이야기모바일</span><h3>이야기모바일 후불 일반 요금제</h3><p class="freet-online-badge">온라인 가입신청 가능 · 본사 유심 배송</p><p>쓰던 휴대폰 그대로. 가입할 통신망과 요금제를 선택하세요.</p></div><a class="freet-apply-link" href="https://www.eyagi.co.kr/shop/agent/index.php?agent_code=GHS0251">전체 온라인 가입신청 →</a></div>
                 <div class="eyagi-filters" role="group" aria-label="이야기모바일 통신망"><button type="button" data-eyagi-network="all" class="active" aria-pressed="true">전체</button><button type="button" data-eyagi-network="SKT" aria-pressed="false">SKT망</button><button type="button" data-eyagi-network="LGU+" aria-pressed="false">LG U+망</button></div>
                 <div class="eyagi-list-toolbar"><p id="eyagi-postpaid-count" aria-live="polite"></p><label>정렬 <select id="eyagi-sort"><option value="source">기본 순서</option><option value="price">낮은 요금순</option><option value="data">데이터 많은 순</option></select></label></div><div class="freet-feature-list" id="eyagi-postpaid-list"></div><button type="button" id="eyagi-more" class="eyagi-more">요금제 더 보기</button>
-                <small class="freet-feature-note">2026년 12월 제공 정책표의 월 기본료(부가세 포함) 기준입니다. 할인 기간·종료 후 요금 및 유심 비용·가입 가능 여부는 공식 신청 페이지에서 확인해 주세요. 온라인 초저가 특가는 <a href="/direct/">웅비다이렉트</a>에서 확인하세요.</small>
+                <small class="freet-feature-note">2026년 12월 정책표 기준(부가세 포함). 할인 기간·종료 후 요금·유심 비용은 공식 가입 페이지에서 확인해 주세요. SKT망 친구 추천 추가 데이터는 조건부 혜택이며, 6개월 내 요금제 하향 변경은 불가합니다.</small>
               </div>
             </details>
           </section>
@@ -1153,7 +1157,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
     <button type="button" id="mobile-quote-detail">상세</button>
     <button type="button" class="primary" id="mobile-quote-online-bar">신청</button>
   </div>
-  <script src="/assets/freet-enrollment.js?v=20261208-freetcards1" defer></script>
+  <script src="/assets/freet-enrollment.js?v=20261208-simplecards1" defer></script>
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261207-source1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
 <script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><script src="/assets/purpose-quote-share.js?v=20261207-1" defer></script><script src="/assets/current-bill-compare.js?v=20261207-1" defer></script><script src="/assets/s26-quote-pilot.js?v=20261207-1" defer></script><script src="/assets/s26-plan-compare.js?v=20261207-1" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
 <script>
