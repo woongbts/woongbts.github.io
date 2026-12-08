@@ -407,24 +407,27 @@
 
   function initEyagi(){
     const host=$('eyagi-postpaid-list'),api=window.WoongbiEyagi;if(!host||!api)return;
-    let network='all';
+    let network='all',shown=6;
+    const more=$('eyagi-more'),sort=$('eyagi-sort');
+    const gb=p=>Number(String(p.data||'').match(/(\d+(?:\.\d+)?)\s*GB/i)?.[1]||0);
     const render=()=>{
       host.replaceChildren();
       const rows=api.plans.filter(p=>network==='all'||p.network===network);
-      const status=$('eyagi-postpaid-count');if(status)status.textContent=rows.length+'개 요금제';
-      for(const p of rows){
-        const card=make('details','freet-plan-card');
-        const summary=make('summary','freet-plan-summary');
-        const heading=make('span','freet-plan-summary-heading');
-        heading.append(make('small','freet-plan-tag',networkName(p.network)+'망 · 온라인 개통'),make('strong','freet-plan-name',p.name),make('small','freet-plan-billing','데이터 '+p.data));
-        summary.append(heading,make('strong','freet-plan-price','월 '+money(p.monthly_fee)),make('span','freet-plan-chevron','⌄'));
-        const expanded=make('div','freet-plan-expanded');
-        const specs=make('dl','freet-plan-specs');
-        for(const [label,value] of [['데이터',p.data],['통화',p.voice],['문자',p.sms],['월 기본료',money(p.monthly_fee)],['등록 정상가 (참고)',money(p.regular_monthly_fee)]]){
-          const row=make('div','freet-plan-spec-row');row.append(make('dt','',label),make('dd','',value));specs.append(row);
-        }
-        expanded.append(specs,make('p','freet-plan-explainer',p.customer_note));
-        const actions=make('div','freet-plan-actions');
+      if(sort?.value==='price')rows.sort((a,b)=>a.monthly_fee-b.monthly_fee);
+      if(sort?.value==='data')rows.sort((a,b)=>gb(b)-gb(a)||a.monthly_fee-b.monthly_fee);
+      const status=$('eyagi-postpaid-count');if(status)status.textContent=rows.length+'개 요금제 · '+Math.min(shown,rows.length)+'개 표시';
+      if(more){more.hidden=shown>=rows.length;more.textContent='요금제 더 보기 ('+Math.max(0,rows.length-shown)+'개 남음)';}
+      for(const p of rows.slice(0,shown)){
+        const card=make('article','eyagi-plan-card');card.dataset.network=p.network;
+        const top=make('div','eyagi-card-top');
+        top.append(make('span','eyagi-network',networkName(p.network)+'망'),make('span','eyagi-online-label','온라인 개통 가능'));
+        const name=make('h4','eyagi-name',p.name);
+        const data=make('strong','eyagi-data',p.data);
+        const specs=make('div','eyagi-specs');
+        specs.append(make('span','','통화 '+p.voice),make('span','','문자 '+p.sms));
+        const price=make('div','eyagi-price');
+        price.append(make('span','','월 기본료'),make('strong','',money(p.monthly_fee)));
+        const actions=make('div','eyagi-card-actions');
         const select=make('button','freet-detail-button','요금계산기');select.type='button';
         select.addEventListener('click',async()=>{
           try{
@@ -441,14 +444,21 @@
             $('mvno-all-grid')?.scrollIntoView({behavior:'smooth',block:'start'});
           }catch(e){document.querySelector('[data-mvno-mode="recommend"]')?.click();select.textContent='계산기 연결 확인 필요 · 다시 시도';}
         });
-        const apply=make('a','freet-apply-link','온라인 가입신청 →');apply.href=api.href(p.network);
-        actions.append(select,apply);expanded.append(actions);card.append(summary,expanded);host.append(card);
+
+        const apply=make('a','freet-apply-link','가입신청 →');apply.href=api.href(p.network);
+        actions.append(select,apply);
+        const conditions=make('details','eyagi-conditions');
+        conditions.append(make('summary','','할인 및 가입 조건'),make('p','','등록 정상가 (참고) '+money(p.regular_monthly_fee)),make('p','',p.customer_note));
+        card.append(top,name,data,specs,price,actions,conditions);host.append(card);
       }
     };
     document.querySelectorAll('[data-eyagi-network]').forEach(btn=>btn.addEventListener('click',()=>{
-      network=btn.dataset.eyagiNetwork;
+      network=btn.dataset.eyagiNetwork;shown=6;
       document.querySelectorAll('[data-eyagi-network]').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});render();
     }));
+    sort?.addEventListener('change',()=>{shown=6;render();});
+    more?.addEventListener('click',()=>{shown+=6;render();});
+    if(location.hash==='#eyagi-postpaid-feature')$('eyagi-postpaid-disclosure').open=true;
     render();
   }
   function init() {
