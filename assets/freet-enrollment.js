@@ -108,58 +108,38 @@
       if (!picked.length) throw Error('No Freet postpaid plans found in verified catalog');
       list.replaceChildren();
       for (const plan of picked) {
-        const card = make('details','freet-plan-card');
-        const summary = make('summary','freet-plan-summary');
-        const heading = make('span','freet-plan-summary-heading');
-        heading.append(
-          make('strong','freet-plan-name',plan.name || '프리티 후불 요금제'),
-          make('small','freet-plan-tag',plan.customerTag),
-          make('small','freet-plan-billing',pricingNote(plan))
-        );
-        summary.append(
-          heading,
-          make('strong','freet-plan-price','월 ' + money(plan.special_monthly_fee ?? plan.monthly_fee)),
-          make('span','freet-plan-chevron','⌄')
-        );
-        summary.querySelector('.freet-plan-chevron').setAttribute('aria-hidden','true');
-        const expanded = make('div','freet-plan-expanded');
-        expanded.append(make('span','freet-plan-provider','프리티 ' + networkName(plan.network) + '망'));
-        const specs = make('dl','freet-plan-specs');
-        for (const [label, value] of [['데이터',plan.data],['통화',plan.voice],['문자',plan.sms]]) {
-          const row = make('div','freet-plan-spec-row');
-          row.append(make('dt','',label),make('dd','',value || '확인 필요'));
-          specs.append(row);
-        }
-        expanded.append(specs);
-        expanded.append(make('p','freet-plan-explainer',plan.featuredNote));
-        const more = make('div','freet-plan-actions');
-        const select = make('button','freet-detail-button','요금제 상세');
-        select.type = 'button';
-        select.addEventListener('click', () => {
-          const provider = $('mvno-provider');
-          const picker = $('mvno-plan');
-          if (!provider || !picker) return;
+        const card=make('article','freet-plan-card freet-readable-card');
+        card.dataset.network=plan.network||'';
+        const top=make('div','freet-readable-top');
+        top.append(make('span','freet-readable-network',networkName(plan.network)+'망'),make('span','freet-readable-tag',plan.customerTag));
+        const name=make('h4','freet-plan-name',plan.name||'프리티 후불 요금제');
+        const dataLabel=make('strong','freet-readable-data',plan.data||'데이터 확인 필요');
+        const specs=make('div','freet-readable-specs');
+        specs.append(make('span','','통화 '+(plan.voice||'확인 필요')),make('span','','문자 '+(plan.sms||'확인 필요')));
+        const price=make('div','freet-readable-price');
+        price.append(make('span','','월 기본료'),make('strong','freet-plan-price',money(plan.special_monthly_fee??plan.monthly_fee)));
+        const actions=make('div','freet-readable-actions');
+        const select=make('button','freet-detail-button','요금계산기');select.type='button';
+        select.addEventListener('click',()=>{
+          const provider=$('mvno-provider'),picker=$('mvno-plan');
+          if(!provider||!picker)return;
           document.querySelector('[data-mvno-mode="all"]')?.click();
-          provider.value = plan.provider_id;
-          provider.dispatchEvent(new Event('change',{bubbles:true}));
-          if ([...picker.options].some(option => option.value === plan.id)) {
-            picker.value = plan.id;
-            picker.dispatchEvent(new Event('change',{bubbles:true}));
+          $('mvno-filter-reset')?.click();
+          provider.value=plan.provider_id;provider.dispatchEvent(new Event('change',{bubbles:true}));
+          if([...picker.options].some(o=>o.value===plan.id)){
+            picker.value=plan.id;picker.dispatchEvent(new Event('change',{bubbles:true}));
+            $('mvno-all-grid')?.scrollIntoView({behavior:'smooth',block:'start'});
+          }else{
+            document.querySelector('[data-mvno-mode="recommend"]')?.click();
+            select.textContent='다시 시도';
           }
-          $('mvno-all-grid')?.scrollIntoView({behavior:'smooth',block:'start'});
         });
-        const apply = make('a','freet-apply-link','온라인 개통신청 →');
-        apply.href = href('postpaid',plan.id);
-        more.append(select,apply);
-        expanded.append(more);
-        card.append(summary,expanded);
-        card.addEventListener('toggle',() => {
-          if (!card.open) return;
-          list.querySelectorAll('.freet-plan-card[open]').forEach(other => {
-            if (other !== card) other.open = false;
-          });
-        });
-        list.append(card);
+        const apply=make('a','freet-apply-link','가입신청 →');apply.href=href('postpaid',plan.id);
+        actions.append(select,apply);
+        const conditions=make('details','freet-readable-conditions');
+        conditions.append(make('summary','','할인 및 가입 조건'),make('p','',pricingNote(plan)));
+        if(plan.featuredNote)conditions.append(make('p','',plan.featuredNote));
+        card.append(top,name,dataLabel,specs,price,actions,conditions);list.append(card);
       }
     } catch (err) {
       list.replaceChildren(make('p','freet-load-error',
