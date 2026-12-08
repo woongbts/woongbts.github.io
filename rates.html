@@ -71,7 +71,18 @@ body.rate-page #mobile-current-compare #mobile-current-difference:empty{display:
 .quote-online a,#s26-pilot .s26-benefit-link{display:inline-flex;align-items:center;min-height:44px;color:#154d59;text-decoration:underline;text-underline-offset:3px;font-size:16px}
 #s26-pilot .s26-online-head{flex:0 0 100%}
 #s26-pilot .s26-benefit-link{flex:0 0 100%}
-#store-extra-benefits{scroll-margin-top:100px}
+#store-extra-benefits,#mobile-result{scroll-margin-top:100px}
+#device-browser .device-browser-head p,#device-browser .device-browser-meta small,#device-browser .device-browser-plan{font-size:16px;line-height:1.5}
+#device-browser .device-browser-card h4{font-size:20px;line-height:1.35}
+#device-browser .device-browser-card .device-browser-model,#device-browser .device-browser-card .device-browser-carrier{font-size:15px;line-height:1.45}
+#device-browser .device-browser-calc,#device-browser :is(select,input,button),.device-browser-costs summary{font-size:16px;line-height:1.35;min-height:44px}
+#device-browser .device-browser-calc{display:flex;align-items:center;justify-content:center}
+.device-browser-monthly{display:grid;gap:4px;padding:12px;border:1px solid #cde0dc;background:#edf7f5;border-radius:11px;color:#254953;margin-top:auto}
+.device-browser-monthly span,.device-browser-monthly small,.device-browser-costs .device-browser-facts>div{font-size:16px;line-height:1.4}
+.device-browser-monthly strong{font-size:clamp(26px,5.8vw,31px);line-height:1.16;color:#0c665e;overflow-wrap:anywhere}
+.device-browser-costs summary{display:list-item;cursor:pointer;padding:11px 0;box-sizing:border-box;color:#254953;font-weight:750}
+#mobile-result #monthly-total{font-size:clamp(31px,7vw,42px);line-height:1.2}
+#mobile-result>.monthly-total-help{font-size:16px;line-height:1.5}
 </style>
 <style id="wb-purpose-quote-type">
 body.rate-page #purpose-results .purpose-family-share{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding-top:8px}
@@ -331,7 +342,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
             <button class="device-browser-reveal" id="device-browser-reveal" type="button" hidden>다른 기종 보기</button>
             <section class="device-browser" id="device-browser" aria-label="휴대폰 기종 직접 찾기">
               <div class="device-browser-head">
-                <div><span>DIRECT DEVICE FINDER</span><h3>기종부터 비교해 보세요</h3><p>통신사·가입유형·기준 요금제를 고르면 공시지원금과 출고가를 같은 조건으로 비교합니다.</p></div>
+                <div><span>DIRECT DEVICE FINDER</span><h3>기종별 월 납부액을 비교해 보세요</h3><p>통신사·가입유형·기준 요금제를 고르면 매달 내는 기기 할부금과 통신요금을 합쳐 보여드려요.</p></div>
               </div>
               <div class="device-browser-controls">
                 <label>통신사<select id="device-browser-carrier"><option>SKT</option><option>KT</option><option>LGU+</option></select></label>
@@ -466,12 +477,12 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 </select></label>
               </div>
 
-              <div class="auto-grid">
+              <details class="device-browser-costs"><summary>기기값·지원금 상세</summary><div class="auto-grid">
                 <div class="auto-box"><span>출고가</span><strong id="device-price-view">—</strong></div>
                 <div class="auto-box"><span id="discount-amount-label">공시지원금</span><strong id="discount-amount-view">—</strong></div>
                 <div class="auto-box"><span>요금제 월정액</span><strong id="plan-fee-view">—</strong></div>
                 <div class="auto-box inquiry"><span>매장 추가지원금</span><strong id="extra-support-view">적용 여부 확인</strong><small class="extra-support-disclaimer">기종·통신사·가입조건별로 다르며 적용되지 않을 수도 있습니다.</small></div>
-              </div>
+              </div></details>
               <div id="mobile-data-note" class="data-note">상품 데이터를 불러오고 있습니다.</div>
             </form>
 
@@ -1022,7 +1033,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   <footer class="rate-footer"><div class="rate-wrap"><strong>웅비통신 덕천만덕점</strong><p>부산광역시 북구 만덕대로178번길 17 · 월~토 11:00~20:00 · 일요일 휴무 · 051-343-7677</p><p>사업자등록번호 588-11-01204 · 통신판매업신고 제2019-부산북구-0507호 · 대표 신웅비</p><p>표시 금액은 상담을 돕기 위한 예상치이며 실제 개통 조건과 다를 수 있습니다.</p><p class="copyright-notice">© 2026 웅비통신 덕천만덕점 · 페이지 구성·콘텐츠·상담 로직의 무단 복제 및 상업적 이용을 금합니다.</p></div></footer>
   <script src="assets/store-sale-policy.js?v=20260928-1" defer></script>
   <script src="/assets/device-images.js?v=20261129-storage1" defer></script>
-  <script src="/assets/device-browser.js?v=20261205-quote1" defer></script>
+  <script src="/assets/device-browser.js?v=20261208-monthly1" defer></script>
   <script src="/assets/prepaid-recommend.js?v=20261104-freet-apply1" defer></script>
   <script src="assets/quote-handoff.js?v=20261207-single-bridge1" defer></script>
   <script src="/assets/plan-eligibility.js?v=20260930-3" defer></script>
@@ -1030,7 +1041,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 <script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261207-mvno-facts1" defer></script>
 <script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261207-s26pilot1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261208-mobile-online1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261208-monthly1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261208-mobile-online1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>

@@ -4,6 +4,25 @@
   const won=v=>Number.isFinite(Number(v))?Math.max(0,Math.round(Number(v))).toLocaleString('ko-KR')+'원':'확인 필요';
   const state={catalog:null,plans:[],supports:[],carrier:'SKT',join:'번호이동',brand:'all',sort:'recommended',planId:'',query:'',limit:12};
   const chosenStorage=new Map();
+  let cardObserver, pendingQuotes=[], activeQuotes=0;
+  function drainCardQuotes(){
+    while(activeQuotes<3&&pendingQuotes.length){
+      const {node,input}=pendingQuotes.shift();
+      if(!node.isConnected)continue;
+      activeQuotes++;
+      Promise.resolve().then(()=>window.WoongbiQuoteApi?.fetchQuote?.(input)).then(quote=>{
+        const value=quote?.monthly;
+        node.textContent=quote?.known===true&&value!=null&&value!==''&&Number.isFinite(Number(value))&&Number(value)>=0?won(value):'금액 확인 필요';
+      }).catch(()=>{node.textContent='금액 확인 필요';}).finally(()=>{activeQuotes--;drainCardQuotes();});
+    }
+  }
+  function queueCardQuote(card,node,d){
+    const input={device_id:d.id,plan_id:state.planId,join_type:state.join,method:'support',months:24,welfare_type:'none'};
+    const request=()=>{pendingQuotes.push({node,input});drainCardQuotes();};
+    if(!cardObserver){request();return;}
+    card.quoteRequest=request;
+    cardObserver.observe(card);
+  }
   const normalized=v=>String(v||'').toLowerCase().replace(/[\s_-]+/g,'');
   const familyName=d=>String(d.name||'').replace(/\s+\d+\s*(GB|TB)\s*(?=\(|$)/i,' ').replace(/\(NEW\)/gi,'').replace(/\s+/g,' ').trim();
   const searchable=d=>normalized([d.name,d.model,d.model_code,d.source_name].join(' '));
@@ -111,6 +130,14 @@
     rows=groupedRows(rows);
     sortRows(rows);
     const shown=rows.slice(0,state.limit);
+    pendingQuotes=[];
+    cardObserver?.disconnect();
+    if(typeof IntersectionObserver==='function')cardObserver=new IntersectionObserver((entries,observer)=>{
+      for(const {target,isIntersecting} of entries)if(isIntersecting){
+        observer.unobserve(target);
+        if(target.isConnected)target.quoteRequest?.();
+      }
+    },{rootMargin:'180px 0px'});
     list.innerHTML='';
     for(const row of shown){
       const d=row.d,article=document.createElement('article');article.className='device-browser-card';
@@ -126,8 +153,16 @@
       const f2=document.createElement('div');f2.innerHTML='<span>공시지원금</span><b>'+(row.support==null?'매장 확인':('-'+won(row.support)))+'</b>';
       const f3=document.createElement('div');f3.className='device-browser-effective';f3.innerHTML='<span>공시지원 반영가</span><strong>'+(row.effective==null?'매장 확인':won(row.effective))+'</strong>';
       facts.append(f1,f2,f3);
+      const monthly=document.createElement('div');monthly.className='device-browser-monthly';
+      const caption=document.createElement('span');caption.textContent='예상 월 납부액';
+      const amount=document.createElement('strong');amount.textContent='계산 중…';
+      const basis=document.createElement('small');basis.textContent='월 기기 할부금 + 월 통신요금';
+      monthly.append(caption,amount,basis);
+      const costs=document.createElement('details');costs.className='device-browser-costs';
+      const costsLabel=document.createElement('summary');costsLabel.textContent='기기값·지원금 상세';
+      costs.append(costsLabel,facts);
       const plan=document.createElement('p');plan.className='device-browser-plan';plan.textContent=p?`기준 요금제 · ${p.name} · ${won(p.monthly_fee)}`:'기준 요금제 확인 필요';
-      const a=document.createElement('a');a.className='device-browser-calc';a.href=detailUrl(d);a.textContent='이 기종 계산하기';
+      const a=document.createElement('a');a.className='device-browser-calc';a.href=detailUrl(d);a.textContent='이 기종 월요금 자세히 보기';
       a.addEventListener('click',()=>{try{window.woongbiTrackConversion?.('rate_open',{label:'device-browser',product_id:d.id,category:'mobile'})}catch{}});
       article.append(visual,carrier,name,model);
       if(row.variants.length>1){
@@ -140,14 +175,15 @@
         select.addEventListener('change',()=>{chosenStorage.set(row.key,select.value);render();Array.from(list.querySelectorAll('.device-storage-select')).find(el=>el.dataset.storageKey===row.key)?.focus({preventScroll:true});});
         label.append(select);article.append(label);
       }
-      article.append(facts,plan,a);list.append(article);
+      article.append(monthly,plan,a,costs);list.append(article);
+      queueCardQuote(article,amount,d);
     }
     count.textContent=`${rows.length.toLocaleString('ko-KR')}개 기종 · ${p?p.name:'요금제 미선택'} 기준`;
     more.hidden=state.limit>=rows.length;
     if(!rows.length){const empty=document.createElement('p');empty.className='device-browser-error';empty.textContent='현재 통신사·가입유형·요금제에 맞는 기종이 없습니다. 다른 조건을 선택하거나 검색어를 지워보세요.';list.append(empty);}
     if(note){
       const sortLabel={recommended:'추천순',effective:'공시지원 반영가 낮은 순',support:'공시지원금 높은 순',price:'출고가 낮은 순',latest:'최신폰 순'}[state.sort]||'추천순';
-      note.textContent=`${state.carrier} · ${state.join} · ${sortLabel}. 공시지원금은 선택한 기준 요금제에서 확인된 값만 표시하며, 매장 추가지원금은 포함하지 않습니다.`;
+      note.textContent=`${state.carrier} · ${state.join} · ${sortLabel}. 공시지원금·24개월 할부 기준 예상액입니다. 매장 추가지원금·복지·제휴카드·결합할인은 미반영이에요.`;
     }
   }
   function setBrand(value,button){
@@ -175,13 +211,6 @@
       root.dataset.deeplink='1';
       const reveal=$('device-browser-reveal');
       if(reveal){reveal.hidden=false;reveal.addEventListener('click',()=>{root.hidden=false;reveal.hidden=true;root.scrollIntoView({behavior:'smooth',block:'start'});});}
-      let tries=0;
-      const focusSelected=()=>{
-        const device=$('device-select'),form=$('mobile-form');
-        if(device?.value===params.get('d')){form?.scrollIntoView({behavior:'auto',block:'start'});return;}
-        if(++tries<30)setTimeout(focusSelected,120);
-      };
-      setTimeout(focusSelected,120);
     }
     root.dataset.state='loading';
     try{

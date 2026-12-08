@@ -215,6 +215,36 @@ async function checkFamilyShare(page,quoteRequests,setMobileAvailable) {
   setMobileAvailable(true);
 }
 
+async function checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable) {
+  const entry=new URL(origin+'/rates.html');
+  entry.search=new URLSearchParams({tab:'mobile',mode:'direct',c:'SKT',j:'번호이동',p:'SKT-XP-969'});
+  const mark=quoteRequests.length;
+  await page.goto(entry.href,{waitUntil:'domcontentloaded'});
+  const root=page.locator('#device-browser[data-state=ready]');
+  await root.waitFor();
+  await root.locator('#device-browser-search').fill('A18');
+  const card=root.locator('.device-browser-card').filter({hasText:/갤럭시 A18/}).first();
+  await card.scrollIntoViewIfNeeded();
+  await card.locator('.device-browser-monthly strong').getByText('39,894원',{exact:true}).waitFor();
+  assert(await card.locator('.device-browser-facts').isHidden(),'기기값은 펼치기 전에는 보이지 않습니다.');
+  assert(Number.parseFloat(await card.locator('.device-browser-monthly strong').evaluate(el=>getComputedStyle(el).fontSize))>=26);
+  assert(Number.parseFloat(await card.locator('.device-browser-plan').evaluate(el=>getComputedStyle(el).fontSize))>=16);
+  await card.getByText('기기값·지원금 상세',{exact:true}).click();
+  await card.getByText('출고가',{exact:true}).waitFor();
+  const href=await card.getByRole('link',{name:'이 기종 월요금 자세히 보기'}).getAttribute('href');
+  const device=new URL(href,origin).searchParams.get('d');
+  assert(quoteRequests.slice(mark).some(q=>q.device_id===device&&q.plan_id==='SKT-XP-969'&&q.join_type==='번호이동'&&q.method==='support'&&q.months===24&&q.welfare_type==='none'));
+  await card.getByRole('link',{name:'이 기종 월요금 자세히 보기'}).click();
+  await page.locator('#monthly-total').getByText('39,894원',{exact:true}).waitFor();
+  await page.locator('#mobile-quote-apply').waitFor();
+  setMobileAvailable(false);
+  await page.goto(entry.href,{waitUntil:'domcontentloaded'});
+  await root.locator('#device-browser-search').fill('A18');
+  await card.scrollIntoViewIfNeeded();
+  await card.locator('.device-browser-monthly strong').getByText('금액 확인 필요',{exact:true}).waitFor();
+  setMobileAvailable(true);
+}
+
 async function checkLowData(page) {
   await page.goto(origin+'/deokcheon-mvno.html',{waitUntil:'domcontentloaded'});
   await page.getByRole('link',{name:/5GB 미만 요금제 보기/}).click();
@@ -272,6 +302,7 @@ async function main() {
         page.setDefaultTimeout(15000);
         await checkS26(page,quoteRequests,setMobileAvailable);
         await checkFamilyShare(page,quoteRequests,setMobileAvailable);
+        await checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable);
         await checkLowData(page);
         await checkRentInstall(page);
         assert.deepEqual(blockedForms,[],'화면 검사가 신청 POST를 시도해서는 안 됩니다.');
