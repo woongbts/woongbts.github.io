@@ -348,6 +348,11 @@
       const source=actions.querySelector('[data-mvno-recommend-detail],[data-mvno-recommend-consult]');
       if(!source)return;
       const planId=source.dataset.mvnoRecommendDetail||source.dataset.mvnoRecommendConsult;
+      const eyagi=window.WoongbiEyagi?.lookup(planId);
+      if(eyagi){
+        actions.querySelector('[data-mvno-recommend-consult]')?.remove();
+        const link=document.createElement('a');link.className='store-apply-btn';link.textContent='온라인 가입신청 →';link.href=window.WoongbiEyagi.href(eyagi.network);actions.append(link);return;
+      }
       const signal=salesSignals.get('mvno:'+planId);
       if(signal && !card.querySelector('.store-sales-signal')){
         const badge=document.createElement('small');badge.className='store-sales-signal';
@@ -391,6 +396,8 @@
       card.dataset.storeWrapped='1';
       const wrap=document.createElement('div');wrap.className='store-mvno-picker-item';
       card.before(wrap);wrap.append(card);
+      const eyagi=window.WoongbiEyagi?.lookup(card.dataset.planId);
+      if(eyagi){const link=document.createElement('a');link.className='store-apply-btn';link.textContent='온라인 가입신청 →';link.href=window.WoongbiEyagi.href(eyagi.network);wrap.append(link);return;}
       const apply=makeApplyButton('이 상품 상담 요청');
       apply.addEventListener('click',event=>{
         event.preventDefault();event.stopPropagation();
