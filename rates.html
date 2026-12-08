@@ -364,7 +364,13 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 #prepaid-partners .prepaid-online-foot{display:block;margin-top:12px;color:#40536c;font-size:14px;line-height:1.65}
 #prepaid-partners a:focus-visible,#prepaid-partners button:focus-visible,#prepaid-partners summary:focus-visible{outline:3px solid #d69b30;outline-offset:3px}
 @media(max-width:760px){#prepaid-partners .prepaid-online-list{grid-template-columns:1fr}#prepaid-partners .prepaid-online-body{padding:14px 5px 7px}#prepaid-partners summary strong{font-size:19px}#prepaid-partners .prepaid-online-card{padding:16px}#prepaid-partners .prepaid-online-data{font-size:24px}#prepaid-partners .prepaid-online-price strong{font-size:28px}#prepaid-partners .prepaid-online-head>.prepaid-online-apply{width:100%}}
-</style></head>
+</style><style id="prepaid-simple-consult-20261208">
+#prepaid-partners button.prepaid-online-apply{font-family:inherit;border:1px solid var(--accent);cursor:pointer}
+#prepaid-partners button.prepaid-online-apply:hover{filter:brightness(.93)}
+#prepaid-partners .prepaid-online-card button.prepaid-online-apply{width:100%}
+#prepaid-partners button.prepaid-online-apply:focus-visible{outline:3px solid #d69b30;outline-offset:3px}
+</style>
+</head>
 <body class="rate-page">
   <header class="rate-top">
     <div class="rate-wrap rate-nav">
@@ -1003,7 +1009,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
           <div id="prepaid-partners">
             <section id="prepaid-freet-feature" class="prepaid-online-feature freet" aria-label="프리티 선불 요금제">
               <details open><summary><span><strong>프리티 선불 정액 요금제 17개</strong><small>SKT·KT·LG U+망 · 매장 방문 개통</small></span><b aria-hidden="true">⌄</b></summary>
-              <div class="prepaid-online-body"><div class="prepaid-online-head"><p>원하시는 정액 요금제를 고르고 웅비통신에서 개통하세요.</p><a class="prepaid-online-apply" href="https://booking.naver.com/booking/6/bizes/281910/items/3498000?area=pll&amp;lang=ko&amp;service-target=map-pc&amp;theme=place" target="_blank" rel="noopener noreferrer">방문상담예약 →</a></div>
+              <div class="prepaid-online-body"><div class="prepaid-online-head"><p>원하시는 정액 요금제를 고르고 웅비통신에서 개통하세요.</p><button type="button" class="prepaid-online-apply" data-prepaid-consult-brand="freet">상담신청 →</button></div>
               <div class="prepaid-online-filters" role="group" aria-label="프리티 통신망"><button type="button" data-prepaid-network="all" aria-pressed="true" class="active">전체</button><button type="button" data-prepaid-network="SKT" aria-pressed="false">SKT망</button><button type="button" data-prepaid-network="KT" aria-pressed="false">KT망</button><button type="button" data-prepaid-network="LGU+" aria-pressed="false">LG U+망</button></div>
               
               <div class="prepaid-online-toolbar"><p data-prepaid-count aria-live="polite">요금제 확인 중</p><label>정렬 <select><option value="source">기본 순서</option><option value="price">낮은 요금순</option></select></label></div>
@@ -1012,7 +1018,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
             </section>
             <section id="prepaid-eyagi-feature" class="prepaid-online-feature eyagi" aria-label="이야기모바일 선불 요금제">
               <details open><summary><span><strong>이야기모바일 선불 정액 요금제 17개</strong><small>SKT·KT·LG U+망 · 매장 방문 개통</small></span><b aria-hidden="true">⌄</b></summary>
-              <div class="prepaid-online-body"><div class="prepaid-online-head"><p>원하시는 정액 요금제를 고르고 웅비통신에서 개통하세요.</p><a class="prepaid-online-apply" href="https://booking.naver.com/booking/6/bizes/281910/items/3498000?area=pll&amp;lang=ko&amp;service-target=map-pc&amp;theme=place" target="_blank" rel="noopener noreferrer">방문상담예약 →</a></div>
+              <div class="prepaid-online-body"><div class="prepaid-online-head"><p>원하시는 정액 요금제를 고르고 웅비통신에서 개통하세요.</p><button type="button" class="prepaid-online-apply" data-prepaid-consult-brand="eyagi">상담신청 →</button></div>
               <div class="prepaid-online-filters" role="group" aria-label="이야기모바일 통신망"><button type="button" data-prepaid-network="all" aria-pressed="true" class="active">전체</button><button type="button" data-prepaid-network="SKT" aria-pressed="false">SKT망</button><button type="button" data-prepaid-network="KT" aria-pressed="false">KT망</button><button type="button" data-prepaid-network="LGU+" aria-pressed="false">LG U+망</button></div>
               
               <div class="prepaid-online-toolbar"><p data-prepaid-count aria-live="polite">요금제 확인 중</p><label>정렬 <select><option value="source">기본 순서</option><option value="price">낮은 요금순</option></select></label></div>
@@ -1038,7 +1044,6 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <div class="consult-copy-tools">
                 <button type="button" id="copy-prepaid-quote">선택내용 복사</button>
                 <button type="button" id="share-prepaid-quote">공유</button>
-                <button type="button" class="primary" id="consult-prepaid-quote">이 조건으로 상담</button>
                 <small id="prepaid-quote-status" aria-live="polite"></small>
               </div>
               
@@ -1238,7 +1243,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 <script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261208-prepaidvisit1" defer></script>
 <script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261208-mvnochoose1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261208-prepaidvisit1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261208-mvnochoose1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261208-prepaidconsult1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>
@@ -1246,7 +1251,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
     <button type="button" id="mobile-quote-detail">상세</button>
     <button type="button" class="primary" id="mobile-quote-online-bar">신청</button>
   </div>
-  <script src="/assets/freet-enrollment.js?v=20261208-prepaidvisit1" defer></script>
+  <script src="/assets/freet-enrollment.js?v=20261208-prepaidconsult1" defer></script>
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261207-source1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
 <script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><script src="/assets/purpose-quote-share.js?v=20261207-1" defer></script><script src="/assets/current-bill-compare.js?v=20261207-1" defer></script><script src="/assets/s26-quote-pilot.js?v=20261207-1" defer></script><script src="/assets/s26-plan-compare.js?v=20261207-1" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
 <script>
