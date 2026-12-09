@@ -5,5 +5,5 @@ await page.waitForTimeout(3500);
 const button=page.getByText('확인',{exact:true}).filter({visible:true});if(await button.count()===1)await button.click().catch(()=>{});
 await page.waitForTimeout(4500);
 const snapshot=await page.evaluate(()=>({title:document.title,text:document.body.innerText.slice(0,120000),scripts:[...document.scripts].map(s=>s.src||s.textContent.slice(0,12000)),cards:[...document.querySelectorAll('[class*="plan"],[class*="rate"],[class*="product"],[class*="charge"],tr')].slice(0,500).map(x=>({tag:x.tagName,cls:x.className,text:x.innerText?.slice(0,1500)}))}));
-fs.writeFileSync('/tmp/eyagi-source.json',JSON.stringify({snapshot,responses},null,2));console.log('VISIBLE TEXT',snapshot.text.slice(0,18000));console.log('SCRIPTS',snapshot.scripts.map(s=>s.slice(0,1600)));console.log('XHR',responses.map(r=>({url:r.url,status:r.status,preview:r.content.slice(0,3500)})));
+fs.writeFileSync('/tmp/eyagi-source.json',JSON.stringify({snapshot,responses},null,2));console.log('VISIBLE TEXT',snapshot.text.slice(0,18000));console.log('Official catalog text captured; validation follows');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

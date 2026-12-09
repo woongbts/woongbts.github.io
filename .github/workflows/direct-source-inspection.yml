@@ -1,19 +1,24 @@
-name: Direct official source inspection
+name: Direct official catalog refresh
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "15 0 * * *"
   push:
     branches: [main]
     paths:
       - '.github/workflows/direct-source-inspection.yml'
       - '.github/scripts/inspect_direct_source.cjs'
+      - '.github/scripts/sync_direct_catalog.cjs'
 permissions:
-  contents: read
+  contents: write
 jobs:
   inspect:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -26,3 +31,14 @@ jobs:
         with:
           name: official-source-inspection
           path: /tmp/eyagi-source.json
+      - name: Validate complete source and regenerate public catalog
+        run: node .github/scripts/sync_direct_catalog.cjs
+      - name: Commit verified catalog only
+        run: |
+          git config user.name 'woongbi-direct-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add direct/index.html direct/catalog.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh verified Direct official event catalog'
+          git pull --rebase origin main
+          git push

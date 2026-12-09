@@ -302,9 +302,8 @@ async function checkGrowth(page){
   await page.goto(origin+'/direct/',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('.wb-recent-panel').count(),0,'Direct must not display store history');
   await page.locator('#sort').selectOption('average12');
-  assert.deepEqual(await page.locator('#plans .plan').evaluateAll(cards=>cards.map(x=>Number(x.dataset.average12))),[8800,9900,10455,12105]);
-  await page.locator('#qos').selectOption('1Mbps');
-  assert.equal(await page.locator('#plans .plan:visible').count(),3);
+  const averages=await page.locator('#plans .plan').evaluateAll(cards=>cards.map(x=>Number(x.dataset.average12)));assert(averages.length>0&&averages.every(Number.isFinite));assert.deepEqual(averages,[...averages].sort((a,b)=>a-b));
+  const speed=await page.locator('#qos option').nth(1).getAttribute('value');if(speed){await page.locator('#qos').selectOption(speed);const visible=await page.locator('#plans .plan:visible').evaluateAll(cards=>cards.map(x=>x.dataset.qos));assert(visible.length>0&&visible.every(x=>x===speed));}
   await page.goto(origin+'/rates.html?tab=mobile&mode=direct&c=SKT',{waitUntil:'domcontentloaded'});
   const recent=page.locator('[data-panel="mobile"] [data-recent-tab="mobile"]');
   await recent.waitFor({state:'visible'});
