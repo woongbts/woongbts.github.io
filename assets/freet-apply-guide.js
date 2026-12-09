@@ -4,6 +4,15 @@
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const prepaid = params.get('type') === 'prepaid';
+  // Legacy prepaid links must follow the current store-visit policy.
+  if(prepaid){
+    const target=new URL('/rates.html',location.origin);
+    target.searchParams.set('tab','prepaid');
+    const plan=params.get('plan');
+    if(/^PRE-FREET(?:SKT|KT|LG)-[A-Z0-9-]+$/i.test(plan||''))target.searchParams.set('pp',plan);
+    location.replace(target.pathname+target.search);
+    return;
+  }
   $('freet-official-apply')?.addEventListener('click', () => {
     window.woongbiTrackConversion?.('freet_apply_outbound_click', {category:prepaid ? 'prepaid' : 'mvno'});
   });

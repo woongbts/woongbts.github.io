@@ -98,9 +98,14 @@ function check(ok,message){if(!ok)throw Error(message);}
  }
  await visit.scrollIntoViewIfNeeded();
  await visit.click();
- await page.waitForURL('**/visit.html?src=rates',{timeout:5000});
+ await page.waitForURL(url=>url.pathname==='/visit.html'&&url.searchParams.get('src')==='rates'&&Boolean(url.searchParams.get('selection')),{timeout:10000});
+ const selected=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('wb_visit_selection_v1')||'null'));
+ check(selected?.handoff_id===new URL(page.url()).searchParams.get('selection'),'Visit handoff identifier mismatch');
  const product=await page.locator('#visit-product').textContent();
- check(product&&!product.includes('휴대폰·알뜰폰·인터넷 상담'),'Visit booking did not preserve the selected phone');
+ check(product===selected.product_name&&product===submit.product_name,'Visit booking did not preserve the selected phone');
+ const back=page.locator('#visit-return');
+ check(await back.isVisible(),'Return to selected quote is missing');
+ check((await back.getAttribute('href')).includes('tab=mobile'),'Return link lost mobile quote');
  const booking=await page.locator('#visit-book').getAttribute('href');
  check(booking.includes('booking.naver.com'),'Visit handoff lost Naver booking link');
  console.log('Telecom iPhone shopping flow passed: four categories, purpose deeplinks, AI button, phone inquiry and visit handoff');

@@ -11,8 +11,8 @@ async function main() {
   const html = fs.readFileSync('rates.html','utf8');
   assert.ok(!code.includes('storeAgentIdKey'), 'partner destination should be on the branded landing page');
   assert.ok(!html.includes('storeAgentIdKey'), 'calculator should only link internally');
-  assert.ok(html.includes('freet-postpaid-feature') && html.includes('freet-prepaid-selected'));
-  assert.ok(html.includes('프리티 선불 요금제는 온라인 신청이 가능합니다.'));
+  assert.ok(html.includes('freet-postpaid-feature') && html.includes('prepaid-freet-list') && html.includes('prepaid-eyagi-list'));
+  assert.ok(html.includes('선불폰은 매장 방문 개통으로 안내합니다.'));
   assert.ok(fs.readFileSync('freet/apply/index.html','utf8').includes(agent.replace('&','&amp;')));
 
   const browser = await chromium.launch({headless:true});
@@ -37,50 +37,77 @@ async function main() {
       return route.fulfill({status:200,contentType:'application/json',
         headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({ok:true,catalog})});
     });
-    await page.goto(root+'/rates.html?tab=mvno',{waitUntil:'domcontentloaded'});
+    await page.route('https://woongbi-consent.woongbts.workers.dev/**',async route=>{
+      const req=route.request();
+      const headers={'access-control-allow-origin':root,'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'content-type'};
+      if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+      if(req.method()==='POST'&&new URL(req.url()).pathname==='/api/store-application')throw Error('Unexpected real application attempt');
+      return route.fulfill({json:{ok:true,policy:{version:'SMOKE',purpose:'상담 신청',items:{required:'성명, 연락처'},retention:'90일',refusal:'거절 가능'},signals:{store:[]}},headers});
+    });
+    await page.goto(root+'/rates.html?tab=mvno#freet-postpaid-feature',{waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.querySelectorAll('#freet-postpaid-list .freet-plan-card').length===5,{timeout:30000});
     const cards=await page.locator('#freet-postpaid-list .freet-plan-card').allTextContents();
     assert.ok(cards.some(x=>x.includes('SKT'))&&cards.some(x=>x.includes('KT'))&&cards.some(x=>x.includes('LG U+')),cards.join('; '));
     assert.equal(await page.locator('#freet-postpaid-list a.freet-apply-link').count(),5);
     assert.match(await page.locator('#freet-postpaid-list a.freet-apply-link').first().getAttribute('href'),/^\/freet\/apply\/\?type=postpaid&plan=FREET/);
-    await page.locator('#freet-postpaid-list .freet-detail-button').first().click();
-    await page.waitForFunction(()=>document.querySelector('#freet-postpaid-selected')?.hidden===false,{timeout:12000});
-    assert.equal(await page.locator('#freet-postpaid-selected-link').getAttribute('href'),
-      '/freet/apply/?type=postpaid&plan=FREETKT-202611-7G');
-    console.log('POSTPAID_FREET_OK',cards.map(x=>x.slice(0,90)));
-    assert.ok(await page.locator('#freet-postpaid-feature').isHidden());
-    assert.ok(await page.locator('#freet-postpaid-compact').isVisible());
-    assert.ok(await page.locator('#mvno-all-grid').isVisible());
+    await page.locator('#freet-postpaid-disclosure').evaluate(el=>el.open=true);
+    assert.ok(await page.locator('#freet-postpaid-list a.freet-apply-link').first().isVisible());
+    await page.locator('[data-mvno-mode="all"]').click();
+    await page.locator('#mvno-provider').selectOption('FREETKT');
+    await page.locator('#mvno-plan').selectOption('FREETKT-202611-7G');
+    assert.equal(await page.locator('#freet-postpaid-selected-link').getAttribute('href'),'/freet/apply/?type=postpaid&plan=FREETKT-202611-7G');
     assert.match(await page.locator('#mvno-enrollment-channel').innerText(),/온라인 개통신청/);
     await page.locator('#mvno-provider').selectOption('OTHER');
     assert.match(await page.locator('#mvno-enrollment-channel').innerText(),/매장 방문 개통/);
     assert.ok(await page.locator('#freet-postpaid-selected').isHidden());
     await page.locator('#freet-show-recommendations').click();
     assert.ok(await page.locator('#freet-postpaid-feature').isVisible());
-    await page.locator('[data-mvno-mode="all"]').click();
-    assert.ok(await page.locator('#freet-postpaid-feature').isHidden());
-    await page.waitForFunction(()=>document.activeElement.id==='mvno-all-grid');
+    await page.locator('#eyagi-postpaid-disclosure').evaluate(el=>el.open=true);
+    const eyagi=page.locator('#eyagi-postpaid-list .eyagi-plan-card');
+    await eyagi.first().waitFor({state:'visible'});
+    assert.match(await eyagi.first().locator('a').getAttribute('href'),/^https:\/\/www\.eyagi\.co\.kr\/shop\/agent\//);
+    await page.locator('[data-eyagi-network="LGU+"]').click();
+    assert.equal(await page.locator('#eyagi-postpaid-list .eyagi-plan-card[data-network="SKT"]').count(),0);
+    assert((await eyagi.evaluateAll(cards=>cards.every(c=>c.dataset.network==='LGU+'))));
+    console.log('POSTPAID_FREET_AND_EYAGI_OK');
 
     await page.locator('[data-tab="prepaid"]').click();
-    await page.waitForFunction(()=>document.querySelectorAll('#prepaid-recommend-list .prepaid-recommend-card').length===3,{timeout:12000});
-    const buttons=await page.locator('#prepaid-recommend-list [data-prepaid-recommend]').evaluateAll(x=>x.map(y=>y.dataset.prepaidRecommend));
-    assert.deepEqual(buttons,['PRE-FREETSKT-1518','PRE-FREETKT-1429','PRE-FREETLG-1523']);
-    assert.equal(await page.locator('#prepaid-recommend-list a.freet-apply-link').count(),3);
-    await page.locator('[data-prepaid-recommend="PRE-FREETKT-1429"]').click();
-    await page.waitForFunction(()=>document.querySelector('#freet-prepaid-selected')?.hidden===false,{timeout:12000});
-    assert.equal(await page.locator('#prepaid-provider').inputValue(),'FREETKT');
-    assert.equal(await page.locator('#freet-prepaid-selected-link').getAttribute('href'),
-      '/freet/apply/?type=prepaid&plan=PRE-FREETKT-1429');
-    console.log('PREPAID_FREET_OK',buttons);
+    const catalog=JSON.parse(fs.readFileSync('data/prepaid.json','utf8'));
+    for(const brand of ['freet','eyagi']){
+      const plans=catalog.plans.filter(p=>p.online_partner===brand&&p.prepaid_kind==='fixed');
+      assert.equal(plans.length,17);
+      const section=page.locator('#prepaid-'+brand+'-feature');
+      const cards=section.locator('.prepaid-online-card');
+      await cards.first().waitFor({state:'visible'});
+      assert.equal(await cards.count(),6);
+      assert.equal(await section.locator('a.freet-apply-link').count(),0);
+      assert.match(await section.locator('[data-prepaid-count]').innerText(),/17개 요금제/);
+      while(await section.locator('[data-prepaid-more]').isVisible())await section.locator('[data-prepaid-more]').click();
+      assert.equal(await cards.count(),plans.length);
+      for(let i=0;i<plans.length;i++){
+        assert.equal(await cards.nth(i).locator('.prepaid-online-name').innerText(),plans[i].name);
+        assert.match(await cards.nth(i).locator('.prepaid-online-price strong').innerText(),new RegExp(plans[i].monthly_fee.toLocaleString('ko-KR')+'원'));
+      }
+      await section.locator('[data-prepaid-network="KT"]').click();
+      await section.locator('select').selectOption('price');
+      const sorted=plans.filter(p=>p.network==='KT').sort((a,b)=>a.monthly_fee-b.monthly_fee);
+      assert.equal(await cards.count(),Math.min(6,sorted.length));
+      assert.equal(await cards.first().locator('.prepaid-online-name').innerText(),sorted[0].name);
+      assert(await cards.evaluateAll(items=>items.every(c=>c.dataset.network==='KT')));
+      await cards.first().locator('button.prepaid-online-apply').click();
+      const dialog=page.locator('#store-application-dialog[open]');
+      await dialog.waitFor({state:'visible'});
+      assert.equal(await dialog.getAttribute('data-application-category'),'prepaid');
+      assert.equal(await dialog.locator('#store-application-title').innerText(),sorted[0].name);
+      assert.match(await dialog.locator('#store-application-summary').innerText(),new RegExp('30일 기본료 '+sorted[0].monthly_fee.toLocaleString('ko-KR')+'원'));
+      assert.match(await dialog.locator('#store-application-intro-description').innerText(),/신청만으로 개통되지 않습니다/);
+      await dialog.locator('#store-application-close').click();
+    }
+    console.log('PREPAID_STORE_CONSULT_OK: 34 plans, carrier filters, price order and selected context');
 
-    await page.goto(root+'/freet/apply/?type=prepaid',{waitUntil:'domcontentloaded'});
-    assert.match(await page.locator('h1').innerText(),/선불폰/);
-    assert.ok(await page.locator('#prepaid-retention').isVisible());
-    assert.match(await page.locator('#prepaid-retention').innerText(),/90일 이내 일반해지는 제한됩니다/);
-    assert.ok(await page.locator('#postpaid-retention').isHidden());
-    assert.equal(await page.locator('#freet-official-apply').getAttribute('href'),agent);
-    assert.match(await page.locator('main').innerText(),/유심 발송/);
-    assert.match(await page.locator('main').innerText(),/신청서 접수만으로 즉시 개통되지 않습니다/);
+    await page.goto(root+'/freet/apply/?type=prepaid&plan=PRE-FREETKT-1429',{waitUntil:'domcontentloaded'});
+    await page.waitForURL(url=>url.pathname==='/rates.html'&&url.searchParams.get('tab')==='prepaid'&&url.searchParams.get('pp')==='PRE-FREETKT-1429');
+    assert.equal(await page.locator('[data-panel="prepaid"] #prepaid-partners').count(),1);
     await page.goto(root+'/freet/apply/?type=postpaid',{waitUntil:'domcontentloaded'});
     assert.match(await page.locator('h1').innerText(),/후불 알뜰폰/);
     assert.ok(await page.locator('#prepaid-retention').isHidden());
@@ -99,7 +126,7 @@ async function main() {
     assert.ok(await page.locator('#chosen-content').isHidden());
     assert.match(await page.locator('#chosen-status').innerText(), /確認|확인하지 못했습니다/);
     await page.goto(root+'/',{waitUntil:'domcontentloaded'});
-    assert.equal(await page.locator('.home-order-mvno-link').getAttribute('href'), '/freet/apply/?type=postpaid');
+    assert.equal(await page.locator('nav.home-direct-grid a.tone-mvno').getAttribute('href'), '/rates.html?tab=mvno&src=home-quick');
     console.log('BRANDED_PARTNER_FLOW_OK');
     if(errors.length) console.warn('Other page script errors observed:',errors.slice(0,4));
   } finally {
