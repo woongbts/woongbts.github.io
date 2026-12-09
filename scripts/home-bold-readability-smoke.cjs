@@ -117,14 +117,14 @@ const assert=require('node:assert/strict');
        titleColor:strong?getComputedStyle(strong).color:''
      };
    }));
-   assert.equal(directLinks.length,11,target.name+' eleven distinct product links');
-   assert.equal(new Set(directLinks.map(x=>x.href)).size,11,target.name+' no duplicate product links');
+   assert.equal(directLinks.length,10,target.name+' ten distinct product links');
+   assert.equal(new Set(directLinks.map(x=>x.href)).size,10,target.name+' no duplicate product links');
    directLinks.forEach(x=>{
     assert.ok(x.href&&x.href!=='#',target.name+' direct link has a destination: '+JSON.stringify(x));
     assert.ok(x.height>=44,target.name+' direct link tall enough: '+JSON.stringify(x));
     assert.ok(x.left>=-3 && x.right<=target.width+3,target.name+' direct link fits viewport: '+JSON.stringify(x));
    });
-   for(const route of ['purpose=senior','purpose=kids','tab=studyphone','purpose=value','purpose=premium','tab=mvno','tab=prepaid','tab=internet','/rental/','/direct/']){
+   for(const route of ['purpose=senior','purpose=kids','tab=studyphone','purpose=value','purpose=premium','tab=mvno','tab=prepaid','tab=internet','/rental/']){
     assert.ok(directLinks.some(x=>x.href.includes(route)),target.name+' direct menu keeps '+route);
    }
    await page.locator('#home-direct-toggle').click();
@@ -139,7 +139,7 @@ const assert=require('node:assert/strict');
      assert.ok(x.height>=44,target.name+' action is tall enough: '+JSON.stringify(x));
      assert.ok(x.left>=-3 && x.right<=target.width+3,target.name+' action fits: '+JSON.stringify(x));
    });
-   console.log('PASS',target.name,target.width+'px: 3 colored entry actions, 11 direct product links, 8 service actions and 12 typography regions');
+   console.log('PASS',target.name,target.width+'px: 3 colored entry actions, 10 direct product links, 8 service actions and 12 typography regions');
    await context.close();
   }
  }finally{

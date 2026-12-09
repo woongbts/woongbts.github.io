@@ -281,7 +281,7 @@ async function checkLowData(page) {
 
 async function checkGrowth(page){
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
-  assert.equal(await page.locator('#home-other-products a[href^="/direct/"]').count(),1);
+  assert.equal(await page.locator('#home-other-products a[href^="/direct/"]').count(),0);
   await page.goto(origin+'/direct/',{waitUntil:'domcontentloaded'});
   await page.locator('#sort').selectOption('average12');
   assert.deepEqual(await page.locator('#plans .plan').evaluateAll(cards=>cards.map(x=>Number(x.dataset.average12))),[8800,9900,10455,12105]);

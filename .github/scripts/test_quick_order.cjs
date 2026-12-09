@@ -28,7 +28,7 @@ assert.equal((homepage.match(/class="home-entry-(primary|secondary)"/g)||[]).len
 for(const marker of ['aria-hidden="true"','<p class="home-entry-phone"><a href="tel:0513437677">'])assert.ok(homepage.includes(marker),'entry area loses '+marker);
 
 const shortcuts=homepage.match(/<nav class="home-direct-grid" aria-label="다른 상품 바로가기" id="home-other-products">([\s\S]*?)<\/nav>/)?.[1]||'';
-for(const route of ['tab=mvno','tab=prepaid','tab=internet','/rental/','/direct/'])assert.ok(shortcuts.includes(route),'direct shortcut missing: '+route);
+for(const route of ['tab=mvno','tab=prepaid','tab=internet','/rental/'])assert.ok(shortcuts.includes(route),'direct shortcut missing: '+route);
 
 // 2. The product menu keeps its anchor, its disclosure state and every deep link.
 assert.match(homepage,/id="home-self-compare" hidden aria-labelledby="home-direct-title"/,'product menu must start closed');
@@ -67,3 +67,5 @@ for(const selector of ['.home-entry-primary','.home-direct-toggle','.home-direct
   assert.ok(styles.includes(selector),'missing entry style '+selector);
 }
 console.log('Home EASY PICK: three distinct entry actions, product deep links, disclosure state and assets passed.');
+
+assert.ok(!shortcuts.includes('/direct/'),'Direct must remain independent of the main product menu');
