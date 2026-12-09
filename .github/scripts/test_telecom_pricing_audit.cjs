@@ -21,3 +21,22 @@ const promo=run.wbMvnoPriceTerms({special_monthly_fee:10,promotion_months:6,post
 assert.equal(promo.details.find(([label])=>label==='첫 12개월 요금 합계')[1],'60,060원 · 유심비·가입비 등 별도');
 assert(!fs.readFileSync('assets/recommend-api-bridge.min.js','utf8').includes("addRow(detail,'문자'"));
 console.log('Telecom pricing guard PASS: source parity, missing vs zero price, 5GB filters, promotion terms, handset quote display');
+
+const vm=require('node:vm');
+const ctx={window:{}};
+vm.runInNewContext(fs.readFileSync('assets/mvno-display.js','utf8'),ctx);
+const terms=ctx.window.WoongbiMvnoDisplay.dataTerms;
+for(const [data,base,qos] of [
+  ['7GB+1Mbps 무제한','7GB','소진 후 최대 1Mbps'],
+  ['11GB+매일 2GB+3Mbps 무제한','11GB+매일 2GB','소진 후 최대 3Mbps'],
+  ['100GB + 5Mbps 무제한','100GB','소진 후 최대 5Mbps'],
+  ['300MB+400Kbps','300MB','소진 후 최대 400Kbps'],
+  ['매일 5GB+5Mbps','매일 5GB','소진 후 최대 5Mbps'],
+  ['5GB','5GB','확인 필요'],
+  ['완전 무제한','완전 무제한','속도 제한 없음'],
+  ['무제한','무제한','확인 필요'],
+  ['10GB (소진 후 안심옵션 없음)','10GB (소진 후 안심옵션 없음)','미제공 (소진 후 조건 확인)']
+]){const row=terms({data});assert.equal(row.base,base,data);assert.equal(row.qos,qos,data);}
+assert.equal(terms({data:'7GB',qos:'1Mbps'}).qos,'소진 후 최대 1Mbps');
+assert.equal(terms({data:'7GB+1Mbps',qos:'3Mbps'}).qos,'확인 필요');
+console.log('QoS parsing and unknown-speed safeguards PASS');

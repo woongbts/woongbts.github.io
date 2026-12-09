@@ -76,7 +76,7 @@
           + (knownAfter?' · 할인 종료 후 월 '+won(after):' · 할인 종료 후 요금 상담 확인')
           + (!knownAfter&&valid(regular)&&regular>fee?' · 등록 정상가 월 '+won(regular)+' (참고)':'')
         : '월 ' + won(fee);
-      $('chosen-facts').textContent = (prepaid ? '선불' : '후불') + ' · ' + price;
+      $('chosen-facts').textContent = '후불 · ' + price + ' · 데이터 ' + window.WoongbiMvnoDisplay.dataTerms(plan).base + ' · ' + window.WoongbiMvnoDisplay.qosLabel(plan);
       $('chosen-status').textContent = '비교하신 상품을 다시 찾기 위한 메모입니다. 최종 요금과 가입 가능 여부는 프리티 신청서에서 확인해 주세요.';
       $('chosen-content').hidden = false;
     } catch {
