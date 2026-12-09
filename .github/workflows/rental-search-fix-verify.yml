@@ -1,0 +1,62 @@
+name: Verify and publish rental catalog search
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rental-search-fix-verify.yml'
+      - 'rental/assets/catalog.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: rental-search-publish
+  cancel-in-progress: false
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test search against actual active product data
+        run: |
+          node --check rental/assets/catalog.js
+          node <<'JS'
+          const fs=require('fs'), assert=require('assert/strict');
+          const source=fs.readFileSync('rental/assets/catalog.js','utf8');
+          const label=source.slice(source.indexOf('  const brandLabel'),source.indexOf('  const featureDefs'));
+          const search=source.slice(source.indexOf('  function normalizeText'),source.indexOf('  function matchesBase'));
+          const match=new Function('product','query',label+search+'return matchesQuery(product,query);');
+          const data=JSON.parse(fs.readFileSync('rental/data/products.json','utf8'));
+          const active=data.products.filter(p=>p.availability!=='inactive'&&!/접수불가|접수중지/.test(p.name||''));
+          const cases=[['COWAY','코웨이','COWAY'],['CUCKOO','쿠쿠','CUCKOO'],['LG퓨리케어','엘지','LG 퓨리케어'],['SK매직','SK Magic','에스케이매직'],['청호나이스','청호','청호나이스'],['현대큐밍','큐밍','현대 큐밍'],['유버스','유버스','현대유버스']];
+          for(const [brand,...queries] of cases){
+            const expected=active.filter(p=>p.brand===brand);
+            assert(expected.length>0,brand+' missing from catalog');
+            for(const q of queries){
+              assert(expected.every(p=>match(p,q)),brand+' missing search matches: '+q);
+              console.log(q+': '+active.filter(p=>match(p,q)).length+' results; '+expected.length+'/'+expected.length+' active '+brand+' products matched');
+            }
+          }
+          const cowayWater=active.filter(p=>p.brand==='COWAY'&&p.category==='정수기');
+          assert(cowayWater.length>0&&cowayWater.every(p=>match(p,'코웨이 정수기')));
+          assert(match({brand:'COWAY',name:'아이콘 3 정수기',model:'CHP-7220N'},'CHP7220N'));
+          assert(!match({brand:'COWAY',name:'아이콘 3 정수기'},'쿠쿠'));
+          console.log('All rental search checks passed');
+          JS
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: rental-search-${{ github.run_id }}-${{ github.run_attempt }}
+          path: '.'
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: rental-search-${{ github.run_id }}-${{ github.run_attempt }}
