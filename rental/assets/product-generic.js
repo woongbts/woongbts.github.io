@@ -644,7 +644,7 @@
   function applyPolicyMonth(value) {
     policyGeneratedAt = value || policyGeneratedAt;
     const text = policyMonthText(policyGeneratedAt);
-    document.querySelectorAll('[data-policy-month]').forEach(el => { el.textContent = text; });
+    document.querySelectorAll('[data-policy-month]').forEach(el => { el.textContent = text + ' · 상품별 최신 조건 확인'; });
 
     const freshness = $('#product-freshness');
     if (freshness) {
@@ -652,11 +652,11 @@
       const date = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(raw + 'T00:00:00') : null;
       const ageDays = date && !Number.isNaN(date.getTime()) ? Math.floor((Date.now() - date.getTime()) / 86400000) : null;
       freshness.textContent = raw
-        ? '최근 정책 확인 ' + raw.replace(/-/g,'.') + ' · 최종 접수 전 최신 조건 재확인'
-        : '최근 정책 확인일을 확인 중입니다. · 최종 접수 전 최신 조건 재확인';
+        ? '자료 기준 ' + raw.replace(/-/g,'.') + ' · 최종 접수 전 최신 조건 재확인'
+        : '상품별 적용 정책 확인 필요 · 최종 접수 전 최신 조건 재확인';
       freshness.classList.toggle('is-stale', Number.isFinite(ageDays) && ageDays > 45);
       if (Number.isFinite(ageDays) && ageDays > 45) {
-        freshness.textContent = '정책 확인일 ' + raw.replace(/-/g,'.') + ' · 오래된 정책일 수 있어 상담 시 최신 조건을 꼭 확인합니다.';
+        freshness.textContent = '자료 기준 ' + raw.replace(/-/g,'.') + ' · 오래된 정책일 수 있어 상담 시 최신 조건을 꼭 확인합니다.';
       }
     }
   }
@@ -1298,7 +1298,7 @@
       .catch(() => null)
   ])
     .then(([data, giftData, overrideData, galleryData, contractData]) => {
-      applyPolicyMonth(giftData?.generatedAt || data?.updatedAt || '');
+      applyPolicyMonth(data?.policyMonth || '');
       (data.products || []).forEach(item => {
         const catalogOverride = overrideData?.products?.[item.id];
         if (catalogOverride) Object.assign(item, catalogOverride);
