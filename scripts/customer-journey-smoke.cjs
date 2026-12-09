@@ -184,6 +184,7 @@ async function checkFamilyShare(page,quoteRequests,setMobileAvailable) {
   await pin.locator('.purpose-family-share button').click();
   const manual=pin.locator('.purpose-family-copy input[readonly]');
   await manual.waitFor();
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.purpose-family-copy input')).some(x=>x.value&&x.getClientRects().length));
   const shared=new URL(await manual.inputValue());
   assert.equal(shared.origin,origin);
   assert.deepEqual(Object.fromEntries(shared.searchParams),{tab:'mobile',mode:'direct',src:'family-purpose-share',c:'SKT',j:await page.locator('#purpose-join').inputValue(),d:'SKT-XD-3065',p:'SKT-XP-969',m:'support',mo:'24'});
@@ -278,6 +279,33 @@ async function checkLowData(page) {
   assert.deepEqual(cards.sort(),['테스트 3GB','테스트 500MB','이야기 데이터 1GB+','이야기안심 1GB+','이야기 라이트 100분 4.5GB+','요금걱정 제로 이야기 4.5GB+'].sort(),'5GB 미만 기본 데이터 및 신규 이야기모바일 상품을 모두 포함하고 5GB 이상·일 단위 상품은 제외해야 합니다.');
 }
 
+async function checkGrowth(page){
+  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#home-other-products a[href^="/direct/"]').count(),1);
+  await page.goto(origin+'/direct/',{waitUntil:'domcontentloaded'});
+  await page.locator('#sort').selectOption('average12');
+  assert.deepEqual(await page.locator('#plans .plan').evaluateAll(cards=>cards.map(x=>Number(x.dataset.average12))),[8800,9900,10455,12105]);
+  await page.locator('#qos').selectOption('1Mbps');
+  assert.equal(await page.locator('#plans .plan:visible').count(),3);
+  await page.goto(origin+'/rates.html?tab=mobile&mode=direct&c=SKT',{waitUntil:'domcontentloaded'});
+  await page.locator('#device-browser-search').fill('A18');
+  const card=page.locator('#device-browser-list .device-browser-card').filter({hasText:'갤럭시 A18'}).first();
+  await card.locator('.wb-compare-trigger').click();
+  await page.waitForFunction(()=>document.querySelectorAll('#wb-carrier-results .wb-compare-card').length===3&&!document.querySelector('#wb-carrier-results').textContent.includes('견적 계산 중'));
+  assert.equal(await page.locator('#wb-carrier-results .wb-compare-card').count(),3);
+  assert(await page.locator('#wb-carrier-results .wb-compare-card').first().locator('a').count()>0,'SKT actual server quote fixture is required');
+  await page.locator('#wb-carrier-close').click();
+  await page.goto(origin+'/rates.html?tab=mvno&mvnoData=lt5',{waitUntil:'domcontentloaded'});
+  await page.locator('#mvno-plan-picker-backdrop').waitFor({state:'visible'});
+  await page.locator('#mvno-plan-picker-close').click();
+  await page.locator('[data-mvno-filter-group="qos"][data-mvno-filter-value="1Mbps"]').click();
+  await page.locator('#mvno-sort').selectOption('average12');
+  await page.locator('#mvno-plan-picker-open').click();
+  const texts=await page.locator('#mvno-plan-picker-list .plan-option-card').allTextContents();
+  assert(texts.length>0&&texts.every(t=>t.includes('QoS 소진 후 최대 1Mbps')));
+  await page.locator('#mvno-plan-picker-close').click();
+  console.log('Growth journey PASS: direct average sort and QoS, handset comparison, combined MVNO filters');
+}
 async function checkRentInstall(page) {
   await page.goto(origin+'/rental/#products',{waitUntil:'domcontentloaded'});
   await page.locator('#product-grid .catalog-card').first().waitFor();
@@ -327,6 +355,7 @@ async function main() {
         await checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable);
         await checkBudgetDefaults(page);
         await checkLowData(page);
+        await checkGrowth(page);
         await checkRentInstall(page);
         assert.deepEqual(blockedForms,[],'화면 검사가 신청 POST를 시도해서는 안 됩니다.');
         console.log(profile+': S26 pilot/plan comparison/search/quote/visit return, family share, Deokcheon under-5GB MVNO, and rental install passed.');
