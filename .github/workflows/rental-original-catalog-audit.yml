@@ -1,0 +1,197 @@
+name: Audit original Woongbi rental catalog and add missing products
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rental-original-catalog-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: rental-original-catalog-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare every original catalog page without replacing existing data
+        id: audit
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, sys, os, math, re, time
+          from pathlib import Path
+          from urllib.parse import urlencode, urlparse
+          from urllib.request import Request, urlopen
+          sys.path.insert(0, '.github/scripts')
+          import sync_rental_catalog as source
+
+          current = json.loads(source.OUT.read_text(encoding='utf-8'))
+          existing = current['products']
+          existing_ids = {str(p.get('id')) for p in existing}
+          existing_source = {str(p.get('sourceId')) for p in existing
+                             if p.get('sourceId') and
+                             (str(p.get('id','')).startswith('clover-') or
+                              'woongbi.vip-rental.com' in str(p.get('sourceUrl','')))}
+          def model_key(p):
+              model = str(p.get('model') or '').strip()
+              if not model or model.startswith('상품번호'):
+                  return None
+              key = source.model_key(model)
+              return key if len(key) >= 4 else None
+          existing_models = {model_key(p) for p in existing if model_key(p)}
+          raw_by_root = {}
+          totals = {}
+          cache = {}
+          def fetch(base, root, page):
+              q = urlencode(dict(page=page,categ=root,categ2=0,orderby='item_attr-desc',mid=''))
+              req = Request(base+'/module/vshop/load_board.php?'+q,
+                            headers={'User-Agent':source.UA,'Referer':base+'/'})
+              with urlopen(req,timeout=18) as response:
+                  if urlparse(response.geturl()).hostname != 'woongbi.vip-rental.com':
+                      raise ValueError('Unexpected source redirect')
+                  d = json.loads(response.read().decode('utf-8-sig'))
+              if str(d.get('ResultCode')) != '100' or not isinstance(d.get('list'),list):
+                  raise ValueError('Unexpected source response')
+              return d
+          root0 = next(iter(source.ROOTS))
+          for base in ('https://woongbi.vip-rental.com','http://woongbi.vip-rental.com'):
+              try:
+                  cache[(root0,1)] = fetch(base,root0,1)
+                  source.BASE = base
+                  break
+              except (OSError, ValueError) as exc:
+                  print(base, type(exc).__name__)
+          else:
+              raise RuntimeError('Original catalog unavailable; existing products untouched')
+          def checked_fetch(root,page=1,categ2=0,mid=''):
+              if categ2 or mid:
+                  raise ValueError('Unexpected non-root request')
+              for attempt in range(3):
+                  try:
+                      d = cache.get((root,page)) or fetch(source.BASE,root,page)
+                      break
+                  except (OSError, ValueError):
+                      if attempt == 2: raise
+                      time.sleep(2)
+              total = int(d['total'])
+              page_size = int(d['listnum'])
+              if total < 1 or page_size < 1:
+                  raise ValueError('Empty source category')
+              if root in totals and totals[root] != total:
+                  raise ValueError('Catalog changed during scan; retry safely')
+              totals[root] = total
+              rows = d['list']
+              expected = min(page_size,max(0,total-(page-1)*page_size))
+              if len(rows) != expected:
+                  raise ValueError('Incomplete source page')
+              for item in rows:
+                  pid = str(item.get('id') or '')
+                  if not pid or pid in raw_by_root.setdefault(root,{}):
+                      raise ValueError('Duplicate or absent source ID')
+                  raw_by_root[root][pid] = item
+              return d
+          source.get_json = checked_fetch
+          imported, stats = source.scrape()
+          for root in source.ROOTS:
+              if len(raw_by_root.get(root,{})) != totals.get(root):
+                  raise ValueError('Incomplete source category')
+          raw_ids = {pid for rows in raw_by_root.values() for pid in rows}
+          imported_by_id = {str(p['sourceId']):p for p in imported}
+          if len(raw_ids) < 300:
+              raise ValueError('Unexpectedly small source catalog; existing products untouched')
+          additions, review, matched = [], [], 0
+          for pid in sorted(raw_ids):
+              if pid in existing_source or 'clover-'+pid in existing_ids:
+                  matched += 1
+                  continue
+              p = imported_by_id.get(pid)
+              if not p:
+                  review.append({'sourceId':pid,'reason':'No verified product or price'})
+                  continue
+              key = model_key(p)
+              if key and key in existing_models:
+                  review.append({'sourceId':pid,'model':p.get('model'),'name':p.get('name'),'reason':'Model already registered; possible variant'})
+                  continue
+              if p.get('availability') != 'active' or re.search('접수중지|접수불가|품절|판매종료',p['name']):
+                  review.append({'sourceId':pid,'model':p.get('model'),'name':p.get('name'),'reason':'Not currently orderable'})
+                  continue
+              p['options'] = [o for o in p['options'] if isinstance(o.get('monthly'),int) and o['monthly']>0]
+              if not p['options'] or not (p.get('image') or p.get('detailImages')):
+                  review.append({'sourceId':pid,'model':p.get('model'),'name':p.get('name'),'reason':'Price or image missing'})
+                  continue
+              # Never imply that newly scraped quotes were verified against the monthly policy.
+              # Existing importer calculates the customer-facing gift; never expose raw payout fields.
+              p['promo'] = '원 웅비렌탈 공개 조건 기준 · 최종 접수 전 확인'
+              p['giftStatus'] = 'unavailable'
+              for o in p['options']:
+                  o['gift'] = None
+                  o.pop('giftSourceCheckedAt',None)
+                  o.pop('giftPolicyMonth',None)
+              additions.append(p)
+              existing_ids.add(p['id'])
+              if key: existing_models.add(key)
+          report = {'checkedAt':source.kst_today(),'source':source.BASE,
+                    'sourceTotal':len(raw_ids),'existingTotal':len(existing),
+                    'matchedBySourceId':matched,'addedCount':len(additions),
+                    'reviewCount':len(review),
+                    'brands':{source.ROOTS[root]:{'sourceTotal':totals[root],'pagesChecked':stats[source.ROOTS[root]]['pages']} for root in source.ROOTS},
+                    'added':[{'id':p['id'],'name':p['name'],'model':p['model'],'category':p['category']} for p in additions],
+                    'review':review}
+          # Every original source ID must be accounted for exactly once.
+          assert matched+len(additions)+len(review)==len(raw_ids)
+          if additions:
+              current['products'] = existing + additions
+              assert current['products'][:len(existing)] == existing
+              assert len({p['id'] for p in current['products']}) == len(current['products'])
+              source.OUT.write_text(json.dumps(current,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          Path('rental/data/source-catalog-audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('added='+str(len(additions)),file=f)
+          PY
+      - name: Rebuild rental pages and verify customer data
+        if: steps.audit.outputs.added != '0'
+        run: |
+          python scripts/build-rental-product-routes.py
+          python scripts/build-rental-category-pages.py
+          python scripts/build-rental-verification.py
+          python scripts/check-rental-data.py
+          python .github/scripts/validate_site.py
+      - name: Commit audit and validated additions
+        shell: bash
+        run: |
+          git config user.name 'woongbi-rental-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A rental
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Audit original Woongbi catalog and add verified missing models'
+          git pull --rebase origin main
+          git push
+      - uses: actions/configure-pages@v5
+        if: steps.audit.outputs.added != '0'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.audit.outputs.added != '0'
+        with:
+          name: rental-original-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: '.'
+      - uses: actions/deploy-pages@v4
+        if: steps.audit.outputs.added != '0'
+        with:
+          artifact_name: rental-original-audit-${{ github.run_id }}-${{ github.run_attempt }}
