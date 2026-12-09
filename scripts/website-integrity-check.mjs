@@ -35,7 +35,7 @@ for(const q of ['data-quick-rental-query="음식물처리기"','data-quick-renta
 assert(read('rental/food-disposer-sitemap.xml').includes('https://woongbts.kr/rental/food-waste-disposer/'),'Dedicated food disposal sitemap missing listing');
 assert(read('robots.txt').includes('food-disposer-sitemap.xml'),'Robots.txt must point to the dedicated site map');
 const catalog=read('rental/assets/catalog.js');
-assert(catalog.includes('const pairedOffer = recommendationMetrics(product);'),'Catalogue must display a paired rental option');
+assert(catalog.includes('const pairedOffer = catalogMetrics(product);') && catalog.includes('return recommendationMetrics(product, matchingCatalogOptions(product));'),'Catalogue must display a paired rental option matching all active filters');
 assert(catalog.includes('같은 조건 고객사은품'),'Catalogue gift must be labelled as same-option gift');
 const internet=read('assets/internet-ui.min.js');
 assert(internet.includes('extraTvKnown')&&internet.includes(":'상담 확인'"),'Internet extras must fail safely');
