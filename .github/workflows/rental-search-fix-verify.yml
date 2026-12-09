@@ -50,6 +50,26 @@ jobs:
           assert(cowayWater.length>0&&cowayWater.every(p=>match(p,'코웨이 정수기')));
           assert(match({brand:'COWAY',name:'아이콘 3 정수기',model:'CHP-7220N'},'CHP7220N'));
           assert(!match({brand:'COWAY',name:'아이콘 3 정수기'},'쿠쿠'));
+          const slice=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b));
+          const state={budget:30000,management:'visit',term:'36'};
+          const filterFn=new Function('state',slice('  function isSellableOption','  function applyCatalogOverrides')+slice('  function validPricedOptions','  function monthlyComfortLimit')+slice('  function optionManagementMatches','  function matches(product)')+slice('  function matchingCatalogOptions','  function filteredProducts')+'return {matchingCatalogOptions,catalogMetrics};')(state);
+          const bad={options:[{monthly:22000,management:'self',term:60},{monthly:39000,management:'visit',term:36},{monthly:null,management:'visit',term:36}]};
+          assert.equal(filterFn.matchingCatalogOptions(bad).length,0);
+          const good={options:[...bad.options,{monthly:28000,management:'visit',term:36,gift:null}]};
+          assert.equal(filterFn.catalogMetrics(good).minMonthly,28000);
+          assert.equal(filterFn.catalogMetrics(good).maxGift,null);
+          assert.equal(filterFn.catalogMetrics(good).term,36);
+          let changed=0;
+          for(const budget of [20000,30000,50000]) for(const management of ['self','visit']) for(const term of ['36','48','60','72']){
+            Object.assign(state,{budget,management,term});
+            for(const p of active){
+              const expected=(p.options||[]).filter(o=>o.monthly!=null&&String(o.monthly).trim()!==''&&Number(o.monthly)>0&&!/(?:^|\\s)단종\\//.test([o.managementLabel,o.sourceOption,o.care].filter(Boolean).join(' '))&&Number(o.monthly)<=budget&&String(o.term)===term&&(management==='self'?/자가|셀프|self/i:/방문|visit/i).test([o.management,o.managementLabel,o.care,o.sourceOption].filter(Boolean).join(' ')));
+              const actual=filterFn.matchingCatalogOptions(p);
+              assert.equal(actual.length,expected.length,p.id+' combined filters');
+              if(expected.length){assert.equal(filterFn.catalogMetrics(p).minMonthly,Math.min(...expected.map(o=>Number(o.monthly))));changed++;}
+            }
+          }
+          console.log('Combined option filters verified across '+active.length+' active products and 24 filter combinations; '+changed+' valid product-condition pairs');
           console.log('All rental search checks passed');
           JS
       - uses: actions/configure-pages@v5
