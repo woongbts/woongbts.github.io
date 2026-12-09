@@ -170,12 +170,12 @@
       "after": 700000
     }
   ],
-  "refresh_change_count": 15,
-  "notice_total_count": 990,
-  "support_amount_change_count": 990,
+  "refresh_change_count": 0,
+  "notice_total_count": 0,
+  "support_amount_change_count": 0,
   "support_entry_added_count": 0,
   "support_entry_removed_count": 0,
-  "support_delta_count": 990,
-  "refresh_run_id": "48260802612",
-  "checked_at": "2026-12-09T17:28:02+09:00"
+  "support_delta_count": 0,
+  "refresh_run_id": "48263141811",
+  "checked_at": "2026-12-09T17:42:31+09:00"
 }
