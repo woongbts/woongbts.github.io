@@ -281,13 +281,31 @@ async function checkLowData(page) {
 
 async function checkGrowth(page){
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await page.evaluate(()=>{
+    const at=Date.now();
+    localStorage.setItem('wb_growth_recent_v1',JSON.stringify([
+      {title:'최근 휴대폰 테스트',kind:'휴대폰',url:'/rates.html?tab=mobile&mode=direct&c=SKT&d=SKT-XD-3065&p=SKT-XP-969',at},
+      {title:'최근 알뜰폰 테스트',kind:'알뜰폰',url:'/rates.html?tab=mvno&mp=FREETKT-202611-7G&mprov=FREETKT',at},
+      {title:'온라인 특가 테스트',kind:'다이렉트',url:'/direct/',at}
+    ]));
+    localStorage.setItem('wb_rental_recent_v1',JSON.stringify([{id:'clover-2255',name:'최근 렌탈 테스트',brand:'코웨이',minMonthly:20000}]));
+  });
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('.wb-recent-panel').count(),0,'Homepage must not display cross-channel history');
   assert.equal(await page.locator('#home-other-products a[href^="/direct/"]').count(),0);
   await page.goto(origin+'/direct/',{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('.wb-recent-panel').count(),0,'Direct must not display store history');
   await page.locator('#sort').selectOption('average12');
   assert.deepEqual(await page.locator('#plans .plan').evaluateAll(cards=>cards.map(x=>Number(x.dataset.average12))),[8800,9900,10455,12105]);
   await page.locator('#qos').selectOption('1Mbps');
   assert.equal(await page.locator('#plans .plan:visible').count(),3);
   await page.goto(origin+'/rates.html?tab=mobile&mode=direct&c=SKT',{waitUntil:'domcontentloaded'});
+  const recent=page.locator('[data-panel="mobile"] [data-recent-tab="mobile"]');
+  await recent.waitFor({state:'visible'});
+  assert.match(await recent.innerText(),/최근 휴대폰 테스트/);
+  assert.doesNotMatch(await recent.innerText(),/최근 알뜰폰 테스트|최근 렌탈 테스트|온라인 특가 테스트/);
+  await recent.getByRole('button',{name:'기록 지우기'}).click();
+  assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('wb_rental_recent_v1')).some(x=>x.id==='clover-2255')),'Clearing handset history must preserve rental history');
   await page.locator('#device-browser-search').fill('A18');
   const card=page.locator('#device-browser-list .device-browser-card').filter({hasText:'갤럭시 A18'}).first();
   await card.locator('.wb-compare-trigger').click();
@@ -305,6 +323,13 @@ async function checkGrowth(page){
   const texts=await page.locator('#mvno-plan-picker-list .plan-option-card').allTextContents();
   assert(texts.length>0&&texts.every(t=>t.includes('QoS 소진 후 최대 1Mbps')));
   await page.locator('#mvno-plan-picker-close').click();
+  const mvnoRecent=page.locator('[data-panel="mvno"] [data-recent-tab="mvno"]');
+  assert.match(await mvnoRecent.textContent(),/최근 알뜰폰 테스트/);
+  assert.doesNotMatch(await mvnoRecent.textContent(),/최근 휴대폰 테스트|최근 렌탈 테스트|온라인 특가 테스트/);
+  await page.goto(origin+'/rental/#products',{waitUntil:'domcontentloaded'});
+  await page.locator('#recent-grid .recent-card').first().waitFor();
+  assert.match(await page.locator('#recent-grid').innerText(),/최근 렌탈 테스트/);
+  assert.equal(await page.locator('.wb-recent-panel').count(),0,'Rental uses its own existing cards only');
   console.log('Growth journey PASS: direct average sort and QoS, handset comparison, combined MVNO filters');
 }
 async function checkRentInstall(page) {
