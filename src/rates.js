@@ -40,7 +40,7 @@ function wbRenderMvnoPriceTerms(terms){
   const box=t("mvno-price-breakdown"),list=t("mvno-price-breakdown-list"),label=t("mvno-price-label");
   if(label)label.textContent=terms?.currentLabel||"알뜰폰 월요금";
   if(!box||!list)return;
-  box.hidden=!terms;list.replaceChildren();
+  box.hidden=!terms;box.dataset.current=terms?.current==null?"":String(terms.current);box.dataset.average12=terms?.average12==null?"":String(terms.average12);list.replaceChildren();
   box.dataset.quoteFacts=terms?[terms.currentLabel+": "+terms.currentText,...terms.details.map(([name,value])=>name+": "+value)].join(" · "):"";
   if(terms)for(const [name,value] of terms.details){
     const item=document.createElement("div"),key=document.createElement("dt"),val=document.createElement("dd");

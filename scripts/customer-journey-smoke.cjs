@@ -293,6 +293,12 @@ async function checkGrowth(page){
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('.wb-recent-panel').count(),0,'Homepage must not display cross-channel history');
   assert.equal(await page.locator('#home-other-products a[href^="/direct/"]').count(),0);
+  await page.locator('#wb-search-open').click();
+  await page.locator('#wb-search-input').fill('부모님폰');
+  await page.locator('#wb-search-results a[href*="purpose=senior"]').waitFor();
+  await page.locator('#wb-search-input').fill('인터넷만');
+  await page.locator('#wb-search-results a[href*="qt=none"]').waitFor();
+  await page.locator('#wb-search-close').click();
   await page.goto(origin+'/direct/',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('.wb-recent-panel').count(),0,'Direct must not display store history');
   await page.locator('#sort').selectOption('average12');

@@ -283,6 +283,8 @@ function assert(condition, message) {
   await page.goto('http://127.0.0.1:4173/rental/product/chp-7220n/', {waitUntil:'domcontentloaded'});
   await page.waitForFunction(() => document.querySelector('#monthly-fee')?.textContent !== '-');
   await page.waitForSelector('#generic-card-row:not([hidden])');
+  const cardLayout=await page.evaluate(()=>{const q=document.querySelector('.quote-box').getBoundingClientRect(),r=document.querySelector('#generic-card-row').getBoundingClientRect(),c=document.querySelector('#rental-card-select').getBoundingClientRect();return {q:q.width,r:r.width,c:c.width}});
+  assert(cardLayout.r>=cardLayout.q-6&&cardLayout.c>=cardLayout.r-42,'제휴카드 선택 영역이 모바일에서 반쪽으로 표시됩니다: '+JSON.stringify(cardLayout));
   const cowayMonthly = Number((await page.locator('#monthly-fee').textContent()).replace(/[^0-9]/g,''));
   assert(Number((await page.locator('#card-fee').textContent()).replace(/[^0-9]/g,''))===cowayMonthly,'카드 선택 전에는 기본 렌탈료여야 합니다.');
   await page.locator('#rental-card-select').selectOption('코웨이 ICON 우리카드');

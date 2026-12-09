@@ -2,15 +2,16 @@
 'use strict';
 const open=document.getElementById('wb-search-open'),dialog=document.getElementById('wb-search-dialog'),input=document.getElementById('wb-search-input'),results=document.getElementById('wb-search-results'),status=document.getElementById('wb-search-status');
 if(!open||!dialog||!input||!results||!status)return;
-const norm=x=>String(x||'').toLowerCase().replace(/[\s_-]+/g,'');
+const norm=x=>String(x||'').normalize('NFKC').toLowerCase().replace(/[\s_-]+/g,'');
 const rate=(params)=>'/rates.html?'+new URLSearchParams(params).toString();
 const entries=[
 ['휴대폰 기종·요금 계산','스마트폰 갤럭시 아이폰 공시지원금 선택약정','/rates.html?tab=mobile&mode=direct','휴대폰'],
-['부모님폰·효도폰','어르신 폴더폰','/rates.html?tab=mobile&purpose=senior','휴대폰'],
+['부모님폰·효도폰','어르신 폴더폰 부모님 휴대폰 카톡만 쓰는 폰 카카오톡 전화 문자 저렴한 스마트폰','/rates.html?tab=mobile&purpose=senior','휴대폰'],
 ['키즈폰','어린이 초등학생','/rates.html?tab=mobile&purpose=kids','휴대폰'],
-['알뜰폰 요금제·개통','프리티 유심 번호이동 MVNO','/rates.html?tab=mvno','요금제'],
+['알뜰폰 요금제·개통','프리티 이야기모바일 유심 번호이동 MVNO 카톡만 쓰는 폰 카카오톡 저렴한 요금제','/rates.html?tab=mvno','요금제'],
 ['선불폰 요금제·개통','선불 유심 충전','/rates.html?tab=prepaid','요금제'],
 ['인터넷·TV 가입','와이파이 IPTV 결합 약정 인터넷지원금','/rates.html?tab=internet','인터넷'],
+['인터넷만 가입 (TV 없이)','인터넷만 티비없이 TV없이 단독 인터넷 와이파이','/rates.html?tab=internet&qt=none&qfocus=compare','인터넷'],
 ['공신폰','공부폰 수험생 학생폰','/rates.html?tab=studyphone','공신폰'],
 ['웅비렌탈','렌탈 가전 대여 정수기','/rental/','렌탈'],
 ['정수기 렌탈','얼음 냉온 직수 코웨이 SK매직','/rental/water-purifier/','렌탈'],
@@ -64,7 +65,8 @@ function phoneLinks(item,raw){
 }
 const fetchJson=async(url,options={})=>{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(url,{...options,signal:ctl.signal});if(!r.ok)throw Error('검색 데이터 '+r.status);return await r.json()}finally{clearTimeout(timer)}};
 const api=(path)=>fetchJson('https://woongbi-quote-api.woongbts.workers.dev'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
-function planEntry(p,category,href,provider=''){return {name:p.name,keywords:[provider,p.carrier,p.network,p.data,p.monthly_fee,category].join(' '),href,category,detail:[provider||p.carrier||p.network,Number.isFinite(Number(p.monthly_fee))?'월 '+Number(p.monthly_fee).toLocaleString('ko-KR')+'원':''].filter(Boolean).join(' · ')}}
+function feeOf(p){const n=p.special_monthly_fee??p.monthly_fee;return n!==null&&n!==undefined&&String(n).trim()!==''&&Number.isFinite(Number(n))&&Number(n)>=0?Number(n):null}
+function planEntry(p,category,href,provider=''){const fee=feeOf(p);return {name:p.name,keywords:[provider,p.carrier,p.network,p.data,p.monthly_fee,category].join(' '),href,category,fee,dataText:String(p.data||''),detail:[provider||p.carrier||p.network,fee===null?'':'월 '+fee.toLocaleString('ko-KR')+'원',p.data].filter(Boolean).join(' · ')}}
 async function load(){
  if(loading)return loading;
  const add=items=>{dynamic.push(...items);render()};
@@ -73,7 +75,7 @@ async function load(){
  Promise.all([fetchJson('/data/catalog.json'),fetchJson('/data/devices-extra.json').catch(()=>({})),fetchJson('/data/iphone18.json').catch(()=>({})),planData.catch(()=>[])]).then(all=>{const map=new Map();all.slice(0,3).forEach(d=>(d.devices||[]).forEach(x=>map.set(x.id,x)));add(phoneEntries([...map.values()]));}),
  planData.then(plans=>add(plans.filter(p=>p.name&&p.id&&carriers.includes(p.carrier)).map(p=>planEntry(p,'통신사 요금제',rate({tab:'mobile',mode:'direct',src:'store-search',c:p.carrier,p:p.id}))))),
  fetchJson('/data/prepaid.json').then(data=>add((data.plans||[]).filter(p=>p.name&&p.id).map(p=>planEntry(p,'선불폰',rate({tab:'prepaid',pp:p.id,pprov:p.provider_id||''}),data.providers?.find(x=>x.id===p.provider_id)?.name)))),
- fetchJson('/rental/data/products.json').then(data=>add((data.products||[]).filter(p=>p.name&&p.id&&!['inactive','discontinued'].includes(p.availability)&&!/접수불가|접수중지/.test(p.name)).map(p=>({name:[p.brand,p.name].filter(Boolean).join(' '),keywords:[p.model,p.category,p.brand,p.shortDescription,'렌탈'].join(' '),href:'/rental/product.html?id='+encodeURIComponent(p.id),category:'렌탈',detail:[p.category,p.model].filter(Boolean).join(' · ')})))),
+ fetchJson('/rental/data/products.json').then(data=>add((data.products||[]).filter(p=>p.name&&p.id&&!['inactive','discontinued'].includes(p.availability)&&!/접수불가|접수중지/.test(p.name)).map(p=>({name:[p.brand,p.name].filter(Boolean).join(' '),keywords:[p.model,p.category,p.brand,({COWAY:'코웨이',CUCKOO:'쿠쿠',LG:'엘지',SK매직:'SK매직 에스케이매직'})[p.brand]||'',p.shortDescription,'렌탈'].join(' '),href:'/rental/product.html?id='+encodeURIComponent(p.id),category:'렌탈',detail:[p.category,p.model].filter(Boolean).join(' · ')})))),
  api('/catalog/mvno').then(data=>{const c=data.catalog;if(!data.ok||!c)throw Error('mvno');add((c.plans||[]).filter(p=>p.name&&p.id&&p.provider_id).map(p=>planEntry(p,'알뜰폰',rate({tab:'mvno',mp:p.id,mprov:p.provider_id}),c.providers?.find(x=>x.id===p.provider_id)?.name)));}),
  api('/quote/studyphone').then(data=>{if(!data.ok)throw Error('studyphone');add((data.items||[]).map(x=>x.plan).filter(p=>p?.name&&p.id).map(p=>planEntry(p,'공신폰',rate({tab:'studyphone',sp:p.id}))));})
  ]).then(out=>{catalogs=out.length;failed=out.filter(x=>x.status==='rejected').length;finished=true;render()});
@@ -81,6 +83,14 @@ async function load(){
 }
 const categoryOf=item=>item.kind==='phone'?'휴대폰':item.category==='요금제'?(item.name.includes('알뜰폰')?'알뜰폰':item.name.includes('선불폰')?'선불폰':'통신사 요금제'):item.category;
 function matchScore(item,raw){
+ const compact=norm(raw);
+ if(/^(부모님(?:폰|휴대폰)|효도폰|어르신(?:폰|휴대폰))$/.test(compact))return item.name==='부모님폰·효도폰'?0:null;
+ if(/카톡만|카카오톡만/.test(compact))return item.name==='부모님폰·효도폰'?0:item.name==='알뜰폰 요금제·개통'?1:null;
+ if(/^(인터넷만|인터넷단독|tv없이인터넷|티비없이인터넷)$/.test(compact))return item.name==='인터넷만 가입 (TV 없이)'?0:null;
+ const budget=compact.match(/(\d+(?:\.\d+)?)만원(이하|미만|이내|대)/)||compact.match(/(\d[\d,]*)원(이하|미만|이내|대)/);
+ if(budget&&/알뜰폰|mvno/.test(compact)){if(item.category!=='알뜰폰'||item.fee==null)return null;const unit=compact.includes('만원')?10000:1,n=Number(budget[1].replace(/,/g,''))*unit;const op=budget[2];return (op==='미만'?item.fee<n:op==='대'?item.fee>=n&&item.fee<n+unit:item.fee<=n)?item.fee/100000: null;}
+ if(/^(데이터무제한|무제한데이터|알뜰폰무제한|무제한알뜰폰)$/.test(compact)){if(!['알뜰폰','통신사 요금제'].includes(item.category)||(/알뜰폰/.test(compact)&&item.category!=='알뜰폰'))return null;return /무제한|unlimited|\d+(?:\.\d+)?\s*(?:Kbps|Mbps)/i.test(item.dataText||'')?0:null;}
+ if(compact==='얼음정수기'){return item.category==='렌탈'&&/얼음/.test(item.name)&&/정수기/.test(item.name)?0:null;}
  const tokens=raw.split(/\s+/).filter(Boolean);
  const hay=norm(item.name+' '+item.keywords),aHay=alias(item.name+' '+item.keywords),name=norm(item.name),q=norm(raw),an=alias(item.name),aq=alias(raw);
  if(!tokens.every(t=>hay.includes(norm(t))||(alias(t)&&aHay.includes(alias(t)))))return null;

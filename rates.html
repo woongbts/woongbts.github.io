@@ -371,7 +371,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 #prepaid-partners button.prepaid-online-apply:focus-visible{outline:3px solid #d69b30;outline-offset:3px}
 </style>
 <style>.mvno-qos-line{margin:0!important;font-size:16px!important;line-height:1.5;font-weight:800;color:#174e5c;background:#eaf3f2;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}</style>
-<link rel="stylesheet" href="/assets/growth-20261209.css?v=20261209-recent-scoped"></head>
+<link rel="stylesheet" href="/assets/growth-20261209.css?v=20261209-savings"></head>
 <body class="rate-page">
   <header class="rate-top">
     <div class="rate-wrap rate-nav">
@@ -422,7 +422,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   </div>
   <div id="s26-actions" class="s26-next" hidden>
     <div class="s26-online-head"><strong>전화·카톡 없이 온라인 접수</strong><p>지금 본 조건을 그대로 보내요. 매장에서 재고와 최종 조건을 확인한 뒤 안내해 드려요.</p></div>
-    <button class="s26-primary" type="button" id="s26-consult">이 견적으로 신청하기</button>
+    <button class="s26-primary" type="button" id="s26-consult">이 견적으로 상담신청</button>
     <a class="s26-benefit-link" href="#store-extra-benefits">매장 추가지원금 문의 (선택)</a>
     <button type="button" id="s26-visit">방문 예약</button><button type="button" id="s26-share">견적 공유</button><button type="button" id="s26-current">지금 월요금 비교</button>
   </div>
@@ -667,7 +667,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <section id="mobile-online-application" class="quote-online" aria-label="휴대폰 견적 온라인 접수" hidden>
                 <strong>전화·카톡 없이 온라인 접수</strong>
                 <p>매장 추가지원금은 이 견적에 포함하지 않았어요. 지금 본 조건을 그대로 보내면 매장에서 재고와 최종 조건을 확인한 뒤 안내해 드려요.</p>
-                <button type="button" id="mobile-quote-apply">이 견적으로 신청하기</button>
+                <button type="button" id="mobile-quote-apply">이 견적으로 상담신청</button>
                 <a href="#store-extra-benefits">매장 추가지원금 문의 (선택)</a>
               </section>
               <details id="mobile-current-compare" hidden>
@@ -690,7 +690,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <section class="rate-quote-choice" id="mobile-quote-choice" hidden aria-label="휴대폰 견적 다음 단계">
                 <strong id="mobile-total-24"></strong>
                 <p>카드 미적용 예상 견적입니다. 매장 추가지원금·결합·요금제 유지기간·부가서비스는 상담에서 확인해요.</p>
-                <div class="rate-quote-choice-links"><button type="button" class="primary" data-rate-quote-action="kakao" data-rate-kind="mobile">견적 복사하고 카톡 열기</button><button type="button" class="secondary" data-rate-quote-action="visit" data-rate-kind="mobile">이 조건으로 방문 예약</button><a class="phone" href="tel:0513437677" data-rate-quote-action="phone" data-rate-kind="mobile">전화 상담</a></div>
+                <div class="rate-quote-choice-links"><button type="button" class="primary" data-rate-quote-action="kakao" data-rate-kind="mobile">견적 복사하고 카톡 열기</button><button type="button" class="secondary" data-rate-quote-action="visit" data-rate-kind="mobile">방문 예약</button><a class="phone" href="tel:0513437677" data-rate-quote-action="phone" data-rate-kind="mobile">전화 상담</a></div>
                 <small id="mobile-quick-quote-status" role="status"></small>
                 <small>통신업 16년 · 만덕 한자리 7년째 · 개통 후 데이터 이전 상담</small>
               </section>
@@ -868,7 +868,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <div class="consult-copy-tools">
                 <button type="button" id="copy-studyphone-quote">선택내용 복사</button>
                 <button type="button" id="share-studyphone-quote">공유</button>
-                <button type="button" class="primary" id="consult-studyphone-quote">이 조건으로 상담</button>
+                <button type="button" class="primary" id="consult-studyphone-quote">이 견적으로 카톡 상담</button>
                 <small id="studyphone-quote-status" aria-live="polite"></small>
               </div>
               <div class="rate-actions"><a href="tel:0513437677">공신폰 전화상담</a><a class="kakao" href="http://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div>
@@ -990,11 +990,11 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <span class="result-label" id="mvno-price-label">알뜰폰 월요금</span>
               <strong id="mvno-total">—</strong>
               <p id="mvno-summary">통신사와 요금제를 선택하면 자동으로 반영됩니다.</p>
-              <section class="quote-condition-note mvno-price-breakdown" id="mvno-price-breakdown" aria-label="알뜰폰 할인 조건과 첫 12개월 요금" hidden><dl id="mvno-price-breakdown-list"></dl></section>
+              <section class="quote-condition-note mvno-price-breakdown" id="mvno-price-breakdown" aria-label="알뜰폰 할인 조건과 첫 12개월 요금" hidden><dl id="mvno-price-breakdown-list"></dl></section><details class="wb-saving" data-saving-kind="mvno" hidden><summary>지금 요금과 비교하기</summary><label>현재 월 통신요금 (원)<input data-saving-input type="number" min="0" max="10000000" step="1" inputmode="numeric" placeholder="예: 55000"></label><div data-saving-result role="status"></div><small>위약금·유심비·설치비 등 별도. 인터넷은 동일 서비스·결합조건으로 비교해 주세요.</small></details>
               <div class="consult-copy-tools">
                 <button type="button" id="copy-mvno-quote">선택내용 복사</button>
                 <button type="button" id="share-mvno-quote">공유</button>
-                <button type="button" class="primary" id="consult-mvno-quote">이 조건으로 상담</button>
+                <button type="button" class="primary" id="consult-mvno-quote">이 견적으로 카톡 상담</button>
                 <small id="mvno-quote-status" aria-live="polite"></small>
               </div>
               <div class="freet-selected-apply" id="freet-postpaid-selected" hidden><a class="freet-apply-link" id="freet-postpaid-selected-link" href="/freet/apply/?type=postpaid">프리티 후불 개통 신청 →</a><small>신청서 접수 후 웅비통신 확인 · 유심 발송</small></div>
@@ -1102,7 +1102,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
             </form>
             <div class="rate-card rate-result">
               <span class="result-label">예상 월 납부액</span>
-              <strong id="internet-total">—</strong>
+              <strong id="internet-total">—</strong><details class="wb-saving" data-saving-kind="internet" hidden><summary>지금 요금과 비교하기</summary><label>현재 월 인터넷·TV 요금 (원)<input data-saving-input type="number" min="0" max="10000000" step="1" inputmode="numeric" placeholder="예: 55000"></label><div data-saving-result role="status"></div><small>위약금·유심비·설치비 등 별도. 인터넷은 동일 서비스·결합조건으로 비교해 주세요.</small></details>
               <p class="monthly-total-help">매달 내는 금액입니다. 설치·출동비와 사은품은 이 금액에 포함되지 않아요.</p>
               <div class="result-breakdown">
                 <div><span>기본 월정액</span><b id="internet-result-base">—</b></div>
@@ -1132,7 +1132,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               </div>
               <section class="rate-quote-choice" id="internet-quote-choice" hidden aria-label="인터넷 견적 다음 단계">
                 <strong>인터넷·TV, 상담 방법을 골라주세요</strong><p>요금이나 결합이 궁금하면 카톡이나 전화로 먼저 물어보세요. 가입을 진행할 분은 설치 상담을 신청해 주세요.</p>
-                <div class="rate-quote-choice-links"><button type="button" class="primary" data-rate-quote-action="kakao" data-rate-kind="internet">견적 복사하고 카톡 상담</button><button type="button" class="secondary" data-rate-quote-action="install" data-rate-kind="internet">가입·설치 상담 신청</button><button type="button" class="secondary" data-rate-quote-action="visit" data-rate-kind="internet">매장 상담 예약</button><a class="phone" href="tel:0513437677" data-rate-quote-action="phone" data-rate-kind="internet">전화 상담</a></div>
+                <div class="rate-quote-choice-links"><button type="button" class="primary" data-rate-quote-action="kakao" data-rate-kind="internet">견적 복사하고 카톡 상담</button><button type="button" class="secondary" data-rate-quote-action="install" data-rate-kind="internet">가입·설치 상담 신청</button><button type="button" class="secondary" data-rate-quote-action="visit" data-rate-kind="internet">방문 예약</button><a class="phone" href="tel:0513437677" data-rate-quote-action="phone" data-rate-kind="internet">전화 상담</a></div>
                 <small id="internet-quick-quote-status" role="status"></small>
               </section>
               <div class="data-note">※ 고객사은품은 설치 후 1주일 이내 지급되며, 1년 이내 미납·정지 또는 해지 시 지급된 사은품 금액은 반환해 주셔야 합니다. TV 2대 이상은 동일 주소·동일 명의의 추가 TV 기준으로 계산하며, 복수단말 제공 여부와 세부 요금은 상품별로 달라질 수 있습니다.</div>
@@ -1241,7 +1241,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   <script src="assets/quote-handoff.js?v=20261207-single-bridge1" defer></script>
   <script src="/assets/plan-eligibility.js?v=20261208-budget1" defer></script>
 <script src="/assets/mvno-api-bridge.min.js?v=20261208-eyagi1" defer></script><script src="/assets/mvno-display.js?v=20261209-qos-hide-empty" defer></script><script src="/assets/studyphone-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/wired-master.js?v=20261021-lgutv3-1"></script>
-<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261209-no-sms-row" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261209-growth1" defer></script>
+<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261209-no-sms-row" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261209-savings" defer></script>
 <script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
 <script src="/assets/funnel-observer.js?v=20261209-growth1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261208-mvnochoose1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261208-prepaidconsult1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
@@ -1264,6 +1264,6 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
     if (trigger) trigger.click();
   }, { once: true });
 </script>
-<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261208-budget1" defer></script><script src="/assets/growth-journey.js?v=20261209-recent-scoped" defer></script></body>
+<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261209-intents" defer></script><script src="/assets/growth-journey.js?v=20261209-recent-scoped" defer></script><script src="/assets/savings-20261209.js?v=1" defer></script></body>
 </html>
 

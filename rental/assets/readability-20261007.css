@@ -256,3 +256,9 @@ button,
  .rental-apply-dialog .rental-apply-grid{grid-template-columns:minmax(0,1fr)}
  .rental-apply-dialog .rental-apply-grid>*{min-width:0}
 }
+
+/* Full-width affiliate-card quote row on every product route, including narrow screens. */
+.product-page .quote-box>#generic-card-row{grid-column:1/-1!important;width:100%;min-width:0;box-sizing:border-box;grid-template-columns:minmax(0,1fr) auto!important}
+.product-page #generic-card-row>.rental-card-calculator{grid-column:1/-1!important;width:100%;min-width:0;box-sizing:border-box}
+.product-page #generic-card-row select,.product-page #generic-card-row #rental-card-controls{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:560px){.product-page .quote-box>#generic-card-row{padding:14px 12px;grid-template-columns:minmax(0,1fr) auto!important}.product-page #generic-card-row .rental-card-calculator>strong{font-size:20px;word-break:keep-all}.product-page #generic-card-row .card-burden-title>span{word-break:keep-all}.product-page #generic-card-row #card-fee{font-size:clamp(20px,6vw,28px)!important}}
