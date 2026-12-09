@@ -637,12 +637,30 @@
   }
 
   function normalizeText(value) {
-    return String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    return String(value || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  const compactSearchText = value => normalizeText(value).replace(/[^\p{L}\p{N}]/gu, '');
+  const brandSearchGroups = [
+    ['코웨이', 'coway', '웅진코웨이', '웅진 코웨이'],
+    ['쿠쿠', 'cuckoo', '쿠쿠전자', '쿠쿠홈시스'],
+    ['lg', '엘지', 'lg전자', '엘지전자', 'lg퓨리케어', 'lg 퓨리케어', '엘지퓨리케어', '퓨리케어'],
+    ['sk매직', 'sk magic', 'skmagic', '에스케이매직', '매직'],
+    ['청호나이스', '청호', 'chungho', 'chungho nice'],
+    ['현대큐밍', '현대 큐밍', '큐밍', 'hyundai qming', 'hyundai quming', '현대렌탈서비스'],
+    ['유버스', '현대유버스', '현대 유버스', 'ubus', '현대미래']
+  ];
+
+  function brandSearchTerms(product) {
+    const fields = [product.brand, brandLabel(product.brand), product.manufacturer, product.rentalCompany].filter(Boolean);
+    const keys = fields.map(compactSearchText);
+    const aliases = brandSearchGroups.filter(group => group.some(alias => keys.includes(compactSearchText(alias)))).flat();
+    return [...fields, ...aliases];
   }
 
   function productText(product) {
     return normalizeText([
-      product.brand,
+      ...brandSearchTerms(product),
       product.name,
       product.model,
       product.category,
@@ -654,10 +672,23 @@
     ].join(' '));
   }
 
+  function matchesQuery(product, query) {
+    const normalized = normalizeText(query);
+    if (!normalized) return true;
+    const haystack = productText(product);
+    const compact = compactSearchText(haystack);
+    const whole = compactSearchText(normalized);
+    if (haystack.includes(normalized) || (whole && compact.includes(whole))) return true;
+    return normalized.split(' ').every(token => {
+      const key = compactSearchText(token);
+      return haystack.includes(token) || (key && compact.includes(key));
+    });
+  }
+
   function matchesBase(product) {
     if (state.brand && product.brand !== state.brand) return false;
     if (state.category && product.category !== state.category) return false;
-    if (state.query && !productText(product).includes(normalizeText(state.query))) return false;
+    if (state.query && !matchesQuery(product, state.query)) return false;
     return true;
   }
 
