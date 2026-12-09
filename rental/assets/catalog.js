@@ -214,8 +214,8 @@
   }
 
   function renderProduct(product) {
-    const validOptions = Array.isArray(product.options) ? product.options.filter(o => isSellableOption(o) && Number.isFinite(Number(o.monthly))) : [];
-    const pairedOffer = recommendationMetrics(product);
+    const validOptions = matchingCatalogOptions(product);
+    const pairedOffer = catalogMetrics(product);
     const minMonthly = pairedOffer?.minMonthly ?? null;
     const maxGift = pairedOffer?.maxGift ?? null;
     const optionHref = productHref(product) + (pairedOffer?.management && pairedOffer?.term
@@ -267,10 +267,13 @@
   }
 
   // Customer-facing monthly price and gift MUST belong to the same contract.
-  function recommendationMetrics(product) {
-    const validOptions = Array.isArray(product.options)
-      ? product.options.filter(o => isSellableOption(o) && Number.isFinite(Number(o.monthly)) && Number(o.monthly) >= 0)
-      : [];
+  function validPricedOptions(product) {
+    return (Array.isArray(product.options) ? product.options : []).filter(o =>
+      isSellableOption(o) && o.monthly != null && String(o.monthly).trim() !== '' && Number.isFinite(Number(o.monthly)) && Number(o.monthly) > 0);
+  }
+
+  function recommendationMetrics(product, options = validPricedOptions(product)) {
+    const validOptions = options;
     if (!validOptions.length) return null;
     const candidate = [...validOptions].sort((a,b) =>
       Number(a.monthly)-Number(b.monthly) ||
@@ -279,7 +282,7 @@
     const gift = candidate.gift == null || candidate.gift === '' ? null : Number(candidate.gift);
     return {
       minMonthly:Number(candidate.monthly),
-      maxGift:Number.isFinite(gift) && gift>=0 ? gift : null,
+      maxGift:gift != null && Number.isFinite(gift) && gift>=0 ? gift : null,
       term:candidate.term,
       management:candidate.management || '',
       managementLabel:candidate.managementLabel || candidate.management || '',
@@ -297,8 +300,7 @@
     }[category] || 50000);
   }
 
-  function recommendationScore(product) {
-    const m = recommendationMetrics(product);
+  function recommendationScore(product, m = recommendationMetrics(product)) {
     if (!m) return -1;
     const limit = monthlyComfortLimit(product.category);
     const over = Math.max(0, m.minMonthly - limit);
@@ -704,30 +706,34 @@
       const def = featureDefs.find(x => x.key === state.feature);
       if (def && !def.test(productText(product))) return false;
     }
-    const valid=(product.options||[]).filter(o=>isSellableOption(o)&&Number.isFinite(Number(o.monthly)));
-    if (state.budget) {
-      const min=valid.length?Math.min(...valid.map(o=>Number(o.monthly))):Infinity;
-      if (min>Number(state.budget)) return false;
-    }
-    if (state.management && !valid.some(o=>optionManagementMatches(o,state.management))) return false;
-    if (state.term && !valid.some(o=>String(o.term)===String(state.term))) return false;
-    return true;
+    return !(state.budget || state.management || state.term) || matchingCatalogOptions(product).length > 0;
+  }
+
+  function matchingCatalogOptions(product) {
+    return validPricedOptions(product).filter(o =>
+      (!state.budget || Number(o.monthly) <= Number(state.budget)) &&
+      (!state.management || optionManagementMatches(o,state.management)) &&
+      (!state.term || String(o.term) === String(state.term)));
+  }
+
+  function catalogMetrics(product) {
+    return recommendationMetrics(product, matchingCatalogOptions(product));
   }
 
   function filteredProducts() {
     const list=products.filter(p => p.availability !== 'inactive').filter(matches);
     return [...list].sort((a,b)=>{
-      const am=recommendationMetrics(a)||{},bm=recommendationMetrics(b)||{};
+      const am=catalogMetrics(a)||{},bm=catalogMetrics(b)||{};
       if(state.sort==='monthly') return (am.minMonthly??Infinity)-(bm.minMonthly??Infinity) || brandPreference(a).rank-brandPreference(b).rank;
       if(state.sort==='gift') return (bm.maxGift??-1)-(am.maxGift??-1) || (am.minMonthly??Infinity)-(bm.minMonthly??Infinity);
       if(state.sort==='brand') return brandPreference(a).rank-brandPreference(b).rank || brandLabel(a.brand).localeCompare(brandLabel(b.brand),'ko') || String(a.name).localeCompare(String(b.name),'ko');
-      return recommendationScore(b)-recommendationScore(a) || brandPreference(a).rank-brandPreference(b).rank || (am.minMonthly??Infinity)-(bm.minMonthly??Infinity);
+      return recommendationScore(b,catalogMetrics(b))-recommendationScore(a,catalogMetrics(a)) || brandPreference(a).rank-brandPreference(b).rank || (am.minMonthly??Infinity)-(bm.minMonthly??Infinity);
     });
   }
 
   function renderFeatureFilters() {
     if (!featureFilters) return;
-    const base = products.filter(p => p.availability !== 'inactive').filter(matchesBase);
+    const base = products.filter(p => p.availability !== 'inactive').filter(matchesBase).filter(p => !(state.budget || state.management || state.term) || matchingCatalogOptions(p).length > 0);
     if (state.feature) {
       const activeDef = featureDefs.find(x => x.key === state.feature);
       if (!activeDef || !base.some(p => activeDef.test(productText(p)))) state.feature = '';
@@ -821,7 +827,7 @@
       });
     }
 
-    const terms=[...new Set(activeProducts.flatMap(p=>(p.options||[]).filter(isSellableOption).map(o=>Number(o.term))).filter(Number.isFinite))].sort((a,b)=>a-b);
+    const terms=[...new Set(activeProducts.flatMap(p=>(p.options||[]).filter(isSellableOption).map(o=>Number(o.term))).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b);
     if(termFilter) termFilter.innerHTML='<option value="">전체</option>'+terms.map(term=>'<option value="'+term+'">'+term+'개월</option>').join('');
 
     searchInput?.addEventListener('input', () => {
