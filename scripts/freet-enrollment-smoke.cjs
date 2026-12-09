@@ -72,7 +72,7 @@ async function main() {
     await page.locator('#eyagi-postpaid-disclosure').evaluate(el=>el.open=true);
     const eyagi=page.locator('#eyagi-postpaid-list .eyagi-plan-card');
     await eyagi.first().waitFor({state:'visible'});
-    assert.equal(await eyagi.first().locator('.mvno-qos-line').innerText(),'QoS: 확인 필요');
+    assert.equal(await eyagi.first().locator('.mvno-qos-line').count(),0);
     assert.match(await eyagi.first().locator('a').getAttribute('href'),/^https:\/\/www\.eyagi\.co\.kr\/shop\/agent\//);
     await page.locator('[data-eyagi-network="LGU+"]').click();
     assert.equal(await page.locator('#eyagi-postpaid-list .eyagi-plan-card[data-network="SKT"]').count(),0);
@@ -93,8 +93,8 @@ async function main() {
       assert.match(await section.locator('[data-prepaid-count]').innerText(),/17개 요금제/);
       while(await section.locator('[data-prepaid-more]').isVisible())await section.locator('[data-prepaid-more]').click();
       assert.equal(await cards.count(),plans.length);
-      assert.equal(await section.locator('.mvno-qos-line').count(),plans.length);
-      for(let i=0;i<plans.length;i++){const speed=String(plans[i].data).match(/(\d+(?:\.\d+)?)\s*(Kbps|Mbps)/i);if(speed)assert((await cards.nth(i).locator('.mvno-qos-line').innerText()).includes(speed[1]+speed[2]));}
+      assert.equal(await section.locator('.mvno-qos-line').count(),plans.filter(p=>/\d+(?:\.\d+)?\s*(Kbps|Mbps)/i.test(String(p.data))).length);
+      for(let i=0;i<plans.length;i++){const speed=String(plans[i].data).match(/(\d+(?:\.\d+)?)\s*(Kbps|Mbps)/i);if(speed)assert((await cards.nth(i).locator('.mvno-qos-line').innerText()).includes(speed[1]+speed[2]));else assert.equal(await cards.nth(i).locator('.mvno-qos-line').count(),0);}
       for(let i=0;i<plans.length;i++){
         assert.equal(await cards.nth(i).locator('.prepaid-online-name').innerText(),plans[i].name);
         assert.match(await cards.nth(i).locator('.prepaid-online-price strong').innerText(),new RegExp(plans[i].monthly_fee.toLocaleString('ko-KR')+'원'));

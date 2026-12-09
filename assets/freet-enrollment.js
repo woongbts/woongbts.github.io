@@ -132,7 +132,7 @@
         const terms=[];
         if(Number.isInteger(duration)&&duration>0)terms.push('첫 '+duration+'개월 할인');
         if(after!=null&&after!==''&&Number.isFinite(Number(after))&&Number(after)>=0)terms.push('할인 종료 후 월 '+Number(after).toLocaleString('ko-KR')+'원');
-        card.append(top,name,dataLabel,make('p','mvno-qos-line',window.WoongbiMvnoDisplay.qosLabel(plan)),specs,price);
+        card.append(top,name,dataLabel,...(window.WoongbiMvnoDisplay.qosLabel(plan)?[make('p','mvno-qos-line',window.WoongbiMvnoDisplay.qosLabel(plan))]:[]),specs,price);
         if(terms.length)card.append(make('p','freet-visible-price-terms',terms.join(' · ')));
         card.append(actions);list.append(card);
       }
@@ -242,7 +242,7 @@
       if(Number.isInteger(duration)&&duration>0)terms.push('첫 '+duration+'개월 할인');
       if(after!=null&&after!==''&&Number.isFinite(Number(after))&&Number(after)>=0)terms.push('할인 종료 후 월 '+Number(after).toLocaleString('ko-KR')+'원');
       else if(Number(plan.regular_monthly_fee)>otherFee(plan)&&otherFee(plan)!==null)terms.push('할인 기간·종료 후 요금 확인 필요');
-      card.append(top,name,data,make('p','mvno-qos-line',window.WoongbiMvnoDisplay.qosLabel(plan)),specs,price);
+      card.append(top,name,data,...(window.WoongbiMvnoDisplay.qosLabel(plan)?[make('p','mvno-qos-line',window.WoongbiMvnoDisplay.qosLabel(plan))]:[]),specs,price);
       if(terms.length)card.append(make('p','other-readable-note',terms.join(' · ')));
       if(plan.customer_note)card.append(make('p','other-readable-note',String(plan.customer_note)));
       // Keep the phone option while letting visitors request a callback for this exact plan.
@@ -406,7 +406,7 @@
         const actions=make('div','eyagi-card-actions');
         const apply=make('a','freet-apply-link','가입신청 →');apply.href=api.href(p.network);
         actions.append(apply);
-        card.append(top,name,data,make('p','mvno-qos-line',window.WoongbiMvnoDisplay.qosLabel(p)),specs,price,actions);host.append(card);
+        card.append(top,name,data,...(window.WoongbiMvnoDisplay.qosLabel(p)?[make('p','mvno-qos-line',window.WoongbiMvnoDisplay.qosLabel(p))]:[]),specs,price,actions);host.append(card);
       }
     };
     document.querySelectorAll('[data-eyagi-network]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -440,7 +440,7 @@
             const specs=make('div','prepaid-online-specs');
             specs.append(make('span','','통화 '+p.voice),make('span','','문자 '+p.sms));
             const price=make('div','prepaid-online-price');price.append(make('span','','30일 기본료'),make('strong','',money(p.monthly_fee)));
-            card.append(top,name,data,make('p','mvno-qos-line',window.WoongbiMvnoDisplay.qosLabel(p)),specs,price);
+            card.append(top,name,data,...(window.WoongbiMvnoDisplay.qosLabel(p)?[make('p','mvno-qos-line',window.WoongbiMvnoDisplay.qosLabel(p))]:[]),specs,price);
             if(p.daily_fee)card.append(make('p','prepaid-online-note','일 '+money(p.daily_fee)+' 차감'));
             if(p.customer_note)card.append(make('p','prepaid-online-note',p.customer_note));
             const apply=make('button','prepaid-online-apply','상담신청 →');apply.type='button';apply.setAttribute('aria-label',p.name+' 상담신청');

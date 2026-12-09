@@ -32,13 +32,16 @@ for(const [data,base,qos] of [
   ['100GB + 5Mbps 무제한','100GB','소진 후 최대 5Mbps'],
   ['300MB+400Kbps','300MB','소진 후 최대 400Kbps'],
   ['매일 5GB+5Mbps','매일 5GB','소진 후 최대 5Mbps'],
-  ['5GB','5GB','확인 필요'],
-  ['완전 무제한','완전 무제한','속도 제한 없음'],
-  ['무제한','무제한','확인 필요'],
-  ['10GB (소진 후 안심옵션 없음)','10GB (소진 후 안심옵션 없음)','미제공 (소진 후 조건 확인)']
+  ['5GB','5GB',''],
+  ['완전 무제한','완전 무제한',''],
+  ['무제한','무제한',''],
+  ['10GB (소진 후 안심옵션 없음)','10GB (소진 후 안심옵션 없음)','']
 ]){const row=terms({data});assert.equal(row.base,base,data);assert.equal(row.qos,qos,data);}
 assert.equal(terms({data:'7GB',qos:'1Mbps'}).qos,'소진 후 최대 1Mbps');
-assert.equal(terms({data:'7GB+1Mbps',qos:'3Mbps'}).qos,'확인 필요');
+assert.equal(terms({data:'7GB+1Mbps',qos:'3Mbps'}).qos,'');
 console.log('QoS parsing and unknown-speed safeguards PASS');
 
-assert.equal(terms({data:'5GB',qos:'미제공'}).qos,'미제공 (소진 후 조건 확인)');
+assert.equal(terms({data:'5GB',qos:'미제공'}).qos,'');
+
+assert.equal(ctx.window.WoongbiMvnoDisplay.qosLabel({data:'5GB'}),'');
+assert.equal(ctx.window.WoongbiMvnoDisplay.qosLabel({data:'7GB+1Mbps'}),'QoS: 소진 후 최대 1Mbps');
