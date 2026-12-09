@@ -107,7 +107,7 @@ const assert=require('node:assert/strict');
    await page.locator('#home-direct-toggle').click();
    await page.locator('#home-self-compare').waitFor({state:'visible'});
    assert.equal(await page.locator('#home-direct-toggle').getAttribute('aria-expanded'),'true',target.name+' toggle reports the open menu');
-   const directLinks=await page.locator('#home-self-compare .home-direct-link').evaluateAll(nodes=>nodes.map(node=>{
+   const directLinks=await page.locator('#home-self-compare .home-direct-link, #home-other-products .home-direct-link').evaluateAll(nodes=>nodes.map(node=>{
      const box=node.getBoundingClientRect(),strong=node.querySelector('strong');
      return {
        href:node.getAttribute('href')||'',
@@ -117,13 +117,14 @@ const assert=require('node:assert/strict');
        titleColor:strong?getComputedStyle(strong).color:''
      };
    }));
-   assert.equal(directLinks.length,11,target.name+' eleven direct product links');
+   assert.equal(directLinks.length,11,target.name+' eleven distinct product links');
+   assert.equal(new Set(directLinks.map(x=>x.href)).size,11,target.name+' no duplicate product links');
    directLinks.forEach(x=>{
     assert.ok(x.href&&x.href!=='#',target.name+' direct link has a destination: '+JSON.stringify(x));
     assert.ok(x.height>=44,target.name+' direct link tall enough: '+JSON.stringify(x));
     assert.ok(x.left>=-3 && x.right<=target.width+3,target.name+' direct link fits viewport: '+JSON.stringify(x));
    });
-   for(const route of ['purpose=senior','purpose=kids','tab=studyphone','purpose=value','purpose=premium','tab=mvno','/freet/apply/','tab=internet','/rental/']){
+   for(const route of ['purpose=senior','purpose=kids','tab=studyphone','purpose=value','purpose=premium','tab=mvno','tab=prepaid','tab=internet','/rental/','/direct/']){
     assert.ok(directLinks.some(x=>x.href.includes(route)),target.name+' direct menu keeps '+route);
    }
    await page.locator('#home-direct-toggle').click();

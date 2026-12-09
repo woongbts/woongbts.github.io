@@ -300,6 +300,7 @@ async function checkGrowth(page){
   await page.locator('#mvno-plan-picker-close').click();
   await page.locator('[data-mvno-filter-group="qos"][data-mvno-filter-value="1Mbps"]').click();
   await page.locator('#mvno-sort').selectOption('average12');
+  assert.equal(await page.locator('#mvno-sort').inputValue(),'average12');
   await page.locator('#mvno-plan-picker-open').click();
   const texts=await page.locator('#mvno-plan-picker-list .plan-option-card').allTextContents();
   assert(texts.length>0&&texts.every(t=>t.includes('QoS 소진 후 최대 1Mbps')));
