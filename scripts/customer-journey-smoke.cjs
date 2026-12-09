@@ -275,7 +275,7 @@ async function checkLowData(page) {
   assert.equal(await filter.getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('#mvno-provider').inputValue(),'all');
   const cards=await page.locator('#mvno-plan-picker-list .plan-option-card strong').allTextContents();
-  assert.deepEqual(cards.sort(),['테스트 3GB','테스트 500MB'].sort(),'5GB 이상·일 단위·기본 데이터가 없는 상품을 제외해야 합니다.');
+  assert.deepEqual(cards.sort(),['테스트 3GB','테스트 500MB','이야기 데이터 1GB+','이야기안심 1GB+','이야기 라이트 100분 4.5GB+','요금걱정 제로 이야기 4.5GB+'].sort(),'5GB 미만 기본 데이터 및 신규 이야기모바일 상품을 모두 포함하고 5GB 이상·일 단위 상품은 제외해야 합니다.');
 }
 
 async function checkRentInstall(page) {

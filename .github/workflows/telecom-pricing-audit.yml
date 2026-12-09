@@ -1,0 +1,22 @@
+name: Telecom pricing audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/rates.min.js'
+      - 'src/rates.js'
+      - 'assets/recommend-api-bridge.min.js'
+      - '.github/scripts/test_telecom_pricing_audit.cjs'
+      - '.github/workflows/telecom-pricing-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/rates.min.js && node .github/scripts/test_telecom_pricing_audit.cjs

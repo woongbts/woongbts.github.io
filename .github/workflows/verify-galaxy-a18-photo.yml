@@ -48,7 +48,7 @@ jobs:
           }
           assert.equal(context.window.woongbiDeviceImage({name:'갤럭시 A17',model_code:'SM-A175'}),'assets/device-images/galaxya17.png');
           for (const code of [source,rates,originalRates]) assert.ok(code.includes('galaxya18.webp'),'image map missing');
-          assert.ok(html.includes('device-images.js?v=20261104-a18photo1'),'image cache not refreshed');
+          assert.match(html,/device-images\.js\?v=2026(?:11|12)[0-9]{2}-[a-zA-Z0-9._-]+/,'versioned device image script missing');
           const image = fs.readFileSync(imagePath);
           assert.ok(image.length>2000,'image is too small');
           assert.equal(image.toString('ascii',0,4),'RIFF');

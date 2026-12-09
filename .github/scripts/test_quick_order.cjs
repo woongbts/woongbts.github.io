@@ -28,7 +28,7 @@ assert.equal((homepage.match(/class="home-entry-(primary|secondary)"/g)||[]).len
 for(const marker of ['aria-hidden="true"','<p class="home-entry-phone"><a href="tel:0513437677">'])assert.ok(homepage.includes(marker),'entry area loses '+marker);
 
 const shortcuts=homepage.match(/<nav class="home-direct-grid" aria-label="다른 상품 바로가기">([\s\S]*?)<\/nav>/)?.[1]||'';
-for(const route of ['tab=mvno','/freet/apply/','tab=internet','/rental/'])assert.ok(shortcuts.includes(route),'direct shortcut missing: '+route);
+for(const route of ['tab=mvno','tab=prepaid','tab=internet','/rental/'])assert.ok(shortcuts.includes(route),'direct shortcut missing: '+route);
 
 // 2. The product menu keeps its anchor, its disclosure state and every deep link.
 assert.match(homepage,/id="home-self-compare" hidden aria-labelledby="home-direct-title"/,'product menu must start closed');
@@ -40,8 +40,7 @@ for(const link of [
   '/rates.html?tab=mobile&amp;purpose=value&amp;src=home-direct',
   '/rates.html?tab=mobile&amp;purpose=premium&amp;src=home-direct',
   '/rates.html?tab=mvno&amp;src=home-direct',
-  '/freet/apply/?type=postpaid',
-  '/freet/apply/?type=prepaid',
+  '/rates.html?tab=prepaid&amp;src=home-direct',
   '/rates.html?tab=internet&amp;src=home-direct',
   '/rental/?src=home-direct'
 ])assert.ok(homepage.includes('href="'+link+'"'),'product menu lost deep link: '+link);
