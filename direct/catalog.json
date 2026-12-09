@@ -1,0 +1,449 @@
+{
+  "date": "2026-12-09",
+  "source": "https://www.eyagi.co.kr/shop/agent/postpaid.php?tag=event&agent_code=GHS0251",
+  "count": 22,
+  "plans": [
+    {
+      "id": "5ec91358f9a8bb05",
+      "net": "LG U+",
+      "period": "6개월",
+      "duration": 6,
+      "name": "이야기 라이트 4.5GB+",
+      "data": "4.5GB",
+      "qos": "1Mbps",
+      "gb": 4.5,
+      "price": 10,
+      "after": 20900,
+      "average12": 10455,
+      "details": [
+        "집·이동전화 무제한",
+        "부가통화 300분",
+        "기본제공"
+      ],
+      "extras": []
+    },
+    {
+      "id": "7a268132c1085dbe",
+      "net": "LG U+",
+      "period": "6개월",
+      "duration": 6,
+      "name": "이야기 라이트 100분6GB+",
+      "data": "6GB",
+      "qos": "1Mbps",
+      "gb": 6,
+      "price": 10,
+      "after": 24200,
+      "average12": 12105,
+      "details": [
+        "100분",
+        "100건"
+      ],
+      "extras": []
+    },
+    {
+      "id": "c6c19c2458164bdb",
+      "net": "SKT",
+      "period": "평생",
+      "duration": null,
+      "name": "5G 함께이야기해S (200분+6GB)",
+      "data": "6GB",
+      "qos": "",
+      "gb": 6,
+      "price": 8800,
+      "after": 8800,
+      "average12": 8800,
+      "details": [
+        "200분",
+        "100건"
+      ],
+      "extras": [
+        "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
+      ]
+    },
+    {
+      "id": "f4302e48578bf6b6",
+      "net": "LG U+",
+      "period": "24개월",
+      "duration": 24,
+      "name": "이야기 라이트 200분6GB+",
+      "data": "6GB",
+      "qos": "1Mbps",
+      "gb": 6,
+      "price": 9900,
+      "after": 12100,
+      "average12": 9900,
+      "details": [
+        "데이터 테더링 기본 제공량 내에서 사용가능",
+        "200분",
+        "100건"
+      ],
+      "extras": []
+    },
+    {
+      "id": "79b461046657a219",
+      "net": "SKT",
+      "period": "평생",
+      "duration": null,
+      "name": "5G 함께이야기해S (200분+10GB)",
+      "data": "10GB",
+      "qos": "",
+      "gb": 10,
+      "price": 11000,
+      "after": 11000,
+      "average12": 11000,
+      "details": [
+        "200분",
+        "100건"
+      ],
+      "extras": [
+        "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
+      ]
+    },
+    {
+      "id": "ddc2466c1f2ec0a8",
+      "net": "KT",
+      "period": "평생",
+      "duration": null,
+      "name": "이야기K 5G 안심 6GB+",
+      "data": "6GB",
+      "qos": "400Kbps",
+      "gb": 6,
+      "price": 18700,
+      "after": 18700,
+      "average12": 18700,
+      "details": [
+        "집·이동전화 무제한",
+        "부가통화 50분",
+        "기본제공"
+      ],
+      "extras": []
+    },
+    {
+      "id": "f87526485f95199a",
+      "net": "SKT",
+      "period": "12개월",
+      "duration": 12,
+      "name": "함께이야기해S 무한 20GB",
+      "data": "20GB",
+      "qos": "",
+      "gb": 20,
+      "price": 18800,
+      "after": 23100,
+      "average12": 18800,
+      "details": [
+        "집·이동전화 무제한",
+        "부가통화 미제공",
+        "기본제공"
+      ],
+      "extras": []
+    },
+    {
+      "id": "cc6eda7fed21d3c1",
+      "net": "SKT",
+      "period": "평생",
+      "duration": null,
+      "name": "5G 함께이야기해S 무한 20GB",
+      "data": "20GB",
+      "qos": "",
+      "gb": 20,
+      "price": 19900,
+      "after": 19900,
+      "average12": 19900,
+      "details": [
+        "집·이동전화 무제한",
+        "부가통화 미제공",
+        "기본제공"
+      ],
+      "extras": []
+    },
+    {
+      "id": "9ecf519615698f6d",
+      "net": "SKT",
+      "period": "7개월",
+      "duration": 7,
+      "name": "이야기 스탠다드S 11GB+",
+      "data": "11GB(+매일 2GB)",
+      "qos": "3Mbps",
+      "gb": 11,
+      "price": 20000,
+      "after": 39600,
+      "average12": 28167,
+      "details": [
+        "데이터 테더링 11GB 내에서 사용가능",
+        "집·이동전화 무제한",
+        "부가통화 300분",
+        "기본제공"
+      ],
+      "extras": [
+        "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
+      ]
+    },
+    {
+      "id": "b1c283c24e59effa",
+      "net": "KT",
+      "period": "7개월",
+      "duration": 7,
+      "name": "이야기K 데이터 11GB",
+      "data": "11GB(+매일 2GB)",
+      "qos": "3Mbps",
+      "gb": 11,
+      "price": 20000,
+      "after": 39600,
+      "average12": 28167,
+      "details": [
+        "데이터 테더링 11GB 내에서 사용가능",
+        "집·이동전화 무제한",
+        "부가통화 300분",
+        "기본제공"
+      ],
+      "extras": []
+    },
+    {
+      "id": "b9ef6e30335b466f",
+      "net": "KT",
+      "period": "평생",
+      "duration": null,
+      "name": "이야기K 5G 안심 8GB+",
+      "data": "8GB",
+      "qos": "400Kbps",
+      "gb": 8,
+      "price": 20900,
+      "after": 20900,
+      "average12": 20900,
+      "details": [
+        "집·이동전화 무제한",
+        "부가통화 50분",
+        "기본제공"
+      ],
+      "extras": []
+    },
+    {
+      "id": "b3a8d17d438ca697",
+      "net": "KT",
+      "period": "평생",
+      "duration": null,
+      "name": "이야기K 5G 안심 10GB+",
+      "data": "10GB",
+      "qos": "400Kbps",
+      "gb": 10,
+      "price": 22000,
+      "after": 22000,
+      "average12": 22000,
+      "details": [
+        "집·이동전화 무제한",
+        "부가통화 50분",
+        "기본제공"
+      ],
+      "extras": []
+    },
+    {
+      "id": "ee255d2450481e77",
+      "net": "KT",
+      "period": "7개월",
+      "duration": 7,
+      "name": "이야기K 매일 5GB+",
+      "data": "매일 5GB",
+      "qos": "5Mbps",
+      "gb": 5,
+      "price": 23000,
+      "after": 44000,
+      "average12": 31750,
+      "details": [
+        "집·이동전화 무제한",
+        "부가통화 300분",
+        "기본제공"
+      ],
+      "extras": []
+    },
+    {
+      "id": "910a54f3ae1cd229",
+      "net": "SKT",
+      "period": "7개월",
+      "duration": 7,
+      "name": "이야기 스페셜S 100GB+",
+      "data": "100GB",
+      "qos": "5Mbps",
+      "gb": 100,
+      "price": 24000,
+      "after": 49500,
+      "average12": 34625,
+      "details": [
+        "데이터 테더링 30GB 내에서 사용가능",
+        "집·이동전화 무제한",
+        "부가통화 300분",
+        "기본제공"
+      ],
+      "extras": [
+        "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
+      ]
+    },
+    {
+      "id": "d791fe211da839ad",
+      "net": "LG U+",
+      "period": "24개월",
+      "duration": 24,
+      "name": "이야기 스탠다드 11GB+ (24개월)",
+      "data": "11GB(+매일 2GB)",
+      "qos": "3Mbps",
+      "gb": 11,
+      "price": 26400,
+      "after": 39600,
+      "average12": 26400,
+      "details": [
+        "데이터 테더링 11GB 내에서 사용가능",
+        "집·이동전화 무제한",
+        "부가통화 300분",
+        "기본제공"
+      ],
+      "extras": [
+        "LGU+ 인터넷+IPTV와 결합 시 상품권 15만원 증정"
+      ]
+    },
+    {
+      "id": "82d0640db621c101",
+      "net": "SKT",
+      "period": "평생",
+      "duration": null,
+      "name": "5G 함께이야기해S (500분+30GB)",
+      "data": "30GB",
+      "qos": "",
+      "gb": 30,
+      "price": 28600,
+      "after": 28600,
+      "average12": 28600,
+      "details": [
+        "500분",
+        "200건"
+      ],
+      "extras": []
+    },
+    {
+      "id": "d8d6df5adc987ad8",
+      "net": "LG U+",
+      "period": "24개월",
+      "duration": 24,
+      "name": "이야기 스페셜 매일5GB+(24개월)",
+      "data": "매일 5GB",
+      "qos": "5Mbps",
+      "gb": 5,
+      "price": 30800,
+      "after": 46200,
+      "average12": 30800,
+      "details": [
+        "데이터 테더링 11GB 내에서 사용가능",
+        "집·이동전화 무제한",
+        "부가통화 300분",
+        "기본제공"
+      ],
+      "extras": [
+        "LGU+ 인터넷+IPTV와 결합 시 상품권 15만원 증정"
+      ]
+    },
+    {
+      "id": "b8397faf9ec36363",
+      "net": "LG U+",
+      "period": "24개월",
+      "duration": 24,
+      "name": "이야기 스페셜 100GB+(24개월)",
+      "data": "100GB",
+      "qos": "5Mbps",
+      "gb": 100,
+      "price": 30800,
+      "after": 46200,
+      "average12": 30800,
+      "details": [
+        "데이터 테더링 11GB 내에서 사용가능",
+        "집·이동전화 무제한",
+        "부가통화 300분",
+        "기본제공"
+      ],
+      "extras": [
+        "LGU+ 인터넷+IPTV와 결합 시 상품권 15만원 증정"
+      ]
+    },
+    {
+      "id": "5f4a03516ac53974",
+      "net": "KT",
+      "period": "6개월",
+      "duration": 6,
+      "name": "이야기K 데이터 10GB",
+      "data": "10GB(+매일 2GB)",
+      "qos": "3Mbps",
+      "gb": 10,
+      "price": 34100,
+      "after": 38500,
+      "average12": 36300,
+      "details": [
+        "데이터 테더링 10GB 내에서 사용가능",
+        "집·이동전화 무제한",
+        "부가통화 200분",
+        "기본제공"
+      ],
+      "extras": []
+    },
+    {
+      "id": "6f5c100525a9aab7",
+      "net": "SKT",
+      "period": "7개월",
+      "duration": 7,
+      "name": "5G 이야기 무한 110GB",
+      "data": "110GB",
+      "qos": "5Mbps",
+      "gb": 110,
+      "price": 44000,
+      "after": 47300,
+      "average12": 45375,
+      "details": [
+        "데이터 테더링 48GB 내에서 사용가능",
+        "집·이동전화 무제한",
+        "부가통화 300분",
+        "기본제공"
+      ],
+      "extras": [
+        "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
+      ]
+    },
+    {
+      "id": "6f855aaaee505bea",
+      "net": "SKT",
+      "period": "7개월",
+      "duration": 7,
+      "name": "5G 이야기 무한 200GB",
+      "data": "200GB",
+      "qos": "5Mbps",
+      "gb": 200,
+      "price": 49800,
+      "after": 53100,
+      "average12": 51175,
+      "details": [
+        "데이터 테더링 40GB 내에서 사용가능",
+        "집·이동전화 무제한",
+        "부가통화 300분",
+        "기본제공"
+      ],
+      "extras": [
+        "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
+      ]
+    },
+    {
+      "id": "482f7deb8ccd751d",
+      "net": "KT",
+      "period": "평생",
+      "duration": null,
+      "name": "이야기K 5G 스페셜(지니뮤직)",
+      "data": "200GB",
+      "qos": "10Mbps",
+      "gb": 200,
+      "price": 52800,
+      "after": 52800,
+      "average12": 52800,
+      "details": [
+        "데이터 테더링 20GB 내에서 사용가능",
+        "집·이동전화 무제한",
+        "부가통화 300분",
+        "기본제공"
+      ],
+      "extras": []
+    }
+  ]
+}
