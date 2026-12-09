@@ -273,7 +273,7 @@ function assert(condition, message) {
   const canonical = await page.locator('#product-canonical').getAttribute('href');
   assert(canonical && canonical.includes('/rental/product/clv-10316/'), '상품 canonical URL이 깨끗한 상품 경로로 갱신되지 않았습니다.');
   const freshnessText = await page.locator('#product-freshness').textContent();
-  assert(/최근 정책 확인 \d{4}\.\d{2}\.\d{2}/.test(freshnessText || ''), '상품 정책 확인일 표시가 없습니다.');
+  assert(/자료 갱신 \d{4}\.\d{2}\.\d{2}/.test(freshnessText || ''), '상품 정책 확인일 표시가 없습니다.');
   assert(await page.locator('.product-trust-section').count() === 1, '상품 상세 안심 상담 영역이 없습니다.');
   const generatedDescription = await page.locator('#generic-description').textContent();
   assert(generatedDescription && generatedDescription.includes('비교'), '웅비렌탈 자체 상품 설명이 생성되지 않았습니다.');
