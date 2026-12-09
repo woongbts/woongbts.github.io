@@ -13,7 +13,7 @@ for(const root of document.querySelectorAll('[data-saving-kind]')){
   line('현재 등록 월요금 기준',old-current);
   if(kind==='mvno'){
    const avg=amount(source.dataset.average12);
-   if(avg!==null)line('첫 12개월 월평균 기준',old-avg);else{const p=document.createElement('small');p.textContent='할인 종료 후 요금이 확인되지 않아 연간 비교는 표시하지 않습니다.';out.append(p)}
+   if(avg!==null){line('첫 12개월 월평균 기준',old-avg);const total=amount(source.dataset.firstYear);if(total!==null)line('첫 12개월 합계 기준',12*old-total)}else{const p=document.createElement('small');p.textContent='할인 종료 후 요금이 확인되지 않아 연간 비교는 표시하지 않습니다.';out.append(p)}
   }else line('12개월 동일 조건 유지 시',12*(old-current));
  };
  input.addEventListener('input',refresh);new MutationObserver(refresh).observe(source,{attributes:kind==='mvno',childList:true,subtree:true,characterData:true});refresh();

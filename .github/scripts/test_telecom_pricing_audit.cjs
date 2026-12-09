@@ -50,3 +50,5 @@ assert.equal(promo.average12,5005);assert.equal(unknown.average12,null);
 assert(code.includes('$.qos!=="all"'));assert(code.includes('"average12"===t'));
 
 const markup=fs.readFileSync('rates.html','utf8');assert.match(markup,/<select id="mvno-sort">[^]*?<option value="average12">[^]*?<\/select>/);assert(!/<select id="plan-picker-sort">(?:(?!<\/select>)[\s\S])*value="average12"/.test(markup));
+
+assert.equal(promo.firstYear,60060);assert.equal(unknown.firstYear,null);

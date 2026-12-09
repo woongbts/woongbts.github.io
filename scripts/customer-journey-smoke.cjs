@@ -12,7 +12,7 @@ const mvno = {
     ['FREETKT-TEST-BORDER','테스트 5GB','5GB',10900],
     ['FREETKT-TEST-DAILY','테스트 매일 2GB','매일 2GB',18000],
     ['FREETKT-TEST-UNLIMITED','테스트 무제한','무제한',25000]
-  ].map(([id,name,data,monthly_fee])=>({id,name,data,monthly_fee,provider_id:provider.id,network:'KT',voice:'100분',sms:'100건'}))
+  ].map(([id,name,data,monthly_fee])=>({id,name,data,monthly_fee,provider_id:provider.id,network:'KT',voice:'100분',sms:'100건',...(id==='FREETKT-TEST-THROTTLE'?{promotion_months:6,post_promo_monthly_fee:16500}:{})}))
 };
 const quotedMonthly = 88765;
 const quote = {known:true,monthly:quotedMonthly,planFee:55000,price:900000,support:300000,principal:600000,service:55000,contractDiscount:13750,inst:{monthly:33765,fee:8000}};

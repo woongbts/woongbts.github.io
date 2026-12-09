@@ -34,13 +34,13 @@ function wbMvnoPriceTerms(plan){
     ...(original!==null&&original!==current?[["등록 정상가 (참고)",e(original)+" · 종료 후 요금과 별개"]]:[]),
     ["첫 12개월 요금 합계",firstYear===null?"상담 확인":e(firstYear)+" · 유심비·가입비 등 별도"],...(average12===null?[]:[["12개월 월평균",e(average12)+" · 유심비·가입비 등 별도"]])
   ];
-  return{currentLabel,current,currentText:current===null?"상담 확인":e(current),details,average12};
+  return{currentLabel,current,currentText:current===null?"상담 확인":e(current),details,average12,firstYear};
 }
 function wbRenderMvnoPriceTerms(terms){
   const box=t("mvno-price-breakdown"),list=t("mvno-price-breakdown-list"),label=t("mvno-price-label");
   if(label)label.textContent=terms?.currentLabel||"알뜰폰 월요금";
   if(!box||!list)return;
-  box.hidden=!terms;box.dataset.current=terms?.current==null?"":String(terms.current);box.dataset.average12=terms?.average12==null?"":String(terms.average12);list.replaceChildren();
+  box.hidden=!terms;box.dataset.current=terms?.current==null?"":String(terms.current);box.dataset.average12=terms?.average12==null?"":String(terms.average12);box.dataset.firstYear=terms?.firstYear==null?"":String(terms.firstYear);list.replaceChildren();
   box.dataset.quoteFacts=terms?[terms.currentLabel+": "+terms.currentText,...terms.details.map(([name,value])=>name+": "+value)].join(" · "):"";
   if(terms)for(const [name,value] of terms.details){
     const item=document.createElement("div"),key=document.createElement("dt"),val=document.createElement("dd");
