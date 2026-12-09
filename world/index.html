@@ -87,11 +87,11 @@ a{-webkit-tap-highlight-color:transparent}
 .formula{border-radius:18px;font-size:.87rem}
 @media(max-width:560px){.direct-feature{margin-top:13px}.direct-feature a{gap:11px;padding:18px 14px;min-height:108px;border-radius:17px}.direct-symbol{flex-basis:46px;width:46px;height:46px;border-radius:12px}.direct-symbol svg{width:26px;height:26px}.direct-name{font-size:1.21rem}.direct-name small{font-size:.67rem}.direct-headline{font-size:1.25rem}.direct-detail{font-size:.91rem}.direct-arrow{font-size:1.3rem}.formula{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.direct-feature a{transition:none}.direct-feature a:hover{transform:none}}
-.direct-price{font-size:1.35rem;font-weight:900;line-height:1.25;color:#fff;letter-spacing:-.04em}
-.direct-price b{font-size:clamp(2.2rem,8vw,3.1rem);color:#ffe078;font-weight:950;letter-spacing:-.06em}
+.direct-price{display:block;font-size:1.45rem;font-weight:900;line-height:1.3;color:#fff;letter-spacing:-.045em;word-break:keep-all}
+.direct-price b{font-size:clamp(2.1rem,7vw,2.7rem);color:#ffe078;font-weight:950;letter-spacing:-.06em;white-space:nowrap}
 .direct-terms{color:#e2edfa;font-size:.9rem;line-height:1.55;font-weight:650}
 .direct-feature [hidden]{display:none!important}
-@media(max-width:560px){.direct-price{font-size:1.12rem}.direct-terms{font-size:.84rem}}
+@media(max-width:560px){.direct-price{font-size:1.28rem}.direct-terms{font-size:.84rem}}
 </style>
 </head>
 <body>
@@ -107,7 +107,7 @@ a{-webkit-tap-highlight-color:transparent}
 <section class="direct-feature" aria-label="웅비다이렉트 온라인 알뜰폰 특가">
 <a href="/direct/?src=world-feature">
 <span class="direct-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4M10 5h4"/></svg></span>
-<span class="direct-copy"><strong class="direct-name">웅비다이렉트 <small>DIRECT</small></strong><span class="direct-headline">알뜰폰 온라인 특가</span><span class="direct-price" id="direct-promo" hidden>월 <b>10원</b> 요금제</span><span class="direct-detail">전국 어디서나 온라인 가입신청</span><span class="direct-terms" id="direct-terms" hidden>6개월 할인 · 이후 월 20,900원부터<br>12월 8일 확인 기준 · 특가 변경·종료 가능</span></span>
+<span class="direct-copy"><strong class="direct-name">웅비다이렉트 <small>DIRECT</small></strong><span class="direct-headline">알뜰폰 온라인 특가</span><span class="direct-price"><b>10원</b> 요금제 확인하기</span><span class="direct-detail">전국 어디서나 온라인 가입신청</span><span class="direct-terms">첫 6개월 특가 · 이후 월 20,900원부터<br>12월 8일 확인 기준 · 현재 가입 가능 여부 확인</span></span>
 <span class="direct-arrow" aria-hidden="true">→</span>
 </a>
 </section>
@@ -154,8 +154,6 @@ a{-webkit-tap-highlight-color:transparent}
 </main>
 <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script>
 <script src="/assets/site-analytics.min.js?v=20261009-owner1" defer></script>
-<script>
-(function(){try{const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());if(today==="2026-12-08"){document.getElementById("direct-promo").hidden=false;document.getElementById("direct-terms").hidden=false;document.getElementById("direct-bottom-label").textContent="알뜰폰 10원 요금제는?";}}catch(e){/* keep evergreen copy if date check fails */}})();
-</script>
+
 </body>
 </html>
