@@ -331,6 +331,17 @@ async function checkGrowth(page){
   const mvnoRecent=page.locator('[data-panel="mvno"] [data-recent-tab="mvno"]');
   assert.match(await mvnoRecent.textContent(),/최근 알뜰폰 테스트/);
   assert.doesNotMatch(await mvnoRecent.textContent(),/최근 휴대폰 테스트|최근 렌탈 테스트|온라인 특가 테스트/);
+  await page.locator('#mvno-plan-picker-open').click();
+  await page.locator('#mvno-plan-picker-list .plan-option-card').filter({hasText:'테스트 3GB'}).click();
+  const savings=page.locator('[data-saving-kind="mvno"]');await savings.waitFor({state:'visible'});
+  await savings.locator('summary').click();await savings.locator('input').fill('55000');
+  const savingText=await savings.locator('[data-saving-result]').innerText();
+  assert.match(savingText,/48,500원 절약/);assert.match(savingText,/43,500원 절약/);assert.match(savingText,/522,000원 절약/);
+  await page.locator('#mvno-plan-picker-open').click();
+  const old=page.locator('[data-mvno-filter-group="qos"][data-mvno-filter-value="all"]');
+  await page.locator('#mvno-plan-picker-close').click();await old.click();
+  await page.locator('#mvno-plan-picker-open').click();await page.locator('#mvno-plan-picker-list .plan-option-card').filter({hasText:'테스트 500MB'}).click();
+  assert.match(await savings.locator('[data-saving-result]').innerText(),/연간 비교는 표시하지 않습니다/);
   await page.goto(origin+'/rental/#products',{waitUntil:'domcontentloaded'});
   await page.locator('#recent-grid .recent-card').first().waitFor();
   assert.match(await page.locator('#recent-grid').innerText(),/최근 렌탈 테스트/);
