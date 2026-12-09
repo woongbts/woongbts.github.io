@@ -63,7 +63,7 @@ jobs:
           for(const budget of [20000,30000,50000]) for(const management of ['self','visit']) for(const term of ['36','48','60','72']){
             Object.assign(state,{budget,management,term});
             for(const p of active){
-              const expected=(p.options||[]).filter(o=>o.monthly!=null&&String(o.monthly).trim()!==''&&Number(o.monthly)>0&&!/(?:^|\\s)단종\\//.test([o.managementLabel,o.sourceOption,o.care].filter(Boolean).join(' '))&&Number(o.monthly)<=budget&&String(o.term)===term&&(management==='self'?/자가|셀프|self/i:/방문|visit/i).test([o.management,o.managementLabel,o.care,o.sourceOption].filter(Boolean).join(' ')));
+              const expected=(p.options||[]).filter(o=>o.monthly!=null&&String(o.monthly).trim()!==''&&Number(o.monthly)>0&&!/(?:^|\s)단종\//.test([o.managementLabel,o.sourceOption,o.care].filter(Boolean).join(' '))&&Number(o.monthly)<=budget&&String(o.term)===term&&(management==='self'?/자가|셀프|self/i:/방문|visit/i).test([o.management,o.managementLabel,o.care,o.sourceOption].filter(Boolean).join(' ')));
               const actual=filterFn.matchingCatalogOptions(p);
               assert.equal(actual.length,expected.length,p.id+' combined filters');
               if(expected.length){assert.equal(filterFn.catalogMetrics(p).minMonthly,Math.min(...expected.map(o=>Number(o.monthly))));changed++;}
