@@ -47,6 +47,9 @@ async function main() {
     await page.goto(root+'/rates.html?tab=mvno#freet-postpaid-feature',{waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.querySelectorAll('#freet-postpaid-list .freet-plan-card').length===5,{timeout:30000});
     const cards=await page.locator('#freet-postpaid-list .freet-plan-card').allTextContents();
+    assert.equal(await page.locator('#freet-postpaid-list .mvno-qos-line').count(),5);
+    assert.equal(await page.locator('#freet-postpaid-list .freet-readable-data').first().innerText(),'7GB');
+    assert.match(await page.locator('#freet-postpaid-list .mvno-qos-line').first().innerText(),/소진 후 최대 1Mbps/);
     assert.ok(cards.some(x=>x.includes('SKT'))&&cards.some(x=>x.includes('KT'))&&cards.some(x=>x.includes('LG U+')),cards.join('; '));
     assert.equal(await page.locator('#freet-postpaid-list a.freet-apply-link').count(),5);
     assert.match(await page.locator('#freet-postpaid-list a.freet-apply-link').first().getAttribute('href'),/^\/freet\/apply\/\?type=postpaid&plan=FREET/);
@@ -55,6 +58,10 @@ async function main() {
     await page.locator('[data-mvno-mode="all"]').click();
     await page.locator('#mvno-provider').selectOption('FREETKT');
     await page.locator('#mvno-plan').selectOption('FREETKT-202611-7G');
+    assert.match(await page.locator('#mvno-detail').innerText(),/QoS: 소진 후 최대 1Mbps/);
+    await page.locator('#mvno-plan-picker-open').click();
+    assert.match(await page.locator('#mvno-plan-picker-list [data-plan-id="FREETKT-202611-7G"]').innerText(),/QoS 소진 후 최대 1Mbps/);
+    await page.locator('#mvno-plan-picker-close').click();
     assert.equal(await page.locator('#freet-postpaid-selected-link').getAttribute('href'),'/freet/apply/?type=postpaid&plan=FREETKT-202611-7G');
     assert.match(await page.locator('#mvno-enrollment-channel').innerText(),/온라인 개통신청/);
     await page.locator('#mvno-provider').selectOption('OTHER');
@@ -65,10 +72,12 @@ async function main() {
     await page.locator('#eyagi-postpaid-disclosure').evaluate(el=>el.open=true);
     const eyagi=page.locator('#eyagi-postpaid-list .eyagi-plan-card');
     await eyagi.first().waitFor({state:'visible'});
+    assert.equal(await eyagi.first().locator('.mvno-qos-line').innerText(),'QoS: 확인 필요');
     assert.match(await eyagi.first().locator('a').getAttribute('href'),/^https:\/\/www\.eyagi\.co\.kr\/shop\/agent\//);
     await page.locator('[data-eyagi-network="LGU+"]').click();
     assert.equal(await page.locator('#eyagi-postpaid-list .eyagi-plan-card[data-network="SKT"]').count(),0);
     assert((await eyagi.evaluateAll(cards=>cards.every(c=>c.dataset.network==='LGU+'))));
+    assert.match(await eyagi.first().locator('.mvno-qos-line').innerText(),/소진 후 최대 1Mbps/);
     console.log('POSTPAID_FREET_AND_EYAGI_OK');
 
     await page.locator('[data-tab="prepaid"]').click();
@@ -84,6 +93,8 @@ async function main() {
       assert.match(await section.locator('[data-prepaid-count]').innerText(),/17개 요금제/);
       while(await section.locator('[data-prepaid-more]').isVisible())await section.locator('[data-prepaid-more]').click();
       assert.equal(await cards.count(),plans.length);
+      assert.equal(await section.locator('.mvno-qos-line').count(),plans.length);
+      for(let i=0;i<plans.length;i++){const speed=String(plans[i].data).match(/(\d+(?:\.\d+)?)\s*(Kbps|Mbps)/i);if(speed)assert((await cards.nth(i).locator('.mvno-qos-line').innerText()).includes(speed[1]+speed[2]));}
       for(let i=0;i<plans.length;i++){
         assert.equal(await cards.nth(i).locator('.prepaid-online-name').innerText(),plans[i].name);
         assert.match(await cards.nth(i).locator('.prepaid-online-price strong').innerText(),new RegExp(plans[i].monthly_fee.toLocaleString('ko-KR')+'원'));
@@ -119,6 +130,7 @@ async function main() {
     await page.waitForFunction(()=>document.querySelector('#chosen-content')?.hidden===false);
     assert.match(await page.locator('#chosen-name').innerText(), /KT망.*데이터안심7G/);
     assert.match(await page.locator('#chosen-facts').innerText(), /19,800원/);
+    assert.match(await page.locator('#chosen-facts').innerText(), /QoS: 소진 후 최대 1Mbps/);
     await page.context().grantPermissions(['clipboard-read','clipboard-write']);
     await page.locator('#copy-plan').click();
     assert.match(await page.evaluate(()=>navigator.clipboard.readText()), /KT망.*데이터안심7G/);

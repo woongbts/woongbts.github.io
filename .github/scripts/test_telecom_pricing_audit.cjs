@@ -40,3 +40,5 @@ for(const [data,base,qos] of [
 assert.equal(terms({data:'7GB',qos:'1Mbps'}).qos,'소진 후 최대 1Mbps');
 assert.equal(terms({data:'7GB+1Mbps',qos:'3Mbps'}).qos,'확인 필요');
 console.log('QoS parsing and unknown-speed safeguards PASS');
+
+assert.equal(terms({data:'5GB',qos:'미제공'}).qos,'미제공 (소진 후 조건 확인)');
