@@ -45,3 +45,6 @@ assert.equal(terms({data:'5GB',qos:'미제공'}).qos,'');
 
 assert.equal(ctx.window.WoongbiMvnoDisplay.qosLabel({data:'5GB'}),'');
 assert.equal(ctx.window.WoongbiMvnoDisplay.qosLabel({data:'7GB+1Mbps'}),'QoS: 소진 후 최대 1Mbps');
+
+assert.equal(promo.average12,5005);assert.equal(unknown.average12,null);
+assert(code.includes('$.qos!=="all"'));assert(code.includes('"average12"===t'));

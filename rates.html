@@ -371,7 +371,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 #prepaid-partners button.prepaid-online-apply:focus-visible{outline:3px solid #d69b30;outline-offset:3px}
 </style>
 <style>.mvno-qos-line{margin:0!important;font-size:16px!important;line-height:1.5;font-weight:800;color:#174e5c;background:#eaf3f2;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}</style>
-</head>
+<link rel="stylesheet" href="/assets/growth-20261209.css?v=1"></head>
 <body class="rate-page">
   <header class="rate-top">
     <div class="rate-wrap rate-nav">
@@ -518,7 +518,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
               <div class="device-browser-head">
                 <div><span>DIRECT DEVICE FINDER</span><h3>기종별 월 납부액을 비교해 보세요</h3><p>통신사·가입유형·기준 요금제를 고르면 매달 내는 기기 할부금과 통신요금을 합쳐 보여드려요.</p></div>
               </div>
-              <div class="device-browser-controls">
+              <section id="wb-carrier-compare" class="wb-growth-panel" hidden aria-live="polite"><h3>같은 기종 통신 3사 비교</h3><p id="wb-carrier-compare-title"></p><label>비교 기준<select id="wb-carrier-data"><option value="low">월 기본 데이터 1GB 이상</option><option value="mid">월 기본 데이터 10GB 이상</option><option value="high">월 기본 데이터 50GB 이상</option><option value="unlimited">무제한 표기 요금제</option></select></label><button type="button" id="wb-carrier-run">비교 계산</button><button type="button" id="wb-carrier-close">닫기</button><div id="wb-carrier-results"></div><small>같은 기종·가입유형·24개월 할부, 일반 가입 가능 요금제 중 기준 충족 최저 기본료. 통신사별 데이터·혜택은 다를 수 있습니다. 매장 추가지원금·결합·복지·카드 할인 미반영.</small></section><div class="device-browser-controls">
                 <label>통신사<select id="device-browser-carrier"><option>SKT</option><option>KT</option><option>LGU+</option></select></label>
                 <label>가입유형<select id="device-browser-join"><option>번호이동</option><option>기기변경</option><option>신규가입</option></select></label>
                 <label>기준 요금제<select id="device-browser-plan"></select></label>
@@ -633,7 +633,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                     </div>
                     <div class="plan-picker-toolbar">
                       <strong id="plan-picker-count">요금제를 불러오는 중입니다.</strong>
-                      <label>정렬<select id="plan-picker-sort"><option value="source">기본 순서</option><option value="price">요금 낮은 순</option><option value="data">데이터 많은 순</option></select></label>
+                      <label>정렬<select id="plan-picker-sort"><option value="source">기본 순서</option><option value="price">현재 요금 낮은 순</option><option value="average12">12개월 평균요금 낮은 순</option><option value="data">데이터 많은 순</option></select></label>
                     </div>
                     <div class="plan-picker-list" id="plan-picker-list"></div>
                     <small class="plan-picker-note">추천은 현재 등록된 일반 요금제의 월 기본료·데이터·명시된 혜택을 기준으로 간단히 추린 결과입니다. 연령·자격·세부 제공 조건은 최종 상담 시 확인해 주세요.</small>
@@ -956,7 +956,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 <div class="mvno-filter-group"><span>빠른 구간</span><div><button type="button" class="active" data-mvno-filter-group="price" data-mvno-filter-value="all">전체</button><button type="button" data-mvno-filter-group="price" data-mvno-filter-value="under10">1만원 미만</button><button type="button" data-mvno-filter-group="price" data-mvno-filter-value="10to20">1만원 이상 · 2만원 미만</button><button type="button" data-mvno-filter-group="price" data-mvno-filter-value="20to30">2만원 이상 · 3만원 미만</button><button type="button" data-mvno-filter-group="price" data-mvno-filter-value="unlimited">무제한</button></div><small class="field-help">가격 구간은 특별할인가 기준이며, 무제한은 데이터 제공 표기에 ‘무제한’이 있는 요금제를 모아 보여줍니다.</small></div>
                 <div class="mvno-filter-group"><span>데이터</span><div><button type="button" class="active" data-mvno-filter-group="data" data-mvno-filter-value="all">전체</button><button type="button" data-mvno-filter-group="data" data-mvno-filter-value="lt5" aria-pressed="false">5GB 미만</button><button type="button" data-mvno-filter-group="data" data-mvno-filter-value="5">5GB 이상</button><button type="button" data-mvno-filter-group="data" data-mvno-filter-value="10">10GB 이상</button></div></div>
                 <div class="mvno-filter-group"><span>통화</span><div><button type="button" class="active" data-mvno-filter-group="voice" data-mvno-filter-value="all">전체</button><button type="button" data-mvno-filter-group="voice" data-mvno-filter-value="unlimited">무제한·기본제공</button></div></div>
-                <label class="mvno-sort-label">정렬<select id="mvno-sort"><option value="source">기본 순서</option><option value="price">요금 낮은 순</option><option value="data">데이터 많은 순</option></select></label>
+                <div class="mvno-filter-group"><span>소진 후 속도 (QoS)</span><div><button type="button" class="active" data-mvno-filter-group="qos" data-mvno-filter-value="all" aria-pressed="true">전체</button><button type="button" data-mvno-filter-group="qos" data-mvno-filter-value="400Kbps" aria-pressed="false">400Kbps</button><button type="button" data-mvno-filter-group="qos" data-mvno-filter-value="1Mbps" aria-pressed="false">1Mbps</button><button type="button" data-mvno-filter-group="qos" data-mvno-filter-value="3Mbps" aria-pressed="false">3Mbps</button><button type="button" data-mvno-filter-group="qos" data-mvno-filter-value="5Mbps" aria-pressed="false">5Mbps</button></div></div><label class="mvno-sort-label">정렬<select id="mvno-sort"><option value="source">기본 순서</option><option value="price">요금 낮은 순</option><option value="data">데이터 많은 순</option></select></label>
                 <div class="mvno-filter-count" id="mvno-filter-count">통신사 또는 필터를 선택해 주세요.</div>
               </div>
               <label>알뜰폰 통신사<select id="mvno-provider"><option value="">통신사를 선택하세요</option></select></label>
@@ -1236,15 +1236,15 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   <footer class="rate-footer"><div class="rate-wrap"><strong>웅비통신 덕천만덕점</strong><p>부산광역시 북구 만덕대로178번길 17 · 월~토 11:00~20:00 · 일요일 휴무 · 051-343-7677</p><p>사업자등록번호 588-11-01204 · 통신판매업신고 제2019-부산북구-0507호 · 대표 신웅비</p><p>표시 금액은 상담을 돕기 위한 예상치이며 실제 개통 조건과 다를 수 있습니다.</p><p class="copyright-notice">© 2026 웅비통신 덕천만덕점 · 페이지 구성·콘텐츠·상담 로직의 무단 복제 및 상업적 이용을 금합니다.</p></div></footer>
   <script src="assets/store-sale-policy.js?v=20260928-1" defer></script>
   <script src="/assets/device-images.js?v=20261129-storage1" defer></script>
-  <script src="/assets/device-browser.js?v=20261208-budget1" defer></script>
+  <script src="/assets/device-browser.js?v=20261209-growth1" defer></script>
   
   <script src="assets/quote-handoff.js?v=20261207-single-bridge1" defer></script>
   <script src="/assets/plan-eligibility.js?v=20261208-budget1" defer></script>
 <script src="/assets/mvno-api-bridge.min.js?v=20261208-eyagi1" defer></script><script src="/assets/mvno-display.js?v=20261209-qos-hide-empty" defer></script><script src="/assets/studyphone-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/wired-master.js?v=20261021-lgutv3-1"></script>
-<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261209-no-sms-row" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261209-qos-hide-empty" defer></script>
+<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261209-no-sms-row" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261209-growth1" defer></script>
 <script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261006-1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261208-mvnochoose1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261208-prepaidconsult1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261209-growth1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261208-mvnochoose1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261208-prepaidconsult1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>
@@ -1264,6 +1264,6 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
     if (trigger) trigger.click();
   }, { once: true });
 </script>
-<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261208-budget1" defer></script></body>
+<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261208-budget1" defer></script><script src="/assets/growth-journey.js?v=1" defer></script></body>
 </html>
 
