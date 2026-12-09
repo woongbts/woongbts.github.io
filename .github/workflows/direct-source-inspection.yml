@@ -1,0 +1,28 @@
+name: Direct official source inspection
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/direct-source-inspection.yml'
+      - '.github/scripts/inspect_direct_source.cjs'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/direct" playwright@1.56.1
+          "$RUNNER_TEMP/direct/node_modules/.bin/playwright" install --with-deps chromium
+      - run: NODE_PATH="$RUNNER_TEMP/direct/node_modules" node .github/scripts/inspect_direct_source.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-source-inspection
+          path: /tmp/eyagi-source.json
