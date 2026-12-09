@@ -120,7 +120,7 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   const original=quoteRequests.find(q=>q.device_id===device&&q.plan_id===plan);
   const alternative=quoteRequests.find(q=>q.device_id===device&&q.plan_id===choicePlan&&q.method===original.method);
   assert.deepEqual(alternative,{...original,plan_id:choicePlan});
-  await pilot.getByRole('button',{name:'이 견적으로 신청하기'}).click();
+  await pilot.getByRole('button',{name:'이 견적으로 상담신청'}).click();
   const consult=page.locator('#store-application-dialog[open]');
   await consult.waitFor();
   assert.match(await consult.locator('#store-application-title').textContent(),/S26/i);
@@ -198,7 +198,7 @@ async function checkFamilyShare(page,quoteRequests,setMobileAvailable) {
   await app.waitFor();
   assert.match(await app.textContent(),/전화·카톡 없이 온라인 접수/);
   assert.match(await app.textContent(),/매장 추가지원금은 이 견적에 포함하지 않았어요/);
-  await app.getByRole('button',{name:'이 견적으로 신청하기'}).click();
+  await app.getByRole('button',{name:'이 견적으로 상담신청'}).click();
   const form=page.locator('#store-application-dialog[open]');
   await form.waitFor();
   assert.match(await form.locator('#store-application-summary').textContent(),/39,894원.*매장 추가지원금 미반영/);
