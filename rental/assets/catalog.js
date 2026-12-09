@@ -73,8 +73,8 @@
     const m = String(value || '').match(/^(\d{4})-(\d{2})/);
     return m ? `${m[1]}년 ${Number(m[2])}월 기준` : '최신 정책 기준';
   };
-  function applyPolicyMonth(value) {
-    const text = policyMonthText(value);
+  function applyPolicyMonth(value, policyMonth = '') {
+    const text = policyMonth ? policyMonthText(policyMonth) + ' · 일부 조건 최신 확인 필요' : policyMonthText(value) + ' 자료 정리 · 상품별 정책 확인 필요';
     const raw = String(value||'').slice(0,10);
     const parsed = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(raw+'T00:00:00') : null;
     const age = parsed && !Number.isNaN(parsed.getTime()) ? Math.floor((Date.now()-parsed.getTime())/86400000) : null;
@@ -873,7 +873,7 @@
       applyCatalogOverrides(products, overrideData);
       const overrides=giftData?.products||{};
       products.forEach(p=>{const ov=overrides[p.id];if(ov&&p.sourceKind==='clover-import')Object.assign(p,ov);normalizeGiftOptions(p)});
-      applyPolicyMonth(giftData?.generatedAt||data?.updatedAt||'');
+      applyPolicyMonth(giftData?.generatedAt||data?.updatedAt||'', data?.policyMonth||'');
       catalogLoaded=true;
       setupFilters();
       render();
@@ -1001,7 +1001,7 @@
       salesSignals = new Map((signalData?.signals?.rental || []).map(row => [String(row.product_id), row]));
       products=Array.isArray(data.products)?data.products:[];
       applyCatalogOverrides(products, overrideData);
-      applyPolicyMonth(data.generatedAt||'');
+      applyPolicyMonth(data.generatedAt||'', data.policyMonth||'');
       handleDirectSectionHash();
       renderRecommendations();
       renderRecent();
