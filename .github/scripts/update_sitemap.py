@@ -44,6 +44,9 @@ CATEGORY_SLUGS = {
 STATIC = {
     "https://woongbts.kr/": ["index.html","assets/site-pro.css","assets/readability-20260921.css","assets/ai-chat.min.js","assets/analytics-config.js","assets/conversion-tracker.min.js","assets/site-analytics.min.js"],
     "https://woongbts.kr/rates.html": ["rates.html","assets/rates.min.js","assets/rates.css","assets/conversion-tracker.min.js","sw.js","data/catalog.json","data/plans.json","data/supports.json","data/mvno-postpaid.json","data/prepaid.json","data/internet.json"],
+    "https://woongbts.kr/galaxy-s26.html": ["galaxy-s26.html"],
+    "https://woongbts.kr/iphone-18-pro.html": ["iphone-18-pro.html"],
+    "https://woongbts.kr/galaxy-a18.html": ["galaxy-a18.html"],
     "https://woongbts.kr/manduk-mobile.html": ["manduk-mobile.html"],
     "https://woongbts.kr/deokcheon-mobile.html": ["deokcheon-mobile.html","assets/local-seo.css"],
     "https://woongbts.kr/hwamyeong-mobile.html": ["hwamyeong-mobile.html","assets/local-seo.css"],
@@ -122,6 +125,9 @@ def main():
     priorities={
       "https://woongbts.kr/":("weekly","1.0"),
       "https://woongbts.kr/rates.html":("daily","0.9"),
+      "https://woongbts.kr/galaxy-s26.html":("weekly","0.8"),
+      "https://woongbts.kr/iphone-18-pro.html":("weekly","0.8"),
+      "https://woongbts.kr/galaxy-a18.html":("weekly","0.8"),
       "https://woongbts.kr/manduk-mobile.html":("weekly","0.8"),
       "https://woongbts.kr/deokcheon-mobile.html":("weekly","0.8"),
       "https://woongbts.kr/hwamyeong-mobile.html":("weekly","0.8"),
