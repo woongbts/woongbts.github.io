@@ -301,8 +301,15 @@ async function checkGrowth(page){
   await page.locator('#wb-search-close').click();
   await page.goto(origin+'/direct/',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('.wb-recent-panel').count(),0,'Direct must not display store history');
-  await page.locator('#sort').selectOption('average12');
-  const averages=await page.locator('#plans .plan').evaluateAll(cards=>cards.map(x=>Number(x.dataset.average12)));assert(averages.length>0&&averages.every(Number.isFinite));assert.deepEqual(averages,[...averages].sort((a,b)=>a-b));
+  assert.equal(await page.locator('#sort option[value="average12"]').count(),0);
+  assert(!/12개월 월평균/.test(await page.locator('#plans').textContent()));
+  await page.locator('#sort').selectOption('price');
+  const cards=page.locator('#plans .plan');
+  const prices=await cards.evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.price)));
+  assert(prices.length>0&&prices.every(Number.isFinite));
+  assert.deepEqual(prices,[...prices].sort((a,b)=>a-b));
+  assert.equal(await cards.getByRole('link',{name:'온라인 가입신청',exact:true}).count(),prices.length);
+  assert.equal(await page.locator('a.tip-callout').getAttribute('href'),'/direct/tip/');
   const speed=await page.locator('#qos option').nth(1).getAttribute('value');if(speed){await page.locator('#qos').selectOption(speed);const visible=await page.locator('#plans .plan:visible').evaluateAll(cards=>cards.map(x=>x.dataset.qos));assert(visible.length>0&&visible.every(x=>x===speed));}
   await page.goto(origin+'/rates.html?tab=mobile&mode=direct&c=SKT',{waitUntil:'domcontentloaded'});
   const recent=page.locator('[data-panel="mobile"] [data-recent-tab="mobile"]');
