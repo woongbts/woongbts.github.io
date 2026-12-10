@@ -371,7 +371,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 #prepaid-partners button.prepaid-online-apply:focus-visible{outline:3px solid #d69b30;outline-offset:3px}
 </style>
 <style>.mvno-qos-line{margin:0!important;font-size:16px!important;line-height:1.5;font-weight:800;color:#174e5c;background:#eaf3f2;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}</style>
-<link rel="stylesheet" href="/assets/growth-20261209.css?v=20261209-savings"></head>
+<link rel="stylesheet" href="/assets/growth-20261209.css?v=20261209-savings"><style id="wb-simple-plan-picker-20261210">.wb-plan-advanced{margin:9px 0;border:1px solid #cbdde0;border-radius:12px;padding:0 12px;background:#fff}.wb-plan-advanced>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;font-weight:800;color:#174f59;list-style:none}.wb-plan-advanced>summary::-webkit-details-marker{display:none}.wb-plan-advanced>summary::after{content:"＋"}.wb-plan-advanced[open]>summary::after{content:"−"}.wb-plan-advanced .plan-quick-shortcuts{margin-top:4px;margin-bottom:12px}.wb-plan-more{display:block;width:100%;min-height:48px;padding:12px;border:1px solid #8eb9b7;border-radius:12px;background:#edf7f4;color:#105950;font:inherit;font-size:17px;font-weight:850;cursor:pointer}.wb-plan-more:focus-visible,.wb-plan-advanced summary:focus-visible{outline:3px solid #2456a6;outline-offset:2px}body.rate-page .plan-picker-modes button{font-size:16px!important;min-height:46px}body.rate-page #plan-picker-sheet[data-mode="recommend"] .plan-option-top>b{font-size:clamp(21px,3vw,27px)!important;white-space:nowrap}body.rate-page #plan-picker-sheet[data-mode="recommend"] .plan-recommend-reason{font-size:15px}body.rate-page #plan-picker-sheet[data-mode="recommend"] .plan-option-card{padding:13px!important}body.rate-page #plan-picker-sheet[data-mode="recommend"] .plan-option-top strong{font-size:17px!important;line-height:1.45;word-break:keep-all}</style></head>
 <body class="rate-page">
   <header class="rate-top">
     <div class="rate-wrap rate-nav">
@@ -563,7 +563,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                   <span class="plan-picker-main"><strong id="plan-picker-selected">기종을 먼저 선택하세요</strong><small id="plan-picker-selected-detail">기종을 선택하면 요금제를 찾을 수 있습니다.</small></span>
                   <b>다른 요금제 보기</b>
                 </button>
-                <div class="plan-quick-shortcuts plan-quick-tools" id="plan-quick-shortcuts" aria-label="요금제 빠른 비교">
+                <details class="wb-plan-advanced"><summary>가격대·연령별 요금제 찾기</summary><div class="plan-quick-shortcuts plan-quick-tools" id="plan-quick-shortcuts" aria-label="요금제 빠른 비교">
                   <div class="plan-quick-row">
                     <span>빠른 정렬</span>
                     <div>
@@ -583,7 +583,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                       <button type="button" data-plan-quick-price="70plus" disabled>7만원+</button>
                     </div>
                   </div>
-                </div>
+                </div></details>
                 <select id="plan-select" class="plan-select-native" disabled tabindex="-1" aria-hidden="true"><option value="">기종을 먼저 선택하세요</option></select>
                 <div class="plan-picker-backdrop" id="plan-picker-backdrop" hidden>
                   <section class="plan-picker-sheet" id="plan-picker-sheet" data-mode="recommend" role="dialog" aria-labelledby="plan-picker-title">
@@ -592,10 +592,10 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                       <button type="button" id="plan-picker-close" aria-label="요금제 선택창 닫기">닫기</button>
                     </div>
                     <div class="plan-picker-modes" role="tablist" aria-label="요금제 보기 방식">
-                      <button type="button" class="active" data-plan-mode="recommend">추천 요금제</button>
-                      <button type="button" data-plan-mode="all">전체 요금제</button>
+                      <button type="button" class="active" data-plan-mode="recommend">간편 요금제</button>
+                      <button type="button" data-plan-mode="all">전체 요금제 보기</button>
                     </div>
-                    <p class="plan-picker-mode-note" id="plan-picker-mode-note">월 부담·데이터·무제한·혜택을 기준으로 먼저 볼 요금제만 추렸습니다.</p>
+                    <p class="plan-picker-mode-note" id="plan-picker-mode-note">전화·카톡, 일상 사용, 데이터 사용량에 맞는 대표 요금제부터 비교하세요.</p>
                     <label class="plan-picker-search">요금제 검색<input id="plan-picker-search" type="search" autocomplete="off" placeholder="요금제명, 데이터 용량으로 검색"></label>
                     <div class="plan-filter-group">
                       <span>데이터</span>
@@ -636,7 +636,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                       <label>정렬<select id="plan-picker-sort"><option value="source">기본 순서</option><option value="price">요금 낮은 순</option><option value="data">데이터 많은 순</option></select></label>
                     </div>
                     <div class="plan-picker-list" id="plan-picker-list"></div>
-                    <small class="plan-picker-note">추천은 현재 등록된 일반 요금제의 월 기본료·데이터·명시된 혜택을 기준으로 간단히 추린 결과입니다. 연령·자격·세부 제공 조건은 최종 상담 시 확인해 주세요.</small>
+                    <small class="plan-picker-note">표시 금액은 요금제 월 기본료입니다. 휴대폰 할부금과 할인 적용 후 예상 월 납부액은 선택하면 계산됩니다. 실제 가입 조건은 매장에서 확인해 주세요.</small>
                   </section>
                 </div>
               </div>
@@ -1241,7 +1241,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   <script src="assets/quote-handoff.js?v=20261207-single-bridge1" defer></script>
   <script src="/assets/plan-eligibility.js?v=20261208-budget1" defer></script>
 <script src="/assets/mvno-api-bridge.min.js?v=20261208-eyagi1" defer></script><script src="/assets/mvno-display.js?v=20261209-qos-hide-empty" defer></script><script src="/assets/studyphone-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/wired-master.js?v=20261021-lgutv3-1"></script>
-<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261209-no-sms-row" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261209-savings2" defer></script>
+<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261209-no-sms-row" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261210-simple-plans1" defer></script>
 <script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
 <script src="/assets/funnel-observer.js?v=20261209-growth1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261208-mvnochoose1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261208-prepaidconsult1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
