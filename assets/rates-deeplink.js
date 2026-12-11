@@ -211,7 +211,32 @@
             setSelect('welfare-type',welfare);
           return device.value===requestedDevice&&plan.value===requestedPlan;
         };
-        waitFor(restoreQuote,()=>setTimeout(()=>(document.querySelector('#s26-pilot:not([hidden])')||document.getElementById('mobile-result'))?.scrollIntoView({behavior:'auto',block:'start'}),100),120);
+        waitFor(restoreQuote,()=>{
+          if(params.get('src')!=='purpose-condition-edit'){
+            setTimeout(()=>(document.querySelector('#s26-pilot:not([hidden])')||document.getElementById('mobile-result'))?.scrollIntoView({behavior:'auto',block:'start'}),100);
+            return;
+          }
+          // Condition editing starts at the plan cards, not at the price result.
+          // Open the S26 editor if its compact quote summary is active.
+          waitFor(()=>{
+            const target=document.getElementById('wb-plan-section');
+            const cards=document.getElementById('wb-inline-plans');
+            const pilot=document.getElementById('s26-pilot');
+            const edit=document.getElementById('s26-edit');
+            if(!target||!cards||cards.hidden||!cards.children.length)return false;
+            if(pilot&&!pilot.hidden&&edit?.getAttribute('aria-expanded')==='false')edit.click();
+            return target.getClientRects().length&&target;
+          },target=>requestAnimationFrame(()=>{
+            const header=document.querySelector('.rate-top');
+            if(header){
+              const rect=header.getBoundingClientRect();
+              const position=getComputedStyle(header).position;
+              if(position==='sticky'||position==='fixed')target.style.scrollMarginTop=Math.max(16,rect.height+16)+'px';
+            }
+            target.focus({preventScroll:true});
+            target.scrollIntoView({behavior:'instant',block:'start'});
+          }),80);
+        },120);
         return;
       }
       if(['apple','samsung','other','all'].includes(brand)){
