@@ -133,13 +133,16 @@ const assert=require('node:assert/strict');
      const st=getComputedStyle(node),box=node.getBoundingClientRect();
      return {bg:st.backgroundColor,color:st.color,height:box.height,left:box.left,right:box.right,href:node.getAttribute('href')};
    }));
-   assert.equal(serviceButtons.length,8,target.name+' eight consultation action links');
+   assert.equal(serviceButtons.length,10,target.name+' ten consultation action links');
+   for(const href of ['/forensic/','/forensic/#certificate']){
+     assert.ok(serviceButtons.some(x=>x.href===href),target.name+' forensic action missing: '+href);
+   }
    serviceButtons.forEach(x=>{
      assert.ok(x.bg!=='rgba(0, 0, 0, 0)' && x.bg!=='rgb(255, 255, 255)',target.name+' service action has a fill');
      assert.ok(x.height>=44,target.name+' action is tall enough: '+JSON.stringify(x));
      assert.ok(x.left>=-3 && x.right<=target.width+3,target.name+' action fits: '+JSON.stringify(x));
    });
-   console.log('PASS',target.name,target.width+'px: 3 colored entry actions, 10 direct product links, 8 service actions and 12 typography regions');
+   console.log('PASS',target.name,target.width+'px: 3 colored entry actions, 10 direct product links, 10 service actions and 12 typography regions');
    await context.close();
   }
  }finally{
