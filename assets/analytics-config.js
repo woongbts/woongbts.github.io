@@ -32,30 +32,58 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', announce, {once:true});
   else announce();
 })();
-window.WOONGBI_ANALYTICS={version:"20260929-2",naverCommonKey:"",naverHost:"woongbts.kr",siteAnalyticsEndpoint:"https://woongbi-consent.woongbts.workers.dev/api/site-analytics",siteConversionEndpoint:"https://woongbi-consent.woongbts.workers.dev/api/site-conversion"};
-// Common page-view tracking only. Individual conversion types remain unconfigured.
+window.WOONGBI_ANALYTICS ||= {
+  version: "20261215-naver-single",
+  naverAccountKey: "",
+  naverConversionEvents: {}, // Map only Ads-verified event types; a key alone is not opt-in.
+  siteAnalyticsEndpoint: "https://woongbi-consent.woongbts.workers.dev/api/site-analytics",
+  siteConversionEndpoint: "https://woongbi-consent.woongbts.workers.dev/api/site-conversion"
+};
+// One owner of Naver loading, pageviews and configured conversions. Do not set the
+// legacy naverCommonKey property: cached trackers used it to initialize Naver again.
 (() => {
   if (location.hostname !== 'woongbts.kr' || window.__WB_NAVER_WCS_COMMON__ || window.woongbiAnalyticsOwnerExcluded?.()) return;
   window.__WB_NAVER_WCS_COMMON__ = true;
+  const config = window.WOONGBI_ANALYTICS;
+  const accountKey = config.naverAccountKey;
+  const eventMap = config.naverConversionEvents;
+  const pending = [];
+  let state = 'loading';
+  const send = type => {
+    try { window.wcs?.trans?.({type}); } catch {}
+  };
+  window.woongbiTrackNaverConversion = name => {
+    if (!accountKey || !eventMap || !Object.hasOwn(eventMap, name) || window.woongbiAnalyticsOwnerExcluded?.()) return;
+    const type = eventMap[name];
+    if (typeof type !== 'string' || !type) return;
+    if (state === 'initialized') send(type);
+    else if (state === 'loading' && pending.length < 50) pending.push(type);
+  };
   const script = document.createElement('script');
   script.src = 'https://wcs.naver.net/wcslog.js';
   script.async = true;
-  script.dataset.wbNaverCommon = 'loading';
+  script.dataset.wbNaverCommon = state;
+  const fail = value => {
+    script.dataset.wbNaverCommon = state = value;
+    pending.length = 0;
+  };
   const start = () => {
+    if (state !== 'loading') return;
     try {
       if (!window.wcs || typeof window.wcs_do !== 'function') throw Error('unavailable');
       window.wcs_add = window.wcs_add || {};
-      window.wcs_add.wa = 's_20e798684471';
+      window.wcs_add.wa = accountKey || 's_20e798684471';
       window._nasa = window._nasa || {};
       window.wcs.inflow('woongbts.kr');
       window.wcs_do();
-      script.dataset.wbNaverCommon = 'initialized';
+      script.dataset.wbNaverCommon = state = 'initialized';
+      for (const type of pending.splice(0)) send(type);
     } catch {
-      script.dataset.wbNaverCommon = 'failed';
+      fail('failed');
     }
   };
   if (window.wcs) { start(); return; }
   script.onload = start;
-  script.onerror = () => { script.dataset.wbNaverCommon = 'load-failed'; };
+  script.onerror = () => fail('load-failed');
   document.head.appendChild(script);
 })();
