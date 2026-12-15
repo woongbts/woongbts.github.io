@@ -189,6 +189,60 @@
     if (v?.term != null) link.searchParams.set('term', String(v.term));
     return link.toString();
   }
+  // Keep the address bar and a dedicated share link tied to the actual option.
+  function syncSelectedProductUrl(v) {
+    if (!v) return;
+    try {
+      const link = new URL(location.href);
+      if (v.management != null && v.management !== '') link.searchParams.set('mgmt', String(v.management));
+      else link.searchParams.delete('mgmt');
+      if (v.term != null && v.term !== '') link.searchParams.set('term', String(v.term));
+      else link.searchParams.delete('term');
+      if (link.href !== location.href) history.replaceState(history.state, '', link.href);
+      const jump = document.getElementById('generic-detail-jump');
+      if (jump) jump.href = currentProductSectionUrl('generic-source-detail');
+    } catch (_) { /* Sharing still works if history is unavailable. */ }
+  }
+  async function copySelectedProductLink() {
+    const v = currentVariant();
+    if (!v) return;
+    const url = selectedProductUrl();
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      }
+    } catch (_) {}
+    if (!copied) copied = copyTextFallback(url);
+    if (!copied) {
+      window.prompt('아래 상품 링크를 복사해 주세요.', url);
+      return;
+    }
+    showConsultToast('선택한 조건의 링크가 복사됐어요.');
+  }
+  function mountSelectedProductLink(v) {
+    if (!v) return;
+    let button = document.getElementById('rental-copy-selected-link');
+    if (!button) {
+      const anchor = document.getElementById('selected-condition-summary')?.closest('.selected-condition-strip')
+        || document.getElementById('generic-term')?.closest('.selector-block');
+      if (!anchor) return;
+      button = document.createElement('button');
+      button.id = 'rental-copy-selected-link';
+      button.type = 'button';
+      button.textContent = '🔗 선택한 조건 링크 복사';
+      Object.assign(button.style, {
+        display:'block', width:'100%', minHeight:'46px', margin:'0 0 14px',
+        padding:'10px 14px', border:'1px solid #17656a', borderRadius:'12px',
+        background:'#fff', color:'#143f43', font:'inherit', fontSize:'16px',
+        fontWeight:'800', lineHeight:'1.4', cursor:'pointer'
+      });
+      button.addEventListener('click', copySelectedProductLink);
+      anchor.after(button);
+    }
+    button.setAttribute('aria-label', [optionLabel(v.managementLabel || v.management), termLabel(v), '링크 복사'].filter(Boolean).join(' · '));
+  }
   function currentProductSectionUrl(section) {
     // Clean product routes use a /rental/ base for assets; a bare hash would go home.
     const link=new URL(location.href);
@@ -863,6 +917,8 @@
     ].filter(Boolean).join(' · ');
     const selectedSummary=$('#selected-condition-summary');
     if(selectedSummary)selectedSummary.textContent=selectionSummary;
+    syncSelectedProductUrl(v);
+    mountSelectedProductLink(v);
     $('#sticky-monthly').textContent = v.monthly == null ? '상담 확인' : won(v.monthly);
     $('#sticky-gift').textContent = v.gift == null ? '상담 확인' : won(v.gift);
 
