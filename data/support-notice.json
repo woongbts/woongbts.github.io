@@ -104,12 +104,12 @@
       "after": 750000
     }
   ],
-  "refresh_change_count": 9,
-  "notice_total_count": 1116,
-  "support_amount_change_count": 1116,
-  "support_entry_added_count": 588,
-  "support_entry_removed_count": 0,
-  "support_delta_count": 1704,
-  "refresh_run_id": "49652800249",
-  "checked_at": "2026-12-16T06:35:09+09:00"
+  "refresh_change_count": 0,
+  "notice_total_count": 0,
+  "support_amount_change_count": 0,
+  "support_entry_added_count": 648,
+  "support_entry_removed_count": 648,
+  "support_delta_count": 1296,
+  "refresh_run_id": "49807148386",
+  "checked_at": "2026-12-16T22:26:35+09:00"
 }
