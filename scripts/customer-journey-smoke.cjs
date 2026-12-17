@@ -109,7 +109,7 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert.match(await page.locator('#mobile-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=1$/);
   assert.match(await page.locator('.studyphone-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=2$/);
   assert(await page.locator('#mobile-form').isHidden());
-  assert(await page.locator('#mobile-result > .monthly-total-help + #wb-result-extra + #mobile-online-application').count());
+  assert(await page.locator('#mobile-result > #monthly-total + #wb-result-extra + .wb-quote-preconsent').count());
   const storeBenefit=page.locator('#wb-result-extra .wb-benefit-store');
   const cardBenefit=page.locator('#wb-result-extra .wb-benefit-card');
   assert(await storeBenefit.locator('summary').isVisible());
@@ -125,6 +125,8 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   const storeButtonBox=await storeBenefit.locator('summary').boundingBox();
   const cardButtonBox=await cardBenefit.locator('summary').boundingBox();
   assert(storeButtonBox&&cardButtonBox&&Math.abs(storeButtonBox.y-cardButtonBox.y)<2&&storeButtonBox.x<cardButtonBox.x);
+  const cardBody=await cardBenefit.locator('#mobile-affiliate-cards').boundingBox();
+  assert(cardBody&&cardBody.width>cardButtonBox.width*1.6);
   await pilot.getByRole('button',{name:'조건 바꾸기',exact:true}).click();
   await page.locator('#mobile-form').waitFor({state:'visible'});
   await page.getByRole('button',{name:/견적으로 돌아가기/}).click();

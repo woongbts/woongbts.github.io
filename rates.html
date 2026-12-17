@@ -58,6 +58,8 @@ body.rate-page #device-browser-reveal,body.rate-page #device-browser-more{backgr
 .rate-page #wb-result-extra .wb-benefit-store>summary{grid-column:1;background:#fff5e6;border-color:#d59b52}
 .rate-page #wb-result-extra .wb-benefit-card>summary{grid-column:2;background:#eaf5fa;border-color:#91b9cd}
 .rate-page #wb-result-extra .wb-benefit-option[open]>summary{box-shadow:inset 0 0 0 1px currentColor}
+.rate-page #wb-result-extra .wb-benefit-option[open]::details-content{display:contents;grid-column:1/-1;min-width:0}
+.rate-page #wb-result-extra .wb-benefit-option:not([open])::details-content{display:none}
 .rate-page #wb-result-extra .wb-benefit-option>section{grid-column:1/-1;margin:0!important;min-width:0}
 .rate-page #wb-result-extra .wb-benefit-option:not([open])>section{display:none!important}
 .rate-page #mobile-affiliate-cards,#store-extra-benefits{scroll-margin-top:100px}
@@ -664,8 +666,6 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
             <div class="rate-card rate-result" id="mobile-result">
               <span class="result-label">예상 월 납부액</span>
               <strong id="monthly-total">—</strong>
-              <p class="wb-quote-preconsent"><a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000119098&amp;YN=1" target="_blank" rel="noopener noreferrer">이동통신 판매점 사전승낙서 확인 <span aria-hidden="true">↗</span></a></p>
-              <p class="monthly-total-help">월 단말기 할부금 + 월 통신요금 · 제휴카드 미반영</p>
               <section class="wb-result-extra" id="wb-result-extra" aria-label="월 납부액에 포함되지 않은 선택 혜택">
                 <p class="wb-benefit-note">선택 혜택 · 위 월요금에 미포함</p>
                 <div class="wb-benefit-grid">
@@ -716,6 +716,8 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 </details>
                 </div>
               </section>
+              <p class="wb-quote-preconsent"><a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000119098&amp;YN=1" target="_blank" rel="noopener noreferrer">이동통신 판매점 사전승낙서 확인 <span aria-hidden="true">↗</span></a></p>
+              <p class="monthly-total-help">월 단말기 할부금 + 월 통신요금 · 제휴카드 미반영</p>
               <section id="mobile-online-application" class="quote-online" aria-label="휴대폰 견적 온라인 접수" hidden>
                 <strong>전화·카톡 없이 온라인 접수</strong>
                 <p>지금 본 조건을 그대로 보내면 매장에서 재고와 최종 조건을 확인해 드려요.</p>
