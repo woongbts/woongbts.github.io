@@ -115,9 +115,9 @@
     });
   </script>
 <link rel="stylesheet" href="assets/readability-20261104.css?v=1"><link rel="stylesheet" href="assets/simple-entry-20261104.css?v=20261106-hero-copy2"><style>body .recommend-actions .compare-toggle{background:#fff!important;color:#315560!important;border:1px solid #abc1c8!important;box-shadow:none!important}</style><link rel="stylesheet" href="/assets/growth-20261209.css?v=1">  <style id="rental-ai-call-notice-style">
-    #rental-ai-call-notice{box-sizing:border-box;width:min(330px,calc(100% - 32px));max-width:330px;max-height:calc(100% - 32px);margin:auto;padding:20px;border:1px solid #d4e5ef;border-radius:16px;background:#fff;color:#172b3a;box-shadow:0 12px 40px #152c4833;overflow:auto;font-family:inherit;text-align:left}
+    #rental-ai-call-notice{box-sizing:border-box;position:fixed;inset:auto 16px 16px auto;z-index:1200;width:min(330px,calc(100% - 32px));max-width:330px;max-height:calc(100% - 32px);margin:0;padding:20px;border:1px solid #d4e5ef;border-radius:16px;background:#fff;color:#172b3a;box-shadow:0 12px 40px #152c4833;overflow:auto;font-family:inherit;text-align:left}
     #rental-ai-call-notice:not([open]){display:none}
-    #rental-ai-call-notice::backdrop{background:rgba(20,35,48,.22)}
+    @media(max-width:560px){#rental-ai-call-notice{inset:76px 16px auto auto;max-height:calc(100% - 92px)}}
     #rental-ai-call-notice h2{font-size:19px!important;line-height:1.4;margin:0 0 12px;color:#155d88;letter-spacing:-.03em}
     #rental-ai-call-notice p{font-size:15px!important;line-height:1.65;margin:0 0 10px;word-break:keep-all}
     #rental-ai-call-notice .call-notice-actions{display:flex;gap:8px;margin-top:16px}
@@ -558,13 +558,13 @@
     </div>
     <div class="call-notice-actions">
       <button type="button" data-hide-today>오늘 하루 보지 않기</button>
-      <button type="button" data-close autofocus>닫기</button>
+      <button type="button" data-close>닫기</button>
     </div>
   </dialog>
   <script id="rental-ai-call-notice-script">
     (() => {
       const notice = document.getElementById('rental-ai-call-notice');
-      if (!notice || typeof notice.showModal !== 'function') return;
+      if (!notice || typeof notice.show !== 'function') return;
       const key = 'woongbi-rental-ai-call-notice-v1';
       const day = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
       notice.querySelector('[data-close]').addEventListener('click', () => notice.close());
@@ -574,7 +574,11 @@
       });
       try { if (localStorage.getItem(key) === day) return; } catch (_) {}
       window.addEventListener('DOMContentLoaded', () => {
-        if (!document.querySelector('dialog[open]')) notice.showModal();
+        if (!document.querySelector('dialog[open]')) notice.show();
+        const dismiss = () => { if (notice.open) notice.close(); };
+        document.addEventListener('pointerdown', (event) => { if (notice.open && !notice.contains(event.target)) dismiss(); }, true);
+        document.addEventListener('focusin', (event) => { if (notice.open && !notice.contains(event.target)) dismiss(); });
+        window.addEventListener('scroll', dismiss, {passive:true});
       }, {once:true});
     })();
   </script>
