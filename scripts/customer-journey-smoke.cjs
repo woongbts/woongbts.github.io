@@ -113,6 +113,15 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   const quoteTools=page.locator('#mobile-result > #mobile-online-application + #calc-explain + #mobile-device-compare-disclosure + #mobile-current-compare');
   assert.equal(await quoteTools.count(),1);
   const expl=page.locator('#calc-explain'), models=page.locator('#mobile-device-compare-disclosure');
+  const disclosureStyles=await page.locator('#mobile-result > :is(#calc-explain,#mobile-device-compare-disclosure,#mobile-current-compare) > summary').evaluateAll(summaries=>summaries.map(el=>{
+    const style=getComputedStyle(el),rect=el.getBoundingClientRect();
+    return {width:rect.width,height:rect.height,font:style.fontSize,background:style.backgroundColor};
+  }));
+  assert.equal(disclosureStyles.length,3);
+  assert.equal(new Set(disclosureStyles.map(x=>x.width)).size,1);
+  assert.equal(new Set(disclosureStyles.map(x=>x.height)).size,1);
+  assert.equal(new Set(disclosureStyles.map(x=>x.font)).size,1);
+  assert.equal(new Set(disclosureStyles.map(x=>x.background)).size,3);
   assert(await expl.locator('#explain-monthly-total').isHidden());
   assert(await models.locator('#device-compare-2').isHidden());
   await expl.locator('summary').click();
