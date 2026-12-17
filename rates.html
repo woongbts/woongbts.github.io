@@ -666,6 +666,18 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
             <div class="rate-card rate-result" id="mobile-result">
               <span class="result-label">예상 월 납부액</span>
               <strong id="monthly-total">—</strong>
+              <section class="mobile-compare result-method-compare" id="mobile-compare" aria-live="polite">
+                <div class="compare-head"><div><strong>할인방식 바로 비교</strong><span>같은 기종·요금제에서 공시지원금과 선택약정의 월 납부액을 비교하세요.</span></div><b id="compare-best">조건을 선택해 주세요</b></div>
+                <div class="compare-grid">
+                  <button type="button" class="compare-card" id="compare-support-card" data-method="support">
+                    <span>공시지원금</span><strong id="compare-support-monthly">—</strong><small>예상 월 납부액</small><i id="compare-support-benefit">지원금 —</i>
+                  </button>
+                  <button type="button" class="compare-card" id="compare-contract-card" data-method="contract">
+                    <span>선택약정 25%</span><strong id="compare-contract-monthly">—</strong><small>예상 월 납부액</small><i id="compare-contract-benefit">월 할인 —</i>
+                  </button>
+                </div>
+                <div class="compare-diff" id="compare-diff">기종과 요금제를 선택하면 두 방식의 차이를 한눈에 비교합니다.</div>
+              </section>
               <section class="wb-result-extra" id="wb-result-extra" aria-label="월 납부액에 포함되지 않은 선택 혜택">
                 <p class="wb-benefit-note">선택 혜택 · 위 월요금에 미포함</p>
                 <div class="wb-benefit-grid">
@@ -752,18 +764,6 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 <p>선택한 조건은 그대로예요. 다시 계산하거나 금액 없이 선택조건만 카톡으로 복사할 수 있어요.</p>
                 <div class="rate-quote-choice-links"><button type="button" class="primary" id="mobile-quote-retry">같은 조건으로 다시 계산</button><button type="button" class="secondary" id="mobile-quote-fallback-kakao">선택조건만 복사하고 카톡 열기</button></div>
                 <small id="mobile-quote-recovery-status" role="status"></small>
-              </section>
-              <section class="mobile-compare result-method-compare" id="mobile-compare" aria-live="polite">
-                <div class="compare-head"><div><strong>할인방식 바로 비교</strong><span>같은 기종·요금제에서 공시지원금과 선택약정의 월 납부액을 비교하세요.</span></div><b id="compare-best">조건을 선택해 주세요</b></div>
-                <div class="compare-grid">
-                  <button type="button" class="compare-card" id="compare-support-card" data-method="support">
-                    <span>공시지원금</span><strong id="compare-support-monthly">—</strong><small>예상 월 납부액</small><i id="compare-support-benefit">지원금 —</i>
-                  </button>
-                  <button type="button" class="compare-card" id="compare-contract-card" data-method="contract">
-                    <span>선택약정 25%</span><strong id="compare-contract-monthly">—</strong><small>예상 월 납부액</small><i id="compare-contract-benefit">월 할인 —</i>
-                  </button>
-                </div>
-                <div class="compare-diff" id="compare-diff">기종과 요금제를 선택하면 두 방식의 차이를 한눈에 비교합니다.</div>
               </section>
               <div class="result-breakdown">
                 <div><span>월 단말금 · 할부이자 포함</span><b id="device-monthly">—</b></div>

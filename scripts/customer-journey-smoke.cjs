@@ -109,7 +109,7 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert.match(await page.locator('#mobile-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=1$/);
   assert.match(await page.locator('.studyphone-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=2$/);
   assert(await page.locator('#mobile-form').isHidden());
-  assert(await page.locator('#mobile-result > #monthly-total + #wb-result-extra + .wb-quote-preconsent').count());
+  assert(await page.locator('#mobile-result > #monthly-total + #mobile-compare + #wb-result-extra + .wb-quote-preconsent').count());
   const storeBenefit=page.locator('#wb-result-extra .wb-benefit-store');
   const cardBenefit=page.locator('#wb-result-extra .wb-benefit-card');
   assert(await storeBenefit.locator('summary').isVisible());
