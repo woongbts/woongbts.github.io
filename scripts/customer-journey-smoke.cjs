@@ -103,7 +103,11 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert.equal(await pilot.locator('#s26-pilot-price').textContent(),'88,765원');
   assert.equal(await pilot.locator('#s26-device-month').textContent(),'33,765원');
   assert.equal(await pilot.locator('#s26-service-month').textContent(),'55,000원');
-  assert.match(await pilot.locator('#s26-summary-breakdown').textContent(),/요금제 유지기간\s*상담 확인/);
+  assert.match(await pilot.locator('#s26-summary-breakdown').textContent(),/요금제 유지기간\s*가입 전 적용 여부·기간 안내/);
+  assert.match(await pilot.locator('.wb-quote-preconsent a').getAttribute('href'),/ictmarket\.or\.kr.*[?&]YN=1$/);
+  assert(await pilot.locator('.wb-quote-preconsent a').isVisible());
+  assert.match(await page.locator('#mobile-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=1$/);
+  assert.match(await page.locator('.studyphone-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=2$/);
   assert(await page.locator('#mobile-form').isHidden());
   await pilot.getByRole('button',{name:'조건 바꾸기',exact:true}).click();
   await page.locator('#mobile-form').waitFor({state:'visible'});
@@ -310,6 +314,8 @@ async function checkGrowth(page){
   assert.deepEqual(prices,[...prices].sort((a,b)=>a-b));
   assert.equal(await cards.getByRole('link',{name:'온라인 가입신청',exact:true}).count(),prices.length);
   assert.equal(await page.locator('a.tip-callout').getAttribute('href'),'/direct/tip/');
+  assert.match(await page.locator('a.tip-callout').textContent(),/할인 종료일과 상품별 조건/);
+  assert.doesNotMatch(await page.locator('a.tip-callout').textContent(),/185일 유지/);
   const speed=await page.locator('#qos option').nth(1).getAttribute('value');if(speed){await page.locator('#qos').selectOption(speed);const visible=await page.locator('#plans .plan:visible').evaluateAll(cards=>cards.map(x=>x.dataset.qos));assert(visible.length>0&&visible.every(x=>x===speed));}
   await page.goto(origin+'/rates.html?tab=mobile&mode=direct&c=SKT',{waitUntil:'domcontentloaded'});
   const recent=page.locator('[data-panel="mobile"] [data-recent-tab="mobile"]');
