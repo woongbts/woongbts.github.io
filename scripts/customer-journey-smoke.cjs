@@ -110,6 +110,17 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert.match(await page.locator('.studyphone-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=2$/);
   assert(await page.locator('#mobile-form').isHidden());
   assert(await page.locator('#mobile-result > #monthly-total + #mobile-compare + .result-breakdown + #wb-result-extra + .wb-quote-preconsent + .monthly-total-help + #mobile-online-application').count());
+  const quoteTools=page.locator('#mobile-result > #mobile-online-application + #calc-explain + #mobile-device-compare-disclosure + #mobile-current-compare');
+  assert.equal(await quoteTools.count(),1);
+  const expl=page.locator('#calc-explain'), models=page.locator('#mobile-device-compare-disclosure');
+  assert(await expl.locator('#explain-monthly-total').isHidden());
+  assert(await models.locator('#device-compare-2').isHidden());
+  await expl.locator('summary').click();
+  assert(await expl.locator('#explain-monthly-total').isVisible());
+  await expl.locator('summary').click();
+  await models.locator('summary').click();
+  assert(await models.locator('#device-compare-2').isVisible());
+  await models.locator('summary').click();
   const storeBenefit=page.locator('#wb-result-extra .wb-benefit-store');
   const cardBenefit=page.locator('#wb-result-extra .wb-benefit-card');
   assert(await storeBenefit.locator('summary').isVisible());
