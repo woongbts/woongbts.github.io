@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const $=id=>document.getElementById(id),button=$('wb-best-discount'),note=$('wb-discount-note'),method=$('discount-method'),welfare=$('welfare-type'),extra=$('wb-result-extra');
+  const $=id=>document.getElementById(id),button=$('wb-best-discount'),note=$('wb-discount-note'),method=$('discount-method'),welfare=$('welfare-type');
   if(!button||!note||!method)return;
   const keys=['device_id','plan_id','join_type','method','months','welfare_type'];
   const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
@@ -35,10 +35,15 @@
   });
   for(const id of ['carrier','join-type','device-select','plan-select','discount-method','installment-months','welfare-type'])$(id)?.addEventListener('change',()=>{render();queueMicrotask(render)});
   for(const event of ['woongbi:quote-ready','woongbi:quote-unavailable','woongbi:quote-recovery-change'])window.addEventListener(event,render);
+  function openBenefit(hash){
+    if(hash!=='#store-extra-benefits'&&hash!=='#mobile-affiliate-cards')return;
+    const target=$(hash.slice(1)),panel=target?.closest('details');
+    if(panel)panel.open=true;
+  }
   document.addEventListener('click',event=>{
     const link=event.target.closest?.('a[href="#store-extra-benefits"],a[href="#mobile-affiliate-cards"]');
-    if(link&&extra)extra.open=true;
+    if(link)openBenefit(link.hash);
   });
-  function openHash(){if(extra&&['#store-extra-benefits','#mobile-affiliate-cards'].includes(location.hash))extra.open=true;}
+  function openHash(){openBenefit(location.hash);}
   window.addEventListener('hashchange',openHash);openHash();render();
 })();

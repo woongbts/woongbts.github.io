@@ -49,6 +49,20 @@ body.rate-page #device-browser-reveal,body.rate-page #device-browser-more{backgr
 .wb-quote-preconsent{margin:8px 0 12px}
 .wb-quote-preconsent a{display:inline-block;padding:8px 0;font-size:16px;font-weight:750;line-height:1.45;color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
+<style id="wb-quote-benefits-prominent">
+.rate-page #wb-result-extra{border:1px solid #bcd7d2;border-radius:14px;background:#f4faf8;padding:14px;margin:16px 0;scroll-margin-top:100px}
+.rate-page #wb-result-extra h3.wb-benefit-title{font-size:20px;line-height:1.35;margin:0 0 4px;color:#173d49}
+.rate-page #wb-result-extra .wb-benefit-note{margin:0 0 10px;font-size:15px;line-height:1.5;color:#355661}
+.rate-page #wb-result-extra .wb-benefit-option{min-width:0;margin:8px 0 0;padding:0 12px;border-radius:11px;background:#fff}
+.rate-page #wb-result-extra .wb-benefit-store{background:#fff7eb;border-color:#d59b52}
+.rate-page #wb-result-extra .wb-benefit-card{background:#edf6fa;border-color:#91b9cd}
+.rate-page #wb-result-extra .wb-benefit-option>summary{padding:10px 0;min-height:58px;font-size:17px;line-height:1.35}
+.rate-page #wb-result-extra .wb-benefit-option>summary strong{display:block;color:#173d49}
+.rate-page #wb-result-extra .wb-benefit-option>summary small{display:block;color:#3a5862;font-size:14px;font-weight:650;margin-top:3px}
+.rate-page #wb-result-extra .wb-benefit-option>summary>span{min-width:0}
+.rate-page #mobile-affiliate-cards,#store-extra-benefits{scroll-margin-top:100px}
+.rate-page #s26-pilot .s26-benefit-link{flex:0 1 auto}
+</style>
 <style id="wb-monthly-bill-compare-style">
 body.rate-page #mobile-current-compare{margin:12px 0 16px;border:1px solid #bfd8d3;border-radius:12px;background:#f4faf8;color:#193d46;padding:0}
 body.rate-page #mobile-current-compare>summary{box-sizing:border-box;min-height:48px;padding:11px 12px;font-size:17px;line-height:1.5;font-weight:850;cursor:pointer}
@@ -430,6 +444,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
     <div class="s26-online-head"><strong>전화·카톡 없이 온라인 접수</strong><p>지금 본 조건을 그대로 보내요. 매장에서 재고와 최종 조건을 확인한 뒤 안내해 드려요.</p></div>
     <button class="s26-primary" type="button" id="s26-consult">이 견적으로 상담신청</button>
     <a class="s26-benefit-link" href="#store-extra-benefits">매장 추가지원금 문의 (선택)</a>
+    <a class="s26-benefit-link" href="#mobile-affiliate-cards">제휴카드 할인 확인 (선택)</a>
     <button type="button" id="s26-visit">방문 예약</button><button type="button" id="s26-share">견적 공유</button><button type="button" id="s26-current">지금 월요금 비교</button>
   </div>
   <p id="s26-share-status" role="status"></p>
@@ -709,9 +724,28 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                 <div><span>복지할인</span><b id="welfare-view">미적용</b></div>
 
               </div>
-              <p id="calc-summary">통신사, 가입유형, 할인방식, 기종, 요금제를 선택하면 자동으로 계산됩니다.</p>
-              <div class="quote-condition-note"><strong>금액과 함께 확인해 주세요</strong><p>월 납부액은 단말기 할부금과 통신요금의 합계입니다. 할부금에는 연 5.9% 기준 이자가 포함됩니다. 선택한 복지할인은 자격 확인이 필요하며, 가족·인터넷 결합과 매장 추가지원금은 이 휴대폰 계산에 포함하지 않습니다.</p><p>가입 전 요금제 유지 여부·기간, 필수 부가서비스의 가입·유지 기간과 월 비용, 중도 변경·해지 시 위약금 또는 지원금 반환 여부를 확인해 드립니다.</p></div>
-              <details class="wb-checkout-extra wb-result-extra" id="wb-result-extra"><summary>추가 할인 확인 · 제휴카드 및 매장 혜택 (선택)</summary><section class="mobile-affiliate-cards" id="mobile-affiliate-cards" aria-labelledby="mobile-card-title">
+              <section class="wb-result-extra" id="wb-result-extra" aria-labelledby="wb-benefit-title">
+                <h3 class="wb-benefit-title" id="wb-benefit-title">추가 혜택 확인 (선택)</h3>
+                <p class="wb-benefit-note">아래 혜택은 기본 예상 월 납부액에 포함되지 않아요.</p>
+                <details class="wb-checkout-extra wb-benefit-option wb-benefit-store">
+                  <summary><span><strong>매장 추가지원금</strong><small>기종·가입 조건에 따라 적용 여부 확인</small></span></summary>
+                  <section class="store-extra-benefits" id="store-extra-benefits" aria-labelledby="store-extra-benefits-title">
+                <div class="store-extra-benefits-heading">
+                  <span>매장 추가 할인 혜택</span>
+                  <h3 id="store-extra-benefits-title">매장 추가지원금 문의 (선택)</h3>
+                  <p>추가지원금을 확인하지 않아도 견적을 접수할 수 있어요. 적용 여부는 기종과 가입 조건에 따라 다르고, 지원금이 없을 수도 있어요.</p>
+                </div>
+                <div class="store-extra-benefits-prices">
+                  <div><span>현재 예상 월 납부액 <small>(매장 추가혜택 미반영)</small></span><strong id="store-benefit-base-price">기종·요금제 선택 후 표시</strong></div>
+                  <div class="store-extra-benefits-final"><span>매장 추가할인 확인 후</span><strong>최종 금액 안내</strong></div>
+                </div>
+                <button type="button" id="store-benefit-request">추가지원금 확인 요청</button>
+                <small class="store-benefit-request-status" id="store-benefit-request-status" role="status" aria-live="polite">혜택은 제공되지 않을 수도 있으며, 가입조건·부가서비스·최종 납부금액은 상담 시 확인합니다. 신청만으로 개통·결제되지 않습니다.</small>
+              </section>
+                </details>
+                <details class="wb-checkout-extra wb-benefit-option wb-benefit-card">
+                  <summary><span><strong>제휴카드 할인</strong><small>카드별 전월 실적·자동납부 조건 확인</small></span></summary>
+                  <section class="mobile-affiliate-cards" id="mobile-affiliate-cards" aria-labelledby="mobile-card-title">
                 <h3 id="mobile-card-title">제휴카드 할인도 확인해 보세요.</h3>
                 <p>제휴카드는 전월실적이나 자동납부 조건이 중요합니다. 할인금액만 보지 말고 적용 조건도 함께 확인해 주세요.</p>
                 <small id="mobile-card-count" role="status">카드 정보를 불러오는 중입니다.</small>
@@ -737,20 +771,11 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
                   <details class="mobile-card-terms"><summary>카드 혜택·프로모션·실적 제외 자세히 보기</summary><h4>기본 혜택과 적용기간</h4><p id="mobile-card-benefit"></p><h4>신규발급·프로모션 조건</h4><p id="mobile-card-promotion"></p><h4>전월실적·유의사항</h4><p id="mobile-card-conditions"></p><div class="mobile-card-links"><a id="mobile-card-issuer" target="_blank" rel="noopener noreferrer" hidden>카드사 안내 보기 ↗</a></div></details>
                 </div>
               </section>
-              <section class="store-extra-benefits" id="store-extra-benefits" aria-labelledby="store-extra-benefits-title">
-                <div class="store-extra-benefits-heading">
-                  <span>매장 추가 할인 혜택</span>
-                  <h3 id="store-extra-benefits-title">매장 추가지원금 문의 (선택)</h3>
-                  <p>추가지원금을 확인하지 않아도 견적을 접수할 수 있어요. 적용 여부는 기종과 가입 조건에 따라 다르고, 지원금이 없을 수도 있어요.</p>
-                </div>
-                <div class="store-extra-benefits-prices">
-                  <div><span>현재 예상 월 납부액 <small>(매장 추가혜택 미반영)</small></span><strong id="store-benefit-base-price">기종·요금제 선택 후 표시</strong></div>
-                  <div class="store-extra-benefits-final"><span>매장 추가할인 확인 후</span><strong>최종 금액 안내</strong></div>
-                </div>
-                <button type="button" id="store-benefit-request">추가지원금 확인 요청</button>
-                <small class="store-benefit-request-status" id="store-benefit-request-status" role="status" aria-live="polite">혜택은 제공되지 않을 수도 있으며, 가입조건·부가서비스·최종 납부금액은 상담 시 확인합니다. 신청만으로 개통·결제되지 않습니다.</small>
-              </section></details>
-    <div class="quote-tools">
+                </details>
+              </section>
+              <p id="calc-summary">통신사, 가입유형, 할인방식, 기종, 요금제를 선택하면 자동으로 계산됩니다.</p>
+              <div class="quote-condition-note"><strong>금액과 함께 확인해 주세요</strong><p>월 납부액은 단말기 할부금과 통신요금의 합계입니다. 할부금에는 연 5.9% 기준 이자가 포함됩니다. 선택한 복지할인은 자격 확인이 필요하며, 가족·인터넷 결합과 매장 추가지원금은 이 휴대폰 계산에 포함하지 않습니다.</p><p>가입 전 요금제 유지 여부·기간, 필수 부가서비스의 가입·유지 기간과 월 비용, 중도 변경·해지 시 위약금 또는 지원금 반환 여부를 확인해 드립니다.</p></div>
+              <div class="quote-tools">
                 <button type="button" id="copy-quote">견적 복사</button>
                 <button type="button" id="share-quote">견적 공유</button>
                 <button type="button" class="primary" id="consult-quote">다른 상담 방법 보기</button>
@@ -1230,7 +1255,7 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
   <script src="/assets/plan-eligibility.js?v=20261208-budget1" defer></script>
 <script src="/assets/mvno-api-bridge.min.js?v=20261208-eyagi1" defer></script><script src="/assets/mvno-display.js?v=20261209-qos-hide-empty" defer></script><script src="/assets/studyphone-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/wired-master.js?v=20261021-lgutv3-1"></script>
 <script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261211-condition-edit1" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261211-direct-checkout1" defer></script>
-<script src="/assets/direct-checkout.js?v=20261211-1" defer></script><script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
+<script src="/assets/direct-checkout.js?v=20261217-benefits1" defer></script><script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
 <script src="/assets/funnel-observer.js?v=20261209-growth1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261211-condition-edit1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/store-applications.js?v=20261208-prepaidconsult1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>

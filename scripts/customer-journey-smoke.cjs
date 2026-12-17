@@ -109,6 +109,18 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert.match(await page.locator('#mobile-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=1$/);
   assert.match(await page.locator('.studyphone-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=2$/);
   assert(await page.locator('#mobile-form').isHidden());
+  assert(await page.locator('#mobile-result .result-breakdown + #wb-result-extra + #calc-summary').count());
+  const storeBenefit=page.locator('#wb-result-extra .wb-benefit-store');
+  const cardBenefit=page.locator('#wb-result-extra .wb-benefit-card');
+  assert(await storeBenefit.locator('summary').isVisible());
+  assert(await cardBenefit.locator('summary').isVisible());
+  assert.equal(await storeBenefit.getAttribute('open'),null);
+  assert.equal(await cardBenefit.getAttribute('open'),null);
+  await pilot.getByRole('link',{name:'매장 추가지원금 문의 (선택)',exact:true}).click();
+  assert(await storeBenefit.locator('#store-benefit-request').isVisible());
+  assert.equal(await cardBenefit.getAttribute('open'),null);
+  await pilot.getByRole('link',{name:'제휴카드 할인 확인 (선택)',exact:true}).click();
+  assert(await cardBenefit.locator('#mobile-card-select').isVisible());
   await pilot.getByRole('button',{name:'조건 바꾸기',exact:true}).click();
   await page.locator('#mobile-form').waitFor({state:'visible'});
   await page.getByRole('button',{name:/견적으로 돌아가기/}).click();
