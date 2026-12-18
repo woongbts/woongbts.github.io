@@ -588,7 +588,7 @@ body #rental-ai-call-notice button{font-size:15px!important;font-weight:750!impo
   <script src="/assets/site-analytics.min.js?v=20261009-owner1" defer></script>
   <script src="assets/catalog.js?v=20261209-contract-filters" defer></script>
   <script src="assets/verified-stories.js?v=20261012-1" defer></script>
-<script src="assets/ai-recommend-loader.js?v=20261014-gift-thousands1" defer></script>
+<script src="assets/ai-recommend-loader.js?v=20261218-gift-lookup" defer></script>
   <script id="rental-ai-chat-loader">
     (() => {
       const button = document.getElementById('rental-ai-chat-open');
@@ -609,7 +609,7 @@ body #rental-ai-call-notice button{font-size:15px!important;font-weight:750!impo
         button.setAttribute('aria-busy', 'true');
         say('AI 상담을 연결하고 있어요…');
         const script = document.createElement('script');
-        script.src = '/assets/ai-chat.min.js?v=20261218-rental-chat';
+        script.src = '/assets/ai-chat.min.js?v=20261218-rental-catalog';
         const finish = ok => {
           clearTimeout(timer);
           loading = false;

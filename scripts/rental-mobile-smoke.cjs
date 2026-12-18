@@ -132,8 +132,20 @@ function assert(condition, message) {
   await rentalPanel.waitFor();
   assert(!rentalChatRequest, '상담창을 여는 것만으로 질문이 전송됐습니다.');
   await rentalPanel.getByRole('button',{name:'셀프관리와 방문관리'}).click();
-  await rentalPanel.getByText('셀프관리는 필터를 직접 교체하는 방식이에요.',{exact:true}).waitFor();
+  await rentalPanel.getByText('셀프관리는 필터를 직접 교체하는 방식이에요.').waitFor();
   assert(rentalChatRequest?.context?.active_tab==='rental','AI 상담에 렌탈 맥락이 전달되지 않았습니다.');
+  assert(rentalChatRequest?.question?.startsWith('웅비렌탈의 가전 렌탈 상담만'),'렌탈 질문의 답변 범위가 설정되지 않았습니다.');
+  rentalChatRequest=null;
+  await rentalPanel.getByRole('textbox').fill('사은품 제일 많이 주는게 뭐예요?');
+  await rentalPanel.getByRole('button',{name:'전송'}).click();
+  await rentalPanel.getByRole('button',{name:'정수기',exact:true}).click();
+  const giftRows=rentalPanel.locator('.wb-ai-gift-results li');
+  await giftRows.first().waitFor();
+  assert(await giftRows.count()===3,'사은품 조회 결과 3개가 표시되지 않습니다.');
+  const optionHref=await giftRows.first().locator('a').getAttribute('href');
+  const optionUrl=new URL(optionHref,'http://127.0.0.1:4173');
+  assert(optionUrl.pathname.startsWith('/rental/product/')&&optionUrl.searchParams.has('mgmt')&&optionUrl.searchParams.has('term'),'상품 링크에 선택한 관리·약정 조건이 없습니다.');
+  assert(!rentalChatRequest,'사은품 조회가 외부 AI 요청을 사용했습니다.');
   await page.keyboard.press('Escape');
   await rentalPanel.waitFor({state:'hidden'});
 

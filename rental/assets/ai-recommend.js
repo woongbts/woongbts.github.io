@@ -27,6 +27,7 @@
   let lastCriteria = null;
   let lastItems = [];
   let policyGeneratedAt = '';
+  let giftLookupReady = false;
   let salesSignals = new Map();
 
   const KAKAO_CHAT_URL = 'https://pf.kakao.com/_xbrVrxb';
@@ -173,6 +174,7 @@
       salesSignals = new Map((signalData?.signals?.rental || []).map(row => [String(row.product_id), row]));
       const list = Array.isArray(data?.products) ? data.products : [];
       policyGeneratedAt = giftData?.generatedAt || data?.updatedAt || '';
+      giftLookupReady = Boolean(giftData?.products && overrideData?.products && /^\d{4}-\d{2}-\d{2}/.test(String(giftData?.generatedAt || '')));
       products = applyOverrides(list, overrideData, giftData)
         .filter(p => p.availability !== 'inactive')
         .filter(p => !/접수불가|접수중지|단종/.test(String(p.name || '')))
@@ -1047,6 +1049,32 @@
       shareQuote(shareButton.dataset.aiQuoteShare || '');
     }
   });
+
+  window.woongbiRentalGiftLookup = async category => {
+    await loadProducts();
+    if (!giftLookupReady) throw new Error('사은품 정책 또는 상품 조건을 확인하지 못했습니다.');
+    const rows = [];
+    for (const product of products) {
+      if ((category && product.category !== category) || !product.id || !product.name) continue;
+      if (product.availability && product.availability !== 'active') continue;
+      const valid = validOptions(product);
+      const candidates = valid.filter(option => {
+        if (!option.management || !Number.isInteger(Number(option.term)) || Number(option.term) <= 0
+            || !Number.isSafeInteger(Number(option.monthly)) || Number(option.monthly) <= 0
+            || !Number.isSafeInteger(Number(option.gift)) || Number(option.gift) <= 0
+            || /접수\s*(?:불가|중지)|단종/.test([option.managementLabel,option.sourceOption,option.care].filter(Boolean).join(' '))) return false;
+        // A product link can represent only one option per management/term pair.
+        const siblings = product.options.filter(o => String(o.management) === String(option.management) && Number(o.term) === Number(option.term));
+        return siblings.every(o => Number(o.monthly) === Number(option.monthly) && Number(o.gift) === Number(option.gift));
+      }).sort((a,b) => Number(b.gift)-Number(a.gift) || Number(a.monthly)-Number(b.monthly) || Number(a.term)-Number(b.term));
+      const option = candidates[0];
+      if (option) rows.push({name:product.name, model:product.model || '', category:product.category,
+        gift:Number(option.gift), monthly:Number(option.monthly), term:Number(option.term),
+        management:option.managementLabel || option.management, href:productUrl(product, option)});
+    }
+    rows.sort((a,b) => b.gift-a.gift || a.monthly-b.monthly || a.term-b.term || a.name.localeCompare(b.name,'ko'));
+    return {policy:policyMonthText(policyGeneratedAt), rows:rows.slice(0,3)};
+  };
 
   window.woongbiRentalAiStats = () => {
     let rows = [];
