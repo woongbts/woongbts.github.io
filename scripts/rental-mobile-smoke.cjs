@@ -131,6 +131,15 @@ function assert(condition, message) {
   const rentalPanel=page.getByRole('dialog',{name:'웅비렌탈 AI 상담'});
   await rentalPanel.waitFor();
   assert(!rentalChatRequest, '상담창을 여는 것만으로 질문이 전송됐습니다.');
+  const policyButton=rentalPanel.getByRole('button',{name:'사은품 지급기준',exact:true});
+  const policyBox=await policyButton.boundingBox();
+  const cancelBox=await rentalPanel.getByRole('button',{name:'약정·해지 조건',exact:true}).boundingBox();
+  assert(policyBox && cancelBox && policyBox.x>=cancelBox.x+cancelBox.width-1 &&
+    Math.abs(policyBox.y-cancelBox.y)<3,'사은품 지급기준 버튼이 하단 오른쪽에 표시되지 않습니다.');
+  await policyButton.click();
+  await rentalPanel.getByText('설치 완료 후 1주일 이내에 사은품 금액이 입금돼요.').waitFor();
+  await rentalPanel.getByText('설치 후 12개월 이내에 해지하면 받은 사은품 금액을 반환해야 해요.').waitFor();
+  assert(!rentalChatRequest,'고정 사은품 정책 안내에 AI 요청이 발생했습니다.');
   await rentalPanel.getByRole('button',{name:'셀프관리와 방문관리'}).click();
   await rentalPanel.getByText('셀프관리는 필터를 직접 교체하는 방식이에요.').waitFor();
   assert(rentalChatRequest?.context?.active_tab==='rental','AI 상담에 렌탈 맥락이 전달되지 않았습니다.');
