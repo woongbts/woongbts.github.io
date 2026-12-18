@@ -182,6 +182,10 @@ body.home-modern #quick-order .wb-local-visit-copy strong{font-size:20px;font-we
 body.home-modern #quick-order .wb-local-visit .home-entry-phone{margin:0}body.home-modern #quick-order .wb-local-visit .home-entry-phone a{min-height:48px;font-size:18px;font-weight:800}
 body.home-modern #quick-order .wb-local-map{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px;box-sizing:border-box;border:1px solid #103c52;border-radius:10px;background:#fff;color:#103c52;font-size:16px;font-weight:800;text-decoration:none}
 body.home-modern #quick-order .wb-local-map:focus-visible{outline:3px solid #103c52;outline-offset:2px}
+body.home-modern #quick-order .wb-home-consult-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:stretch;gap:14px;margin:12px 0 18px}
+body.home-modern #quick-order .wb-home-consult-grid>.wb-home-ai,body.home-modern #quick-order .wb-home-consult-grid>.wb-local-visit{min-width:0;margin:0}
+body.home-modern #quick-order .wb-home-consult-grid>.wb-local-visit{align-content:center}
+@media(max-width:760px){body.home-modern #quick-order .wb-home-consult-grid{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style><style id="wb-header-preconsent-style">
 body.home-modern .top>.wb-header-preconsent-row{display:flex;justify-content:flex-end;align-items:center;box-sizing:border-box;padding-top:4px;padding-bottom:3px}
 body.home-modern .top .wb-header-preconsent{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:3px 8px;box-sizing:border-box;border:1px solid #c8dadd;border-radius:9px;background:#fff;color:#103c52;text-decoration:none;line-height:1.2}
@@ -333,14 +337,16 @@ body.home-modern footer .cert-link{padding-block:8px}
           <p>직접 비교해 보셔도 좋고, 편하게 물어보셔도 됩니다.</p>
         </div>
       </div>
-      <div class="wb-local-visit" aria-label="매장 방문 및 전화 상담"><p class="wb-local-visit-copy"><strong>인터넷으로 계산하기 어려우세요?</strong><span>지금 쓰는 휴대폰을 가지고 편하게 방문하세요.</span></p><p class="home-entry-phone"><a href="tel:0513437677">전화 상담 · 051-343-7677</a></p><a class="wb-local-map" href="https://naver.me/xLNYT8fk" target="_blank" rel="noopener noreferrer">매장 위치 보기 · 남산정역 3번 출구</a></div>
-      <div class="wb-home-ai" id="wb-home-ai" aria-labelledby="wb-home-ai-title">
-        <div class="wb-home-ai-head"><h2 id="wb-home-ai-title">✦ 웅비 AI 상담</h2><span>24시간 이용</span></div>
-        <p>어떤 상품을 찾고 계세요? 궁금한 것을 물어보세요.</p>
-        <form id="wb-home-ai-form"><label for="wb-home-ai-question" class="wb-visually-hidden">AI에게 질문</label><input id="wb-home-ai-question" type="text" maxlength="200" autocomplete="off" placeholder="예: 부모님 휴대폰 추천해 주세요" required><button type="submit">질문하기</button></form>
-        <div class="wb-home-ai-prompts" aria-label="추천 질문"><button type="button" data-wb-question="부모님이 쓰실 저렴한 휴대폰을 추천해 주세요.">부모님 휴대폰</button><button type="button" data-wb-question="통신비를 줄이고 싶은데 알뜰폰은 어떻게 고르면 되나요?">통신비 절약</button><button type="button" data-wb-question="인터넷과 TV를 바꾸려면 무엇을 비교해야 하나요?">인터넷·TV</button><a href="/rental/?ai=1">렌탈 AI 추천 →</a></div>
-        <p class="wb-home-ai-note">연락처 입력 없이 이용할 수 있어요. 개인정보는 입력하지 마세요. 최종 가격·재고·추가지원금은 매장에서 확인합니다.</p>
-        <p id="wb-home-ai-status" role="status" hidden></p>
+      <div class="wb-home-consult-grid">
+        <div class="wb-home-ai" id="wb-home-ai" aria-labelledby="wb-home-ai-title">
+          <div class="wb-home-ai-head"><h2 id="wb-home-ai-title">✦ 웅비 AI 상담</h2><span>24시간 이용</span></div>
+          <p>어떤 상품을 찾고 계세요? 궁금한 것을 물어보세요.</p>
+          <form id="wb-home-ai-form"><label for="wb-home-ai-question" class="wb-visually-hidden">AI에게 질문</label><input id="wb-home-ai-question" type="text" maxlength="200" autocomplete="off" placeholder="예: 부모님 휴대폰 추천해 주세요" required><button type="submit">질문하기</button></form>
+          <div class="wb-home-ai-prompts" aria-label="추천 질문"><button type="button" data-wb-question="부모님이 쓰실 저렴한 휴대폰을 추천해 주세요.">부모님 휴대폰</button><button type="button" data-wb-question="통신비를 줄이고 싶은데 알뜰폰은 어떻게 고르면 되나요?">통신비 절약</button><button type="button" data-wb-question="인터넷과 TV를 바꾸려면 무엇을 비교해야 하나요?">인터넷·TV</button><a href="/rental/?ai=1">렌탈 AI 추천 →</a></div>
+          <p class="wb-home-ai-note">연락처 입력 없이 이용할 수 있어요. 개인정보는 입력하지 마세요. 최종 가격·재고·추가지원금은 매장에서 확인합니다.</p>
+          <p id="wb-home-ai-status" role="status" hidden></p>
+        </div>
+        <div class="wb-local-visit" aria-label="매장 방문 및 전화 상담"><p class="wb-local-visit-copy"><strong>인터넷으로 계산하기 어려우세요?</strong><span>지금 쓰는 휴대폰을 가지고 편하게 방문하세요.</span></p><p class="home-entry-phone"><a href="tel:0513437677">전화 상담 · 051-343-7677</a></p><a class="wb-local-map" href="https://naver.me/xLNYT8fk" target="_blank" rel="noopener noreferrer">매장 위치 보기 · 남산정역 3번 출구</a></div>
       </div>
       <div class="home-entry-grid" id="home-order-choices" aria-label="이용 방법 선택">
         <a class="home-entry-primary" href="https://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer"><strong>카톡으로 물어보기</strong><span>기종·요금 사진 보내고 물어보기</span><b aria-hidden="true">→</b></a>
