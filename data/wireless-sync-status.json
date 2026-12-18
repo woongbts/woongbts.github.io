@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-17T17:22:14+09:00",
+  "checked_at": "2026-12-18T17:07:49+09:00",
   "source": "https://www.xeronote.co.kr",
   "result": "validated",
   "counts": {
     "devices": 111,
-    "plans": 605,
+    "plans": 606,
     "supports": 43
   },
   "devices_by_carrier": {
@@ -68,6 +68,6 @@
       "reason": "invalid_release_date"
     }
   ],
-  "run_id": "50009054078",
+  "run_id": "50253589066",
   "unverified_subsidy_entries_skipped": 0
 }
