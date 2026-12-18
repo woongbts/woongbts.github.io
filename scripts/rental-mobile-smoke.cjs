@@ -112,6 +112,31 @@ function assert(condition, message) {
   assert(coloredActions.category?.height>=140 && coloredActions.note?.fontSize>=13.9, '11개 렌탈 카테고리 설명을 충분히 키우지 못했습니다.');
 
 
+  // Main rental chat reuses the existing AI endpoint without billing a test request.
+  let rentalChatRequest = null;
+  await page.route('https://woongb-ai.woongbts.workers.dev/', async route => {
+    const headers={'access-control-allow-origin':'http://127.0.0.1:4173','access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'content-type'};
+    if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+    rentalChatRequest=route.request().postDataJSON();
+    return route.fulfill({headers,json:{answer:'셀프관리는 필터를 직접 교체하는 방식이에요.'}});
+  });
+  const rentalChatBtn=page.locator('#rental-ai-chat-open');
+  const chatBox=await rentalChatBtn.boundingBox();
+  const recommendBox=await page.locator('.hero [data-ai-recommend-open]').boundingBox();
+  assert(chatBox && recommendBox && chatBox.x>=recommendBox.x+recommendBox.width-1 &&
+    Math.abs(chatBox.y-recommendBox.y)<3 && chatBox.height>=44, 'AI 상담 버튼이 제품 추천받기 오른쪽에 나란히 보이지 않습니다.');
+  const proxyNotice=page.locator('#rental-ai-call-notice[open] [data-close]');
+  if(await proxyNotice.isVisible())await proxyNotice.click();
+  await rentalChatBtn.click();
+  const rentalPanel=page.getByRole('dialog',{name:'웅비렌탈 AI 상담'});
+  await rentalPanel.waitFor();
+  assert(!rentalChatRequest, '상담창을 여는 것만으로 질문이 전송됐습니다.');
+  await rentalPanel.getByRole('button',{name:'셀프관리와 방문관리'}).click();
+  await rentalPanel.getByText('셀프관리는 필터를 직접 교체하는 방식이에요.',{exact:true}).waitFor();
+  assert(rentalChatRequest?.context?.active_tab==='rental','AI 상담에 렌탈 맥락이 전달되지 않았습니다.');
+  await page.keyboard.press('Escape');
+  await rentalPanel.waitFor({state:'hidden'});
+
   // AI 추천: 필수조건, 정책 기준, 비교담기, 카카오 상담, 신청 링크를 모바일에서 검증합니다.
   await page.locator('[data-ai-recommend-open]').first().click();
   await page.waitForSelector('#ai-recommend-dialog[open]');

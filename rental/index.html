@@ -109,12 +109,28 @@
   <script id="rental-dom-cleanup">
     document.addEventListener('DOMContentLoaded', () => {
       [...document.body.childNodes].forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE && /\
-/.test(node.textContent || '')) node.remove();
+        if (node.nodeType === Node.TEXT_NODE && /\\n/.test(node.textContent || '')) node.remove();
       });
     });
   </script>
-<link rel="stylesheet" href="assets/readability-20261104.css?v=1"><link rel="stylesheet" href="assets/simple-entry-20261104.css?v=20261106-hero-copy2"><style>body .recommend-actions .compare-toggle{background:#fff!important;color:#315560!important;border:1px solid #abc1c8!important;box-shadow:none!important}</style><link rel="stylesheet" href="/assets/growth-20261209.css?v=1">  <style id="rental-ai-call-notice-style">
+<link rel="stylesheet" href="assets/readability-20261104.css?v=1"><link rel="stylesheet" href="assets/simple-entry-20261104.css?v=20261106-hero-copy2"><style>body .recommend-actions .compare-toggle{background:#fff!important;color:#315560!important;border:1px solid #abc1c8!important;box-shadow:none!important}</style><link rel="stylesheet" href="/assets/growth-20261209.css?v=1">  <style id="rental-ai-entry-style">
+    body .hero-copy .rental-simple-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:620px}
+    body .hero-copy .rental-simple-actions .btn{min-width:0;min-height:46px;font-size:16px;padding-inline:10px}
+    body .hero-copy .rental-simple-actions .rental-ai-chat{background:#11685f!important;border:2px solid #11685f!important;color:#fff!important;font-weight:850}
+    .rental-ai-chat:focus-visible{outline:3px solid #2456a6;outline-offset:3px}
+    #rental-ai-chat-status{color:#83420e;font-size:15px;margin:8px 0}
+    #woongbi-ai-launcher{display:none!important}
+    #woongbi-ai-panel.wb-ai-panel{z-index:1200;grid-template-rows:auto minmax(0,1fr) auto auto}
+    #woongbi-ai-panel .wb-ai-input{font-size:16px;min-height:44px}
+    #woongbi-ai-panel .wb-ai-close,#woongbi-ai-panel .wb-ai-send{min-height:44px;min-width:44px}
+    @media(min-width:641px){#woongbi-ai-panel.wb-ai-panel{bottom:22px}}
+    @media(max-width:640px){
+      body .hero-copy .rental-simple-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      body .hero-copy .rental-simple-actions .rental-search-primary{grid-column:1/-1}
+      body .hero-copy .rental-simple-actions .btn{min-height:48px}
+    }
+  </style>
+  <style id="rental-ai-call-notice-style">
     #rental-ai-call-notice{box-sizing:border-box;position:fixed;inset:auto 16px 16px auto;z-index:1200;width:min(330px,calc(100% - 32px));max-width:330px;max-height:calc(100% - 32px);margin:0;padding:20px;border:1px solid #d4e5ef;border-radius:16px;background:#fff;color:#172b3a;box-shadow:0 12px 40px #152c4833;overflow:auto;font-family:inherit;text-align:left}
     #rental-ai-call-notice:not([open]){display:none}
     @media(max-width:560px){#rental-ai-call-notice{inset:76px 16px auto auto;max-height:calc(100% - 92px)}}
@@ -178,8 +194,10 @@ body #rental-ai-call-notice button{font-size:15px!important;font-weight:750!impo
           <div class="hero-actions rental-simple-actions">
             <a class="btn rental-search-primary" href="#find-rental">제품명으로 찾기 →</a>
             <button class="btn rental-ai-secondary" type="button" data-ai-recommend-open>제품 추천받기</button>
+            <button class="btn rental-ai-chat" id="rental-ai-chat-open" type="button" aria-expanded="false" aria-controls="woongbi-ai-panel">AI 상담</button>
           </div>
-          <div class="rental-consult-shortcut"><p>직접 상담받고 싶으세요?</p><div class="rental-consult-buttons"><a class="rental-consult-phone" href="tel:0513437677">전화 상담 <span>051-343-7677</span></a><a class="rental-consult-kakao" href="http://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담 <span aria-hidden="true">→</span></a></div></div>
+          <p id="rental-ai-chat-status" role="status" hidden></p>
+          <div class="rental-consult-shortcut"><p>매장 직원에게 직접 문의하려면</p><div class="rental-consult-buttons"><a class="rental-consult-phone" href="tel:0513437677">전화 상담 <span>051-343-7677</span></a><a class="rental-consult-kakao" href="http://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담 <span aria-hidden="true">→</span></a></div></div>
 
         </div>
 
@@ -571,12 +589,46 @@ body #rental-ai-call-notice button{font-size:15px!important;font-weight:750!impo
   <script src="assets/catalog.js?v=20261209-contract-filters" defer></script>
   <script src="assets/verified-stories.js?v=20261012-1" defer></script>
 <script src="assets/ai-recommend-loader.js?v=20261014-gift-thousands1" defer></script>
+  <script id="rental-ai-chat-loader">
+    (() => {
+      const button = document.getElementById('rental-ai-chat-open');
+      const status = document.getElementById('rental-ai-chat-status');
+      let loading = false;
+      const say = text => { status.textContent = text; status.hidden = !text; };
+      button.addEventListener('click', () => {
+        const openChat = () => {
+          const launcher = document.getElementById('woongbi-ai-launcher');
+          const panel = document.getElementById('woongbi-ai-panel');
+          if (!launcher || !panel) return false;
+          if (!panel.classList.contains('open')) launcher.click();
+          return panel.classList.contains('open');
+        };
+        if (openChat()) { say(''); return; }
+        if (loading) return;
+        loading = true;
+        button.setAttribute('aria-busy', 'true');
+        say('AI 상담을 연결하고 있어요…');
+        const script = document.createElement('script');
+        script.src = '/assets/ai-chat.min.js?v=20261218-rental-chat';
+        const finish = ok => {
+          clearTimeout(timer);
+          loading = false;
+          button.removeAttribute('aria-busy');
+          say(ok ? '' : 'AI 상담을 열지 못했어요. 다시 누르거나 아래 전화 상담을 이용해 주세요.');
+        };
+        const timer = setTimeout(() => { script.remove(); finish(false); }, 10000);
+        script.onload = () => { const ok = openChat(); if (!ok) script.remove(); finish(ok); };
+        script.onerror = () => { script.remove(); finish(false); };
+        document.head.append(script);
+      });
+    })();
+  </script>
   
   <dialog id="rental-ai-call-notice" aria-labelledby="rental-ai-call-notice-title" aria-describedby="rental-ai-call-notice-desc">
     <h2 id="rental-ai-call-notice-title">AI 대리 전화 상담 안내</h2>
     <div id="rental-ai-call-notice-desc">
       <p>원활한 고객 상담을 위해 <strong>AI 비서 및 자동화 서비스를 통한 대리 전화 상담은 진행하지 않습니다.</strong></p>
-      <p>상품과 렌탈료는 홈페이지에서 확인해 주세요. 추가 상담은 고객님께서 직접 전화 또는 카카오톡으로 문의해 주시면 친절히 안내해 드리겠습니다.</p>
+      <p>상품과 렌탈료는 홈페이지에서 확인해 주세요. 홈페이지의 AI 상담을 이용하시거나, 매장 직원이 필요하시면 직접 전화 또는 카카오톡으로 문의해 주세요.</p>
       <p>AI 대리 전화는 안내 후 종료됩니다. 양해 부탁드립니다.</p>
     </div>
     <div class="call-notice-actions">
