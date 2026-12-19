@@ -186,6 +186,14 @@ body.home-modern #quick-order .wb-home-consult-grid{display:grid;grid-template-c
 body.home-modern #quick-order .wb-home-consult-grid>.wb-home-ai,body.home-modern #quick-order .wb-home-consult-grid>.wb-local-visit{min-width:0;margin:0}
 body.home-modern #quick-order .wb-home-consult-grid>.wb-local-visit{align-content:center}
 @media(max-width:760px){body.home-modern #quick-order .wb-home-consult-grid{grid-template-columns:minmax(0,1fr);gap:12px}}
+body.home-modern #quick-order .wb-keep-phone{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 14px;margin:14px 0 12px;padding:14px 16px;border:2px solid #0f665b;border-radius:14px;background:#e8f5f0;color:#153e37;text-decoration:none}
+body.home-modern #quick-order .wb-keep-phone-copy{display:grid;gap:3px}
+body.home-modern #quick-order .wb-keep-phone strong{font-size:clamp(18px,2.2vw,23px);line-height:1.35;font-weight:850}
+body.home-modern #quick-order .wb-keep-phone span{font-size:15px;line-height:1.45;font-weight:700}
+body.home-modern #quick-order .wb-keep-phone-arrow{color:#0f594e;white-space:nowrap}
+body.home-modern #quick-order .wb-keep-phone:hover{background:#d8eee6}
+body.home-modern #quick-order .wb-keep-phone:focus-visible{outline:3px solid #103c52;outline-offset:3px}
+@media(max-width:540px){body.home-modern #quick-order .wb-keep-phone{grid-template-columns:1fr;padding:12px 14px}}
 </style><style id="wb-header-preconsent-style">
 body.home-modern .top .wb-header-preconsent-row{display:flex;justify-content:flex-end;align-items:center;box-sizing:border-box;padding-top:4px;padding-bottom:3px}
 body.home-modern .top .wb-header-preconsent{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:3px 8px;box-sizing:border-box;border:1px solid #c8dadd;border-radius:9px;background:#fff;color:#103c52;text-decoration:none;line-height:1.2}
@@ -376,6 +384,10 @@ body.home-modern footer .cert-link{padding-block:8px}
           <p>직접 비교해 보셔도 좋고, 편하게 물어보셔도 됩니다.</p>
         </div>
       </div>
+      <a class="wb-keep-phone" href="/rates.html?tab=mvno&amp;src=home-keep-phone#mvno-other-feature">
+        <div class="wb-keep-phone-copy"><strong>폰은 그대로 쓰고 요금만 줄이고 싶어요</strong><span>연락처 입력 없이 월요금·데이터를 비교해 보세요.</span></div>
+        <span class="wb-keep-phone-arrow">알뜰폰 요금 비교 <b aria-hidden="true">→</b></span>
+      </a>
       <div class="wb-home-consult-grid">
         <div class="wb-home-ai" id="wb-home-ai" aria-labelledby="wb-home-ai-title">
           <div class="wb-home-ai-head"><h2 id="wb-home-ai-title">✦ 웅비 AI 상담</h2><span>24시간 이용</span></div>

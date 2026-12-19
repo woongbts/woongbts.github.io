@@ -292,9 +292,13 @@
     setTimeout(()=>{restoreSelection();restoreMvnoLowData();restoreMobilePurpose();restoreMobileDirect();restoreInternetQuick();},120);
     if(requested!=='mobile'&&!(requested==='internet'&&['speed','compare'].includes(params.get('qfocus'))))requestAnimationFrame(()=>{
       const mvnoAnchor=location.hash.slice(1);
-      const feature=requested==='mvno'&&['freet-postpaid-feature','eyagi-postpaid-feature','mvno-online-choose'].includes(mvnoAnchor)
+      const feature=requested==='mvno'&&['freet-postpaid-feature','eyagi-postpaid-feature','mvno-online-choose','mvno-other-feature'].includes(mvnoAnchor)
         ?document.getElementById(mvnoAnchor):null;
       const target=feature||panel;
+      if(mvnoAnchor==='mvno-other-feature'&&feature){
+        const comparison=feature.querySelector('#mvno-other-disclosure');
+        if(comparison)comparison.open=true;
+      }
       if(feature){
         feature.setAttribute('tabindex','-1');
         feature.focus({preventScroll:true});
