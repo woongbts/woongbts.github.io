@@ -2,7 +2,7 @@
   "version": 1,
   "id": "b14368470a0cb2e8",
   "date": "2026-12-18",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-19",
   "changes": [
     {
       "carrier": "SKT",
@@ -38,12 +38,12 @@
       "after": 285000
     }
   ],
-  "refresh_change_count": 3,
-  "notice_total_count": 372,
-  "support_amount_change_count": 372,
-  "support_entry_added_count": 117,
+  "refresh_change_count": 0,
+  "notice_total_count": 0,
+  "support_amount_change_count": 0,
+  "support_entry_added_count": 0,
   "support_entry_removed_count": 0,
-  "support_delta_count": 489,
-  "refresh_run_id": "50253589066",
-  "checked_at": "2026-12-18T17:07:52+09:00"
+  "support_delta_count": 0,
+  "refresh_run_id": "50461608879",
+  "checked_at": "2026-12-19T16:48:59+09:00"
 }
