@@ -1,5 +1,31 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+// Verified 2026-12-20 from the official partner page plan script (comm_code + mno_gubun per plan name/net);
+// preview URLs use the partner page's own ReJoin/userType.php?offset_type=02&comm_code=...&agent_code=GHS0251 link pattern.
+const DEEP_LINKS={
+ 'LGU+|이야기 라이트 4.5GB+':['LPZ0012222','LGT'],
+ 'LGU+|이야기 라이트 100분6GB+':['LPZ7101090','LGT'],
+ 'SKT|5G 함께이야기해S (200분+6GB)':['PC0NB00201','SKT'],
+ 'LGU+|이야기 라이트 200분6GB+':['LPZ0012231','LGT'],
+ 'SKT|5G 함께이야기해S (200분+10GB)':['PC0NB00200','SKT'],
+ 'KT|이야기K 5G 안심 6GB+':['PL232N267','KT'],
+ 'SKT|함께이야기해S 무한 20GB':['PC0NB00232','SKT'],
+ 'SKT|5G 함께이야기해S 무한 20GB':['PC0NB00234','SKT'],
+ 'SKT|이야기 스탠다드S 11GB+':['PC0NB00214','SKT'],
+ 'KT|이야기K 데이터 11GB':['PL234O663','KT'],
+ 'KT|이야기K 5G 안심 8GB+':['PL232N268','KT'],
+ 'KT|이야기K 5G 안심 10GB+':['PL233O455','KT'],
+ 'KT|이야기K 매일 5GB+':['PL234O664','KT'],
+ 'SKT|이야기 스페셜S 100GB+':['PC0NB00211','SKT'],
+ 'LGU+|이야기 스탠다드 11GB+ (24개월)':['LPZ1000875','LGT'],
+ 'SKT|5G 함께이야기해S (500분+30GB)':['PC0NB00204','SKT'],
+ 'LGU+|이야기 스페셜 매일5GB+(24개월)':['LPZ1004858','LGT'],
+ 'LGU+|이야기 스페셜 100GB+(24개월)':['LPZ7100605','LGT'],
+ 'KT|이야기K 데이터 10GB':['PL19AS361','KT'],
+ 'SKT|5G 이야기 무한 110GB':['PC0NB00182','SKT'],
+ 'SKT|5G 이야기 무한 200GB':['PC0NB00117','SKT'],
+ 'KT|이야기K 5G 스페셜(지니뮤직)':['PL235P941','KT']
+};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>Number(n).toLocaleString('ko-KR')+'원';
 function parse(text){
@@ -23,13 +49,16 @@ function parse(text){
   const average12=Math.round(duration===null?price:(Math.min(12,duration)*price+Math.max(0,12-duration)*after)/12);
   const details=a.slice(3,idx[0]).filter(v=>v!==speedLines[0]&&v!=='유의사항');
   const extras=a.slice(idx[1]+1).filter(v=>/인터넷.*결합/.test(v));
-  return {id:crypto.createHash('sha256').update(net+'|'+name+'|'+period).digest('hex').slice(0,16),net:net==='LGU+'?'LG U+':net,period,duration,name,data,qos,gb,price,after,average12,details,extras};
+  const netName=net==='LGU+'?'LG U+':net;
+  const deep=DEEP_LINKS[net+'|'+name];
+  return {id:crypto.createHash('sha256').update(net+'|'+name+'|'+period).digest('hex').slice(0,16),net:netName,period,duration,name,data,qos,gb,price,after,average12,details,extras,...(deep?{comm_code:deep[0],mno_gubun:deep[1]}:{})};
  });
  assert.equal(new Set(plans.map(p=>p.id)).size,count,'duplicate official plans');
  return plans;
 }
-const href='https://www.eyagi.co.kr/shop/agent/postpaid.php?tag=event&amp;agent_code=GHS0251';
-function card(p){return '<article class="plan" data-qos="'+esc(p.qos)+'" data-price="'+p.price+'" data-gb="'+p.gb+'" data-net="'+esc(p.net)+'"><div class="tags"><span>'+esc(p.net)+'망</span><span>'+esc(p.period)+' 할인</span></div><h3>'+esc(p.name)+'</h3><strong class="data">'+esc(p.data)+'</strong>'+(p.qos?'<p class="wb-average">QoS: 소진 후 최대 '+esc(p.qos)+'</p>':'')+'<p>'+esc(p.details.join(' · '))+'</p><div class="cost"><span class="price-period">'+(p.duration===null?'평생 할인':'첫 '+p.duration+'개월')+'</span><strong>월 '+money(p.price)+'</strong><div class="after-price"><span>'+(p.duration===null?'평생 할인 유지 기준':p.duration+'개월 뒤 ('+(p.duration+1)+'개월 차부터)')+'</span><b>월 '+money(p.after)+'</b></div>'+p.extras.map(x=>'<small>'+esc(x)+'</small>').join('')+'</div><a class="btn secondary outbound" data-plan="eyagi-'+p.id+'" href="'+href+'">온라인 가입신청</a></article>'}
+const href='https://www.eyagi.co.kr/shop/agent/postpaid.php?tag=event&agent_code=GHS0251';
+function planHref(p){return p.comm_code&&p.mno_gubun?'https://www.eyagi.co.kr/ReJoin/userType.php?offset_type=02&comm_code='+encodeURIComponent(p.comm_code)+'&mno_gubun='+encodeURIComponent(p.mno_gubun)+'&agent_code=GHS0251':href;}
+function card(p){return '<article class="plan" data-qos="'+esc(p.qos)+'" data-price="'+p.price+'" data-gb="'+p.gb+'" data-net="'+esc(p.net)+'"><div class="tags"><span>'+esc(p.net)+'망</span><span>'+esc(p.period)+' 할인</span></div><h3>'+esc(p.name)+'</h3><strong class="data">'+esc(p.data)+'</strong>'+(p.qos?'<p class="wb-average">QoS(속도제한 무제한): 소진 후 최대 '+esc(p.qos)+'</p>':'')+'<p>'+esc(p.details.join(' · '))+'</p><div class="cost"><span class="price-period">'+(p.duration===null?'평생 할인':'첫 '+p.duration+'개월')+'</span><strong>월 '+money(p.price)+'</strong><div class="after-price"><span>'+(p.duration===null?'평생 할인 유지 기준':p.duration+'개월 뒤 ('+(p.duration+1)+'개월 차부터)')+'</span><b>월 '+money(p.after)+'</b></div>'+p.extras.map(x=>'<small>'+esc(x)+'</small>').join('')+'</div><a class="btn secondary outbound" data-plan="eyagi-'+p.id+'" href="'+esc(planHref(p))+'">온라인 가입신청</a></article>'}
 function publish(plans,date){
  const file='direct/index.html';let html=fs.readFileSync(file,'utf8');
  const marker=/<div class="grid" id="plans">[\s\S]*?<\/article><\/div><\/div>/;
