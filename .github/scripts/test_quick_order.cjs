@@ -15,7 +15,7 @@ new vm.Script(direct,{filename:'rates-deeplink.js'});
 
 // 1. Three entry actions, each with its own job: 카톡 상담 · 상품 찾기 · 요금 비교.
 assert.match(homepage,/class="home-entry-grid" id="home-order-choices" aria-label="이용 방법 선택"/);
-assert.match(homepage,/<a class="home-entry-primary" href="http:\/\/pf\.kakao\.com\/_nWwNT\/chat" target="_blank" rel="noopener noreferrer"><strong>카톡으로 물어보기<\/strong><span>[^<]+<\/span>/,'카톡 상담 entry keeps the store chat link');
+assert.match(homepage,/<a class="home-entry-primary" href="https?:\/\/pf\.kakao\.com\/_nWwNT\/chat" target="_blank" rel="noopener noreferrer"><strong>카톡으로 물어보기<\/strong><span>[^<]+<\/span>/,'카톡 상담 entry keeps the store chat link');
 assert.match(homepage,/<button type="button" class="home-direct-toggle" id="home-direct-toggle" aria-controls="home-self-compare" aria-expanded="false"><strong>추천받고 싶어요<\/strong><span>[^<]+<\/span>/,'product entry is a real toggle button');
 assert.match(homepage,/<a class="home-entry-secondary" id="home-compare-open" href="\/rates\.html\?tab=mobile&amp;mode=direct&amp;src=home-easy-fee"><strong>기종을 골라볼래요<\/strong><span>[^<]+<\/span>/,'fee comparison entry goes to the calculator');
 const entryLabels=['카톡으로 물어보기','추천받고 싶어요','기종을 골라볼래요'];
