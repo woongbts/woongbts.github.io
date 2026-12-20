@@ -325,6 +325,21 @@ body.home-modern #quick-order nav.home-direct-grid .tone-direct{--tile-fill:#102
 @media(max-width:960px){body.home-modern #quick-order nav.home-direct-grid .tone-direct{grid-column:1/-1}}
 @media(max-width:640px){.home-assure{font-size:14px;padding:8px 11px}.wb-yearend-terms{font-size:.82rem}}
 </style>
+<style id="wb-home-world-color-20261221">
+/* 기종별 월요금 비교: 제목·버튼 높이와 정렬 통일 + 컬러 비교 버튼 */
+body.home-modern #quick-order .wb-model-grid{align-items:stretch;gap:6px}
+body.home-modern #quick-order .wb-model-grid a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;height:100%;padding:12px 4px 10px;border-color:#c5dcdc}
+body.home-modern #quick-order .wb-model-grid a img{flex:0 0 auto}
+body.home-modern #quick-order .wb-model-grid a strong{display:flex;align-items:center;justify-content:center;min-height:2.8em;font-size:15px;line-height:1.4}
+body.home-modern #quick-order .wb-model-grid .wb-model-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:32px;margin-top:auto;padding:5px 2px;border-radius:9px;color:#fff!important;font-size:13px!important;font-weight:850!important;line-height:1.3!important;letter-spacing:-.03em;white-space:nowrap;box-shadow:0 3px 8px rgba(15,60,82,.16)}
+body.home-modern #quick-order .wb-model-grid a:nth-child(1) .wb-model-cta{background:linear-gradient(135deg,#0e7c72,#0a5f68);box-shadow:0 3px 8px rgba(10,95,104,.24)}
+body.home-modern #quick-order .wb-model-grid a:nth-child(2) .wb-model-cta{background:linear-gradient(135deg,#1f6cb9,#174e94);box-shadow:0 3px 8px rgba(23,78,148,.24)}
+body.home-modern #quick-order .wb-model-grid a:nth-child(3) .wb-model-cta{background:linear-gradient(135deg,#6a48c2,#4f329e);box-shadow:0 3px 8px rgba(79,50,158,.24)}
+body.home-modern #quick-order .wb-model-grid a:hover .wb-model-cta{filter:brightness(1.08)}
+/* 하단 흰 배경 버튼을 눈에 띄는 컬러 버튼으로 */
+body.home-modern .mobile-bar .btn:first-child{background:linear-gradient(135deg,#0e766e,#0c6a7a);border-color:#0c6a7a!important;color:#fff!important;font-weight:850;box-shadow:0 4px 10px rgba(12,106,122,.24)}
+body.home-modern .booking-wrap .btn.outline{background:linear-gradient(135deg,#1f6cb9,#174e94);border-color:#174e94;color:#fff!important;font-weight:850}
+</style>
 </head><body class="home-modern"><a class="skip" href="#top">본문 바로가기</a><header class="top">
   <div class="wrap nav wb-home-header">
   <a class="brand" href="#top" aria-label="웅비통신 덕천만덕점 첫 화면">
@@ -425,7 +440,7 @@ body.home-modern #quick-order nav.home-direct-grid .tone-direct{--tile-fill:#102
         <a class="home-direct-link tone-direct" href="/direct/?src=home-quick"><strong>웅비다이렉트</strong><small>알뜰폰 온라인 특가</small></a>
       </nav>
       <aside class="wb-forensic-entry" aria-labelledby="wb-forensic-entry-title"><div class="wb-forensic-entry-icon"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div><div class="wb-forensic-entry-copy"><span class="wb-forensic-kicker">국가공인 디지털포렌식 전문가 2급</span><h2 id="wb-forensic-entry-title">웅비포렌식</h2><p>휴대폰 보안이 걱정되거나 사진·카톡 등 중요한 자료가 사라졌나요? 디지털 자료보전·데이터복구 초기 상담을 도와드립니다.</p></div><a class="wb-forensic-entry-link" href="/forensic/">포렌식 상담 바로가기 <span aria-hidden="true">→</span></a></aside>
-      <p id="wb-home-data-date" class="wb-home-data-date" hidden></p><section class="wb-model-links" aria-labelledby="wb-model-links-title"><h2 id="wb-model-links-title">기종별 월요금 비교</h2><div class="wb-model-grid"><a href="/galaxy-s26.html"><img src="/assets/device-images/galaxys26.png" loading="lazy" width="72" height="94" alt=""><strong>갤럭시 S26</strong><span>통신 3사 비교 →</span></a><a href="/iphone-18-pro.html"><img src="/assets/device-images/Iphone18pro.png" loading="lazy" width="72" height="94" alt=""><strong>아이폰 18 Pro</strong><span>용량별 비교 →</span></a><a href="/galaxy-a18.html"><img src="/assets/device-images/galaxya18.webp" loading="lazy" width="72" height="94" alt=""><strong>갤럭시 A18</strong><span>실속 요금 비교 →</span></a></div></section>
+      <p id="wb-home-data-date" class="wb-home-data-date" hidden></p><section class="wb-model-links" aria-labelledby="wb-model-links-title"><h2 id="wb-model-links-title">기종별 월요금 비교</h2><div class="wb-model-grid"><a href="/galaxy-s26.html"><img src="/assets/device-images/galaxys26.png" loading="lazy" width="72" height="94" alt=""><strong>갤럭시 S26</strong><b class="wb-model-cta">3사 비교 →</b></a><a href="/iphone-18-pro.html"><img src="/assets/device-images/Iphone18pro.png" loading="lazy" width="72" height="94" alt=""><strong>아이폰 18 Pro</strong><b class="wb-model-cta">용량별 비교 →</b></a><a href="/galaxy-a18.html"><img src="/assets/device-images/galaxya18.webp" loading="lazy" width="72" height="94" alt=""><strong>갤럭시 A18</strong><b class="wb-model-cta">실속폰 비교 →</b></a></div></section>
       <div class="home-self-compare home-direct-menu" id="home-self-compare" hidden aria-labelledby="home-direct-title">
         <div class="home-direct-intro">
           <h3 id="home-direct-title" tabindex="-1">어떤 상품을 찾으세요?</h3>
