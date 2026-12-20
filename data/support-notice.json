@@ -2,7 +2,7 @@
   "version": 1,
   "id": "b14368470a0cb2e8",
   "date": "2026-12-18",
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "changes": [
     {
       "carrier": "SKT",
@@ -44,6 +44,6 @@
   "support_entry_added_count": 0,
   "support_entry_removed_count": 0,
   "support_delta_count": 0,
-  "refresh_run_id": "50461608879",
-  "checked_at": "2026-12-19T16:48:59+09:00"
+  "refresh_run_id": "50599110340",
+  "checked_at": "2026-12-20T16:59:56+09:00"
 }
