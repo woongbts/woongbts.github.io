@@ -335,7 +335,7 @@ async function checkGrowth(page){
   });
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('.wb-recent-panel').count(),0,'Homepage must not display cross-channel history');
-  assert.equal(await page.locator('#home-other-products a[href^="/direct/"]').count(),0);
+  assert.equal(await page.locator('#home-other-products a[href^="/direct/"]').count(),1,'Homepage product hub links to Woongbi Direct');
   await page.locator('#wb-search-open').click();
   await page.locator('#wb-search-input').fill('부모님폰');
   await page.locator('#wb-search-results a[href*="purpose=senior"]').waitFor();

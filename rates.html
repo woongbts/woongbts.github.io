@@ -403,6 +403,21 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
 body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclosure,#mobile-current-compare)[open] > summary::after{content:"−"}
 body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclosure,#mobile-current-compare) > summary:focus-visible{outline:2px solid var(--qb-ink);outline-offset:2px}
 </style>
+<style id="wb-top5-rate-20261220">
+.rate-panel{scroll-margin-top:84px}
+.rate-consult-bar{display:none}
+@media(max-width:760px){
+  .rate-consult-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:430;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #dce7e5;box-shadow:0 -4px 18px rgba(16,60,82,.10)}
+  .rate-consult-bar a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-height:48px;padding:8px 10px;border-radius:10px;text-decoration:none;font-weight:850;font-size:15px;line-height:1.25;white-space:nowrap}
+  .rate-consult-bar .rate-consult-call{flex:1.35;background:#153f46;color:#fff}
+  .rate-consult-bar .rate-consult-call strong{font-size:16px}
+  .rate-consult-bar .rate-consult-kakao{background:#fee500;color:#271c00}
+  body.has-mobile-quote-bar .rate-consult-bar{display:none!important}
+  body:has(dialog[open]) .rate-consult-bar{display:none!important}
+  body.rate-page .rate-content{padding-bottom:104px}
+  body.has-mobile-quote-bar .rate-content{padding-bottom:135px}
+}
+</style>
 </head>
 <body class="rate-page">
   <header class="rate-top">
@@ -900,7 +915,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
                 <button type="button" class="primary" id="consult-studyphone-quote">이 견적으로 카톡 상담</button>
                 <small id="studyphone-quote-status" aria-live="polite"></small>
               </div>
-              <div class="rate-actions"><a href="tel:0513437677">공신폰 전화상담</a><a class="kakao" href="http://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div>
+              <div class="rate-actions"><a href="tel:0513437677">공신폰 전화상담</a><a class="kakao" href="https://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div>
             </div>
           </div>
           <section class="studyphone-plan-table-wrap">
@@ -1028,7 +1043,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
               </div>
               <div class="freet-selected-apply" id="freet-postpaid-selected" hidden><a class="freet-apply-link" id="freet-postpaid-selected-link" href="/freet/apply/?type=postpaid">프리티 후불 개통 신청 →</a><small>신청서 접수 후 웅비통신 확인 · 유심 발송</small></div>
               <div class="rate-warning">월요금은 현재 등록된 조건 기준입니다. 할인기간·종료 후 요금이 미등록이면 상담에서 확인해 드립니다. 개통 가능 여부와 유심비·가입비는 신청 전에 확인해 주세요.</div>
-              <div class="rate-actions"><a href="tel:0513437677">전화로 확인</a><a class="kakao" href="http://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div>
+              <div class="rate-actions"><a href="tel:0513437677">전화로 확인</a><a class="kakao" href="https://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div>
             </div>
           </div>
         </section>
@@ -1078,7 +1093,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
               </div>
               
               <div class="rate-warning">선불폰은 매장 방문 개통으로 안내합니다. 첫 이용요금·유심비 및 개통 조건은 방문 전 확인해 주세요.</div>
-              <div class="rate-actions"><a href="tel:0513437677">전화로 확인</a><a class="kakao" href="http://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div>
+              <div class="rate-actions"><a href="tel:0513437677">전화로 확인</a><a class="kakao" href="https://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div>
             </div>
           </div>
         </section>
@@ -1102,7 +1117,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
               </div>
             </div>
             <div class="wired-compare-results" id="wired-compare-results"><p>상품 데이터를 불러오고 있습니다.</p></div>
-            <small class="wired-compare-note">TV 기본형 비교는 각 통신사의 대표 기본 TV 상품 기준입니다. <b>설치 가능 여부와 설치비·추가공사비</b>는 주소 확인 후 안내하며, <b>고객사은품은 가입조건·지급기준 확인 후 최종 확정</b>됩니다. 상품 데이터 기준일은 위에 표시되며, 최종 접수 전 최신 정책을 재확인합니다.</small>
+            <small class="wired-compare-note">TV 기본형 비교는 각 통신사의 대표 기본 TV 상품 기준입니다. <b>설치 가능 여부와 설치비·추가공사비</b>는 주소 확인 후 안내하며, <b>고객사은품은 가입조건·지급기준 확인 후 최종 확정</b>됩니다. 상품 데이터 기준일은 위에 표시되며, 최신 조건은 상담 시 확인해 드립니다.</small>
           </section>
           <div class="rate-grid">
             <form class="rate-card rate-form" id="internet-form" onsubmit="return false">
@@ -1166,7 +1181,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
               </section>
               <div class="data-note">※ 고객사은품은 설치 후 1주일 이내 지급되며, 1년 이내 미납·정지 또는 해지 시 지급된 사은품 금액은 반환해 주셔야 합니다. TV 2대 이상은 동일 주소·동일 명의의 추가 TV 기준으로 계산하며, 복수단말 제공 여부와 세부 요금은 상품별로 달라질 수 있습니다.</div>
               <div class="rate-warning">표시 금액은 등록된 3년 약정 기준입니다. 셋톱박스·공유기·추가 회선·프로모션 등 최종 가입 조건에 따라 실제 청구액은 달라질 수 있습니다.</div>
-              <div class="rate-actions"><a href="tel:0513437677">전화로 최종 확인</a><a class="kakao" href="http://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div>
+              <div class="rate-actions"><a href="tel:0513437677">전화로 최종 확인</a><a class="kakao" href="https://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div>
             </div>
           </div>
         </section>
@@ -1281,6 +1296,10 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
     <button type="button" id="mobile-quote-detail">상세</button>
     <button type="button" class="primary" id="mobile-quote-online-bar">신청</button>
   </div>
+  <nav class="rate-consult-bar" id="rate-consult-bar" aria-label="전화·카톡 상담">
+    <a class="rate-consult-call" href="tel:0513437677">전화 상담 <strong>051-343-7677</strong></a>
+    <a class="rate-consult-kakao" href="https://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카톡 상담</a>
+  </nav>
   <script src="/assets/freet-enrollment.js?v=20261209-qos-hide-empty" defer></script>
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261207-source1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
 <script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><script src="/assets/purpose-quote-share.js?v=20261207-1" defer></script><script src="/assets/current-bill-compare.js?v=20261207-1" defer></script><script src="/assets/s26-quote-pilot.js?v=20261207-1" defer></script><script src="/assets/s26-plan-compare.js?v=20261207-1" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->

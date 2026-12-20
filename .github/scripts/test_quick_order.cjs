@@ -68,4 +68,4 @@ for(const selector of ['.home-entry-primary','.home-direct-toggle','.home-direct
 }
 console.log('Home EASY PICK: three distinct entry actions, product deep links, disclosure state and assets passed.');
 
-assert.ok(!shortcuts.includes('/direct/'),'Direct must remain independent of the main product menu');
+assert.ok(shortcuts.includes('/direct/?src=home-quick')&&shortcuts.includes('웅비다이렉트'),'Direct hub shortcut missing');

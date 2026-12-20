@@ -20,7 +20,9 @@
         "부가통화 300분",
         "기본제공"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "LPZ0012222",
+      "mno_gubun": "LGT"
     },
     {
       "id": "7a268132c1085dbe",
@@ -38,7 +40,9 @@
         "100분",
         "100건"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "LPZ7101090",
+      "mno_gubun": "LGT"
     },
     {
       "id": "c6c19c2458164bdb",
@@ -58,7 +62,9 @@
       ],
       "extras": [
         "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
-      ]
+      ],
+      "comm_code": "PC0NB00201",
+      "mno_gubun": "SKT"
     },
     {
       "id": "f4302e48578bf6b6",
@@ -77,7 +83,9 @@
         "200분",
         "100건"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "LPZ0012231",
+      "mno_gubun": "LGT"
     },
     {
       "id": "79b461046657a219",
@@ -97,7 +105,9 @@
       ],
       "extras": [
         "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
-      ]
+      ],
+      "comm_code": "PC0NB00200",
+      "mno_gubun": "SKT"
     },
     {
       "id": "ddc2466c1f2ec0a8",
@@ -116,7 +126,9 @@
         "부가통화 50분",
         "기본제공"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "PL232N267",
+      "mno_gubun": "KT"
     },
     {
       "id": "f87526485f95199a",
@@ -135,7 +147,9 @@
         "부가통화 미제공",
         "기본제공"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "PC0NB00232",
+      "mno_gubun": "SKT"
     },
     {
       "id": "cc6eda7fed21d3c1",
@@ -154,7 +168,9 @@
         "부가통화 미제공",
         "기본제공"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "PC0NB00234",
+      "mno_gubun": "SKT"
     },
     {
       "id": "9ecf519615698f6d",
@@ -176,7 +192,9 @@
       ],
       "extras": [
         "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
-      ]
+      ],
+      "comm_code": "PC0NB00214",
+      "mno_gubun": "SKT"
     },
     {
       "id": "b1c283c24e59effa",
@@ -196,7 +214,9 @@
         "부가통화 300분",
         "기본제공"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "PL234O663",
+      "mno_gubun": "KT"
     },
     {
       "id": "b9ef6e30335b466f",
@@ -215,7 +235,9 @@
         "부가통화 50분",
         "기본제공"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "PL232N268",
+      "mno_gubun": "KT"
     },
     {
       "id": "b3a8d17d438ca697",
@@ -234,7 +256,9 @@
         "부가통화 50분",
         "기본제공"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "PL233O455",
+      "mno_gubun": "KT"
     },
     {
       "id": "ee255d2450481e77",
@@ -253,7 +277,9 @@
         "부가통화 300분",
         "기본제공"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "PL234O664",
+      "mno_gubun": "KT"
     },
     {
       "id": "910a54f3ae1cd229",
@@ -275,7 +301,9 @@
       ],
       "extras": [
         "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
-      ]
+      ],
+      "comm_code": "PC0NB00211",
+      "mno_gubun": "SKT"
     },
     {
       "id": "d791fe211da839ad",
@@ -297,7 +325,9 @@
       ],
       "extras": [
         "LGU+ 인터넷+IPTV와 결합 시 상품권 15만원 증정"
-      ]
+      ],
+      "comm_code": "LPZ1000875",
+      "mno_gubun": "LGT"
     },
     {
       "id": "82d0640db621c101",
@@ -315,7 +345,9 @@
         "500분",
         "200건"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "PC0NB00204",
+      "mno_gubun": "SKT"
     },
     {
       "id": "d8d6df5adc987ad8",
@@ -337,7 +369,9 @@
       ],
       "extras": [
         "LGU+ 인터넷+IPTV와 결합 시 상품권 15만원 증정"
-      ]
+      ],
+      "comm_code": "LPZ1004858",
+      "mno_gubun": "LGT"
     },
     {
       "id": "b8397faf9ec36363",
@@ -359,7 +393,9 @@
       ],
       "extras": [
         "LGU+ 인터넷+IPTV와 결합 시 상품권 15만원 증정"
-      ]
+      ],
+      "comm_code": "LPZ7100605",
+      "mno_gubun": "LGT"
     },
     {
       "id": "5f4a03516ac53974",
@@ -379,7 +415,9 @@
         "부가통화 200분",
         "기본제공"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "PL19AS361",
+      "mno_gubun": "KT"
     },
     {
       "id": "6f5c100525a9aab7",
@@ -401,7 +439,9 @@
       ],
       "extras": [
         "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
-      ]
+      ],
+      "comm_code": "PC0NB00182",
+      "mno_gubun": "SKT"
     },
     {
       "id": "6f855aaaee505bea",
@@ -423,7 +463,9 @@
       ],
       "extras": [
         "SKT 인터넷+IPTV와 결합 시 24개월간 월 4,400원 할인"
-      ]
+      ],
+      "comm_code": "PC0NB00117",
+      "mno_gubun": "SKT"
     },
     {
       "id": "482f7deb8ccd751d",
@@ -443,7 +485,9 @@
         "부가통화 300분",
         "기본제공"
       ],
-      "extras": []
+      "extras": [],
+      "comm_code": "PL235P941",
+      "mno_gubun": "KT"
     }
   ]
 }
