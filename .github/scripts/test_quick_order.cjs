@@ -66,6 +66,25 @@ assert.match(styles,/@media\(max-width:640px\)/);
 for(const selector of ['.home-entry-primary','.home-direct-toggle','.home-direct-link','.home-entry-grid']){
   assert.ok(styles.includes(selector),'missing entry style '+selector);
 }
-console.log('Home EASY PICK: three distinct entry actions, product deep links, disclosure state and assets passed.');
+// 6. 웅비다이렉트 타일은 홈에서 제거됐고, 남은 4개 타일이 그리드를 함께 채운다.
+assert.ok(!shortcuts.includes('/direct/')&&!shortcuts.includes('웅비다이렉트'),'Woongbi Direct tile must be removed from homepage shortcuts');
+assert.equal((shortcuts.match(/class="home-direct-link/g)||[]).length,4,'four product shortcut tiles must remain');
+assert.match(homepage,/<nav class="home-direct-grid"[^>]*>[\s\S]*?tone-rental[\s\S]*?<\/nav>/, 'shortcut grid must close right after the rental tile');
+assert.match(homepage,/@media\(min-width:961px\)\{body\.home-modern #quick-order nav\.home-direct-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)\}\}/,'desktop shortcut grid must be 4 columns');
+assert.ok(!/nav\.home-direct-grid\{grid-template-columns:repeat\(5/.test(homepage),'five-column shortcut grid must be gone');
 
-assert.ok(shortcuts.includes('/direct/?src=home-quick')&&shortcuts.includes('웅비다이렉트'),'Direct hub shortcut missing');
+// 7. 연말 특가전은 키즈폰 2종(폼폼푸린·무너2) 기기값 0원 조건으로 첫 화면에 보인다.
+const yearend=homepage.match(/<section class="wb-yearend"[\s\S]*?<\/section>/)?.[0]||'';
+const picks=yearend.match(/id="wb-yearend-picks"[\s\S]*?<div class="wb-yearend-links"/)?.[0]||'';
+for(const marker of ['폼폼푸린 키즈폰','키즈28','갤럭시 A17 키즈폰 무너2','데이터플랜300MB(키즈+0.7GB)','기기값 0원','28,000원','공시지원 305,000원 + 추가지원 44,800원','공시지원 363,000원 + 추가지원 6,500원','3GB + 400Kbps 무제한','1GB + 400Kbps 무제한','purpose=kids']){
+  if(marker==='기기값 0원')assert.ok((picks.match(/기기값 0원/g)||[]).length>=2,'both year-end picks must show the zero device price badge');
+  else assert.ok(picks.includes(marker),'year-end picks missing '+marker);
+}
+assert.equal((picks.match(/class="wb-yearend-pick wb-yearend-kids"/g)||[]).length,2,'year-end picks must be exactly the two kids phones');
+assert.ok(!picks.includes('갤럭시 A18 LTE')&&!picks.includes('갤럭시 퀀텀7'),'previous year-end picks move into the collapsed other-deals area');
+assert.ok(yearend.includes('wb-yearend-more-picks')&&yearend.includes('갤럭시 A18 LTE')&&yearend.includes('갤럭시 퀀텀7'),'previous picks must remain reachable in the collapsed area');
+const kidsPolicy=read('assets/kids-promos-data.js');
+for(const marker of ["pocketpiece:{active:false}","plan:'키즈28'","publicSupport:363000","extraSupport:6500","publicSupport:305000","extraSupport:44800"]){
+  assert.ok(kidsPolicy.includes(marker),'kids promo policy overlay missing '+marker);
+}
+console.log('Home EASY PICK: three distinct entry actions, product deep links, disclosure state and assets passed.');
