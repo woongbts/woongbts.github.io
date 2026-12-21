@@ -2,8 +2,8 @@
   'use strict';
   const API='https://woongbi-consent.woongbts.workers.dev';
   const $=id=>document.getElementById(id);
-  const prepaidBookingLabel=()=>window.WoongbiNaverBooking?.label||'상담신청 또는 방문예약';
   const prepaidBookingHref=()=>window.WoongbiNaverBooking?.href('prepaid')||'https://booking.naver.com/booking/6/bizes/281910/items/3498000';
+  const PREPAID_CONSULT_TEL='tel:0513437677';
   const CATEGORY_LABEL={mobile:'휴대폰',studyphone:'공신폰',mvno:'알뜰폰',prepaid:'선불폰',internet:'인터넷·TV'};
   let policy=null,current=null,openedAt=0,lastSubmit=null;
   let salesSignals=new Map();
@@ -326,6 +326,25 @@
     button.type='button';button.className='store-apply-btn';button.textContent=label;
     return button;
   }
+  function prepaidActionRow(name,productId,onConsult){
+    const row=document.createElement('div');row.className='store-apply-row';
+    const consult=makeApplyButton('상담신청');consult.classList.add('store-apply-primary');
+    if(name)consult.setAttribute('aria-label',name+' 상담신청');
+    consult.addEventListener('click',onConsult);
+    const visit=document.createElement('a');
+    visit.className='store-apply-btn store-booking-btn';
+    visit.href=prepaidBookingHref();
+    visit.target='_blank';visit.rel='noopener noreferrer';
+    visit.textContent='방문예약';
+    visit.dataset.bookingCategory='prepaid';visit.dataset.bookingProductId=productId;
+    if(name)visit.setAttribute('aria-label',name+' 방문예약');
+    const phone=document.createElement('a');
+    phone.className='store-apply-btn store-phone-btn';
+    phone.href=PREPAID_CONSULT_TEL;phone.textContent='전화상담';
+    if(name)phone.setAttribute('aria-label',name+' 전화상담');
+    row.append(consult,visit,phone);
+    return {row,consult,visit,phone};
+  }
   function decorateStudyphone(){
     const list=$('studyphone-plan-list'); if(!list)return;
     [...list.querySelectorAll(':scope > .studyphone-plan-card')].forEach(card=>{
@@ -414,24 +433,19 @@
     const plans=[...select.options].filter(x=>x.value);
     host.hidden=!provider?.value||!plans.length;
     if(host.hidden){host.innerHTML='';return}
-    // Prepaid plan cards open the Naver Booking visit-reservation page.
-    const title=document.createElement('div');title.className='store-prepaid-head';title.innerHTML='<strong>매장 방문 상담 가능한 선불 요금제</strong><small>원하시는 요금제의 상담신청 또는 방문예약으로 네이버 예약에서 방문 시간을 선택해 주세요. 매장에서 개통 조건을 안내합니다.</small>';
+    // Prepaid consultations reuse the existing minimal store application, with Naver Booking and phone actions alongside.
+    const title=document.createElement('div');title.className='store-prepaid-head';title.innerHTML='<strong>매장 방문 상담 가능한 선불 요금제</strong><small>원하시는 요금제를 고르고 상담신청·방문예약·전화상담 중 편한 방법으로 문의해 주세요. 매장에서 개통 조건을 안내합니다.</small>';
     const list=document.createElement('div');list.className='store-prepaid-list';
     plans.forEach(option=>{
       const row=document.createElement('article');
       const name=cleanPlanName(option.textContent),price=(option.textContent.match(/[0-9,]+원/)||[])[0]||'요금 상담 확인';
       row.innerHTML='<div><strong></strong><small></small></div>';
       row.querySelector('strong').textContent=name;row.querySelector('small').textContent=price;
-      const apply=document.createElement('a');
-      apply.className='store-apply-btn';
-      apply.href=prepaidBookingHref();
-      apply.target='_blank';
-      apply.rel='noopener noreferrer';
-      apply.textContent=prepaidBookingLabel();
-      apply.dataset.bookingCategory='prepaid';
-      apply.dataset.bookingProductId='prepaid:'+option.value;
-      apply.setAttribute('aria-label',name+' '+prepaidBookingLabel());
-      row.append(apply);list.append(row);
+      const actions=prepaidActionRow(name,'prepaid:'+option.value,()=>{
+        select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));
+        openApplication(prepaidContext(option.value));
+      });
+      row.append(actions.row);list.append(row);
     });
     host.replaceChildren(title,list);
   }
@@ -585,17 +599,16 @@
     ];
     specs.forEach(([category,selector,getContext])=>{
       const host=document.querySelector(selector);if(!host||host.querySelector('[data-store-selected-apply="'+category+'"]'))return;
-      let button;
+      let button,actionRow=null;
       if(category==='prepaid'){
-        // Prepaid plan cards open Naver Booking instead of the store-application dialog.
-        button=document.createElement('a');
-        button.className='store-apply-btn';
-        button.href=prepaidBookingHref();
-        button.target='_blank';
-        button.rel='noopener noreferrer';
-        button.textContent=prepaidBookingLabel();
-        button.dataset.bookingCategory='prepaid';
-        button.addEventListener('click',()=>{button.dataset.bookingProductId='prepaid:'+($('prepaid-plan')?.value||'');});
+        // 상담신청 restores the store-application dialog; 방문예약 and 전화상담 sit beside it.
+        actionRow=prepaidActionRow('', 'prepaid:'+($('prepaid-plan')?.value||''), ()=>{
+          const ctx=getContext();
+          if(!ctx){alert('먼저 상품이나 요금제를 선택해 주세요.');return}
+          openApplication(ctx);
+        });
+        actionRow.visit.addEventListener('click',()=>{actionRow.visit.dataset.bookingProductId='prepaid:'+($('prepaid-plan')?.value||'');});
+        button=actionRow.consult;
       }else{
         button=makeApplyButton('상담 요청하기');
         button.addEventListener('click',()=>{
@@ -607,12 +620,12 @@
       button.dataset.storeSelectedApply=category;
       const share=document.createElement('button');share.type='button';share.className='store-share-btn';share.dataset.storeShare=category;share.textContent='같은 조건 공유';
       share.addEventListener('click',()=>shareCondition(category,getContext));
-      if(category==='prepaid')host.append(button,share);
+      if(category==='prepaid')host.append(actionRow.row,share);
       else host.append(button,share,visitButton(getContext));
       if(!host.querySelector('.store-apply-trust')){
         const trust=document.createElement('small');trust.className='store-apply-trust';
         trust.textContent=category==='prepaid'
-          ?'네이버 예약으로 방문 시간을 선택하시면 매장에서 개통 조건을 안내합니다. 예약만으로 개통되지 않습니다.'
+          ?'상담신청·방문예약·전화상담으로 문의하실 수 있습니다. 상담신청만으로 개통되지 않습니다.'
           :'신청만으로 개통·계약 확정 X · 개인정보 암호화 저장 · 매장에서 최종 조건 재확인';
         host.append(trust);
       }
@@ -903,6 +916,11 @@
     $('store-application-cancel')?.addEventListener('click',closeApplication);
     $('store-application-dialog')?.addEventListener('click',e=>{if(e.target===$('store-application-dialog'))closeApplication();});
     $('store-application-success-confirm')?.addEventListener('click',()=>$('store-application-success')?.close());
+    document.querySelectorAll('[data-prepaid-consult-brand]').forEach(button=>button.addEventListener('click',()=>{
+      const brand=button.dataset.prepaidConsultBrand;
+      const provider=brand==='freet'?'프리티':'이야기모바일';
+      openApplication({category:'prepaid',product_id:'prepaid:'+brand+':general-consultation',product_name:provider+' 선불폰 상담신청',provider,monthly:null,gift:null,detail:'희망 통신망·요금제 및 개통 조건은 상담 시 확인'});
+    }));
     $('prepaid-provider')?.addEventListener('change',()=>setTimeout(renderPrepaidProducts,0));
     $('prepaid-plan')?.addEventListener('change',()=>setTimeout(renderPrepaidProducts,0));
     $('wired-compare-results')?.addEventListener('click',event=>{

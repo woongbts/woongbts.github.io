@@ -1,4 +1,4 @@
-/* Naver Booking visit-reservation link for rate-plan cards (웅비통신 덕천만덕점). */
+/* Naver Booking visit-reservation link and shared action labels for rate-plan cards (웅비통신 덕천만덕점). */
 (() => {
   'use strict';
   const BIZ = 'https://booking.naver.com/booking/6/bizes/281910';
@@ -8,9 +8,16 @@
     postpaid: BIZ + '/items/3498000',
     prepaid: BIZ + '/items/3498000'
   });
-  const LABEL = '상담신청 또는 방문예약';
+  const TEL = 'tel:0513437677';
+  const LABELS = Object.freeze({
+    consult: '상담신청',
+    visit: '방문예약',
+    phone: '전화상담'
+  });
   window.WoongbiNaverBooking = Object.freeze({
-    label: LABEL,
+    label: LABELS.visit,
+    labels: LABELS,
+    tel: TEL,
     href(category) {
       return Object.prototype.hasOwnProperty.call(ITEMS, category) ? ITEMS[category] : ITEMS.postpaid;
     }

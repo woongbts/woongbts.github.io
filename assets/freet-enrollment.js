@@ -23,8 +23,8 @@
   const href = (kind, planId) => '/freet/apply/?type=' + kind +
     (planId ? '&plan=' + encodeURIComponent(String(planId)) : '');
   const networkName = value => value === 'LGU+' ? 'LG U+' : String(value || '');
-  const bookingLabel = () => window.WoongbiNaverBooking?.label || '상담신청 또는 방문예약';
   const bookingHref = category => window.WoongbiNaverBooking?.href(category) || 'https://booking.naver.com/booking/6/bizes/281910/items/3498000';
+  const BOOKING_TEL = 'tel:0513437677';
   const make = (tag, cls, value) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -264,20 +264,43 @@
       card.append(top,name,data,...(window.WoongbiMvnoDisplay.qosLabel(plan)?[make('p','mvno-qos-line',window.WoongbiMvnoDisplay.qosLabel(plan))]:[]),specs,price);
       if(terms.length)card.append(make('p','other-readable-note',terms.join(' · ')));
       if(plan.customer_note)card.append(make('p','other-readable-note',String(plan.customer_note)));
-      // Rate-plan cards link straight to the Naver Booking visit-reservation page.
+      // Three actions: 상담신청 (existing store application dialog), 방문예약 (Naver Booking), 전화상담.
       const actions = make('div','mvno-other-plan-actions');
-      const apply = make('a','mvno-other-plan-apply',bookingLabel());
-      apply.href = bookingHref('postpaid');
-      apply.target = '_blank';
-      apply.rel = 'noopener noreferrer';
-      apply.dataset.bookingCategory = 'mvno';
-      apply.dataset.bookingProductId = 'mvno:' + String(plan.provider_id) + ':' + String(plan.id);
-      apply.setAttribute('aria-label',(plan.name || '요금제') + ' ' + bookingLabel());
-      const action = make('a','mvno-other-plan-consult','전화 상담 →');
-      action.href = 'tel:0513437677';
+      const apply = make('button','mvno-other-plan-apply','상담신청');
+      apply.type = 'button';
+      apply.setAttribute('aria-label',(plan.name || '요금제') + ' 상담신청');
+      apply.addEventListener('click', () => {
+        const open = window.WoongbiStoreApplication?.open;
+        if (typeof open !== 'function') { window.location.href = 'tel:0513437677'; return; }
+        open({
+          category: 'mvno',
+          product_id: 'mvno:' + String(plan.provider_id) + ':' + String(plan.id),
+          product_name: plan.name || '알뜰폰 요금제',
+          provider: providerName,
+          monthly: otherFee(plan),
+          gift: null,
+          detail: [
+            plan.network ? networkName(plan.network) + '망' : '',
+            plan.data ? '데이터 ' + String(plan.data) : '',
+            window.WoongbiMvnoDisplay.qosLabel(plan),
+            plan.voice ? '통화 ' + String(plan.voice) : '',
+            plan.sms ? '문자 ' + String(plan.sms) : ''
+          ].filter(Boolean).join(' · ')
+        });
+      });
+      const visit = make('a','mvno-other-plan-visit','방문예약');
+      visit.href = bookingHref('postpaid');
+      visit.target = '_blank';
+      visit.rel = 'noopener noreferrer';
+      visit.dataset.bookingCategory = 'mvno';
+      visit.dataset.bookingProductId = 'mvno:' + String(plan.provider_id) + ':' + String(plan.id);
+      visit.setAttribute('aria-label',(plan.name || '요금제') + ' 방문예약');
+      const action = make('a','mvno-other-plan-consult','전화상담');
+      action.href = BOOKING_TEL;
+      action.setAttribute('aria-label',(plan.name || '요금제') + ' 전화상담');
       if(plan.eyagi_online && window.WoongbiEyagi){
         const online=make('a','freet-apply-link','온라인 가입신청 →');online.href=window.WoongbiEyagi.href(plan.network);actions.append(online);
-      }else actions.append(apply,action);
+      }else actions.append(apply,visit,action);
       card.append(actions);
       list.append(card);
     }
@@ -462,14 +485,27 @@
             card.append(top,name,data,...(window.WoongbiMvnoDisplay.qosLabel(p)?[make('p','mvno-qos-line',window.WoongbiMvnoDisplay.qosLabel(p))]:[]),specs,price);
             if(p.daily_fee)card.append(make('p','prepaid-online-note','일 '+money(p.daily_fee)+' 차감'));
             if(p.customer_note)card.append(make('p','prepaid-online-note',p.customer_note));
-            const apply=make('a','prepaid-online-apply',bookingLabel());
-            apply.href=bookingHref('prepaid');
-            apply.target='_blank';
-            apply.rel='noopener noreferrer';
-            apply.setAttribute('aria-label',p.name+' '+bookingLabel());
-            apply.dataset.bookingCategory='prepaid';
-            apply.dataset.bookingProductId='prepaid:'+p.id;
-            card.append(apply);host.append(card);
+            const actions=make('div','prepaid-online-actions');
+            const apply=make('button','prepaid-online-apply','상담신청');
+            apply.type='button';
+            apply.setAttribute('aria-label',p.name+' 상담신청');
+            apply.addEventListener('click',()=>{
+              const open=window.WoongbiStoreApplication?.open;
+              if(typeof open!=='function'){alert('상담신청 창을 불러오지 못했습니다. 새로고침 후 다시 이용해 주세요.');return;}
+              open({category:'prepaid',product_id:'prepaid:'+p.id,product_name:p.name,provider:(brand==='freet'?'프리티':'이야기모바일')+' '+networkName(p.network)+'망',monthly:p.monthly_fee,gift:null,detail:['30일 기본료','데이터 '+p.data,window.WoongbiMvnoDisplay.qosLabel(p),'통화 '+p.voice,'문자 '+p.sms,p.daily_fee?'일 차감 '+money(p.daily_fee):'',p.customer_note||''].filter(Boolean).join(' · ')});
+            });
+            const visit=make('a','prepaid-online-visit','방문예약');
+            visit.href=bookingHref('prepaid');
+            visit.target='_blank';
+            visit.rel='noopener noreferrer';
+            visit.dataset.bookingCategory='prepaid';
+            visit.dataset.bookingProductId='prepaid:'+p.id;
+            visit.setAttribute('aria-label',p.name+' 방문예약');
+            const phone=make('a','prepaid-online-phone','전화상담');
+            phone.href=BOOKING_TEL;
+            phone.setAttribute('aria-label',p.name+' 전화상담');
+            actions.append(apply,visit,phone);
+            card.append(actions);host.append(card);
           }
           if(!rows.length)host.append(make('p','prepaid-online-note','선택한 조건에 해당하는 요금제가 없습니다.'));
         }
