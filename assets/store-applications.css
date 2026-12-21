@@ -469,9 +469,24 @@
 .rate-panel[data-panel="mobile"] .purpose-card-actions>.store-apply-btn{min-height:50px;font-size:16px;font-weight:950}
 @media(max-width:640px){.rate-panel[data-panel="mobile"] .mobile-consult-entry{flex-direction:column;align-items:stretch;padding:13px 14px;gap:10px}.rate-panel[data-panel="mobile"] #mobile-start-application{width:100%}}
 
-/* Prepaid plan cards link to Naver Booking (2026-12-21) */
-.rate-panel[data-panel="prepaid"] a.store-apply-btn{word-break:keep-all}
+/* Prepaid plan cards: 상담신청 · 방문예약 · 전화상담 (2026-12-21) */
+.store-apply-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+.consult-copy-tools>.store-apply-row{grid-column:1/-1}
+.store-prepaid-list article .store-apply-row{justify-self:end}
+.store-apply-row>.store-apply-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px 6px;border:1px solid #0f766e;border-radius:10px;background:#fff;color:#0f766e;font:inherit;font-size:14px;font-weight:900;line-height:1.35;text-align:center;text-decoration:none;word-break:keep-all;cursor:pointer}
+.store-apply-row>.store-apply-btn.store-apply-primary{background:#0f766e;border-color:#0f766e;color:#fff}
+.store-apply-row>.store-apply-btn.store-booking-btn{background:#1f5fad;border-color:#1f5fad;color:#fff}
+.store-apply-row>.store-apply-btn.store-phone-btn{background:#fff;border-color:#0f766e;color:#0f766e}
+.store-apply-row>.store-apply-btn:hover{filter:brightness(.93)}
+.store-apply-row>.store-apply-btn:focus-visible{outline:3px solid #e59b00;outline-offset:3px}
+.rate-panel[data-panel="prepaid"] .consult-copy-tools>.store-share-btn{grid-column:1/-1;justify-self:center;width:min(100%,240px)}
 @media(max-width:600px){
+  .store-prepaid-head{flex-direction:column;align-items:flex-start;gap:4px}
   .store-prepaid-list article{grid-template-columns:minmax(0,1fr)}
-  .store-prepaid-list article a.store-apply-btn{width:100%}
+  .store-prepaid-list article .store-apply-row{width:100%;justify-self:stretch}
+  .store-apply-row{gap:5px}
+  .store-apply-row>.store-apply-btn{font-size:14px;padding:8px 4px}
+}
+@media(max-width:360px){
+  .store-apply-row>.store-apply-btn{font-size:13px;padding:8px 2px}
 }
