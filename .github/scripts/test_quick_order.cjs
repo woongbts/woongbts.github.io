@@ -81,10 +81,12 @@ for(const marker of ['폼폼푸린 키즈폰','키즈28','갤럭시 A17 키즈�
   else assert.ok(picks.includes(marker),'year-end picks missing '+marker);
 }
 assert.equal((picks.match(/class="wb-yearend-pick wb-yearend-kids"/g)||[]).length,2,'year-end picks must be exactly the two kids phones');
+assert.ok(picks.indexOf('갤럭시 A17 키즈폰 무너2')>-1&&picks.indexOf('갤럭시 A17 키즈폰 무너2')<picks.indexOf('폼폼푸린 키즈폰'),'LG U+ A17 kids phone (무너2) must come first in year-end picks');
 assert.ok(!picks.includes('갤럭시 A18 LTE')&&!picks.includes('갤럭시 퀀텀7'),'previous year-end picks move into the collapsed other-deals area');
 assert.ok(yearend.includes('wb-yearend-more-picks')&&yearend.includes('갤럭시 A18 LTE')&&yearend.includes('갤럭시 퀀텀7'),'previous picks must remain reachable in the collapsed area');
 const kidsPolicy=read('assets/kids-promos-data.js');
 for(const marker of ["pocketpiece:{active:false}","plan:'키즈28'","publicSupport:363000","extraSupport:6500","publicSupport:305000","extraSupport:44800"]){
   assert.ok(kidsPolicy.includes(marker),'kids promo policy overlay missing '+marker);
 }
+assert.ok(kidsPolicy.indexOf('DISPLAY_ORDER={mooner2:0,pompompurin:1}')>-1,'kids page must sort LG U+ 무너2 before KT 폼폼푸린');
 console.log('Home EASY PICK: three distinct entry actions, product deep links, disclosure state and assets passed.');

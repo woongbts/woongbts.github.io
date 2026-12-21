@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
-  const VERSION='yearend-20261221-2';
+  const VERSION='yearend-20261221-3';
   // 2026-12-21 연말 키즈폰 특가: 동기화되는 data/kids-promos.json 은 그대로 두고
   // 매장 확인 조건(사진 근거)을 화면 정책으로 덮어쓴다.
   const POLICY_OVERRIDES={
@@ -15,6 +15,8 @@
   if(['SKT','KT','LGU+'].includes(urlCarrier)){const sc=$('purpose-carrier');if(sc&&[...sc.options].some(o=>o.value===urlCarrier))sc.value=urlCarrier;}
   let deals=[];
   const won=v=>Number(v||0).toLocaleString('ko-KR')+'원';
+  // 연말 키즈폰 대표 노출 순서: 1순위 LG U+ 갤럭시 A17 키즈폰 무너2 → 2순위 KT 폼폼푸린 키즈폰
+  const DISPLAY_ORDER={mooner2:0,pompompurin:1};
   const kidsActive=()=>document.querySelector('[data-purpose-category="kids"]')?.classList.contains('active');
   function imageFor(d){try{return window.woongbiDeviceImage?.({name:d.name,model_code:d.model})||''}catch{return''}}
   function line(label,value,cls=''){const row=document.createElement('div');if(cls)row.className=cls;const a=document.createElement('span'),b=document.createElement('b');a.textContent=label;b.textContent=value;row.append(a,b);return row}
@@ -32,7 +34,7 @@
     const note=$('purpose-category-note');
     if(note)note.textContent='신규가입 한정 키즈폰 연말특가입니다. KT 폼폼푸린 키즈폰(키즈28)과 LG U+ 갤럭시 A17 키즈폰 무너2 모두 공시지원금과 추가지원금을 반영한 기기값 0원 조건이며, 데이터·통화·문자·영상/부가통화와 할인·지원 조건은 최신 정책 기준입니다. 재고와 최종 행사 조건은 상담 시점에 다시 확인합니다.';
     const carrier=$('purpose-carrier')?.value||'all';
-    const rows=deals.filter(d=>d.active!==false&&(carrier==='all'||d.carrier===carrier));
+    const rows=deals.filter(d=>d.active!==false&&(carrier==='all'||d.carrier===carrier)).sort((a,b)=>(DISPLAY_ORDER[a.key]??99)-(DISPLAY_ORDER[b.key]??99));
     box.innerHTML='';
     if(!rows.length){box.innerHTML='<p>선택한 통신사의 키즈폰 특가가 없습니다.</p>';return}
     rows.forEach(d=>{
