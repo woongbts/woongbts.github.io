@@ -1,13 +1,13 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
-  const VERSION='yearend-20261221-3';
+  const VERSION='yearend-20261221-4';
   // 2026-12-21 연말 키즈폰 특가: 동기화되는 data/kids-promos.json 은 그대로 두고
   // 매장 확인 조건(사진 근거)을 화면 정책으로 덮어쓴다.
   const POLICY_OVERRIDES={
     pocketpiece:{active:false},
     pompompurin:{age:'가입일 기준 만 12세 이하',plan:'키즈28',planFee:28000,monthly:28000,data:'3GB + 400Kbps 무제한',voice:'무제한',sms:'기본 제공',video:'100분',method:'공시지원',discount:0,publicSupport:305000,extraSupport:44800,benefits:['안심박스 제공','영상·부가통화 100분','기본 데이터 소진 후 400Kbps 무제한','신규가입 한정 행사']},
-    mooner2:{age:'가입일 기준 만 12세 이하',plan:'데이터플랜300MB(키즈+0.7GB)',planFee:28000,monthly:28000,data:'1GB + 400Kbps 무제한',voice:'125분',sms:'기본 제공',video:'0분',method:'공시지원',discount:0,publicSupport:363000,extraSupport:6500,benefits:['테더링·쉐어링 가능','기본 데이터 소진 후 400Kbps 무제한','신규가입 한정 행사']}
+    mooner2:{age:'가입일 기준 만 12세 이하',plan:'LTE 키즈 22(만 12세 이하)',planFee:22000,monthly:22000,data:'700MB + 400Kbps 무제한',voice:'60분(망내 2회선 무제한)',sms:'무제한',video:'0분',method:'공시지원',discount:0,publicSupport:329000,extraSupport:40500,benefits:['음성 망내 2회선 무제한','기본 데이터 소진 후 400Kbps 무제한','키즈 요금제는 데이터 받기만 가능','신규가입 한정 행사']}
   };
   const applyPolicy=d=>{const o=POLICY_OVERRIDES[d.key];return o?{...d,...o,benefits:Array.isArray(o.benefits)?o.benefits.slice():(d.benefits||[])}:d};
   // 연말특가 카드 링크(?c=KT / ?c=LGU+)로 들어오면 해당 통신사 키즈폰을 먼저 보여준다.
@@ -32,7 +32,7 @@
     const box=$('purpose-results');if(!box)return;
     const join=$('purpose-join');if(join)join.value='신규가입';
     const note=$('purpose-category-note');
-    if(note)note.textContent='신규가입 한정 키즈폰 연말특가입니다. KT 폼폼푸린 키즈폰(키즈28)과 LG U+ 갤럭시 A17 키즈폰 무너2 모두 공시지원금과 추가지원금을 반영한 기기값 0원 조건이며, 데이터·통화·문자·영상/부가통화와 할인·지원 조건은 최신 정책 기준입니다. 재고와 최종 행사 조건은 상담 시점에 다시 확인합니다.';
+    if(note)note.textContent='신규가입 한정 키즈폰 연말특가입니다. LG U+ 갤럭시 A17 키즈폰 무너2(LTE 키즈 22, 월 22,000원)와 KT 폼폼푸린 키즈폰(키즈28, 월 28,000원) 모두 공시지원금과 추가지원금을 반영한 기기값 0원 조건으로 월 22,000원~28,000원입니다. 데이터·통화·문자·영상/부가통화와 할인·지원 조건은 최신 정책 기준입니다. 재고와 최종 행사 조건은 상담 시점에 다시 확인합니다.';
     const carrier=$('purpose-carrier')?.value||'all';
     const rows=deals.filter(d=>d.active!==false&&(carrier==='all'||d.carrier===carrier)).sort((a,b)=>(DISPLAY_ORDER[a.key]??99)-(DISPLAY_ORDER[b.key]??99));
     box.innerHTML='';
