@@ -340,6 +340,53 @@ body.home-modern #quick-order .wb-model-grid a:hover .wb-model-cta{filter:bright
 body.home-modern .mobile-bar .btn:first-child{background:linear-gradient(135deg,#0e766e,#0c6a7a);border-color:#0c6a7a!important;color:#fff!important;font-weight:850;box-shadow:0 4px 10px rgba(12,106,122,.24)}
 body.home-modern .booking-wrap .btn.outline{background:linear-gradient(135deg,#1f6cb9,#174e94);border-color:#174e94;color:#fff!important;font-weight:850}
 </style>
+<style id="wb-home-consult-2col-20261221">
+/* 메인 AI 상담 + 매장 방문(계산하기 어려우세요) 좌우 2열 통합: 동일 폭·같은 높이·하단 버튼 정렬 */
+body.home-modern #quick-order .wb-home-consult-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;margin:12px 0 16px}
+body.home-modern #quick-order .wb-home-consult-grid>.wb-home-ai,body.home-modern #quick-order .wb-home-consult-grid>.wb-local-visit{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0;padding:14px;box-sizing:border-box;overflow-wrap:anywhere;word-break:keep-all}
+body.home-modern #quick-order .wb-home-consult-grid>.wb-local-visit{gap:7px}
+body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-head{gap:4px 8px}
+body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-head h2{font-size:21px;line-height:1.35}
+body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-head>span{font-size:14px!important;line-height:1.35!important}
+body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai>p:not(.wb-home-ai-note):not(#wb-home-ai-status){margin:5px 0 0}
+body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai #wb-home-ai-form{gap:7px;margin-top:8px}
+body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai #wb-home-ai-question{min-height:46px;padding:9px 11px;font-size:16px}
+body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai #wb-home-ai-form button{min-height:46px;padding:0 14px;font-size:16px!important}
+body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-prompts{gap:6px;margin-top:8px}
+body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-prompts button,body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-prompts a{min-height:40px;padding:6px 10px;font-size:14px!important;line-height:1.35;text-align:center}
+body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-note{margin:8px 0 8px}
+body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .customer-inline-ai{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;width:100%;min-height:46px;margin:auto 0 0;padding:8px 12px!important;border:2px solid #65349a;border-radius:10px!important;background:#65349a!important;color:#fff!important;font-size:15px!important;font-weight:850!important;line-height:1.35;text-align:center;cursor:pointer}
+body.home-modern #quick-order .wb-local-visit .wb-local-visit-copy{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:4px;margin:0;line-height:1.4}
+body.home-modern #quick-order .wb-local-visit .wb-local-visit-copy strong{font-size:20px;line-height:1.35;font-weight:850}
+body.home-modern #quick-order .wb-local-visit .wb-local-visit-copy span{font-size:15px;line-height:1.45;font-weight:700}
+body.home-modern #quick-order .wb-local-visit .home-entry-phone{margin:0;display:flex}
+body.home-modern #quick-order .wb-local-visit .home-entry-phone a{width:100%;min-height:48px;padding:9px 10px;font-size:17px!important;line-height:1.35}
+body.home-modern #quick-order .wb-local-visit .wb-local-phone-num{white-space:nowrap}
+body.home-modern #quick-order .wb-local-visit .wb-local-map{min-height:48px;padding:8px;font-size:15px;line-height:1.35}
+@media(max-width:760px){
+ body.home-modern #quick-order .wb-home-consult-grid{gap:8px;margin:10px 0 12px}
+ body.home-modern #quick-order .wb-home-consult-grid>.wb-home-ai,body.home-modern #quick-order .wb-home-consult-grid>.wb-local-visit{padding:9px;border-radius:12px}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-head{gap:2px 4px}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-head h2{font-size:15px;line-height:1.3;letter-spacing:-.03em}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-head>span{font-size:12px!important;line-height:1.3!important}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai>p{font-size:12.5px!important;line-height:1.45!important}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai>p:not(.wb-home-ai-note):not(#wb-home-ai-status){margin:4px 0 0}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai #wb-home-ai-form{grid-template-columns:1fr;gap:5px;margin-top:6px}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai #wb-home-ai-question{min-height:38px;padding:6px 8px;font-size:12px;border-radius:8px}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai #wb-home-ai-form button{min-height:36px;padding:0 8px;font-size:13px!important;border-radius:8px}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-prompts{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:6px}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-prompts button,body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-prompts a{min-height:36px;padding:4px 2px;font-size:12px!important;line-height:1.3!important;border-radius:8px}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .wb-home-ai-note{font-size:12px!important;line-height:1.4!important;margin:6px 0 6px}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai #wb-home-ai-status{font-size:12px!important;line-height:1.4!important}
+ body.home-modern #quick-order .wb-home-consult-grid #wb-home-ai .customer-inline-ai{min-height:42px;padding:6px 2px!important;font-size:12.5px!important;border-radius:9px!important}
+ body.home-modern #quick-order .wb-local-visit{gap:5px}
+ body.home-modern #quick-order .wb-local-visit .wb-local-visit-copy{gap:2px;line-height:1.35}
+ body.home-modern #quick-order .wb-local-visit .wb-local-visit-copy strong{font-size:14px;line-height:1.35;letter-spacing:-.03em}
+ body.home-modern #quick-order .wb-local-visit .wb-local-visit-copy span{font-size:12px;line-height:1.45;font-weight:700}
+ body.home-modern #quick-order .wb-local-visit .home-entry-phone a{min-height:48px;padding:6px 4px;font-size:16px!important;line-height:1.3}
+ body.home-modern #quick-order .wb-local-visit .wb-local-map{min-height:48px;padding:5px 4px;font-size:12.5px;line-height:1.35}
+}
+</style>
 </head><body class="home-modern"><a class="skip" href="#top">본문 바로가기</a><header class="top">
   <div class="wrap nav wb-home-header">
   <a class="brand" href="#top" aria-label="웅비통신 덕천만덕점 첫 화면">
@@ -420,12 +467,12 @@ body.home-modern .booking-wrap .btn.outline{background:linear-gradient(135deg,#1
         <div class="wb-home-ai" id="wb-home-ai" aria-labelledby="wb-home-ai-title">
           <div class="wb-home-ai-head"><h2 id="wb-home-ai-title">✦ 웅비 AI 상담</h2><span>24시간 이용</span></div>
           <p>어떤 상품을 찾고 계세요? 궁금한 것을 물어보세요.</p>
-          <form id="wb-home-ai-form"><label for="wb-home-ai-question" class="wb-visually-hidden">AI에게 질문</label><input id="wb-home-ai-question" type="text" maxlength="200" autocomplete="off" placeholder="예: 부모님 휴대폰 추천해 주세요" required><button type="submit">질문하기</button></form>
+          <form id="wb-home-ai-form"><label for="wb-home-ai-question" class="wb-visually-hidden">AI에게 질문</label><input id="wb-home-ai-question" type="text" maxlength="200" autocomplete="off" placeholder="예: 부모님 폰" required><button type="submit">질문하기</button></form>
           <div class="wb-home-ai-prompts" aria-label="추천 질문"><button type="button" data-wb-question="부모님이 쓰실 저렴한 휴대폰을 추천해 주세요.">부모님 휴대폰</button><button type="button" data-wb-question="통신비를 줄이고 싶은데 알뜰폰은 어떻게 고르면 되나요?">통신비 절약</button><button type="button" data-wb-question="인터넷과 TV를 바꾸려면 무엇을 비교해야 하나요?">인터넷·TV</button><a href="/rental/?ai=1">렌탈 AI 추천 →</a></div>
           <p class="wb-home-ai-note">연락처 입력 없이 이용할 수 있어요. 개인정보는 입력하지 마세요. 최종 가격·재고·추가지원금은 매장에서 확인합니다.</p>
           <p id="wb-home-ai-status" role="status" hidden></p>
         </div>
-        <div class="wb-local-visit" aria-label="매장 방문 및 전화 상담"><p class="wb-local-visit-copy"><strong>인터넷으로 계산하기 어려우세요?</strong><span>지금 쓰는 휴대폰을 가지고 편하게 방문하세요.</span></p><p class="home-entry-phone"><a href="tel:0513437677">전화 상담 · 051-343-7677</a></p><a class="wb-local-map" href="https://naver.me/xLNYT8fk" target="_blank" rel="noopener noreferrer">매장 위치 보기 · 남산정역 3번 출구</a></div>
+        <div class="wb-local-visit" aria-label="매장 방문 및 전화 상담"><p class="wb-local-visit-copy"><strong>인터넷으로 계산하기 어려우세요?</strong><span>지금 쓰는 휴대폰을 가지고 편하게 방문하세요.</span></p><p class="home-entry-phone"><a href="tel:0513437677">전화 상담 · <span class="wb-local-phone-num">051-343-7677</span></a></p><a class="wb-local-map" href="https://naver.me/xLNYT8fk" target="_blank" rel="noopener noreferrer">매장 위치 보기 · 남산정역 3번 출구</a></div>
       </div>
       <div class="home-entry-grid" id="home-order-choices" aria-label="이용 방법 선택">
         <a class="home-entry-primary" href="https://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer"><strong>카톡으로 물어보기</strong><span>기종·요금 사진 보내고 물어보기</span><b aria-hidden="true">→</b></a>
