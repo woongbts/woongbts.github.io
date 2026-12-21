@@ -1,13 +1,13 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
-  const VERSION='yearend-20261221-1';
+  const VERSION='yearend-20261221-2';
   // 2026-12-21 연말 키즈폰 특가: 동기화되는 data/kids-promos.json 은 그대로 두고
   // 매장 확인 조건(사진 근거)을 화면 정책으로 덮어쓴다.
   const POLICY_OVERRIDES={
     pocketpiece:{active:false},
-    pompompurin:{plan:'키즈28',planFee:28000,monthly:28000,data:'3GB + 400Kbps 무제한',voice:'무제한',sms:'기본 제공',video:'100분',method:'공시지원',discount:0,publicSupport:305000,extraSupport:44800,benefits:['안심박스 제공','영상·부가통화 100분','기본 데이터 소진 후 400Kbps 무제한','신규가입 한정 행사']},
-    mooner2:{plan:'데이터플랜300MB(키즈+0.7GB)',planFee:28000,monthly:28000,data:'1GB + 400Kbps 무제한',voice:'125분',sms:'기본 제공',video:'0분',method:'공시지원',discount:0,publicSupport:363000,extraSupport:6500,benefits:['테더링·쉐어링 가능','기본 데이터 소진 후 400Kbps 무제한','신규가입 한정 행사']}
+    pompompurin:{age:'가입일 기준 만 12세 이하',plan:'키즈28',planFee:28000,monthly:28000,data:'3GB + 400Kbps 무제한',voice:'무제한',sms:'기본 제공',video:'100분',method:'공시지원',discount:0,publicSupport:305000,extraSupport:44800,benefits:['안심박스 제공','영상·부가통화 100분','기본 데이터 소진 후 400Kbps 무제한','신규가입 한정 행사']},
+    mooner2:{age:'가입일 기준 만 12세 이하',plan:'데이터플랜300MB(키즈+0.7GB)',planFee:28000,monthly:28000,data:'1GB + 400Kbps 무제한',voice:'125분',sms:'기본 제공',video:'0분',method:'공시지원',discount:0,publicSupport:363000,extraSupport:6500,benefits:['테더링·쉐어링 가능','기본 데이터 소진 후 400Kbps 무제한','신규가입 한정 행사']}
   };
   const applyPolicy=d=>{const o=POLICY_OVERRIDES[d.key];return o?{...d,...o,benefits:Array.isArray(o.benefits)?o.benefits.slice():(d.benefits||[])}:d};
   // 연말특가 카드 링크(?c=KT / ?c=LGU+)로 들어오면 해당 통신사 키즈폰을 먼저 보여준다.
