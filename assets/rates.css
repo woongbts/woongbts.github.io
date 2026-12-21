@@ -310,3 +310,7 @@ body.plan-picker-opened{overflow:hidden;touch-action:auto}
   .rate-page .rate-panel[data-panel="internet"] .wired-compare-card > div em{font-size:16px!important}
   .rate-page .rate-panel[data-panel="internet"] .wired-compare-card > div b{font-size:21px!important}
 }
+
+/* 2026-12-21 · 연말특가 키즈폰 2종(폼폼푸린·무너2) 그리드: 카드 2장은 나란히, 1장이면 가운데 정렬 */
+.rate-page #purpose-results:has(> .kids-sale-card){grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),460px));justify-content:center}
+@media(max-width:760px){.rate-page #purpose-results:has(> .kids-sale-card){grid-template-columns:minmax(0,1fr)}}

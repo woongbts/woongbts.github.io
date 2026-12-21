@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const cards = [...document.querySelectorAll('#wb-yearend-picks [data-yearend-device]')];
+  const cards = [...document.querySelectorAll('#wb-yearend [data-yearend-device]')];
   if (!cards.length) return;
   const engine = window.WoongbiRecommendationV2;
   function show(card, url, quote) {
