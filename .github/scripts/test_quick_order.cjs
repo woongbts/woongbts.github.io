@@ -76,17 +76,26 @@ assert.ok(!/nav\.home-direct-grid\{grid-template-columns:repeat\(5/.test(homepag
 // 7. 연말 특가전은 키즈폰 2종(폼폼푸린·무너2) 기기값 0원 조건으로 첫 화면에 보인다.
 const yearend=homepage.match(/<section class="wb-yearend"[\s\S]*?<\/section>/)?.[0]||'';
 const picks=yearend.match(/id="wb-yearend-picks"[\s\S]*?<div class="wb-yearend-links"/)?.[0]||'';
-for(const marker of ['폼폼푸린 키즈폰','키즈28','갤럭시 A17 키즈폰 무너2','데이터플랜300MB(키즈+0.7GB)','기기값 0원','28,000원','공시지원 305,000원 + 추가지원 44,800원','공시지원 363,000원 + 추가지원 6,500원','3GB + 400Kbps 무제한','1GB + 400Kbps 무제한','purpose=kids']){
+for(const marker of ['폼폼푸린 키즈폰','키즈28','갤럭시 A17 키즈폰 무너2','LTE 키즈 22(만 12세 이하)','기기값 0원','22,000원','28,000원','공시지원 305,000원 + 추가지원 44,800원','공시지원 329,000원 + 추가지원 40,500원','3GB + 400Kbps 무제한','700MB + 400Kbps 무제한','통화 60분(망내 2회선 무제한)','문자 무제한','purpose=kids']){
   if(marker==='기기값 0원')assert.ok((picks.match(/기기값 0원/g)||[]).length>=2,'both year-end picks must show the zero device price badge');
   else assert.ok(picks.includes(marker),'year-end picks missing '+marker);
 }
+assert.ok(yearend.includes('예상 월 22,000원부터'),'year-end headline must say 예상 월 22,000원부터');
 assert.equal((picks.match(/class="wb-yearend-pick wb-yearend-kids"/g)||[]).length,2,'year-end picks must be exactly the two kids phones');
+for(const old of ['데이터플랜300MB','363,000원','6,500원','125분','1GB + 400Kbps']){assert.ok(!picks.includes(old),'year-end picks keep old mooner2 value '+old);}
 assert.ok(picks.indexOf('갤럭시 A17 키즈폰 무너2')>-1&&picks.indexOf('갤럭시 A17 키즈폰 무너2')<picks.indexOf('폼폼푸린 키즈폰'),'LG U+ A17 kids phone (무너2) must come first in year-end picks');
 assert.ok(!picks.includes('갤럭시 A18 LTE')&&!picks.includes('갤럭시 퀀텀7'),'previous year-end picks move into the collapsed other-deals area');
 assert.ok(yearend.includes('wb-yearend-more-picks')&&yearend.includes('갤럭시 A18 LTE')&&yearend.includes('갤럭시 퀀텀7'),'previous picks must remain reachable in the collapsed area');
 const kidsPolicy=read('assets/kids-promos-data.js');
-for(const marker of ["pocketpiece:{active:false}","plan:'키즈28'","publicSupport:363000","extraSupport:6500","publicSupport:305000","extraSupport:44800"]){
+for(const marker of ["pocketpiece:{active:false}","plan:'키즈28'","plan:'LTE 키즈 22(만 12세 이하)'","planFee:22000,monthly:22000","data:'700MB + 400Kbps 무제한'","voice:'60분(망내 2회선 무제한)'","sms:'무제한'","publicSupport:329000","extraSupport:40500","publicSupport:305000","extraSupport:44800","월 22,000원~28,000원"]){
   assert.ok(kidsPolicy.includes(marker),'kids promo policy overlay missing '+marker);
 }
+for(const old of ['데이터플랜300MB','363000','extraSupport:6500','125분','1GB + 400Kbps']){assert.ok(!kidsPolicy.includes(old),'kids promo policy keeps old mooner2 value '+old);}
 assert.ok(kidsPolicy.indexOf('DISPLAY_ORDER={mooner2:0,pompompurin:1}')>-1,'kids page must sort LG U+ 무너2 before KT 폼폼푸린');
+const kidsPhone=read('manduk-kidsphone.html');
+for(const marker of ['LTE 키즈 22(만 12세 이하)','월 22,000원','공시지원 329,000원 + 추가지원 40,500원','데이터 700MB + 400Kbps 무제한','통화 60분(망내 2회선 무제한)','문자 무제한']){
+  assert.ok(kidsPhone.includes(marker),'manduk-kidsphone missing '+marker);
+}
+for(const old of ['데이터플랜300MB','363,000원','6,500원','125분','1GB + 400Kbps']){assert.ok(!kidsPhone.includes(old),'manduk-kidsphone keeps old mooner2 value '+old);}
+assert.match(rates,/assets\/kids-promos-data\.js\?v=20261221-kids4/,'rates.html must bump kids-promos-data cache version');
 console.log('Home EASY PICK: three distinct entry actions, product deep links, disclosure state and assets passed.');
