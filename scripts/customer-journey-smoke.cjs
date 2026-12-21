@@ -400,6 +400,26 @@ async function checkGrowth(page){
   assert.equal(await page.locator('.wb-recent-panel').count(),0,'Rental uses its own existing cards only');
   console.log('Growth journey PASS: direct average sort and QoS, handset comparison, combined MVNO filters');
 }
+async function checkSearchDeepLink(page) {
+  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await page.locator('#wb-search-open').click();
+  await page.locator('#wb-search-input').fill('테스트 3GB');
+  const link=page.locator('#wb-search-results a.wb-search-result-link').filter({hasText:'테스트 3GB'}).first();
+  await link.waitFor();
+  const href=new URL(await link.getAttribute('href'),origin);
+  assert.equal(href.pathname,'/rates.html');
+  assert.equal(href.searchParams.get('tab'),'mvno');
+  assert.equal(href.searchParams.get('mp'),'FREETKT-TEST-THROTTLE');
+  await link.click();
+  await page.waitForURL(u=>u.pathname==='/rates.html'&&u.searchParams.get('mp')==='FREETKT-TEST-THROTTLE');
+  const card=page.locator('#mvno-plan-picker-list [data-plan-id="FREETKT-TEST-THROTTLE"].wb-search-target');
+  await card.waitFor({state:'visible'});
+  assert.equal(await page.locator('[data-mvno-mode="all"]').getAttribute('class').then(x=>x.includes('active')),true,'통합검색 요금제는 전체 요금제 상세 검색으로 열려야 합니다.');
+  await page.goto(origin+'/rates.html?tab=mvno&mp=FREETKT-TEST-THROTTLE&mprov=FREETKT',{waitUntil:'domcontentloaded'});
+  await page.locator('#mvno-plan-picker-list [data-plan-id="FREETKT-TEST-THROTTLE"].wb-search-target').waitFor({state:'visible'});
+  console.log('Search deep link PASS: unified search result opens the matching plan card with a highlight');
+}
+
 async function checkRentInstall(page) {
   await page.goto(origin+'/rental/#products',{waitUntil:'domcontentloaded'});
   await page.locator('#product-grid .catalog-card').first().waitFor();
@@ -450,6 +470,7 @@ async function main() {
         await checkBudgetDefaults(page);
         await checkLowData(page);
         await checkGrowth(page);
+        await checkSearchDeepLink(page);
         await checkRentInstall(page);
         assert.deepEqual(blockedForms,[],'화면 검사가 신청 POST를 시도해서는 안 됩니다.');
         console.log(profile+': S26 pilot/plan comparison/search/quote/visit return, family share, Deokcheon under-5GB MVNO, and rental install passed.');

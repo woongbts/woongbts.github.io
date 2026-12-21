@@ -2,6 +2,21 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
+  const cssEscape = value => (window.CSS && typeof CSS.escape === 'function') ? CSS.escape(String(value)) : String(value).replace(/["\\]/g, '\\$&');
+  function waitFor(check, timeout = 8000, interval = 120) {
+    return new Promise(resolve => {
+      const started = Date.now();
+      const tick = () => {
+        let value = null; try { value = check(); } catch (_) {}
+        if (value) return resolve(value);
+        if (Date.now() - started >= timeout) return resolve(null);
+        setTimeout(tick, interval);
+      };
+      tick();
+    });
+  }
+  let revealEyagi = null;
+  const prepaidRevealers = [];
   const freet = value => /^FREET(?:SKT|KT|LG)/i.test(String(value || ''));
   const money = value => Number.isFinite(Number(value)) && Number(value) > 0
     ? Number(value).toLocaleString('ko-KR') + '원' : '요금 확인 필요';
@@ -117,6 +132,8 @@
       for (const plan of picked) {
         const card=make('article','freet-plan-card freet-readable-card');
         card.dataset.network=plan.network||'';
+        card.dataset.planId=plan.id||'';
+        card.dataset.providerId=plan.provider_id||'';
         const top=make('div','freet-readable-top');
         top.append(make('span','freet-readable-network',networkName(plan.network)+'망'),make('span','freet-readable-tag',plan.customerTag));
         const name=make('h4','freet-plan-name',plan.name||'프리티 후불 요금제');
@@ -226,7 +243,7 @@
       '현재 선택 조건에 맞는 요금제가 없습니다. 다른 조건을 선택해 주세요.';
     list.replaceChildren();
     for (const plan of filtered.slice(0,otherState.shown)) {
-      const card=make('article','mvno-other-card other-readable-card');card.dataset.network=plan.network||'';
+      const card=make('article','mvno-other-card other-readable-card');card.dataset.network=plan.network||'';card.dataset.planId=plan.id||'';card.dataset.providerId=plan.provider_id||'';
       const providerName=providerNames.get(plan.provider_id)||String(plan.provider_id||'등록 통신사');
       const top=make('div','other-readable-top');
       top.append(make('span','other-readable-provider',providerName+(plan.network?' · '+networkName(plan.network)+'망':'')));
@@ -382,7 +399,7 @@
       const status=$('eyagi-postpaid-count');if(status)status.textContent=rows.length+'개 요금제 · '+Math.min(shown,rows.length)+'개 표시';
       if(more){more.hidden=shown>=rows.length;more.textContent='요금제 더 보기 ('+Math.max(0,rows.length-shown)+'개 남음)';}
       for(const p of rows.slice(0,shown)){
-        const card=make('article','eyagi-plan-card');card.dataset.network=p.network;
+        const card=make('article','eyagi-plan-card');card.dataset.network=p.network;card.dataset.planId=p.id||'';card.dataset.providerId=p.provider_id||'';
         const top=make('div','eyagi-card-top');
         top.append(make('span','eyagi-network',networkName(p.network)+'망'),make('span','eyagi-online-label','온라인 개통 가능'));
         const name=make('h4','eyagi-name',p.name);
@@ -396,6 +413,20 @@
         actions.append(apply);
         card.append(top,name,data,...(window.WoongbiMvnoDisplay.qosLabel(p)?[make('p','mvno-qos-line',window.WoongbiMvnoDisplay.qosLabel(p))]:[]),specs,price,actions);host.append(card);
       }
+    };
+    revealEyagi=planId=>{
+      const target=api.plans.find(item=>String(item.id)===String(planId));
+      if(!target)return null;
+      network=target.network||'all';
+      if(sort)sort.value='source';
+      document.querySelectorAll('[data-eyagi-network]').forEach(b=>{const active=b.dataset.eyagiNetwork===network;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+      const rows=api.plans.filter(item=>network==='all'||item.network===network);
+      const index=rows.findIndex(item=>String(item.id)===String(planId));
+      if(index<0)return null;
+      if(shown<=index)shown=index+1;
+      render();
+      const disclosure=$('eyagi-postpaid-disclosure');if(disclosure)disclosure.open=true;
+      return host.querySelector('.eyagi-plan-card[data-plan-id="'+cssEscape(planId)+'"]');
     };
     document.querySelectorAll('[data-eyagi-network]').forEach(btn=>btn.addEventListener('click',()=>{
       network=btn.dataset.eyagiNetwork;shown=6;
@@ -420,7 +451,7 @@
           host.replaceChildren();status.textContent=rows.length+'개 요금제 · '+Math.min(shown,rows.length)+'개 표시';
           more.hidden=shown>=rows.length;more.textContent='요금제 더 보기 ('+Math.max(0,rows.length-shown)+'개 남음)';
           for(const p of rows.slice(0,shown)){
-            const card=make('article','prepaid-online-card');card.dataset.network=p.network;
+            const card=make('article','prepaid-online-card');card.dataset.network=p.network;card.dataset.planId=p.id||'';card.dataset.providerId=p.provider_id||'';
             const top=make('div','prepaid-online-top');
             top.append(make('span','prepaid-online-network',networkName(p.network)+'망'),make('span','prepaid-online-type','정액형 · 30일'));
             const name=make('h4','prepaid-online-name',p.name);
@@ -449,9 +480,96 @@
           }));
         }
         sort?.addEventListener('change',()=>{shown=6;render();});more.addEventListener('click',()=>{shown+=6;render();});render();
+        prepaidRevealers.push({brand,reveal(planId){
+          const target=plans.find(item=>String(item.id)===String(planId));
+          if(!target)return null;
+          network=target.network||'all';
+          if(sort)sort.value='source';
+          section.querySelectorAll('[data-prepaid-network]').forEach(btn=>{const active=btn.dataset.prepaidNetwork===network;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
+          const rows=plans.filter(item=>network==='all'||item.network===network);
+          const index=rows.findIndex(item=>String(item.id)===String(planId));
+          if(index<0)return null;
+          if(shown<=index)shown=index+1;
+          render();
+          const details=section.querySelector('details');if(details)details.open=true;
+          return host.querySelector('.prepaid-online-card[data-plan-id="'+cssEscape(planId)+'"]');
+        }});
       }
     }).catch(()=>{root.querySelectorAll('[data-prepaid-count]').forEach(n=>n.textContent='요금제 정보를 불러오지 못했습니다. 매장에 문의해 주세요.');});
   }
+  async function revealMvnoPlan(planId, providerId = '') {
+    if (!planId) return null;
+    const provider = String(providerId || '');
+    const freetCard = async () => {
+      const result = await waitFor(() => {
+        const list = $('freet-postpaid-list'); if (!list) return 'missing';
+        const card = list.querySelector('.freet-plan-card[data-plan-id="' + cssEscape(planId) + '"]');
+        if (card) return card;
+        return list.querySelector('.freet-plan-card, .freet-load-error') ? 'notfound' : null;
+      }, 7000);
+      if (result && result !== 'notfound' && result !== 'missing') {
+        const disclosure = $('freet-postpaid-disclosure'); if (disclosure) disclosure.open = true;
+        return result;
+      }
+      return null;
+    };
+    if (/^EYAGI/i.test(provider)) {
+      const reveal = revealEyagi || await waitFor(() => revealEyagi, 2500);
+      return reveal ? reveal(planId) : null;
+    }
+    if (/^FREET/i.test(provider)) return freetCard();
+    if (!provider) {
+      const eyagiCard = revealEyagi ? revealEyagi(planId) : null;
+      if (eyagiCard) return eyagiCard;
+      const featured = await freetCard();
+      if (featured) return featured;
+    }
+    return revealOtherPlan(planId);
+  }
+
+  async function revealOtherPlan(planId) {
+    if (!otherState.ready) await loadOtherPlans();
+    if (!otherState.ready) return null;
+    const plan = otherState.plans.find(item => String(item.id) === String(planId));
+    if (!plan) return null;
+    const set = (id, value) => { const el = $(id); if (el) el.value = value; };
+    const pressUsage = value => document.querySelectorAll('[data-mvno-other-usage]').forEach(button => {
+      const active = button.dataset.mvnoOtherUsage === value;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    // Narrow the accordion to the clicked provider and plan name so the card is visible.
+    otherState.provider = plan.provider_id; otherState.network = 'all'; otherState.usage = 'all'; otherState.sort = 'recommend';
+    otherState.search = String(plan.name || '');
+    set('mvno-other-provider', plan.provider_id); set('mvno-other-network', 'all'); set('mvno-other-sort', 'recommend'); set('mvno-other-search', otherState.search);
+    pressUsage('all');
+    let matching = filteredOtherPlans();
+    let index = matching.findIndex(item => String(item.id) === String(planId));
+    if (index < 0) {
+      otherState.search = ''; set('mvno-other-search', '');
+      matching = filteredOtherPlans();
+      index = diverseOtherPlans(matching).findIndex(item => String(item.id) === String(planId));
+      if (index < 0) return null;
+    }
+    otherState.shown = Math.max(otherState.shown, matching.length);
+    renderOtherPlans();
+    const disclosure = $('mvno-other-disclosure'); if (disclosure) disclosure.open = true;
+    return $('mvno-other-results')?.querySelector('.mvno-other-card[data-plan-id="' + cssEscape(planId) + '"]') || null;
+  }
+
+  async function revealPrepaidPlan(planId) {
+    if (!planId) return null;
+    const ready = await waitFor(() => prepaidRevealers.length || null, 8000);
+    if (!ready) return null;
+    for (const revealer of prepaidRevealers) {
+      const card = revealer.reveal(planId);
+      if (card) return card;
+    }
+    return null;
+  }
+
+  window.WoongbiRateReveal = { mvno: revealMvnoPlan, prepaid: revealPrepaidPlan };
+
   function init() {
     const grid = $('mvno-all-grid');
     const feature = $('freet-postpaid-feature');
