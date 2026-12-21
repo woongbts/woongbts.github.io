@@ -19,14 +19,72 @@
     if(!el||!value||![...el.options].some(o=>o.value===value))return false;
     el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));return true;
   }
+  const cssEscape=value=>(window.CSS&&typeof CSS.escape==='function')?CSS.escape(String(value)):String(value).replace(/["\\]/g,'\\$&');
+  let wbPulseTimer=null,wbPulseTarget=null;
+  function pulse(target){
+    if(!target||!target.isConnected)return;
+    if(wbPulseTarget&&wbPulseTarget!==target)wbPulseTarget.classList.remove('wb-search-target');
+    clearTimeout(wbPulseTimer);
+    wbPulseTarget=target;
+    target.classList.add('wb-search-target');
+    const rect=target.getBoundingClientRect();
+    const block=rect.height>innerHeight*0.7?'start':'center';
+    requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block}));
+    wbPulseTimer=setTimeout(()=>{target.classList.remove('wb-search-target');if(wbPulseTarget===target)wbPulseTarget=null;},5200);
+  }
+  function waitForDom(check,done,timeout=8000,interval=120,onTimeout){
+    const started=Date.now();
+    const tick=()=>{let value=null;try{value=check()}catch{}if(value)return done(value);if(Date.now()-started<timeout)setTimeout(tick,interval);else if(onTimeout)onTimeout();};
+    tick();
+  }
+  function revealMvnoPlan(planId,provider){
+    waitForDom(()=>window.WoongbiRateReveal?.mvno,reveal=>{
+      Promise.resolve().then(()=>reveal(planId,provider||'')).then(card=>{
+        if(card)pulse(card);else fallbackMvnoPicker(planId);
+      }).catch(()=>fallbackMvnoPicker(planId));
+    },9000,120);
+  }
+  function fallbackMvnoPicker(planId){
+    const resultCard=()=>document.querySelector('.rate-panel[data-panel="mvno"] #mvno-all-grid .rate-result')||document.querySelector('.rate-panel[data-panel="mvno"] .rate-result');
+    const planSelect=document.getElementById('mvno-plan');
+    const mode=document.querySelector('[data-mvno-mode="all"]');
+    const picker=document.getElementById('mvno-plan-picker-open');
+    if(!planSelect||!mode||!picker){pulse(resultCard());return;}
+    waitForDom(()=>[...planSelect.options].some(option=>option.value===planId)&&mode,()=>{
+      if(!mode.classList.contains('active'))mode.click();
+      waitForDom(()=>{const grid=document.getElementById('mvno-all-grid');return grid&&!grid.hidden&&picker&&!picker.disabled&&picker;},button=>{
+        const backdrop=document.getElementById('mvno-plan-picker-backdrop');
+        if(backdrop&&backdrop.hidden)button.click();
+        const search=document.getElementById('mvno-plan-picker-search');
+        const option=[...planSelect.options].find(item=>item.value===planId);
+        const label=option?.textContent||'';
+        if(search){const name=label.split(' · ').slice(0,-1).join(' · ')||label;search.value=name;search.dispatchEvent(new Event('input',{bubbles:true}));}
+        waitForDom(()=>document.querySelector('#mvno-plan-picker-list [data-plan-id="'+cssEscape(planId)+'"]'),card=>pulse(card),2200,150);
+        setTimeout(()=>{const card=document.querySelector('#mvno-plan-picker-list [data-plan-id="'+cssEscape(planId)+'"]');if(!card)pulse(resultCard());},2500);
+      },6000,120,()=>pulse(resultCard()));
+    },8000,120,()=>pulse(resultCard()));
+  }
+  function revealPrepaidCard(planId){
+    const resultCard=()=>document.querySelector('.rate-panel[data-panel="prepaid"] .rate-result');
+    if(!/^PRE-(FREET|EYAGI)/i.test(planId)){setTimeout(()=>pulse(resultCard()),250);return;}
+    waitForDom(()=>window.WoongbiRateReveal?.prepaid,reveal=>{
+      Promise.resolve().then(()=>reveal(planId)).then(card=>{
+        if(card)pulse(card);else pulse(resultCard());
+      }).catch(()=>pulse(resultCard()));
+    },9000,120);
+  }
   function restoreSelection(){
     if(requested==='studyphone'&&params.get('sp')){
-      waitFor(()=>setSelect('studyphone-plan',params.get('sp')),()=>{});
+      const studyId=params.get('sp');
+      waitFor(()=>setSelect('studyphone-plan',studyId),()=>{
+        waitForDom(()=>document.querySelector('.studyphone-plan-card[data-studyphone-plan="'+cssEscape(studyId)+'"]'),card=>pulse(card),8000,150);
+      });
     }
     if(requested==='mvno'&&params.get('mp')){
-      const provider=params.get('mprov');
-      const selectPlan=()=>waitFor(()=>setSelect('mvno-plan',params.get('mp')),()=>{});
+      const planId=params.get('mp'),provider=params.get('mprov');
+      const selectPlan=()=>waitFor(()=>setSelect('mvno-plan',planId),()=>{});
       if(provider)waitFor(()=>setSelect('mvno-provider',provider),()=>setTimeout(selectPlan,80));else selectPlan();
+      revealMvnoPlan(planId,provider||'');
     }
     if(requested==='prepaid'&&params.get('pp')){
       const requestedPlanId=params.get('pp');
@@ -94,6 +152,7 @@
       }
       // Display the linked choice immediately, then replace the fallback with the live catalog.
       restorePrepaid();
+      revealPrepaidCard(requestedPlanId);
       fetch('/data/prepaid.json?v=20261020-prepaid-direct4',{cache:'no-store'})
         .then(response=>{if(!response.ok)throw Error('prepaid-catalog-'+response.status);return response.json();})
         .then(data=>{
@@ -213,7 +272,12 @@
         };
         waitFor(restoreQuote,()=>{
           if(params.get('src')!=='purpose-condition-edit'){
-            setTimeout(()=>(document.querySelector('#s26-pilot:not([hidden])')||document.getElementById('mobile-result'))?.scrollIntoView({behavior:'auto',block:'start'}),100);
+            const reveal=()=>{
+              const target=document.querySelector('#s26-pilot:not([hidden])')||document.getElementById('mobile-result');
+              if(target)pulse(target);
+            };
+            setTimeout(reveal,150);
+            window.addEventListener('woongbi:quote-ready',()=>setTimeout(reveal,80),{once:true});
             return;
           }
           // Condition editing starts at the plan cards, not at the price result.
@@ -255,7 +319,10 @@
     const speed=params.get('qs'),tv=params.get('qt'),count=params.get('qc'),focus=params.get('qfocus');
     const values=[['wired-compare-speed',['100','500','1000'].includes(speed)?speed:null],['wired-compare-tv',['none','basic'].includes(tv)?tv:null],['wired-compare-count',tv==='basic'&&['1','2','3'].includes(count)?count:null]].filter(([,value])=>value!==null);
     const focusCompare=focus==='speed'||focus==='compare';
-    if(!values.length&&!focusCompare)return;
+    if(!values.length&&!focusCompare){
+      waitFor(()=>{const tool=document.getElementById('wired-compare-tool');return tool&&tool.getClientRects().length&&tool;},tool=>pulse(tool),60);
+      return;
+    }
     waitFor(()=>{
       const tool=document.getElementById('wired-compare-tool');
       return tool&&tool.getClientRects().length&&tool;
@@ -274,7 +341,9 @@
         if(target===tool)tool.setAttribute('tabindex','-1');
         target.focus({preventScroll:true});
         tool.scrollIntoView({behavior:'auto',block:'start'});
+        pulse(tool);
       });
+      else if(changed)pulse(tool);
     },60);
   }
   function showQuickJourney(){

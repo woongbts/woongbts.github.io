@@ -1285,6 +1285,23 @@
       try { sessionStorage.setItem(RENTAL_ENTRY_KEY, 'ai'); } catch (_) {}
     }
 
+    // "웅비통신 통합검색"에서 들어온 상품이면 어떤 상품인지 바로 보이도록 잠깐 강조합니다.
+    if (params.get('from') === 'search') {
+      if (!document.getElementById('wb-search-target-style')) {
+        const style = document.createElement('style');
+        style.id = 'wb-search-target-style';
+        style.textContent = '.wb-search-target{outline:3px solid #d69b30!important;outline-offset:4px;scroll-margin-top:110px;animation:wbSearchTargetPulse 1.7s ease-out 2;border-radius:14px}@keyframes wbSearchTargetPulse{0%{box-shadow:0 0 0 2px rgba(214,155,48,.8)}60%{box-shadow:0 0 0 14px rgba(214,155,48,0)}100%{box-shadow:0 0 0 0 rgba(214,155,48,0)}}@media(prefers-reduced-motion:reduce){.wb-search-target{animation:none;box-shadow:0 0 0 4px rgba(214,155,48,.35)}}';
+        document.head.appendChild(style);
+      }
+      requestAnimationFrame(() => {
+        const panel = document.getElementById('generic-panel');
+        if (!panel) return;
+        panel.classList.add('wb-search-target');
+        panel.scrollIntoView({ behavior: 'auto', block: 'start' });
+        setTimeout(() => panel.classList.remove('wb-search-target'), 5200);
+      });
+    }
+
     renderManagement();
     render();
     saveRecentProduct(product);

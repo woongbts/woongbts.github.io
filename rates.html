@@ -216,6 +216,10 @@ body.rate-page .rate-nav .wb-rate-header-actions .rate-home{margin:0;white-space
 .mvno-price-breakdown dl>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 12px}
 .mvno-price-breakdown dt{font-weight:700}.mvno-price-breakdown dd{margin:0}
 .mvno-price-breakdown[hidden]{display:none!important}
+
+.wb-search-target{outline:3px solid #d69b30!important;outline-offset:4px;scroll-margin-top:120px;animation:wbSearchTargetPulse 1.7s ease-out 2;border-radius:12px}
+@keyframes wbSearchTargetPulse{0%{box-shadow:0 0 0 2px rgba(214,155,48,.8)}60%{box-shadow:0 0 0 14px rgba(214,155,48,0)}100%{box-shadow:0 0 0 0 rgba(214,155,48,0)}}
+@media(prefers-reduced-motion:reduce){.wb-search-target{animation:none;box-shadow:0 0 0 4px rgba(214,155,48,.35)}}
 </style><style>.eyagi-filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.eyagi-filters button{font:inherit;font-size:17px;font-weight:750;padding:10px 16px;min-height:46px;border:1px solid #a9bacb;border-radius:12px;color:#16344d;background:white}.eyagi-filters button.active{background:#173e69;color:white;border-color:#173e69}#eyagi-postpaid-feature .freet-plan-name{font-size:18px;line-height:1.4}#eyagi-postpaid-feature .freet-plan-price{font-size:20px}#eyagi-postpaid-feature .freet-plan-billing{font-size:15px}#eyagi-postpaid-feature .freet-disclosure-copy strong{font-size:19px}#eyagi-postpaid-feature .freet-plan-explainer{line-height:1.6}#eyagi-postpaid-feature .freet-apply-link{font-size:17px;min-height:46px}#eyagi-postpaid-count{font-weight:750;color:#334155}</style>
 <style id="mvno-online-redesign-20261208">
 #mvno-online-choose{scroll-margin-top:120px;margin:18px 0 22px;padding:20px;background:#f5f8fc;border:1px solid #c9d7e5;border-radius:18px}
@@ -1295,8 +1299,8 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
 <script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261211-condition-edit1" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261211-direct-checkout1" defer></script>
 <script src="/assets/direct-checkout.js?v=20261217-benefits1" defer></script><script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261006-data1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261209-growth1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261219-mvno-compare1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/naver-booking.js?v=20261221-planbooking1" defer></script><script src="/assets/store-applications.js?v=20261221-planbooking1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
-  <script src="assets/ai-chat.min.js?v=20261016-chatux1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261209-growth1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261221-search-reveal1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/naver-booking.js?v=20261221-planbooking1" defer></script><script src="/assets/store-applications.js?v=20261221-planbooking1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+  <script src="assets/ai-chat.min.js?v=20261221-ai-search1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>
     <div class="mobile-quote-bar-value"><span>현재 예상 월 납부액</span><strong id="mobile-quote-bar-total">—</strong></div>
@@ -1307,7 +1311,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
     <a class="rate-consult-call" href="tel:0513437677">전화 상담 <strong>051-343-7677</strong></a>
     <a class="rate-consult-kakao" href="https://pf.kakao.com/_nWwNT/chat" target="_blank" rel="noopener noreferrer">카톡 상담</a>
   </nav>
-  <script src="/assets/freet-enrollment.js?v=20261221-planbooking1" defer></script>
+  <script src="/assets/freet-enrollment.js?v=20261221-search-reveal1" defer></script>
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261207-source1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
 <script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><script src="/assets/purpose-quote-share.js?v=20261207-1" defer></script><script src="/assets/current-bill-compare.js?v=20261207-1" defer></script><script src="/assets/s26-quote-pilot.js?v=20261207-1" defer></script><script src="/assets/s26-plan-compare.js?v=20261207-1" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
 <script>
@@ -1319,6 +1323,6 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
     if (trigger) trigger.click();
   }, { once: true });
 </script>
-<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261209-intents" defer></script><script src="/assets/growth-journey.js?v=20261209-recent-scoped" defer></script><script src="/assets/savings-20261209.js?v=2" defer></script></body>
+<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261221-search-ai1" defer></script><script src="/assets/growth-journey.js?v=20261209-recent-scoped" defer></script><script src="/assets/savings-20261209.js?v=2" defer></script></body>
 </html>
 

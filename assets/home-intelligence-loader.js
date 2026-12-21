@@ -14,7 +14,7 @@
     if(started)return;started=true;
     Promise.allSettled([
       load('/assets/home-recommend-api.min.js?v=20261109-a18'),
-      load('/assets/ai-chat.min.js?v=20261016-chatux1')
+      load('/assets/ai-chat.min.js?v=20261221-ai-search1')
     ]);
   }
   ['pointerdown','touchstart','keydown'].forEach(type=>window.addEventListener(type,start,{once:true,passive:true}));
