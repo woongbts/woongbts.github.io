@@ -33,9 +33,12 @@
   else announce();
 })();
 window.WOONGBI_ANALYTICS ||= {
-  version: "20261215-naver-single",
-  naverAccountKey: "",
-  naverConversionEvents: {}, // Map only Ads-verified event types; a key alone is not opt-in.
+  version: "20261221-naver-woongbtskr",
+  naverAccountKey: "s_eb726397422", // woongbts.kr Naver 검색광고 무료 전환 추적 공통키 (2026-12-21 발급)
+  naverConversionEvents: {
+    store_apply_success: "lead",  // 상담신청 접수 완료 = 네이버 전환유형 신청완료(lead)
+    rental_apply_success: "lead"  // 렌탈 신청 접수 완료 = 네이버 전환유형 신청완료(lead)
+  }, // Map only Ads-verified event types; a key alone is not opt-in.
   siteAnalyticsEndpoint: "https://woongbi-consent.woongbts.workers.dev/api/site-analytics",
   siteConversionEndpoint: "https://woongbi-consent.woongbts.workers.dev/api/site-conversion"
 };
@@ -72,7 +75,7 @@ window.WOONGBI_ANALYTICS ||= {
     try {
       if (!window.wcs || typeof window.wcs_do !== 'function') throw Error('unavailable');
       window.wcs_add = window.wcs_add || {};
-      window.wcs_add.wa = accountKey || 's_20e798684471';
+      window.wcs_add.wa = accountKey;
       window._nasa = window._nasa || {};
       window.wcs.inflow('woongbts.kr');
       window.wcs_do();

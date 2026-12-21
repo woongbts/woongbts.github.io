@@ -3,8 +3,11 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const configSource = fs.readFileSync('assets/analytics-config.js', 'utf8');
 const trackerSource = fs.readFileSync('assets/conversion-tracker.min.js', 'utf8');
+const configuredKey = (configSource.match(/naverAccountKey:\s*"([^"]*)"/) || [])[1];
+assert.match(configuredKey || '', /^s_[a-z0-9]+$/, 'woongbts.kr Naver common key is configured');
+assert.notEqual(configuredKey, 's_20e798684471', 'old github.io common key must not be used on woongbts.kr');
 
-function setup({host = 'woongbts.kr', key = '', events = {}, owner = false, preloaded = false} = {}) {
+function setup({host = 'woongbts.kr', key = configuredKey, events = {}, owner = false, preloaded = false, sourceConfig = false} = {}) {
   const scripts = [], calls = [], internalEvents = [];
   const storage = {getItem: k => owner && k === 'wb_owner_analytics_excluded_v1' ? '1' : null, setItem(){}};
   const hooks = new Map();
@@ -30,8 +33,10 @@ function setup({host = 'woongbts.kr', key = '', events = {}, owner = false, prel
   };
   if (preloaded) provideSdk();
   // Exercise configuration before the common initializer runs, with no network.
-  const code = configSource.replace('naverAccountKey: ""', 'naverAccountKey: ' + JSON.stringify(key))
-    .replace('naverConversionEvents: {}', 'naverConversionEvents: ' + JSON.stringify(events));
+  const code = sourceConfig ? configSource
+    : configSource
+      .replace(/naverAccountKey:\s*"[^"]*"/, () => 'naverAccountKey: ' + JSON.stringify(key))
+      .replace(/naverConversionEvents:\s*\{[^}]*\}/, () => 'naverConversionEvents: ' + JSON.stringify(events));
   vm.runInContext(code, ctx);
   vm.runInContext(trackerSource, ctx);
   return {
@@ -50,7 +55,7 @@ assert.equal(live.scripts.length, 1);
 assert.equal(live.scripts[0].src, 'https://wcs.naver.net/wcslog.js');
 live.phone();
 live.load();
-assert.match(live.ctx.wcs_add.wa, /^s_[a-z0-9]+$/);
+assert.equal(live.ctx.wcs_add.wa, configuredKey);
 assert.equal(live.ctx.WOONGBI_ANALYTICS.naverCommonKey, undefined);
 assert.deepEqual(live.calls, [['inflow', 'woongbts.kr'], ['pv']]);
 assert.deepEqual(live.internalEvents, ['phone_click']);
@@ -59,6 +64,16 @@ live.repeatConfig();
 live.load();
 assert.equal(live.scripts.length, 1);
 assert.equal(live.calls.length, 2);
+
+// The shipped config maps only the completed application events to Naver's reportable lead conversion.
+const realEvents = setup({sourceConfig: true});
+assert.equal(realEvents.ctx.WOONGBI_ANALYTICS.naverAccountKey, configuredKey);
+assert.deepEqual({...realEvents.ctx.WOONGBI_ANALYTICS.naverConversionEvents}, {store_apply_success: 'lead', rental_apply_success: 'lead'});
+realEvents.ctx.woongbiTrackConversion('store_apply_success', {category: 'mobile'});
+realEvents.ctx.woongbiTrackConversion('rental_apply_success');
+realEvents.ctx.woongbiTrackConversion('phone_click');
+realEvents.load();
+assert.deepEqual(realEvents.calls, [['inflow', 'woongbts.kr'], ['pv'], ['trans', 'lead'], ['trans', 'lead']]);
 
 const keyOnly = setup({key: 'mock-key'});
 keyOnly.phone();
