@@ -78,6 +78,14 @@ async function main() {
     assert.equal(await page.locator('#eyagi-postpaid-list .eyagi-plan-card[data-network="SKT"]').count(),0);
     assert((await eyagi.evaluateAll(cards=>cards.every(c=>c.dataset.network==='LGU+'))));
     assert.match(await eyagi.first().locator('.mvno-qos-line').innerText(),/소진 후 최대 1Mbps/);
+    await page.locator('#mvno-other-disclosure > summary').click();
+    const otherApply=page.locator('#mvno-other-results a.mvno-other-plan-apply').first();
+    await otherApply.waitFor({state:'visible',timeout:15000});
+    assert.equal(await otherApply.innerText(),'상담신청 또는 방문예약');
+    assert.equal(await otherApply.getAttribute('href'),'https://booking.naver.com/booking/6/bizes/281910/items/3498000');
+    assert.equal(await otherApply.getAttribute('target'),'_blank');
+    assert.equal(await otherApply.getAttribute('rel'),'noopener noreferrer');
+    assert.equal(await page.locator('#mvno-other-results button.mvno-other-plan-apply').count(),0);
     console.log('POSTPAID_FREET_AND_EYAGI_OK');
 
     await page.locator('[data-tab="prepaid"]').click();
@@ -105,16 +113,17 @@ async function main() {
       assert.equal(await cards.count(),Math.min(6,sorted.length));
       assert.equal(await cards.first().locator('.prepaid-online-name').innerText(),sorted[0].name);
       assert(await cards.evaluateAll(items=>items.every(c=>c.dataset.network==='KT')));
-      await cards.first().locator('button.prepaid-online-apply').click();
-      const dialog=page.locator('#store-application-dialog[open]');
-      await dialog.waitFor({state:'visible'});
-      assert.equal(await dialog.getAttribute('data-application-category'),'prepaid');
-      assert.equal(await dialog.locator('#store-application-title').innerText(),sorted[0].name);
-      assert.match(await dialog.locator('#store-application-summary').innerText(),new RegExp('30일 기본료 '+sorted[0].monthly_fee.toLocaleString('ko-KR')+'원'));
-      assert.match(await dialog.locator('#store-application-intro-description').innerText(),/신청만으로 개통되지 않습니다/);
-      await dialog.locator('#store-application-close').click();
+      const booking=cards.first().locator('a.prepaid-online-apply');
+      assert.equal(await booking.innerText(),'상담신청 또는 방문예약');
+      assert.equal(await booking.getAttribute('href'),'https://booking.naver.com/booking/6/bizes/281910/items/3498000');
+      assert.equal(await booking.getAttribute('target'),'_blank');
+      assert.equal(await booking.getAttribute('rel'),'noopener noreferrer');
+      const headBooking=section.locator('.prepaid-online-head a.prepaid-online-apply');
+      assert.equal(await headBooking.innerText(),'상담신청 또는 방문예약');
+      assert.equal(await headBooking.getAttribute('href'),'https://booking.naver.com/booking/6/bizes/281910/items/3498000');
+      assert.equal(await section.locator('button.prepaid-online-apply').count(),0);
     }
-    console.log('PREPAID_STORE_CONSULT_OK: 34 plans, carrier filters, price order and selected context');
+    console.log('PREPAID_BOOKING_LINKS_OK: 34 plans, carrier filters, price order and Naver booking links');
 
     await page.goto(root+'/freet/apply/?type=prepaid&plan=PRE-FREETKT-1429',{waitUntil:'domcontentloaded'});
     await page.waitForURL(url=>url.pathname==='/rates.html'&&url.searchParams.get('tab')==='prepaid'&&url.searchParams.get('pp')==='PRE-FREETKT-1429');
