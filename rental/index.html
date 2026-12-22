@@ -157,6 +157,25 @@ body #recommend-grid :is(.recommend-meta small,.recommend-capability,.recommend-
 }
 body #recommend-grid .recommend-capability{white-space:normal}
 body #recommend-sort :is(span,button){font-size:16px!important;font-weight:750!important}
+/* Keep the policy notice as one readable block instead of two competing flex columns. */
+body .policy-badge.policy-badge-stacked{display:block;width:fit-content;max-width:100%;min-width:0;padding:8px 12px;border-radius:12px;text-align:left;word-break:keep-all;overflow-wrap:anywhere;line-height:1.5!important}
+body .policy-badge-stacked>span{display:block;min-width:0;word-break:keep-all;overflow-wrap:anywhere;line-height:1.45!important}
+body .policy-badge-stacked .policy-badge-reminder{font-weight:650!important}
+body .recommend-title-row>p{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:560px){
+  body .policy-badge.policy-badge-stacked{width:100%;font-size:14px!important}
+  body .policy-badge-stacked>span{font-size:14px!important}
+  body #recommend-sort{display:grid;grid-template-columns:auto minmax(0,.75fr) repeat(2,minmax(0,1.2fr));align-items:center;gap:6px;margin:0 0 14px;padding:0;overflow:visible}
+  body #recommend-sort>span{margin:0;font-size:13px!important;white-space:nowrap}
+  body #recommend-sort button{width:100%;min-width:0;min-height:42px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:14px!important;padding:6px 4px;line-height:1.3}
+  body .site-header .nav>.brand>span,body .site-header .nav-home-link>span{min-width:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+  body .site-header .nav>.brand{gap:4px}
+  body .site-header .nav>.brand .brand-mark{width:27px;height:27px;flex-basis:27px}
+  body .site-header .nav .nav-home-link img{width:25px;height:25px;flex:none}
+  body .site-header .nav>.rental-kakao-cta{padding-inline:6px}
+}
 body .footer-note,body .footer-local-links :is(span,a){font-size:15px!important;font-weight:700!important;line-height:1.6!important}
 body .footer-local-links{flex-wrap:wrap}
 body .footer-local-links a{padding-block:6px}
@@ -258,7 +277,7 @@ body .rental-call-notice a{font-size:15px!important;font-weight:750!important}
           <h2>많이 찾는 상품, 요금부터 확인해 보세요.</h2>
           <p>매장 선호도와 동일 계약조건의 월요금·사은품을 함께 고려한 추천입니다. 원하는 품목으로 바꿔 볼 수 있어요.</p>
         </div>
-        <p class="policy-badge"><span data-policy-month>정책 기준 확인 중</span> · 최종 접수 전 최신 조건 확인</p>
+        <p class="policy-badge policy-badge-stacked" data-policy-month data-policy-layout="stacked">정책 기준 확인 중 · 최신 조건은 상담 시 확인</p>
         <div id="recommend-tabs" class="recommend-tabs" role="tablist" aria-label="추천 상품 카테고리"></div>
         <div id="recommend-sort" class="recommend-sort" aria-label="추천 상품 정렬">
           <span>정렬</span>
@@ -397,7 +416,7 @@ body .rental-call-notice a{font-size:15px!important;font-weight:750!important}
           <h2>렌탈료와 사은품,<br>미리 확인해 보세요.</h2>
         </div>
         <div class="benefit-note">
-          <span class="policy-badge compact" data-policy-month>정책 기준 확인 중</span>
+          <span class="policy-badge compact policy-badge-stacked" data-policy-month data-policy-layout="stacked">정책 기준 확인 중 · 최신 조건은 상담 시 확인</span>
           <strong>사은품 금액은 선택 조건에 따라 달라집니다.</strong>
           <p class="gift-important-notice">관리방식·계약기간·프로모션 등 실제 접수 조건에 따라 최종 금액이 달라질 수 있습니다. 상담 시 최신 조건을 다시 확인해 드립니다. (※ 12개월 이내 미납·정지 또는 해지 시 사은품 금액은 반환해 주셔야 합니다.)</p>
         </div>
@@ -593,7 +612,7 @@ body .rental-call-notice a{font-size:15px!important;font-weight:750!important}
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script>
   <script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script>
   <script src="/assets/site-analytics.min.js?v=20261009-owner1" defer></script>
-  <script src="assets/catalog.js?v=20261209-contract-filters" defer></script>
+  <script src="assets/catalog.js?v=20261222-policy-layout" defer></script>
   <script src="assets/verified-stories.js?v=20261012-1" defer></script>
 <script src="assets/ai-recommend-loader.js?v=20261218-gift-lookup" defer></script>
   <script id="rental-ai-chat-loader">
