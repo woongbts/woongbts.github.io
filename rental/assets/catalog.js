@@ -80,7 +80,17 @@
     const age = parsed && !Number.isNaN(parsed.getTime()) ? Math.floor((Date.now()-parsed.getTime())/86400000) : null;
     const fullText = text + (/^\d{4}-\d{2}-\d{2}$/.test(raw) ? ' · 자료갱신 '+raw.replace(/-/g,'.') : '');
     document.querySelectorAll('[data-policy-month]').forEach(el => {
-      el.textContent = fullText;
+      if (el.dataset.policyLayout === 'stacked') {
+        const basis = document.createElement('span');
+        basis.className = 'policy-badge-basis';
+        basis.textContent = policyMonthText(policyMonth || value) + (/^\d{4}-\d{2}-\d{2}$/.test(raw) ? ' · 자료갱신 '+raw.replace(/-/g,'.') : '');
+        const reminder = document.createElement('span');
+        reminder.className = 'policy-badge-reminder';
+        reminder.textContent = '최신 조건은 상담 시 확인';
+        el.replaceChildren(basis, document.createTextNode(' '), reminder);
+      } else {
+        el.textContent = fullText;
+      }
       el.classList.toggle('is-stale',Number.isFinite(age) && age>45);
     });
   }
