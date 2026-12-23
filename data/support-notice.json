@@ -1,49 +1,49 @@
 {
   "version": 1,
-  "id": "b14368470a0cb2e8",
-  "date": "2026-12-18",
-  "checked_on": "2026-12-22",
+  "id": "e4b2a7d89276b8d3",
+  "date": "2026-12-23",
+  "checked_on": "2026-12-23",
   "changes": [
     {
-      "carrier": "SKT",
-      "device_id": "SKT-XD-2896",
-      "device": "갤럭시 Wide9",
-      "plan_id": "SKT-XP-1000",
-      "plan": "ZEM플랜 스마트",
-      "monthly_fee": 19800,
-      "join": "기기변경",
-      "before": 325000,
-      "after": 285000
-    },
-    {
-      "carrier": "SKT",
-      "device_id": "SKT-XD-2896",
-      "device": "갤럭시 Wide9",
-      "plan_id": "SKT-XP-1000",
-      "plan": "ZEM플랜 스마트",
-      "monthly_fee": 19800,
-      "join": "번호이동",
-      "before": 325000,
-      "after": 285000
-    },
-    {
-      "carrier": "SKT",
-      "device_id": "SKT-XD-2896",
-      "device": "갤럭시 Wide9",
-      "plan_id": "SKT-XP-1000",
-      "plan": "ZEM플랜 스마트",
-      "monthly_fee": 19800,
+      "carrier": "LGU+",
+      "device_id": "LG-XD-2838",
+      "device": "갤럭시 A17 키즈폰 무너2",
+      "plan_id": "LG-XP-3044",
+      "plan": "데이터플랜80GB(Uth+30GB)",
+      "monthly_fee": 66000,
       "join": "신규가입",
-      "before": 325000,
-      "after": 285000
+      "before": 0,
+      "after": 369000
+    },
+    {
+      "carrier": "LGU+",
+      "device_id": "LG-XD-2838",
+      "device": "갤럭시 A17 키즈폰 무너2",
+      "plan_id": "LG-XP-1097",
+      "plan": "플러스플랜115",
+      "monthly_fee": 115000,
+      "join": "기기변경",
+      "before": 274000,
+      "after": 89000
+    },
+    {
+      "carrier": "LGU+",
+      "device_id": "LG-XD-2838",
+      "device": "갤럭시 A17 키즈폰 무너2",
+      "plan_id": "LG-XP-2511",
+      "plan": "데이터플랜750MB",
+      "monthly_fee": 29000,
+      "join": "번호이동",
+      "before": 221000,
+      "after": 369000
     }
   ],
-  "refresh_change_count": 0,
-  "notice_total_count": 0,
-  "support_amount_change_count": 0,
-  "support_entry_added_count": 0,
+  "refresh_change_count": 3,
+  "notice_total_count": 272,
+  "support_amount_change_count": 272,
+  "support_entry_added_count": 411,
   "support_entry_removed_count": 0,
-  "support_delta_count": 0,
-  "refresh_run_id": "51014149150",
-  "checked_at": "2026-12-22T17:47:40+09:00"
+  "support_delta_count": 683,
+  "refresh_run_id": "51289322932",
+  "checked_at": "2026-12-23T17:44:49+09:00"
 }
