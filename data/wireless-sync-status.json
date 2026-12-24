@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T17:44:47+09:00",
+  "checked_at": "2026-12-24T17:46:07+09:00",
   "source": "https://www.xeronote.co.kr",
   "result": "validated",
   "counts": {
@@ -68,6 +68,6 @@
       "reason": "invalid_release_date"
     }
   ],
-  "run_id": "51289322932",
+  "run_id": "51548337886",
   "unverified_subsidy_entries_skipped": 0
 }
