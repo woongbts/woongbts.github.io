@@ -97,5 +97,10 @@ for(const marker of ['U+키즈폰 무너에디션3','SM-A175N-M3','LTE 키즈 22
   assert.ok(kidsPhone.includes(marker),'manduk-kidsphone missing '+marker);
 }
 for(const old of ['무너2','SM-A175N-M2','SM_A175N-M2','데이터플랜300MB','369,500원','363,000원','329,000원','40,500원','6,500원','125분','1GB + 400Kbps']){assert.ok(!kidsPhone.includes(old),'manduk-kidsphone keeps old mooner2 value '+old);}
-assert.match(rates,/assets\/kids-promos-data\.js\?v=20261223-mooner3-1/,'rates.html must bump kids-promos-data cache version');
+assert.match(rates,/assets\/kids-promos-data\.js\?v=20261226-kids-conversion1/,'rates.html must bump kids-promos-data cache version');
+assert.ok(!/2013년생|2026년도 기준/.test(picks+kidsPolicy),'active kids eligibility must not use hard-coded birth-year examples');
+assert.equal((picks.match(/가입일 기준 만 12세 이하/g)||[]).length,2,'both homepage offers use enrollment-day age');
+assert.equal((kidsPolicy.match(/age:'가입일 기준 만 12세 이하'/g)||[]).length,2,'both active kids quotes use enrollment-day age');
+assert.match(yearend,/wb-yearend-kids-next[\s\S]*?https:\/\/naver\.me\/xLNYT8fk[\s\S]*?매장 위치 보기/,'homepage optional visit route must remain separate from quote');
+assert.ok(kidsPolicy.includes("consult.textContent='견적 복사하고 카톡 상담'")&&kidsPolicy.includes("window.WoongbiQuoteHandoff.open(text)")&&kidsPolicy.includes("visit.href='https://naver.me/xLNYT8fk'")&&kidsPolicy.includes("actions.append(consult,visit)"),'kids quote must offer separate existing consultation and visit actions');
 console.log('Home EASY PICK: three distinct entry actions, product deep links, disclosure state and assets passed.');
