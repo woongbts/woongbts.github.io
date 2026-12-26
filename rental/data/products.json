@@ -56,8 +56,12 @@
     }
   },
   "giftMatchStats": {
-    "matchedProducts": 111,
-    "matchedOptions": 270
+    "matchedProducts": 150,
+    "matchedOptions": 388,
+    "lastPartialVerificationAt": "2026-12-26",
+    "activeOptions": 837,
+    "activeVerifiedOptions": 382,
+    "activeUnverifiedOrAmbiguousOptions": 455
   },
   "products": [
     {
@@ -1262,7 +1266,8 @@
           "gift": 170000,
           "care": "방문형/1천원할인",
           "sourceOption": "(방문형/1천원할인)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -7525,7 +7530,8 @@
           "gift": 200000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -7537,7 +7543,8 @@
           "gift": 200000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -7620,7 +7627,8 @@
           "gift": 165000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -7698,7 +7706,8 @@
           "gift": 190000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -7710,7 +7719,8 @@
           "gift": 190000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -7798,7 +7808,8 @@
           "gift": 190000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -7888,7 +7899,8 @@
           "gift": 215000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -7939,7 +7951,8 @@
           "gift": 220000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -7951,7 +7964,8 @@
           "gift": 220000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -8039,7 +8053,8 @@
           "gift": 235000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -8114,7 +8129,8 @@
           "gift": 225000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -8126,7 +8142,8 @@
           "gift": 225000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -8289,7 +8306,8 @@
           "gift": 210000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -8301,7 +8319,8 @@
           "gift": 210000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -8400,7 +8419,8 @@
           "gift": 195000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -8412,7 +8432,8 @@
           "gift": 195000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -8488,7 +8509,8 @@
           "gift": 225000,
           "care": "방문관리",
           "sourceOption": "(방문관리)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -8500,7 +8522,8 @@
           "gift": 225000,
           "care": "방문관리",
           "sourceOption": "(방문관리)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -8512,7 +8535,8 @@
           "gift": 225000,
           "care": "자가관리",
           "sourceOption": "(자가관리)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -8524,7 +8548,8 @@
           "gift": 225000,
           "care": "자가관리",
           "sourceOption": "(자가관리)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -8775,7 +8800,8 @@
           "gift": 190000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -8799,7 +8825,8 @@
           "gift": 190000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -8873,7 +8900,8 @@
           "gift": 180000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -8885,7 +8913,8 @@
           "gift": 180000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -8897,7 +8926,8 @@
           "gift": 170000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -8909,7 +8939,8 @@
           "gift": 170000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -8939,7 +8970,7 @@
         "직수",
         "7인치 디스플레이"
       ],
-      "promo": "2026년 10월 정책 기준 · 동시구매/기존결합 할인 상담 확인",
+      "promo": "동시구매·기존결합 및 프로모션 할인 조건 별도 상담 확인",
       "shortDescription": "물·얼음·커피를 한 제품에서 쓰는 카페형 얼음정수기.",
       "highlights": [
         "캡슐·분쇄원두·드립 커피",
@@ -8961,9 +8992,10 @@
           "term": 36,
           "monthly": 64900,
           "card": null,
-          "gift": 255000,
+          "gift": 230000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit2-60",
@@ -8972,9 +9004,10 @@
           "term": 60,
           "monthly": 61900,
           "card": null,
-          "gift": 285000,
+          "gift": 260000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit2-72",
@@ -8983,9 +9016,10 @@
           "term": 72,
           "monthly": 59900,
           "card": null,
-          "gift": 330000,
+          "gift": 300000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit2-84",
@@ -8994,9 +9028,10 @@
           "term": 84,
           "monthly": 57900,
           "card": null,
-          "gift": 325000,
+          "gift": 300000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-36",
@@ -9005,9 +9040,10 @@
           "term": 36,
           "monthly": 61900,
           "card": null,
-          "gift": 250000,
+          "gift": 220000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-60",
@@ -9016,9 +9052,10 @@
           "term": 60,
           "monthly": 57900,
           "card": null,
-          "gift": 280000,
+          "gift": 250000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-72",
@@ -9027,9 +9064,10 @@
           "term": 72,
           "monthly": 55900,
           "card": null,
-          "gift": 320000,
+          "gift": 290000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-84",
@@ -9038,9 +9076,10 @@
           "term": 84,
           "monthly": 53900,
           "card": null,
-          "gift": 315000,
+          "gift": 290000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         }
       ],
       "sourceKind": "clover-public",
@@ -9095,7 +9134,8 @@
           "card": null,
           "gift": 215000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-10"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit2-60",
@@ -9106,7 +9146,8 @@
           "card": null,
           "gift": 240000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-10"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit2-72",
@@ -9117,7 +9158,8 @@
           "card": null,
           "gift": 280000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-10"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit2-84",
@@ -9128,7 +9170,8 @@
           "card": null,
           "gift": 280000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-10"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-36",
@@ -9139,7 +9182,8 @@
           "card": null,
           "gift": 215000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-60",
@@ -9150,7 +9194,8 @@
           "card": null,
           "gift": 240000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-72",
@@ -9161,7 +9206,8 @@
           "card": null,
           "gift": 275000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-84",
@@ -9172,7 +9218,8 @@
           "card": null,
           "gift": 275000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "self-36",
@@ -9183,7 +9230,8 @@
           "card": null,
           "gift": 210000,
           "care": "자가관리 · 4개월 필터",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "self-60",
@@ -9194,7 +9242,8 @@
           "card": null,
           "gift": 230000,
           "care": "자가관리 · 4개월 필터",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "self-72",
@@ -9205,7 +9254,8 @@
           "card": null,
           "gift": 270000,
           "care": "자가관리 · 4개월 필터",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "self-84",
@@ -9216,7 +9266,8 @@
           "card": null,
           "gift": 270000,
           "care": "자가관리 · 4개월 필터",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         }
       ],
       "sourceKind": "clover-public",
@@ -9271,7 +9322,8 @@
           "card": null,
           "gift": 230000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit2-60",
@@ -9282,7 +9334,8 @@
           "card": null,
           "gift": 255000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit2-72",
@@ -9293,7 +9346,8 @@
           "card": null,
           "gift": 295000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit2-84",
@@ -9304,7 +9358,8 @@
           "card": null,
           "gift": 295000,
           "care": "방문관리 · 2개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-36",
@@ -9315,7 +9370,8 @@
           "card": null,
           "gift": 220000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-60",
@@ -9326,7 +9382,8 @@
           "card": null,
           "gift": 250000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-72",
@@ -9337,7 +9394,8 @@
           "card": null,
           "gift": 290000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit4-84",
@@ -9348,7 +9406,8 @@
           "card": null,
           "gift": 285000,
           "care": "방문관리 · 4개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         }
       ],
       "sourceKind": "clover-public",
@@ -9556,7 +9615,8 @@
           "gift": 215000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -9568,7 +9628,8 @@
           "gift": 240000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -9644,7 +9705,8 @@
           "gift": 210000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -9656,7 +9718,8 @@
           "gift": 230000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -9914,7 +9977,8 @@
           "gift": 205000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -9938,7 +10002,8 @@
           "gift": 195000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -9950,7 +10015,8 @@
           "gift": 215000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -10195,7 +10261,8 @@
           "gift": 205000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -10219,7 +10286,8 @@
           "gift": 195000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -10231,7 +10299,8 @@
           "gift": 215000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -10284,7 +10353,8 @@
           "gift": 160000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -10308,7 +10378,8 @@
           "gift": 160000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -10320,7 +10391,8 @@
           "gift": 170000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -10373,7 +10445,8 @@
           "gift": 195000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -10385,7 +10458,8 @@
           "gift": 215000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -10409,7 +10483,8 @@
           "gift": 205000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -10713,7 +10788,8 @@
           "card": null,
           "gift": 160000,
           "care": "방문관리 · 6개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit-60",
@@ -10724,7 +10800,8 @@
           "card": null,
           "gift": 170000,
           "care": "방문관리 · 6개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit-72",
@@ -10735,7 +10812,8 @@
           "card": null,
           "gift": 195000,
           "care": "방문관리 · 6개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "visit-84",
@@ -10746,7 +10824,8 @@
           "card": null,
           "gift": 195000,
           "care": "방문관리 · 6개월",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "self-36",
@@ -10757,7 +10836,8 @@
           "card": null,
           "gift": 160000,
           "care": "자가관리",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "self-60",
@@ -10768,7 +10848,8 @@
           "card": null,
           "gift": 170000,
           "care": "자가관리",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "self-72",
@@ -10779,7 +10860,8 @@
           "card": null,
           "gift": 195000,
           "care": "자가관리",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         },
         {
           "key": "self-84",
@@ -10790,7 +10872,8 @@
           "card": null,
           "gift": 195000,
           "care": "자가관리",
-          "giftPolicyMonth": "2026-11"
+          "giftPolicyMonth": "2026-12",
+          "giftSourceCheckedAt": "2026-12-26"
         }
       ],
       "sourceKind": "clover-public",
@@ -10866,7 +10949,8 @@
           "gift": 205000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -10878,7 +10962,8 @@
           "gift": 225000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -10890,7 +10975,8 @@
           "gift": 205000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -10902,7 +10988,8 @@
           "gift": 220000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -10955,7 +11042,8 @@
           "gift": 190000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -10967,7 +11055,8 @@
           "gift": 205000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -11020,7 +11109,8 @@
           "gift": 190000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -11032,7 +11122,8 @@
           "gift": 205000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -11274,7 +11365,8 @@
           "gift": 210000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -11286,7 +11378,8 @@
           "gift": 205000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -11298,7 +11391,8 @@
           "gift": 230000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -11310,7 +11404,8 @@
           "gift": 225000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -12051,7 +12146,8 @@
           "gift": 205000,
           "care": "방문관리",
           "sourceOption": "(방문관리)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -12063,7 +12159,8 @@
           "gift": 225000,
           "care": "방문관리",
           "sourceOption": "(방문관리)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -12075,7 +12172,8 @@
           "gift": 205000,
           "care": "자가관리",
           "sourceOption": "(자가관리)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -12087,7 +12185,8 @@
           "gift": 220000,
           "care": "자가관리",
           "sourceOption": "(자가관리)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -12824,7 +12923,8 @@
           "gift": 195000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -12913,7 +13013,8 @@
           "gift": 170000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -12990,7 +13091,8 @@
           "gift": 185000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -13002,7 +13104,8 @@
           "gift": 185000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -14067,7 +14170,8 @@
           "gift": 190000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -14079,7 +14183,8 @@
           "gift": 190000,
           "care": "셀프형",
           "sourceOption": "(셀프형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -14388,7 +14493,8 @@
           "gift": 205000,
           "care": "방문관리",
           "sourceOption": "(방문관리)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -14400,7 +14506,8 @@
           "gift": 205000,
           "care": "방문관리",
           "sourceOption": "(방문관리)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -14412,7 +14519,8 @@
           "gift": 195000,
           "care": "자가관리",
           "sourceOption": "(자가관리)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -14424,7 +14532,8 @@
           "gift": 195000,
           "care": "자가관리",
           "sourceOption": "(자가관리)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -14549,7 +14658,8 @@
           "gift": 200000,
           "care": "방문관리",
           "sourceOption": "(방문관리)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -14561,7 +14671,8 @@
           "gift": 200000,
           "care": "방문관리",
           "sourceOption": "(방문관리)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -14573,7 +14684,8 @@
           "gift": 190000,
           "care": "자가관리",
           "sourceOption": "(자가관리)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -14585,7 +14697,8 @@
           "gift": 190000,
           "care": "자가관리",
           "sourceOption": "(자가관리)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "sourceKind": "clover-public",
@@ -20765,7 +20878,8 @@
           "gift": 115000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -20777,7 +20891,8 @@
           "gift": 110000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -21037,7 +21152,8 @@
           "gift": 130000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -21308,7 +21424,8 @@
           "gift": 65000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -21332,7 +21449,8 @@
           "gift": 75000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
@@ -21401,7 +21519,8 @@
           "gift": 85000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -21413,7 +21532,8 @@
           "gift": 110000,
           "care": "방문형",
           "sourceOption": "(방문형)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-36",
@@ -21616,7 +21736,8 @@
           "gift": 75000,
           "care": "방문형",
           "sourceOption": "(방문형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-option-60",
@@ -21640,7 +21761,8 @@
           "gift": 65000,
           "care": "셀프형",
           "sourceOption": "(셀프형)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-26",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-option-60",
