@@ -57,11 +57,7 @@
   },
   "giftMatchStats": {
     "matchedProducts": 150,
-    "matchedOptions": 388,
-    "lastPartialVerificationAt": "2026-12-26",
-    "activeOptions": 837,
-    "activeVerifiedOptions": 382,
-    "activeUnverifiedOrAmbiguousOptions": 455
+    "matchedOptions": 388
   },
   "products": [
     {
