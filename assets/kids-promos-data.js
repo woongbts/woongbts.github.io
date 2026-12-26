@@ -1,13 +1,13 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
-  const VERSION='yearend-20261223-mooner3-1';
+  const VERSION='yearend-20261226-kids-conversion1';
   // 2026-12-23 U+키즈폰 무너에디션3(SM-A175N-M3, 출시 2026-12-23) 특가: 동기화되는 data/kids-promos.json 은 그대로 두고
   // 매장 확인 조건(2026-12-23 공시지원금 기준)을 화면 정책으로 덮어쓴다.
   const POLICY_OVERRIDES={
     pocketpiece:{active:false},
     pompompurin:{age:'가입일 기준 만 12세 이하',plan:'키즈28',planFee:28000,monthly:28000,data:'3GB + 400Kbps 무제한',voice:'무제한',sms:'기본 제공',video:'100분',method:'공시지원',discount:0,publicSupport:305000,extraSupport:44800,benefits:['안심박스 제공','영상·부가통화 100분','기본 데이터 소진 후 400Kbps 무제한','신규가입 한정 행사']},
-    mooner2:{name:'U+키즈폰 무너에디션3',model:'SM-A175N-M3',price:352000,age:'가입일 기준 만 12세 이하(2026년도 기준 2013년생 생일 이전)',plan:'LTE 키즈 22(만 12세 이하)',planFee:22000,monthly:22000,data:'700MB + 400Kbps 무제한',voice:'60분(망내 2회선 무제한)',sms:'무제한',video:'0분',method:'공시지원',discount:0,publicSupport:312000,extraSupport:40000,benefits:['무너 18인치 캐리어·네임택·말랑이·키캡·캐릭터 스티커 기본 구성','키위가드 무료(만 13세 미만 · AI 유해 이미지 감지·위치/이동경로·안심지역)','교보 EBOOK+러니·수학대왕+과학동아 각 3개월 무료 이용권','키즈다·토키 각 6개월 무료','음성 망내 2회선 무제한','기본 데이터 소진 후 400Kbps 무제한','키즈 요금제는 데이터 받기만 가능','신규가입 한정 행사']}
+    mooner2:{name:'U+키즈폰 무너에디션3',model:'SM-A175N-M3',price:352000,age:'가입일 기준 만 12세 이하',plan:'LTE 키즈 22(만 12세 이하)',planFee:22000,monthly:22000,data:'700MB + 400Kbps 무제한',voice:'60분(망내 2회선 무제한)',sms:'무제한',video:'0분',method:'공시지원',discount:0,publicSupport:312000,extraSupport:40000,benefits:['무너 18인치 캐리어·네임택·말랑이·키캡·캐릭터 스티커 기본 구성','키위가드 무료(만 13세 미만 · AI 유해 이미지 감지·위치/이동경로·안심지역)','교보 EBOOK+러니·수학대왕+과학동아 각 3개월 무료 이용권','키즈다·토키 각 6개월 무료','음성 망내 2회선 무제한','기본 데이터 소진 후 400Kbps 무제한','키즈 요금제는 데이터 받기만 가능','신규가입 한정 행사']}
   };
   const applyPolicy=d=>{const o=POLICY_OVERRIDES[d.key];return o?{...d,...o,benefits:Array.isArray(o.benefits)?o.benefits.slice():(d.benefits||[])}:d};
   // 연말특가 카드 링크(?c=KT / ?c=LGU+)로 들어오면 해당 통신사 키즈폰을 먼저 보여준다.
@@ -25,7 +25,7 @@
     '요금제: '+d.plan+' / '+won(d.planFee),'데이터: '+d.data,'통화: '+d.voice,'문자: '+d.sms,'영상·부가통화: '+d.video,
     '할인/지원 기준: '+d.method,d.discount?'선택약정 월 할인: -'+won(d.discount):'',d.publicSupport?'공시지원금: -'+won(d.publicSupport):'',
     d.extraSupport?'추가지원금: -'+won(d.extraSupport):'','기기값: 0원 행사','예상 월 납부액: '+won(d.monthly),'가입조건: '+d.age,
-    '주요 안내: '+(d.benefits||[]).join(' · '),'※ 신규가입 한정 · 재고·지원금·프로모션은 상담 시점에 최종 확인합니다.'
+    '주요 안내: '+(d.benefits||[]).join(' · '),'※ 신규가입 한정 · 재고·지원금·프로모션 및 가입 자격과 필요한 서류는 상담 시점에 최종 확인합니다.'
   ].filter(Boolean).join('\n')}
   function render(){
     if(!kidsActive()||!deals.length)return;
@@ -54,7 +54,7 @@
       if(d.discount)detail.append(line('선택약정 월 할인','-'+won(d.discount)));if(d.publicSupport)detail.append(line('공시지원금','-'+won(d.publicSupport)));if(d.extraSupport)detail.append(line('추가지원금','-'+won(d.extraSupport)));detail.append(line('기기값','0원','kids-device-zero'));
       const cond=document.createElement('div');cond.className='purpose-method-compare kids-sale-condition kids-policy-notes';const ct=document.createElement('strong');ct.textContent='가입·이용 조건';const ul=document.createElement('ul');[d.age,...(d.benefits||[]),'재고·지원금·프로모션은 상담 시 최종 확인'].forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.append(li)});cond.append(ct,ul);
       const best=document.createElement('div');best.className='purpose-best';best.textContent='기기값 0원 행사 · '+d.plan+' 기준 월 '+won(d.monthly);body.append(detail,cond,best);details.append(summary,body);
-      const actions=document.createElement('div');actions.className='purpose-card-actions';const consult=document.createElement('button');consult.type='button';consult.className='primary';consult.style.gridColumn='1 / -1';consult.textContent='이 특가 상담';consult.addEventListener('click',()=>{try{window.woongbiTrackConversion?.('kids_promo_consult',{product_id:'kids-promo-'+d.key,category:'kids'});}catch{}const text=consultText(d);if(window.WoongbiQuoteHandoff?.open)window.WoongbiQuoteHandoff.open(text);else navigator.clipboard?.writeText?.(text)});actions.append(consult);
+      const actions=document.createElement('div');actions.className='purpose-card-actions';const consult=document.createElement('button');consult.type='button';consult.className='primary';consult.style.gridColumn='1 / -1';consult.textContent='견적 복사하고 카톡 상담';consult.addEventListener('click',()=>{try{window.woongbiTrackConversion?.('kids_promo_consult',{product_id:'kids-promo-'+d.key,category:'kids'});}catch{}const text=consultText(d);if(window.WoongbiQuoteHandoff?.open)window.WoongbiQuoteHandoff.open(text);else navigator.clipboard?.writeText?.(text)});const visit=document.createElement('a');visit.className='kids-visit-link';visit.href='https://naver.me/xLNYT8fk';visit.target='_blank';visit.rel='noopener noreferrer';visit.textContent='매장 위치 보기 ↗';actions.append(consult,visit);
       card.append(top);if(imageFrame)card.append(imageFrame);card.append(name,plan,promo,total,amount,specs,details,actions);box.append(card);
     });
   }
