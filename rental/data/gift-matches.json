@@ -11,14 +11,14 @@
       },
       "SK매직": {
         "options": 88,
-        "matched": 32,
+        "matched": 34,
         "changed": 0,
         "ambiguous": 0
       },
       "COWAY": {
         "options": 294,
-        "matched": 31,
-        "changed": 4,
+        "matched": 39,
+        "changed": 6,
         "ambiguous": 0
       },
       "청호나이스": {
@@ -46,10 +46,10 @@
         "ambiguous": 0
       }
     },
-    "matchedProducts": 111,
-    "matchedOptions": 261,
-    "changed": 166,
-    "unmatchedOrAmbiguous": 615
+    "matchedProducts": 112,
+    "matchedOptions": 271,
+    "changed": 168,
+    "unmatchedOrAmbiguous": 605
   },
   "matches": {
     "clover-2259": {
@@ -209,6 +209,16 @@
         "gift": 160000,
         "monthly": 37900,
         "term": 36
+      },
+      "visit-option-60": {
+        "gift": 245000,
+        "monthly": 35400,
+        "term": 60
+      },
+      "self-option-60": {
+        "gift": 240000,
+        "monthly": 32400,
+        "term": 60
       }
     },
     "clover-2104": {
@@ -1578,6 +1588,59 @@
         "monthly": 24900,
         "term": 36
       }
+    },
+    "chp-7220n": {
+      "visit-36": {
+        "gift": 205000,
+        "monthly": 38900,
+        "term": 36
+      },
+      "visit-60": {
+        "gift": 250000,
+        "monthly": 35900,
+        "term": 60
+      },
+      "visit-72": {
+        "gift": 285000,
+        "monthly": 33900,
+        "term": 72
+      },
+      "visit-84": {
+        "gift": 285000,
+        "monthly": 31900,
+        "term": 84
+      },
+      "self-36": {
+        "gift": 190000,
+        "monthly": 35900,
+        "term": 36
+      },
+      "self-60": {
+        "gift": 235000,
+        "monthly": 32900,
+        "term": 60
+      },
+      "self-72": {
+        "gift": 265000,
+        "monthly": 30900,
+        "term": 72
+      },
+      "self-84": {
+        "gift": 265000,
+        "monthly": 28900,
+        "term": 84
+      }
     }
+  },
+  "additionalVerification": {
+    "checkedAt": "2026-12-26",
+    "sourceLastModifiedAt": "2026-12-09",
+    "scope": "대표 추천 상품의 동일 모델·관리방식·계약기간·월요금이 일치하는 옵션만 추가 대조",
+    "matchedOptions": 10,
+    "changedOptions": 2,
+    "productIds": [
+      "chp-7220n",
+      "clover-2202"
+    ]
   }
 }

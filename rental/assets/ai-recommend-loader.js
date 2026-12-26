@@ -6,7 +6,7 @@
     promise=new Promise((resolve,reject)=>{
       if(window.woongbiRentalAiLoaded)return resolve();
       const s=document.createElement('script');
-      s.src='assets/ai-recommend.js?v=20261218-gift-lookup';
+      s.src='assets/ai-recommend.js?v=20261226-policy-coverage';
       s.defer=true;
       s.onload=()=>{window.woongbiRentalAiLoaded=true;resolve();};
       s.onerror=()=>{s.remove();promise=null;reject(new Error('추천 자료 연결 실패'));};

@@ -70,28 +70,35 @@
     });
   }
   const policyMonthText = value => {
-    const m = String(value || '').match(/^(\d{4})-(\d{2})/);
-    return m ? `${m[1]}년 ${Number(m[2])}월 기준` : '최신 정책 기준';
+    const m = String(value || '').match(/^(\d{4})-(0[1-9]|1[0-2])$/);
+    return m ? `${m[1]}년 ${Number(m[2])}월 기준` : '';
   };
-  function applyPolicyMonth(value, policyMonth = '') {
-    const text = policyMonthText(policyMonth || value) + ' · 최신 조건은 상담 시 확인';
+  function applyPolicyMonth(value, policyMonth = '', policyStatus = '') {
+    const month = policyMonthText(policyMonth);
     const raw = String(value||'').slice(0,10);
     const parsed = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(raw+'T00:00:00') : null;
     const age = parsed && !Number.isNaN(parsed.getTime()) ? Math.floor((Date.now()-parsed.getTime())/86400000) : null;
-    const fullText = text + (/^\d{4}-\d{2}-\d{2}$/.test(raw) ? ' · 자료갱신 '+raw.replace(/-/g,'.') : '');
+    const knownDate = parsed && Number.isFinite(parsed.getTime());
+    const basisText = policyStatus === 'unavailable' ? '상품 자료를 불러오지 못했습니다'
+      : (month ? '기본 자료 ' + month : '상품별 정책 적용월 상이')
+        + (knownDate ? ' · 자료파일 갱신 '+raw.replace(/-/g,'.') : '');
+    const reminderText = policyStatus === 'partial'
+      ? '일부 조건만 갱신 · 선택한 상품의 최신 조건은 상담 시 확인'
+      : '상품별 최신 조건은 상담 시 확인';
+    const fullText = basisText + ' · ' + reminderText;
     document.querySelectorAll('[data-policy-month]').forEach(el => {
       if (el.dataset.policyLayout === 'stacked') {
         const basis = document.createElement('span');
         basis.className = 'policy-badge-basis';
-        basis.textContent = policyMonthText(policyMonth || value) + (/^\d{4}-\d{2}-\d{2}$/.test(raw) ? ' · 자료갱신 '+raw.replace(/-/g,'.') : '');
+        basis.textContent = basisText;
         const reminder = document.createElement('span');
         reminder.className = 'policy-badge-reminder';
-        reminder.textContent = '최신 조건은 상담 시 확인';
+        reminder.textContent = reminderText;
         el.replaceChildren(basis, document.createTextNode(' '), reminder);
       } else {
         el.textContent = fullText;
       }
-      el.classList.toggle('is-stale',Number.isFinite(age) && age>45);
+      el.classList.toggle('is-stale',policyStatus === 'unavailable' || Number.isFinite(age) && age>45);
     });
   }
   const localImageUrl = src => {
@@ -883,7 +890,7 @@
       applyCatalogOverrides(products, overrideData);
       const overrides=giftData?.products||{};
       products.forEach(p=>{const ov=overrides[p.id];if(ov&&p.sourceKind==='clover-import')Object.assign(p,ov);normalizeGiftOptions(p)});
-      applyPolicyMonth(giftData?.generatedAt||data?.updatedAt||'', data?.policyMonth||'');
+      applyPolicyMonth(giftData?.generatedAt||data?.updatedAt||'', data?.policyMonth||'', data?.policyStatus||'');
       catalogLoaded=true;
       setupFilters();
       render();
@@ -892,7 +899,9 @@
       return products;
     }).catch(error=>{
       grid.innerHTML='<p class="catalog-error">상품 정보를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.</p>';
-      grid.removeAttribute('aria-busy'); throw error;
+      grid.removeAttribute('aria-busy');
+      if(!products.length)applyPolicyMonth('', '', 'unavailable');
+      throw error;
     }).finally(()=>{catalogLoading=null});
     return catalogLoading;
   }
@@ -1011,7 +1020,7 @@
       salesSignals = new Map((signalData?.signals?.rental || []).map(row => [String(row.product_id), row]));
       products=Array.isArray(data.products)?data.products:[];
       applyCatalogOverrides(products, overrideData);
-      applyPolicyMonth(data.generatedAt||'', data.policyMonth||'');
+      applyPolicyMonth(data.generatedAt||'', data.policyMonth||'', data.policyStatus||'');
       handleDirectSectionHash();
       renderRecommendations();
       renderRecent();
@@ -1023,5 +1032,5 @@
         return query || category ? launchQuickFinder({query,category}) : loadFullCatalog().then(()=>openCatalog());
       }
     })
-    .catch(()=>loadFullCatalog().then(()=>{renderRecent();updateCompareUi();if(location.hash==='#products'){const params=new URLSearchParams(location.search);const q=params.get('q')||'',category=params.get('category')||'';if(q||category)void launchQuickFinder({query:q,category});else openCatalog();}}));
+    .catch(()=>loadFullCatalog().then(()=>{renderRecent();updateCompareUi();if(location.hash==='#products'){const params=new URLSearchParams(location.search);const q=params.get('q')||'',category=params.get('category')||'';if(q||category)void launchQuickFinder({query:q,category});else openCatalog();}}).catch(()=>{}));
 })();

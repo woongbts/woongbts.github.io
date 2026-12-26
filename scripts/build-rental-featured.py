@@ -106,6 +106,10 @@ def main():
 
     output = {
         "generatedAt": gifts.get("generatedAt") or data.get("updatedAt") or "",
+        # A file generation date is not the verified policy month for every offer.
+        "policyMonth": data.get("policyMonth") or "",
+        "policyStatus": data.get("policyStatus") or "",
+        "policySourceLabel": data.get("policySourceLabel") or "",
         "categories": CATEGORIES,
         "products": [slim(p) for p in chosen.values()],
     }
