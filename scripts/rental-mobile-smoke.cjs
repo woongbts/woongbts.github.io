@@ -1,4 +1,5 @@
 const { chromium, devices } = require('playwright');
+const fs = require('node:fs');
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -48,6 +49,12 @@ function assert(condition, message) {
   assert(fullCatalogRequests === 0, '첫 화면에서 전체 products.json을 미리 불러오고 있습니다.');
   const policyText = await page.locator('[data-policy-month]').first().textContent();
   assert(/\d{4}년 \d{1,2}월 기준/.test(policyText || ''), '정책 기준월 자동 표시가 동작하지 않습니다.');
+  const featuredPolicy = JSON.parse(fs.readFileSync('rental/data/featured.json','utf8'));
+  if(featuredPolicy.policyStatus==='partial') {
+    const [year,month] = featuredPolicy.policyMonth.split('-');
+    assert(policyText.includes(year+'년 '+Number(month)+'월 기준') && policyText.includes('일부 조건만 갱신'),
+      '부분 갱신 자료를 전체 최신 정책으로 표시하면 안 됩니다.');
+  }
   const acquisition = await page.evaluate(() => window.woongbiSiteAnalyticsContext?.());
   assert(acquisition?.source === 'naver-search' && acquisition?.campaign === 'smoke-test', '렌탈 유입경로 추적이 동작하지 않습니다.');
   const mattressTile = await page.locator('[data-category-link="매트리스·프레임"]').count();
@@ -328,6 +335,24 @@ function assert(condition, message) {
   assert(cardPreviewCount >= 1 || await page.locator('#affiliate-card-section[hidden]').count() === 1, '상품별 제휴카드 미리보기 상태가 올바르지 않습니다.');
   await page.goto('http://127.0.0.1:4173/rental/product/chp-7220n/', {waitUntil:'domcontentloaded'});
   await page.waitForFunction(() => document.querySelector('#monthly-fee')?.textContent !== '-');
+  const initialManagement=await page.locator('#generic-management button.active').getAttribute('data-value');
+  const initialTerm=await page.locator('#generic-term button.active').getAttribute('data-value');
+  const cowayProduct=JSON.parse(fs.readFileSync('rental/data/products.json','utf8')).products.find(p=>p.id==='chp-7220n');
+  for(const mgmt of ['visit','self']) {
+    const option=cowayProduct.options.find(o=>o.management===mgmt&&Number(o.term)===60);
+    if(!option) continue;
+    await page.locator('#generic-management button[data-value="'+mgmt+'"]').click();
+    await page.locator('#generic-term button[data-value="60"]').click();
+    const amount=Number((await page.locator('#gift-fee').textContent()).replace(/[^0-9]/g,''));
+    assert(amount===Math.floor(Number(option.gift)/1000)*1000,'선택 옵션의 사은품이 원본 자료와 일치하지 않습니다.');
+    const label=await page.locator('.quote-basis [data-policy-month]').textContent();
+    if(option.giftPolicyMonth){
+      const [y,m]=option.giftPolicyMonth.split('-');
+      assert(label.includes(y+'년 '+Number(m)+'월 기준'),'선택 옵션 사은품 기준월이 원본 자료와 다릅니다.');
+    }else assert(label.includes('확인 필요'),'미확인 옵션에 최신 정책 표시가 붙었습니다.');
+  }
+  await page.locator('#generic-management button[data-value="'+initialManagement+'"]').click();
+  await page.locator('#generic-term button[data-value="'+initialTerm+'"]').click();
   await page.waitForSelector('#generic-card-row:not([hidden])');
   const cardLayout=await page.evaluate(()=>{const q=document.querySelector('.quote-box').getBoundingClientRect(),r=document.querySelector('#generic-card-row').getBoundingClientRect(),c=document.querySelector('#rental-card-select').getBoundingClientRect();return {q:q.width,r:r.width,c:c.width}});
   assert(cardLayout.r>=cardLayout.q-6&&cardLayout.c>=cardLayout.r-42,'제휴카드 선택 영역이 모바일에서 반쪽으로 표시됩니다: '+JSON.stringify(cardLayout));

@@ -69,6 +69,7 @@
   const RENTAL_CRM_KEY = 'wb_rental_crm_v1';
   const RENTAL_APPLICATION_BASE = 'https://woongbi-consent.woongbts.workers.dev';
   let policyGeneratedAt = '';
+  let catalogUpdatedAt = '';
   let rentalApplicationPolicy = null;
   let rentalFormOpenedAt = 0;
   let allProducts = [];
@@ -692,27 +693,37 @@
   }
   const $ = sel => document.querySelector(sel);
   const policyMonthText = value => {
-    const m = String(value || '').match(/^(\d{4})-(\d{2})/);
-    return m ? `${m[1]}년 ${Number(m[2])}월 기준` : '최신 정책 기준';
+    const m = String(value || '').match(/^(\d{4})-(0[1-9]|1[0-2])$/);
+    return m ? `${m[1]}년 ${Number(m[2])}월 기준` : '상품별 정책 적용월 확인 필요';
   };
   function applyPolicyMonth(value, updatedAt = '') {
-    policyGeneratedAt = value || policyGeneratedAt;
-    const text = policyMonthText(policyGeneratedAt);
-    document.querySelectorAll('[data-policy-month]').forEach(el => { el.textContent = text + ' · 상품별 최신 조건 확인'; });
-
-    const freshness = $('#product-freshness');
-    if (freshness) {
-      const raw = String(updatedAt || '').slice(0,10);
-      const date = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(raw + 'T00:00:00') : null;
-      const ageDays = date && !Number.isNaN(date.getTime()) ? Math.floor((Date.now() - date.getTime()) / 86400000) : null;
-      freshness.textContent = /^\d{4}-\d{2}-\d{2}$/.test(raw)
-        ? '자료 갱신 ' + raw.replace(/-/g,'.') + ' · 최종 접수 전 최신 조건 재확인'
-        : '상품별 적용 정책 확인 필요 · 최종 접수 전 최신 조건 재확인';
-      freshness.classList.toggle('is-stale', Number.isFinite(ageDays) && ageDays > 45);
-      if (Number.isFinite(ageDays) && ageDays > 45) {
-        freshness.textContent = '자료 갱신 ' + raw.replace(/-/g,'.') + ' · 오래된 정책일 수 있어 상담 시 최신 조건을 꼭 확인합니다.';
+    policyGeneratedAt = value || '';
+    catalogUpdatedAt = updatedAt || '';
+  }
+  // Use the selected option's verified gift policy, not the catalog's generation date.
+  function applySelectedPolicy(option) {
+    const month = String(option?.giftPolicyMonth || '');
+    const label = /^\d{4}-(0[1-9]|1[0-2])$/.test(month)
+      ? '선택 옵션 사은품 ' + policyMonthText(month)
+      : '선택 옵션 사은품 적용월 확인 필요';
+    document.querySelectorAll('[data-policy-month]').forEach(el => {
+      el.textContent = label;
+      if(el.parentElement?.classList.contains('selector-help')) {
+        el.parentElement.replaceChildren(el,document.createTextNode(' · 최종 접수 전 최신 조건을 다시 확인합니다.'));
       }
-    }
+    });
+    const freshness = $('#product-freshness');
+    if (!freshness) return;
+    const raw = String(catalogUpdatedAt || '').slice(0,10);
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(raw + 'T00:00:00') : null;
+    const ageDays = date && !Number.isNaN(date.getTime()) ? Math.floor((Date.now() - date.getTime()) / 86400000) : null;
+    const checked = String(option?.giftSourceCheckedAt || '').slice(0,10);
+    const pieces = [label];
+    if(/^\d{4}-\d{2}-\d{2}$/.test(checked))pieces.push('해당 사은품 자료 확인일 '+checked.replace(/-/g,'.'));
+    if(date && Number.isFinite(date.getTime()))pieces.push('자료 갱신 '+raw.replace(/-/g,'.')+' (기본 데이터)');
+    pieces.push(Number.isFinite(ageDays) && ageDays>45 ? '오래된 자료일 수 있어 상담 확인 필요' : '최종 접수 전 최신 조건 재확인');
+    freshness.textContent = pieces.join(' · ');
+    freshness.classList.toggle('is-stale',Number.isFinite(ageDays) && ageDays>45);
   }
   function isSellableOption(option) {
     const text = [option?.managementLabel, option?.sourceOption, option?.care].filter(Boolean).join(' ');
@@ -789,7 +800,7 @@
       additionalProperty:[
         m.minMonthly!=null?{'@type':'PropertyValue',name:'월 렌탈료',value:won(m.minMonthly)+'부터'}:null,
         m.maxGift!=null?{'@type':'PropertyValue',name:'고객사은품',value:'최대 '+won(m.maxGift)}:null,
-        {'@type':'PropertyValue',name:'정책 기준',value:policyMonthText(policyGeneratedAt)}
+        {'@type':'PropertyValue',name:'정책 기준',value:'상품별 선택 옵션의 사은품 기준월 및 최종 조건 확인'}
       ].filter(Boolean)
     };
     const node=$('#product-jsonld'); if(node) node.textContent=JSON.stringify(jsonld);
@@ -894,6 +905,7 @@
     renderTerms();
     const v = currentVariant();
     if (!v) return;
+    applySelectedPolicy(v);
 
     managementBox.querySelectorAll('button').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.value === state.management);
@@ -1241,7 +1253,7 @@
     if (product.sourceUrl) {
       $('#generic-source-note').textContent = product.sourceKind === 'clover-import'
         ? '상품 기본정보와 렌탈사별 공개 조건을 바탕으로 정리했습니다. 최종 접수 전 최신 조건을 다시 확인합니다.'
-        : `상품 기본정보는 기존 웅비렌탈 판매자료와 ${policyMonthText(policyGeneratedAt)} 정책을 기준으로 정리했습니다.`;
+        : `상품 기본정보는 기존 웅비렌탈 판매자료를 바탕으로 정리했습니다. 선택 옵션의 사은품 기준월과 최신 조건은 위에서 확인하세요.`;
     }
 
     const detailImages = [...new Set((product.detailImages || []).filter(Boolean))].slice(0, 120)

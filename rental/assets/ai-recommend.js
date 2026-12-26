@@ -27,6 +27,7 @@
   let lastCriteria = null;
   let lastItems = [];
   let policyGeneratedAt = '';
+  let catalogPolicyStatus = '';
   let giftLookupReady = false;
   let salesSignals = new Map();
 
@@ -76,8 +77,17 @@
   }
 
   function policyMonthText(value) {
-    const m = String(value || '').match(/^(\d{4})-(\d{2})/);
-    return m ? m[1] + '년 ' + Number(m[2]) + '월 정책 기준' : '최신 정책 기준';
+    const m = String(value || '').match(/^(\d{4})-(0[1-9]|1[0-2])$/);
+    return m ? m[1] + '년 ' + Number(m[2]) + '월 정책 기준' : '상품별 정책 적용월 확인 필요';
+  }
+
+  function catalogPolicyText() {
+    const base = policyMonthText(policyGeneratedAt);
+    return catalogPolicyStatus === 'partial' ? '기본 자료 ' + base + ' · 일부 조건 갱신' : base;
+  }
+  function optionPolicyText(option) {
+    const month=String(option?.giftPolicyMonth||'');
+    return /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? '사은품 ' + policyMonthText(month) : '사은품 적용월 확인 필요';
   }
 
   function localImageUrl(src) {
@@ -173,7 +183,8 @@
     ]).then(([data, giftData, overrideData, signalData]) => {
       salesSignals = new Map((signalData?.signals?.rental || []).map(row => [String(row.product_id), row]));
       const list = Array.isArray(data?.products) ? data.products : [];
-      policyGeneratedAt = giftData?.generatedAt || data?.updatedAt || '';
+      policyGeneratedAt = data?.policyMonth || '';
+      catalogPolicyStatus = data?.policyStatus || '';
       giftLookupReady = Boolean(giftData?.products && overrideData?.products && /^\d{4}-\d{2}-\d{2}/.test(String(giftData?.generatedAt || '')));
       products = applyOverrides(list, overrideData, giftData)
         .filter(p => p.availability !== 'inactive')
@@ -183,7 +194,7 @@
       setupSelectors();
       updateStrictControlState();
       status.textContent = products.length
-        ? policyMonthText(policyGeneratedAt) + ' · ' + products.length.toLocaleString('ko-KR') + '개 상품 기준'
+        ? catalogPolicyText() + ' · ' + products.length.toLocaleString('ko-KR') + '개 상품 기준'
         : '추천 가능한 상품을 찾지 못했습니다.';
       return products;
     }).catch(error => {
@@ -491,7 +502,7 @@
   }
 
   function buildConsultText(criteria, items) {
-    const lines = ['[웅비렌탈 AI 추천 상담]', policyMonthText(policyGeneratedAt), ...criteriaSummary(criteria), '', '추천 결과'];
+    const lines = ['[웅비렌탈 AI 추천 상담]', catalogPolicyText(), ...criteriaSummary(criteria), '', '추천 결과'];
     items.forEach((item, index) => {
       const p = item.product;
       const management = item.option.managementLabel || item.option.care || '';
@@ -499,7 +510,7 @@
       const total = Number(item.option.term)>0 ? won(item.monthly*Number(item.option.term)) : '';
       lines.push(
         (index + 1) + '. ' + brandLabel(p.brand) + ' ' + p.name,
-        '   ' + [management, term, '월 ' + won(item.monthly), total ? '총 예상 렌탈료 ' + total : '', item.gift == null ? '사은품 상담 확인' : '사은품 ' + won(item.gift)].filter(Boolean).join(' · ')
+        '   ' + [management, term, '월 ' + won(item.monthly), total ? '총 예상 렌탈료 ' + total : '', item.gift == null ? '사은품 상담 확인' : '사은품 ' + won(item.gift), optionPolicyText(item.option)].filter(Boolean).join(' · ')
       );
     });
     lines.push('', '이 조건으로 상담 부탁드립니다.');
@@ -693,7 +704,7 @@
       '월 렌탈료: ' + won(item.monthly),
       (Number(item.option.term)>0 ? '총 예상 렌탈료: ' + won(item.monthly*Number(item.option.term)) + ' (월요금 × 계약개월, 단순 합계)' : ''),
       '고객사은품: ' + (item.gift == null ? '상담 확인' : won(item.gift)),
-      '정책 기준: ' + policyMonthText(policyGeneratedAt),
+      '선택 옵션: ' + optionPolicyText(item.option),
       '※ 설치 후 12개월 이내 미납·정지 또는 해지 시 사은품 금액 반환',
       '상품: ' + new URL(productUrl(p,item.option,false), location.origin).toString()
     ].filter(Boolean).join('\n');
@@ -726,7 +737,7 @@
     quote.querySelector('#ai-quote-content').innerHTML =
       '<article class="ai-quote-card">' +
         '<div class="ai-quote-brand"><span>WOONGBI RENTAL</span><b>한눈견적</b></div>' +
-        '<small>' + escapeHtml(policyMonthText(policyGeneratedAt)) + '</small>' +
+        '<small>' + escapeHtml(optionPolicyText(item.option)) + '</small>' +
         '<h2>' + escapeHtml(brandLabel(p.brand) + ' ' + p.name) + '</h2>' +
         '<p>' + escapeHtml(p.model || p.category || '') + '</p>' +
         '<div class="ai-quote-grid">' +
@@ -809,8 +820,8 @@
 
     const top = items[0];
     results.innerHTML =
-      '<div class="ai-result-summary"><small>AI 한줄 결론</small><strong>' + escapeHtml(topSummaryText(top, criteria)) + '</strong><span>' + escapeHtml(policyMonthText(policyGeneratedAt)) + '</span></div>' +
-      '<div class="ai-result-head"><strong>추천 결과</strong><span>' + escapeHtml(policyMonthText(policyGeneratedAt)) + ' · TOP ' + items.length + '</span></div>' +
+      '<div class="ai-result-summary"><small>AI 한줄 결론</small><strong>' + escapeHtml(topSummaryText(top, criteria)) + '</strong><span>' + escapeHtml(catalogPolicyText()) + '</span></div>' +
+      '<div class="ai-result-head"><strong>추천 결과</strong><span>' + escapeHtml(catalogPolicyText()) + ' · TOP ' + items.length + '</span></div>' +
       items.map((item,index) => {
         const p = item.product;
         const image = localImageUrl(p.image || p.imageSourceOriginal || '');
@@ -826,7 +837,7 @@
             '<div class="ai-result-rank"><b>' + escapeHtml(item.kindLabel || (index + 1) + '번째 추천') + '</b><span>' + escapeHtml(reasonText(item,index)) + '</span></div>' +
             '<small>' + escapeHtml(brandLabel(p.brand)) + ' · ' + escapeHtml(p.model || p.category || '') + '</small>' +
             '<h3>' + escapeHtml(p.name) + '</h3>' +
-            '<p class="ai-result-condition">' + escapeHtml([management,term].filter(Boolean).join(' · ')) + '</p>' +
+            '<p class="ai-result-condition">' + escapeHtml([management,term,optionPolicyText(item.option)].filter(Boolean).join(' · ')) + '</p>' +
             '<div class="ai-result-price"><span>월 <strong>' + escapeHtml(won(item.monthly)) + '</strong></span>' +
               '<span>사은품 <strong>' + (item.gift == null ? '상담 확인' : escapeHtml(won(item.gift))) + '</strong></span></div>' +
             '<p class="ai-result-total">총 예상 렌탈료 <strong>' + escapeHtml(Number(item.option.term)>0 ? won(item.monthly*Number(item.option.term)) : '계약기간 확인') + '</strong><small>월 렌탈료 × 계약개월 단순 합계 · 카드 할인·사은품 별도</small></p>' +
@@ -848,7 +859,7 @@
         '<a class="ai-kakao-consult" data-ai-kakao href="' + KAKAO_CHAT_URL + '" target="_blank" rel="noopener noreferrer">이 조건으로 카톡 상담</a>' +
       '</div>' +
       '<div class="ai-feedback"><span>추천이 도움됐나요?</span><button type="button" data-ai-feedback="up">👍 도움됐어요</button><button type="button" data-ai-feedback="down">👎 조건이 안 맞아요</button></div>' +
-      '<p class="ai-result-note">' + escapeHtml(policyMonthText(policyGeneratedAt)) + '의 등록 상품·월요금·사은품 데이터를 비교한 결과입니다. 실제 접수 전 최신 정책을 다시 확인합니다.</p>';
+      '<p class="ai-result-note">' + escapeHtml(catalogPolicyText()) + '에 등록된 상품·월요금·사은품 데이터를 비교한 결과입니다. 실제 접수 전 최신 정책을 다시 확인합니다.</p>';
 
     updateAiCompareButtons();
 
@@ -1073,7 +1084,7 @@
         management:option.managementLabel || option.management, href:productUrl(product, option)});
     }
     rows.sort((a,b) => b.gift-a.gift || a.monthly-b.monthly || a.term-b.term || a.name.localeCompare(b.name,'ko'));
-    return {policy:policyMonthText(policyGeneratedAt), rows:rows.slice(0,3)};
+    return {policy:catalogPolicyText(), rows:rows.slice(0,3)};
   };
 
   window.woongbiRentalAiStats = () => {
