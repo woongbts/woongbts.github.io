@@ -346,45 +346,67 @@
   }
   function quoteShareMessage() {
     const v=currentVariant();
-    if(!product||!v)return '';
+    if(!product||!v||ambiguousSharedOption)return '';
     const total=totalRentEstimate(v);
-    const cardDiscount=currentAffiliateExample?Number(currentAffiliateExample.discount||0):null;
-    const cardMonthly=v.monthly!=null&&Number.isFinite(Number(v.monthly))&&cardDiscount!=null&&Number.isFinite(cardDiscount)?Math.max(0,Number(v.monthly)-cardDiscount):null;
+    const money=value=>value==null||value===''||!Number.isFinite(Number(value))||Number(value)<0?'상담 확인':won(Number(value));
+    const selectedLabel=optionLabel(v.managementLabel||v.management);
+    const care=optionLabel(v.care);
+    const source=optionLabel(v.sourceOption);
+    const policy=String(v.giftPolicyMonth||'');
+    const verified=/^\d{4}-(0[1-9]|1[0-2])$/.test(policy);
+    const cardDiscount=currentAffiliateExample?.discount;
+    const cardMonthly=cardDiscountedMonthly(v.monthly,cardDiscount);
+    const cardMonth=$('#rental-card-month')?.value;
     return [
       '[웅비렌탈 한눈견적]',
       '상품: '+[brandLabel(product.brand),product.name].filter(Boolean).join(' '),
       product.model?'모델: '+product.model:'',
-      '조건: '+[optionLabel(v.managementLabel||v.management),termLabel(v)].filter(Boolean).join(' · '),
-      '월 렌탈료: '+(v.monthly==null?'상담 확인':won(v.monthly)),
-      total?'총 예상 렌탈료: '+won(total.total)+' (월요금×'+total.term+'개월 단순 환산)':'총 예상 렌탈료: 프로모션/세부조건 상담 확인',
-      '고객사은품: '+(v.gift==null?'상담 확인':won(v.gift)),
-      cardMonthly==null?'':'제휴카드 선택: '+currentAffiliateExample.card.name+' · '+cardSpendLabel(currentAffiliateExample.spend)+' · '+(currentAffiliateExample.promo?'프로모션':'기본 할인')+' / 적용 예상 월 '+won(cardMonthly),
+      '렌탈사: '+(product.rentalCompany||'상담 확인'),
+      '선택 옵션: '+[selectedLabel,termLabel(v)].filter(Boolean).join(' · '),
+      care&&care!==selectedLabel?'세부 조건·관리주기: '+care:'',
+      source&&source!==selectedLabel&&source!==care?'옵션 원본 표기: '+source:'',
+      '월 렌탈료: '+money(v.monthly),
+      total?'총 예상 렌탈료: '+won(total.total)+' (월요금×'+total.term+'개월 단순 환산, 사은품·카드 차감 전)':'총 예상 렌탈료: 프로모션/세부조건 상담 확인',
+      '고객사은품: '+money(v.gift),
+      '사은품 정책: '+(verified?policy.replace('-','년 ')+'월 확인된 옵션':'적용월 상담 확인'),
+      cardMonthly==null?'제휴카드: 기본 월요금과 별도 확인':'제휴카드 선택: '+currentAffiliateExample.card.name+' · '+cardSpendLabel(currentAffiliateExample.spend)+' · '+(currentAffiliateExample.promo?'프로모션':'기본 할인')+(cardMonth?' · '+cardMonth+'회차':''),
+      cardMonthly==null?'':'카드 혜택 적용 예상 월: '+won(cardMonthly)+' (월 할인 '+won(Number(cardDiscount))+' · 조건 충족 가정, 연회비 별도)',
       '설치비: 면제',
       '설치 일정: 재고·지역·렌탈사 일정 확인 후 안내',
       '상품 링크: '+selectedProductUrl(),
       '※ 최종 접수 전 최신 요금·사은품·카드·계약조건을 다시 확인합니다.'
     ].filter(Boolean).join('\n');
   }
+  let quoteSheetLoad = null;
+  function loadQuoteSheet() {
+    if(window.WoongbiQuoteHandoff?.preview)return Promise.resolve(true);
+    if(quoteSheetLoad)return quoteSheetLoad;
+    quoteSheetLoad=new Promise(resolve=>{
+      const script=document.createElement('script');
+      script.src='/assets/quote-handoff.js?v=20261227-quote-sheet1';
+      script.onload=()=>resolve(Boolean(window.WoongbiQuoteHandoff?.preview));
+      script.onerror=()=>resolve(false);
+      document.head.appendChild(script);
+    }).then(loaded=>{if(!loaded)quoteSheetLoad=null;return loaded});
+    return quoteSheetLoad;
+  }
   async function shareQuote() {
     if(ambiguousSharedOption){showConsultToast('관리방식과 계약기간을 다시 선택해 주세요.');return;}
     const text=quoteShareMessage();
     if(!text)return;
     const url=selectedProductUrl();
+    // Capture this exact selected condition; do not track the later page selection.
+    const detail={management:currentVariant()?.management||'',term:String(currentVariant()?.term??'')};
+    const onShare=()=>trackRental('rental_quote_share',detail);
+    const loaded=await loadQuoteSheet();
+    if(ambiguousSharedOption||url!==selectedProductUrl()||quoteShareMessage()!==text){showConsultToast('선택한 조건이 바뀌었어요. 견적을 다시 열어 주세요.');return;}
+    if(loaded&&window.WoongbiQuoteHandoff?.preview(text,{kind:'rental',url,onShare}))return;
+    // Preserve manual text copying even if the preview module cannot load.
     try{
-      if(navigator.share){
-        await navigator.share({title:'웅비렌탈 한눈견적',text,url});
-        showConsultToast('견적을 공유했습니다.');
-      }else if(navigator.clipboard?.writeText){
-        await navigator.clipboard.writeText(text);
-        showConsultToast('견적이 복사됐어요. 카톡에 붙여넣어 주세요.');
-      }else{
-        const ok=copyTextFallback(text);
-        showConsultToast(ok?'견적이 복사됐어요.':'견적 공유를 지원하지 않는 브라우저입니다.');
-      }
-      trackRental('rental_quote_share',{management:currentVariant()?.management||'',term:String(currentVariant()?.term??'')});
-    }catch(_){
-      showConsultToast('견적 공유를 취소했거나 복사하지 못했습니다.');
-    }
+      if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(text);
+      else if(!copyTextFallback(text))throw Error('copy unavailable');
+      showConsultToast('견적이 복사됐어요. 카톡에 붙여넣어 주세요.');onShare();
+    }catch(_){window.prompt('아래 견적을 복사해 주세요.',text);}
   }
 
   function consultMessage() {
