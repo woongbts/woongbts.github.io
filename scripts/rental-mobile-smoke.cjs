@@ -481,7 +481,7 @@ function assert(condition, message) {
   const text=await sheet.locator('textarea').inputValue();
   assert(text.includes('월 렌탈료: '+changedMonthly.toLocaleString('ko-KR')+'원'),'선택한 월요금이 견적서에 반영되지 않았습니다.');
   assert(text.includes('고객사은품:')&&text.includes('사은품 정책:')&&text.includes('제휴카드 선택: 마이 코웨이 하나카드'),'사은품·카드 조건이 견적서에 반영되지 않았습니다.');
-  assert.equal(await sheet.locator('[data-kakao]').getAttribute('href'),'https://pf.kakao.com/_xbrVrxb','렌탈 전용 상담이 아닙니다.');
+  assert(await sheet.locator('[data-kakao]').getAttribute('href') === 'https://pf.kakao.com/_xbrVrxb','렌탈 전용 상담이 아닙니다.');
   assert(await sheet.locator('.quote-sheet-paper pre').isVisible(),'한 장 견적서 미리보기가 표시되지 않습니다.');
   await sheet.locator('[data-share]').click();
   await page.waitForFunction(()=>Boolean(sessionStorage.getItem('wb_test_share')));
