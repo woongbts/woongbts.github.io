@@ -9,6 +9,7 @@ on:
       - '.github/workflows/direct-source-inspection.yml'
       - '.github/scripts/inspect_direct_source.cjs'
       - '.github/scripts/sync_direct_catalog.cjs'
+      - '.github/scripts/test_direct_refresh.cjs'
 permissions:
   contents: write
 jobs:
@@ -22,6 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify Direct source safety
+        run: node .github/scripts/test_direct_refresh.cjs
       - run: |
           npm install --prefix "$RUNNER_TEMP/direct" playwright@1.56.1
           "$RUNNER_TEMP/direct/node_modules/.bin/playwright" install --with-deps chromium
