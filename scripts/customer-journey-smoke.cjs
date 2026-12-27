@@ -449,9 +449,91 @@ async function checkRentInstall(page) {
   await dialog.getByRole('button',{name:'신청서 닫기'}).click();
 }
 
+async function checkMobileQuickPaths(browser) {
+  const context=await browser.newContext({viewport:{width:320,height:640},deviceScaleFactor:1,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  try {
+    await wireFixtures(context);
+    const page=await context.newPage();
+    const routes=[
+      ['/rates.html','tab','mobile','mode','direct'],
+      ['/rates.html','tab','mobile','purpose','senior'],
+      ['/rates.html','tab','internet'],
+    ];
+    for(const width of [320,375,390,430]){
+      const height=width===320?640:844;
+      await page.setViewportSize({width,height});
+      await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+      const nav=page.locator('#home-mobile-paths');
+      await nav.waitFor();
+      const links=nav.locator('a');
+      assert.equal(await links.count(),4,'four separate direct paths on mobile');
+      const layout=await page.evaluate(()=>{
+        const rect=el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,height:r.height,width:r.width}};
+        const within=(child,parent)=>{const c=rect(child),p=rect(parent);return c.left>=p.left-2&&c.right<=p.right+2&&child.scrollWidth<=child.clientWidth+2};
+        const nav=document.querySelector('#home-mobile-paths');
+        const promo=document.querySelector('#wb-yearend');
+        const cards=[...promo.querySelectorAll('.wb-yearend-kids')];
+        return {
+          nav:rect(nav),promo:rect(promo),
+          links:[...nav.querySelectorAll('a')].map(a=>({rect:rect(a),fits:within(a,nav),font:parseFloat(getComputedStyle(a).fontSize)})),
+          cards:cards.map(a=>{
+            const price=a.querySelector('.wb-yearend-pick-price');
+            const cta=a.querySelector('.wb-yearend-pick-link');
+            return {
+              rect:rect(a),price:rect(price),cta:rect(cta),
+              font:parseFloat(getComputedStyle(price).fontSize),
+              text:a.innerText,
+              href:a.getAttribute('href'),
+              fits:[...a.querySelectorAll('strong,small,.wb-yearend-pick-price,.wb-yearend-pick-link,.wb-yearend-pick-top')].every(x=>within(x,a)&&rect(x).height>0),
+              smallFont:[...a.querySelectorAll('small')].every(x=>parseFloat(getComputedStyle(x).fontSize)>=14)
+            };
+          })
+        };
+      });
+      assert(layout.nav.top>=0&&layout.nav.bottom<=layout.promo.top+1,'quick paths before the full promotion');
+      for(const a of layout.links){
+        assert(a.fits&&a.rect.left>=-1&&a.rect.right<=width+1&&a.rect.height>=44&&a.font>=16,'quick path must fit: '+JSON.stringify(a));
+        assert(a.rect.bottom<=height-60,'all four quick paths must be reachable in the first mobile screen');
+      }
+      assert.equal(layout.cards.length,2);
+      for(const [i,card] of layout.cards.entries()){
+        assert(card.fits&&card.smallFont&&card.font>=21&&card.rect.left>=-1&&card.rect.right<=width+1,'unclipped kids card: '+JSON.stringify(card));
+        assert(card.text.includes(i===0?'22,000원':'28,000원')&&card.text.includes('가입일 기준 만 12세 이하')&&card.text.includes('24개월 약정')&&card.text.includes('공시지원')&&card.text.includes('추가지원')&&card.text.includes('기기값 0원'),'both prices, age, contract and details remain visible');
+        assert.equal(new URL(card.href,origin).searchParams.get('purpose'),'kids');
+        assert.equal(new URL(card.href,origin).searchParams.get('c'),i===0?'LGU+':'KT');
+        assert(card.price.bottom<=card.cta.top+1,'price precedes the quote route');
+      }
+      if(width>=375){
+        assert(Math.abs(layout.cards[0].rect.top-layout.cards[1].rect.top)<2,'kids offers are side by side at 375px and above');
+        assert(layout.cards.every(a=>a.price.bottom<=height-60),'both monthly prices visible on ordinary phone screens');
+      }
+      for(const [i,route] of routes.entries()){
+        const url=new URL(await links.nth(i).getAttribute('href'),origin);
+        assert.equal(url.pathname,route[0]);
+        assert.equal(url.searchParams.get(route[1]),route[2]);
+        if(route[3])assert.equal(url.searchParams.get(route[3]),route[4]);
+      }
+      assert.equal(await links.nth(3).getAttribute('href'),'https://naver.me/xLNYT8fk');
+      assert.equal(await links.nth(3).getAttribute('target'),'_blank');
+      console.log('Mobile quick paths PASS '+width+'px: four visible paths, full kids terms and uncut price cards');
+    }
+    // Click each real internal route at a common phone width; no consultation form submit.
+    for(const [i,route] of routes.entries()){
+      await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+      await page.locator('#home-mobile-paths a').nth(i).click();
+      await page.waitForURL(u=>u.pathname===route[0]&&u.searchParams.get(route[1])===route[2]&&(!route[3]||u.searchParams.get(route[3])===route[4]));
+    }
+    await page.setViewportSize({width:1280,height:900});
+    await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+    assert(await page.locator('#home-mobile-paths').isHidden(),'desktop does not duplicate navigation');
+    assert(await page.locator('.wb-yearend-kids-next a').isVisible(),'desktop keeps the original store map');
+  } finally { await context.close(); }
+}
+
 async function main() {
   const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
   try {
+    await checkMobileQuickPaths(browser);
     for (const profile of ['Desktop Chrome','iPhone 14']) {
       const context=await browser.newContext({...devices[profile],serviceWorkers:'block'});
       try {
