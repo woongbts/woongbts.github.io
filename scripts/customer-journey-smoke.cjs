@@ -1,5 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
+const directCatalog = require('../direct/catalog.json');
 const {chromium,devices} = require('playwright');
 
 const origin = 'http://127.0.0.1:4173';
@@ -18,13 +19,23 @@ const quotedMonthly = 88765;
 const quote = {known:true,monthly:quotedMonthly,planFee:55000,price:900000,support:300000,principal:600000,service:55000,contractDiscount:13750,inst:{monthly:33765,fee:8000}};
 
 async function wireFixtures(context) {
-  const quoteRequests = [], blockedForms = [];
+  const quoteRequests = [], blockedForms = [], directNavigations = [];
   let mobileAvailable=true;
   await context.route('**/*', route => {
     const req=route.request(), url=new URL(req.url());
     if (url.origin===origin) return route.continue();
     const cors={'access-control-allow-origin':origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'content-type'};
     if (req.method()==='OPTIONS') return route.fulfill({status:204,headers:cors});
+    // Exercise only the application's outbound route. Never request an actual carrier
+    // enrollment page, submit an application, or bypass a provider access restriction.
+    if (url.hostname==='www.eyagi.co.kr') {
+      if(req.method()!=='GET'){blockedForms.push('eyagi:'+req.method());return route.abort('blockedbyclient');}
+      if(req.isNavigationRequest()&&url.pathname==='/ReJoin/userType.php'){
+        directNavigations.push(url.href);
+        return route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:'<!doctype html><h1>SMOKE: 가입 링크 확인 (실제 신청 없음)</h1>'});
+      }
+      return route.abort('blockedbyclient');
+    }
     if (url.hostname==='woongbi-quote-api.woongbts.workers.dev') {
       let data;
       if (url.pathname==='/quote/mobile') {
@@ -54,7 +65,7 @@ async function wireFixtures(context) {
     }
     return route.abort('blockedbyclient');
   });
-  return {quoteRequests,blockedForms,setMobileAvailable:value=>{mobileAvailable=value;}};
+  return {quoteRequests,blockedForms,directNavigations,setMobileAvailable:value=>{mobileAvailable=value;}};
 }
 
 async function checkS26(page, quoteRequests, setMobileAvailable) {
@@ -221,13 +232,23 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
 
 async function checkFamilyShare(page,quoteRequests,setMobileAvailable) {
   await page.goto(origin+'/rates.html?tab=mobile&purpose=senior',{waitUntil:'domcontentloaded'});
-  const pin=page.locator('[data-senior-a17-pin="SKT"]:visible').first();
+  // The initial pinned card can be replaced by the asynchronous server
+  // recommendation render. Wait for that render, not just the first price.
+  const purpose=page.locator('#purpose-results[data-server-recommend="1"]');
+  await purpose.waitFor({state:'visible'});
+  const pin=purpose.locator('[data-senior-a17-pin="SKT"][data-device-id="SKT-XD-3065"][data-plan-id="SKT-XP-969"]:visible');
   await pin.locator('.purpose-card-total b').getByText('39,894원',{exact:true}).waitFor();
   await pin.locator('.purpose-family-share button').click();
   const manual=pin.locator('.purpose-family-copy input[readonly]');
   await manual.waitFor();
-  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.purpose-family-copy input')).some(x=>x.value&&x.getClientRects().length));
-  const shared=new URL(await manual.inputValue());
+  // Poll only the same selected card's manual-copy field, then read the
+  // URL atomically from that visible field. Another card is not evidence.
+  const visibleValue=await page.waitForFunction(()=>{
+    const input=document.querySelector('#purpose-results[data-server-recommend="1"] [data-senior-a17-pin="SKT"][data-device-id="SKT-XD-3065"][data-plan-id="SKT-XP-969"] .purpose-family-copy input[readonly]');
+    return input&&input.getClientRects().length&&!input.closest('[hidden]')&&input.value||false;
+  });
+  const shared=new URL(await visibleValue.jsonValue());
+  assert.equal(await manual.inputValue(),shared.href,'선택한 효도폰 카드의 수동 복사 링크와 실제 값이 일치해야 합니다.');
   assert.equal(shared.origin,origin);
   assert.deepEqual(Object.fromEntries(shared.searchParams),{tab:'mobile',mode:'direct',src:'family-purpose-share',c:'SKT',j:await page.locator('#purpose-join').inputValue(),d:'SKT-XD-3065',p:'SKT-XP-969',m:'support',mo:'24'});
   const mark=quoteRequests.length;
@@ -267,7 +288,11 @@ async function checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable) {
   const root=page.locator('#device-browser[data-state=ready]');
   await root.waitFor();
   await root.locator('#device-browser-search').fill('A18');
-  const card=root.locator('.device-browser-card').filter({hasText:/갤럭시 A18/}).first();
+  // A18 name matching alone can select a different variant or plan. Use
+  // its exact on-screen detail link, then assert the same price as before.
+  const card=root.locator('.device-browser-card').filter({has:page.locator('a.device-browser-calc[href*="d=SKT-XD-3065"][href*="p=SKT-XP-969"]')});
+  await card.waitFor({state:'visible'});
+  assert.equal(await card.count(),1,'SKT A18 + T플랜 세이브 카드를 정확히 한 건 표시해야 합니다.');
   await card.scrollIntoViewIfNeeded();
   await card.locator('.device-browser-monthly strong').getByText('39,894원',{exact:true}).waitFor();
   assert(await card.locator('.device-browser-facts').isHidden(),'기기값은 펼치기 전에는 보이지 않습니다.');
@@ -277,16 +302,25 @@ async function checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable) {
   await card.getByText('출고가',{exact:true}).waitFor();
   const href=await card.getByRole('link',{name:'이 기종 월요금 자세히 보기'}).getAttribute('href');
   const device=new URL(href,origin).searchParams.get('d');
+  assert.equal(device,'SKT-XD-3065');
+  assert.equal(new URL(href,origin).searchParams.get('p'),'SKT-XP-969');
   assert(quoteRequests.slice(mark).some(q=>q.device_id===device&&q.plan_id==='SKT-XP-969'&&q.join_type==='번호이동'&&q.method==='support'&&q.months===24&&q.welfare_type==='none'));
   await card.getByRole('link',{name:'이 기종 월요금 자세히 보기'}).click();
   await page.locator('#monthly-total').getByText('39,894원',{exact:true}).waitFor();
   await page.locator('#mobile-quote-apply').waitFor();
   setMobileAvailable(false);
+  const outageMark=quoteRequests.length;
   await page.goto(entry.href,{waitUntil:'domcontentloaded'});
+  // The search listener is installed only after the catalog fetch. A fill
+  // before data-state=ready can silently miss the input event on mobile.
+  await root.waitFor({state:'visible'});
   await root.locator('#device-browser-search').fill('A18');
+  await card.waitFor({state:'visible'});
   await card.scrollIntoViewIfNeeded();
   await card.locator('.device-browser-monthly strong').getByText('금액 확인 필요',{exact:true}).waitFor();
+  assert(quoteRequests.slice(outageMark).some(q=>q.device_id===device&&q.plan_id==='SKT-XP-969'&&q.join_type==='번호이동'&&q.method==='support'&&q.months===24&&q.welfare_type==='none'),'실제 A18 견적 요청의 실패 상태를 표시해야 합니다.');
   setMobileAvailable(true);
+  console.log('A18 card PASS: exact model/plan, verified fixture amount and unavailable state');
 }
 
 async function checkBudgetDefaults(page) {
@@ -400,6 +434,46 @@ async function checkGrowth(page){
   assert.equal(await page.locator('.wb-recent-panel').count(),0,'Rental uses its own existing cards only');
   console.log('Growth journey PASS: direct average sort and QoS, handset comparison, combined MVNO filters');
 }
+async function checkDirectEnrollment(page,directNavigations) {
+  await page.goto(origin+'/direct/',{waitUntil:'domcontentloaded'});
+  const cards=page.locator('#plans .plan');
+  const rows=await cards.evaluateAll(nodes=>nodes.map(card=>({
+    id:card.querySelector('a.outbound')?.dataset.plan,
+    href:card.querySelector('a.outbound')?.getAttribute('href'),
+    monthly:card.querySelector('.cost > strong')?.textContent,
+    after:card.querySelector('.after-price > b')?.textContent,
+    title:card.querySelector('h3')?.textContent,
+    net:card.dataset.net,
+    price:card.dataset.price
+  })));
+  const won=v=>'월 '+Number(v).toLocaleString('ko-KR')+'원';
+  assert.equal(rows.length,directCatalog.count,'자동갱신된 공식 스냅샷과 공개 카드 수가 일치해야 합니다.');
+  assert.equal(rows.length,directCatalog.plans.length);
+  assert.equal(new Set(rows.map(r=>r.id)).size,rows.length,'공개 가입 링크의 요금제 ID가 중복되었습니다.');
+  const byId=new Map(directCatalog.plans.map(plan=>['eyagi-'+plan.id,plan]));
+  for(const row of rows){
+    const plan=byId.get(row.id);
+    assert(plan,'공식 스냅샷에 없는 가입 링크: '+row.id);
+    assert.equal(row.title,plan.name);
+    assert.equal(row.net,plan.net);
+    assert.equal(Number(row.price),plan.price);
+    assert.equal(row.monthly,won(plan.price));
+    assert.equal(row.after,won(plan.after));
+    const url=new URL(row.href);
+    assert.equal(url.origin,'https://www.eyagi.co.kr');
+    assert.equal(url.pathname,'/ReJoin/userType.php');
+    assert.deepEqual(Object.fromEntries(url.searchParams),{offset_type:'02',comm_code:plan.comm_code,mno_gubun:plan.mno_gubun,agent_code:'GHS0251'});
+  }
+  assert(await page.locator('a[href="/freet/apply/"]').first().isVisible(),'프리티의 별도 온라인 접수 경로를 유지해야 합니다.');
+  const expected=new URL(rows[0].href).href;
+  const mark=directNavigations.length;
+  await cards.first().locator('a.outbound').click();
+  await page.waitForURL(url=>url.href===expected);
+  await page.getByRole('heading',{name:'SMOKE: 가입 링크 확인 (실제 신청 없음)'}).waitFor();
+  assert.deepEqual(directNavigations.slice(mark),[expected],'실제 링크 클릭은 선택한 공식 제휴 가입 유형 경로로만 이동합니다.');
+  console.log('Direct enrollment PASS: catalog/card price pairs, plan IDs and exact GET route; no live provider request or submission');
+}
+
 async function checkSearchDeepLink(page) {
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   await page.locator('#wb-search-open').click();
@@ -543,17 +617,29 @@ async function main() {
           window.open=url=>{window.wbMockKakaoOpen.push(url);return null;};
           Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw Error('test denied');}}});
         });
-        const {quoteRequests,blockedForms,setMobileAvailable}=await wireFixtures(context);
+        const {quoteRequests,blockedForms,directNavigations,setMobileAvailable}=await wireFixtures(context);
         const page=await context.newPage();
         page.setDefaultTimeout(15000);
-        await checkS26(page,quoteRequests,setMobileAvailable);
-        await checkFamilyShare(page,quoteRequests,setMobileAvailable);
-        await checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable);
-        await checkBudgetDefaults(page);
-        await checkLowData(page);
-        await checkGrowth(page);
-        await checkSearchDeepLink(page);
-        await checkRentInstall(page);
+        const journeys=[
+          ['S26 견적·상담·공유',()=>checkS26(page,quoteRequests,setMobileAvailable)],
+          ['효도폰 가족 공유',()=>checkFamilyShare(page,quoteRequests,setMobileAvailable)],
+          ['A18 월요금·조회 실패',()=>checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable)],
+          ['기종 기본 요금제',()=>checkBudgetDefaults(page)],
+          ['알뜰폰 데이터 필터',()=>checkLowData(page)],
+          ['상품 비교·이력',()=>checkGrowth(page)],
+          ['공식 가입 링크 (비제출)',()=>checkDirectEnrollment(page,directNavigations)],
+          ['검색 견적 연결',()=>checkSearchDeepLink(page)],
+          ['렌탈 비교·신청 화면',()=>checkRentInstall(page)]
+        ];
+        for(const [label,run] of journeys){
+          try{await run();}
+          catch(error){
+            // Report the failing path only; this is local fixture traffic,
+            // and no customer form values, credentials or response bodies are logged.
+            console.error('CUSTOMER_JOURNEY_FAILED '+JSON.stringify({profile,journey:label,path:new URL(page.url()).pathname}));
+            throw error;
+          }
+        }
         assert.deepEqual(blockedForms,[],'화면 검사가 신청 POST를 시도해서는 안 됩니다.');
         console.log(profile+': S26 pilot/plan comparison/search/quote/visit return, family share, Deokcheon under-5GB MVNO, and rental install passed.');
       } finally { await context.close(); }
