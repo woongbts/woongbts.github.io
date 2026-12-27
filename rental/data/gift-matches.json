@@ -574,6 +574,21 @@
         "gift": 155000,
         "monthly": 54900,
         "term": 36
+      },
+      "visit-6-60": {
+        "gift": 230000,
+        "monthly": 49900,
+        "term": 60
+      },
+      "self-option-36": {
+        "gift": 145000,
+        "monthly": 51900,
+        "term": 36
+      },
+      "self-6-60": {
+        "gift": 220000,
+        "monthly": 46900,
+        "term": 60
       }
     },
     "clover-2145": {
@@ -2298,6 +2313,35 @@
         "monthly": 15900,
         "term": 36
       }
+    },
+    "clover-2249": {
+      "visit-6-36": {
+        "gift": 200000,
+        "monthly": 53900,
+        "term": 36
+      },
+      "visit-9-60": {
+        "gift": 280000,
+        "monthly": 46900,
+        "term": 60
+      },
+      "self-6-36": {
+        "gift": 190000,
+        "monthly": 50900,
+        "term": 36
+      },
+      "self-9-60": {
+        "gift": 270000,
+        "monthly": 44900,
+        "term": 60
+      }
+    },
+    "clover-2216": {
+      "visit-option-60": {
+        "gift": 160000,
+        "monthly": 31900,
+        "term": 60
+      }
     }
   },
   "additionalVerifications": [
@@ -2365,16 +2409,32 @@
         "clover-1898",
         "clover-1737"
       ]
+    },
+    {
+      "checkedAt": "2026-12-27",
+      "sourceLastModifiedAt": "2026-12-09",
+      "scope": "공개 상품 계약 조건의 관리주기 확인, 동일 모델·약정기간·관리방식·명시된 프로모션·월요금의 정상 조건 대조. 사은품 기존값 일치.",
+      "matchedOptions": 8,
+      "changedOptions": 0,
+      "brands": [
+        "CUCKOO",
+        "청호나이스"
+      ],
+      "productIds": [
+        "clover-2249",
+        "clover-1799",
+        "clover-2216"
+      ]
     }
   ],
   "activeCoverage": {
-    "checkedAt": "2026-12-26",
+    "checkedAt": "2026-12-27",
     "scope": "현재 catalog의 원본 7개 공급사 활성 옵션, 사은품/월요금/약정기간까지 동일 검증 기록",
     "allOptions": 1009,
     "activeOptions": 837,
-    "activeVerifiedOptions": 382,
-    "matchedOptions": 388,
-    "activeUnverifiedOrAmbiguousOptions": 455,
-    "matchedProducts": 150
+    "activeVerifiedOptions": 390,
+    "matchedOptions": 396,
+    "activeUnverifiedOrAmbiguousOptions": 447,
+    "matchedProducts": 152
   }
 }

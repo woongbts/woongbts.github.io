@@ -291,7 +291,8 @@ function assert(condition, message) {
   assert(await page.locator('#compare-diff-toggle').count() === 1, '차이만 보기 비교 기능이 없습니다.');
   assert(await page.locator('.compare-strengths article').count() >= 2, '상품별 자동 비교결론이 표시되지 않습니다.');
   const strengthText = await page.locator('.compare-strengths').textContent();
-  assert(/월요금 최저|사은품 최대|계약기간 선택 폭 넓음/.test(strengthText || ''), '비교 자동결론에 실제 강점이 표시되지 않습니다.');
+  const selectedCompareLabel=await page.locator('#compare-condition option:checked').textContent();
+  assert(/월요금 최저|사은품 최대/.test(strengthText || '') || (/\(1\/\d+개\)/.test(selectedCompareLabel||'')&&/해당 조건 선택 가능/.test(strengthText||'')), '비교 자동결론은 실제 공통 조건이 있는 경우만 순위를 표시해야 합니다.');
   const compareHeading = await page.locator('.compare-title-row h2').textContent();
   assert(compareHeading.includes('같은 계약 조건'), '비교창이 동일 계약 조건으로 안내되지 않습니다.');
   assert(await page.locator('#compare-condition option').count() > 0, '비교 조건을 선택할 수 없습니다.');
@@ -302,6 +303,34 @@ function assert(condition, message) {
   await page.locator('.compare-close').click();
   const firstActionHeight = await page.locator('.catalog-card .product-actions .btn').first().evaluate(el => el.getBoundingClientRect().height);
   assert(firstActionHeight >= 44, '모바일 상품 버튼 높이가 44px 미만입니다.');
+
+  // Same management code and term may represent distinct install/style options.
+  await page.evaluate(async()=>{
+    localStorage.setItem('wb_rental_compare_v1',JSON.stringify(['clover-2166','clover-2263']));
+    await window.woongbiRentalCompare.open();
+  });
+  const optionsInCompare=await page.locator('#compare-condition option').allTextContents();
+  assert(optionsInCompare.some(t=>t.includes('60개월 · 카운터 (2/2개)')) && optionsInCompare.some(t=>t.includes('60개월 · 스탠드 (2/2개)')), '카운터와 스탠드 선택값을 같은 관리 코드로 합치면 안 됩니다.');
+  await page.locator('#compare-condition').selectOption({label:'60개월 · 카운터 (2/2개)'});
+  const compareExact=await page.locator('.compare-links a').first().getAttribute('href');
+  const compareParams=new URL(compareExact,'http://127.0.0.1:4173/rental/').searchParams;
+  assert(compareParams.get('mgmt')==='standard-option'&&compareParams.get('term')==='60'&&JSON.parse(compareParams.get('opt'))[1]==='카운터', '비교 결과 링크가 정확히 선택된 세부 옵션을 포함해야 합니다.');
+  const expectedCounter=JSON.parse(fs.readFileSync('rental/data/products.json','utf8')).products.find(p=>p.id==='clover-2166').options.find(o=>o.managementLabel==='카운터'&&Number(o.term)===60);
+  await page.locator('.compare-close').click();
+  await page.evaluate(()=>localStorage.removeItem('wb_rental_compare_v1'));
+  await page.goto(compareExact,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#monthly-fee')?.textContent !== '-');
+  assert((await page.locator('#generic-management button.active').textContent()).includes('카운터'),'비교 결과 링크가 카운터 옵션을 선택하지 않았습니다.');
+  assert(Number((await page.locator('#monthly-fee').textContent()).replace(/[^0-9]/g,''))===expectedCounter.monthly,'상세 페이지의 선택된 월요금이 비교 조건과 일치하지 않습니다.');
+  await page.locator('#rental-copy-selected-link').click();
+  const exactCopy=await page.evaluate(()=>sessionStorage.getItem('wb_test_clipboard')||'');
+  assert(JSON.parse(new URL(exactCopy).searchParams.get('opt'))[1]==='카운터','선택한 조건 링크 복사가 정확한 세부 옵션을 보존하지 않습니다.');
+  await page.goto('http://127.0.0.1:4173/rental/product/clover-2166/?mgmt=standard-option&term=60&apply=1',{waitUntil:'domcontentloaded'});
+  await page.waitForSelector('#rental-shared-option-warning');
+  assert((await page.locator('#rental-apply-dialog[open]').count())===0,'세부 조건이 모호한 기존 링크에서 설치 신청을 자동으로 열면 안 됩니다.');
+  await page.locator('#generic-management button').filter({hasText:'카운터'}).click();
+  assert(await page.locator('#rental-shared-option-warning').count()===0,'직접 선택 후 공유 조건 안내가 사라지지 않습니다.');
+  assert(JSON.parse(new URL(page.url()).searchParams.get('opt'))[1]==='카운터','수동 옵션 선택이 주소를 정확히 동기화하지 않습니다.');
 
   const aiApplyUrl = new URL(applyHref, 'http://127.0.0.1:4173/rental/').toString();
   const aiApplyParams = new URL(aiApplyUrl).searchParams;

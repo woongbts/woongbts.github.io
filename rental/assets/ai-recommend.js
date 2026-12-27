@@ -105,6 +105,7 @@
     u.searchParams.set('from', 'ai');
     if (option?.management) u.searchParams.set('mgmt', String(option.management));
     if (option?.term != null) u.searchParams.set('term', String(option.term));
+    if (option) u.searchParams.set('opt',JSON.stringify([String(option.management??''),String(option.managementLabel??''),String(option.care??'')]));
     if (apply) u.searchParams.set('apply', '1');
     return u.pathname + u.search;
   }
