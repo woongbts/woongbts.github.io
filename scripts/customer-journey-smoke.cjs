@@ -181,12 +181,21 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert.equal(await consult.locator('#store-application-submit').textContent(),'이 견적 접수하기');
   await consult.locator('#store-application-close').click();
   await pilot.getByRole('button',{name:'견적 공유',exact:true}).click();
-  const shareField=pilot.locator('#s26-share-url');
-  await shareField.waitFor({state:'visible'});
-  const publicQuote=new URL(await shareField.inputValue());
+  const sheet=page.locator('#quote-handoff[open]');
+  await sheet.waitFor();
+  const shareText=await sheet.locator('textarea').inputValue();
+  assert.match(shareText,/예상 월 납부액: [\d,]+원/);
+  assert.match(shareText,/출고가: [\d,]+원/);
+  assert.match(shareText,/단말 할부원금: [\d,]+원/);
+  assert.match(shareText,/월 단말금 \(할부이자 포함\): [\d,]+원/);
+  assert.match(shareText,/월 통신요금: [\d,]+원/);
+  assert.equal(await sheet.locator('[data-kakao]').getAttribute('href'),'https://pf.kakao.com/_nWwNT/chat');
+  const publicQuote=new URL(shareText.match(/^견적 링크: (.+)$/m)[1]);
   assert.equal(publicQuote.searchParams.get('d'),device);
   assert.equal(publicQuote.searchParams.get('p'),plan);
-  assert(!publicQuote.searchParams.has('w')&&!publicQuote.searchParams.has('qid'));
+  assert(!publicQuote.searchParams.has('w')&&!publicQuote.searchParams.has('qid')&&!publicQuote.searchParams.has('celigible'));
+  assert(await sheet.locator('.quote-sheet-paper pre').isVisible());
+  await sheet.locator('[data-close]').click();
 
   await pilot.getByRole('button',{name:'지금 월요금 비교',exact:true}).click();
   const currentBill=page.locator('#mobile-current-compare');

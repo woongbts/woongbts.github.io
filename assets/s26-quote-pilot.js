@@ -79,6 +79,9 @@
     const view=summaryState();
     if(!view?.q)return;
     clearShare();
+    const quote=window.WoongbiQuoteSheet?.publicQuote?.('s26-quote-share');
+    if(quote&&window.WoongbiQuoteHandoff?.preview?.(quote.text,{url:quote.url}))return;
+    // Keep the established public link fallback when the quote sheet cannot load.
     const snapshot=sharedKey;
     const {state}=view, url=new URL('/rates.html',location.origin);
     url.search=new URLSearchParams({tab:'mobile',mode:'direct',src:'s26-quote-share',c:$('carrier').value,j:state.join_type,d:state.device_id,p:state.plan_id,m:state.method,mo:String(state.months)}).toString();
