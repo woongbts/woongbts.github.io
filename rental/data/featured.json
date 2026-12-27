@@ -439,7 +439,8 @@
           "gift": 200000,
           "care": "방문형 · 6개월 반값할인",
           "sourceOption": "(방문형_6개월 반값할인)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-27",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "visit-9-60",
@@ -451,7 +452,8 @@
           "gift": 280000,
           "care": "방문형 · 9개월 반값할인",
           "sourceOption": "(방문형_9개월 반값할인)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-27",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-6-36",
@@ -463,7 +465,8 @@
           "gift": 190000,
           "care": "셀프형 · 6개월 반값할인",
           "sourceOption": "(셀프형_6개월 반값할인)36",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-27",
+          "giftPolicyMonth": "2026-12"
         },
         {
           "key": "self-9-60",
@@ -475,7 +478,8 @@
           "gift": 270000,
           "care": "셀프형 · 9개월 반값할인",
           "sourceOption": "(셀프형_9개월 반값할인)60",
-          "giftSourceCheckedAt": "2026-12-26"
+          "giftSourceCheckedAt": "2026-12-27",
+          "giftPolicyMonth": "2026-12"
         }
       ],
       "highlights": [

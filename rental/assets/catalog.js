@@ -567,16 +567,31 @@
     const number=value=>value==null||value===''||!Number.isFinite(Number(value))||Number(value)<0?null:Number(value);
     const price=value=>number(value)===null?'상담 확인':won(number(value));
     const options=rows.map(p=>(p.options||[]).filter(o=>isSellableOption(o)&&number(o.monthly)!==null));
-    const managementKey=o=>optionManagementMatches(o,'self')?'self':optionManagementMatches(o,'visit')?'visit':String(o.management||o.managementLabel||'');
-    const modes=[...new Set(options.flat().map(managementKey).filter(Boolean))].map(mode=>[
-      mode,mode==='self'?'자가관리':mode==='visit'?'방문관리':optionLabel(mode)
-    ]);
-    const matchesMode=(option,mode)=>managementKey(option)===mode;
+    // Compare the actual visible management/option labels, not just generic visit/self modes.
+    // A missing service cycle is shown as unconfirmed instead of invented.
+    const managementKey=(p,o)=>{
+      const label=optionLabel(o.managementLabel||o.management)||'조건 상담 확인';
+      const care=optionLabel(o.care);
+      const hasPromo=/반값|할인|프로모션|면제/.test(label+' '+care);
+      const promo=!hasPromo&&/반값|할인\s*프로모션|할인프로모션/.test(p.name||'')?' · 프로모션 조건 확인':'';
+      return label+(care&&care!==label?' · '+care:'')+promo;
+    };
+    const modes=[...new Set(options.flatMap((list,i)=>list.map(o=>managementKey(rows[i],o))).filter(Boolean))];
+    const matches=(o,p,c)=>Number(o.term)===c.term&&managementKey(p,o)===c.mode;
     const terms=[...new Set(options.flat().map(o=>Number(o.term)).filter(term=>term>0))].sort((a,b)=>a-b);
-    const conditions=terms.flatMap(term=>modes.map(([mode,label])=>({
-      term,mode,label,coverage:options.filter(list=>list.some(o=>Number(o.term)===term&&matchesMode(o,mode))).length
+    const conditions=terms.flatMap(term=>modes.map(mode=>({
+      term,mode,label:mode,coverage:options.filter((list,i)=>list.some(o=>matches(o,rows[i],{term,mode}))).length
     }))).filter(condition=>condition.coverage).sort((a,b)=>b.coverage-a.coverage||a.term-b.term);
-    const content='<div class="compare-backdrop" data-close-compare></div><section class="compare-panel" role="dialog" aria-modal="true" aria-label="렌탈상품 비교"><button class="compare-close" data-close-compare type="button" aria-label="비교 닫기">×</button><div class="compare-title-row"><div><h2>같은 계약 조건으로 비교하세요.</h2><p>월·총 렌탈료는 제휴카드 미적용 기준입니다. 총 렌탈료에는 사은품과 별도 설치비를 반영하지 않습니다.</p></div></div><label for="compare-condition">계약기간 · 관리방식</label> <select id="compare-condition">'+(conditions.map((c,i)=>'<option value="'+i+'">'+c.term+'개월 · '+escape(c.label)+' ('+c.coverage+'/'+rows.length+'개)</option>').join('')||'<option value="">조건 선택 불가</option>')+'</select> <button id="compare-diff-toggle" type="button" aria-expanded="false">상품 특징도 보기</button><div class="compare-strengths"></div><div class="compare-table-wrap"><table><thead><tr><th scope="col">항목</th>'+rows.map(p=>'<th scope="col">'+escape(p.name)+'</th>').join('')+'</tr></thead><tbody id="compare-table-body"></tbody></table></div><p class="compare-contract-date"></p><div class="compare-links"></div></section>';
+    const exactHref=(p,o)=>{
+      const href=new URL(productHref(p),location.origin+'/rental/');
+      if(o){
+        if(o.management)href.searchParams.set('mgmt',String(o.management));
+        if(o.term!=null)href.searchParams.set('term',String(o.term));
+        href.searchParams.set('opt',JSON.stringify([String(o.management??''),String(o.managementLabel??''),String(o.care??'')]));
+      }
+      return href.href;
+    };
+    const content='<div class="compare-backdrop" data-close-compare></div><section class="compare-panel" role="dialog" aria-modal="true" aria-label="렌탈상품 비교"><button class="compare-close" data-close-compare type="button" aria-label="비교 닫기">×</button><div class="compare-title-row"><div><h2>같은 계약 조건으로 비교하세요.</h2><p>같은 약정기간·표시된 관리/상품 옵션만 비교합니다. 관리주기나 프로모션 세부 조건이 미표기인 경우 접수 전 확인이 필요합니다. 월·총 렌탈료는 카드 미적용 기준이며, 총 렌탈료에 사은품·별도 설치비는 포함하지 않습니다.</p></div></div><label for="compare-condition">약정기간 · 관리방식/상품 옵션</label> <select id="compare-condition">'+(conditions.map((c,i)=>'<option value="'+i+'">'+c.term+'개월 · '+escape(c.label)+' ('+c.coverage+'/'+rows.length+'개)</option>').join('')||'<option value="">조건 선택 불가</option>')+'</select> <button id="compare-diff-toggle" type="button" aria-expanded="false">상품 특징도 보기</button><div class="compare-strengths"></div><div class="compare-table-wrap"><table><thead><tr><th scope="col">항목</th>'+rows.map(p=>'<th scope="col">'+escape(p.name)+'</th>').join('')+'</tr></thead><tbody id="compare-table-body"></tbody></table></div><p class="compare-contract-date"></p><div class="compare-links"></div></section>';
     modal.innerHTML=content;
     const picker=modal.querySelector('#compare-condition');
     const body=modal.querySelector('#compare-table-body'),links=modal.querySelector('.compare-links'),date=modal.querySelector('.compare-contract-date');
@@ -584,13 +599,17 @@
     let contracts=null,showFeatures=false;
     function renderComparison(){
       const condition=picker.value===''?null:conditions[Number(picker.value)];
-      const selected=options.map(list=>condition?list.filter(o=>Number(o.term)===condition.term&&matchesMode(o,condition.mode)).sort((a,b)=>Number(a.monthly)-Number(b.monthly))[0]:null);
+      const matching=options.map((list,i)=>condition?list.filter(o=>matches(o,rows[i],condition)):[]);
+      // More than one unresolved option is not silently resolved by choosing the lowest price.
+      const selected=matching.map(list=>list.length===1?list[0]:null);
+      const unavailable=i=>matching[i].length>1?'세부 조건 선택 필요':'해당 조건 없음';
       const low=Math.min(...selected.filter(Boolean).map(o=>number(o.monthly)));
       const giftHigh=Math.max(...selected.filter(o=>o&&number(o.gift)!==null).map(o=>number(o.gift)));
       strengths.innerHTML=rows.map((p,i)=>{
         const o=selected[i],badges=[];
-        if(o&&number(o.monthly)===low)badges.push('월요금 최저');
-        if(o&&number(o.gift)===giftHigh)badges.push('사은품 최대');
+        if(o&&selected.filter(Boolean).length>=2&&number(o.monthly)===low)badges.push('월요금 최저');
+        if(o&&selected.filter(o=>o&&number(o.gift)!==null).length>=2&&number(o.gift)===giftHigh)badges.push('사은품 최대');
+        if(o&&!badges.length&&selected.filter(Boolean).length<2)badges.push('해당 조건 선택 가능');
         return '<article><strong>'+escape(p.name)+'</strong><div>'+badges.map(label=>'<span>'+label+'</span>').join('')+'</div></article>';
       }).join('');
       const fields=[
@@ -602,15 +621,16 @@
           const estimate=compareRentTotal(p,o);
           return estimate ? won(estimate.total)+' ('+estimate.basis+')' : '상담 확인';
         }],
-        ['선택한 계약 조건',(_p,o)=>o.term+'개월 · '+(o.managementLabel||o.management||'관리방식 상담 확인')],
-        ['고객 사은품',(_p,o)=>price(o.gift)]
+        ['선택한 계약 조건',(p,o)=>o.term+'개월 · '+managementKey(p,o)],
+        ['고객 사은품',(_p,o)=>price(o.gift)],
+        ['사은품 확인 기준',(_p,o)=>o.giftPolicyMonth?o.giftPolicyMonth+' 기준 · 접수 전 재확인':'기준월 확인 필요']
       ];
       if(showFeatures)fields.push(['브랜드',p=>brandLabel(p.brand)||'—'],['주요 특징',p=>(p.highlights||[]).slice(0,3).join(' · ')||p.category||'—']);
-      body.innerHTML=fields.map(([label,read])=>'<tr><th scope="row">'+label+'</th>'+rows.map((p,i)=>'<td>'+escape(selected[i]?read(p,selected[i]):'해당 조건 없음')+'</td>').join('')+'</tr>').join('');
+      body.innerHTML=fields.map(([label,read])=>'<tr><th scope="row">'+label+'</th>'+rows.map((p,i)=>'<td>'+escape(selected[i]?read(p,selected[i]):unavailable(i))+'</td>').join('')+'</tr>').join('');
       links.innerHTML=rows.map((p,i)=>{
         const option=selected[i];
-        const href=productHref(p)+(option?.management&&option.term?'?mgmt='+encodeURIComponent(option.management)+'&term='+encodeURIComponent(option.term):'');
-        return '<a class="btn primary" href="'+escape(href)+'">'+escape(p.name)+' 조건 보기</a>';
+        const href=exactHref(p,option);
+        return '<a class="btn primary" href="'+escape(href)+'">'+escape(p.name)+(option?' 선택 조건 보기':' 조건 선택하기')+'</a>';
       }).join('');
       date.textContent=contracts?.checkedAt?'의무사용·소유권 확인 기준 '+contracts.checkedAt+' · 최종 조건은 접수 전 확인':'의무사용·소유권 조건은 접수 전 확인해 주세요.';
     }

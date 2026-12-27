@@ -47,6 +47,7 @@
   const id = params.get('id') || cleanId;
   const preferredManagement = params.get('mgmt') || '';
   const preferredTerm = params.get('term') || '';
+  const preferredOpt = params.get('opt') || '';
   const autoApplyRequested = params.get('apply') === '1';
   const aiEntryRequested = params.get('from') === 'ai';
   const won = n => Number(n).toLocaleString('ko-KR') + '원';
@@ -186,8 +187,7 @@
   function selectedProductUrl() {
     const link = new URL(location.origin + '/rental/product/' + encodeURIComponent(String(product?.id || id || '')) + '/');
     const v = currentVariant();
-    if (v?.management) link.searchParams.set('mgmt', String(v.management));
-    if (v?.term != null) link.searchParams.set('term', String(v.term));
+    addOptionParams(link,v);
     return link.toString();
   }
   // Keep the address bar and a dedicated share link tied to the actual option.
@@ -195,10 +195,7 @@
     if (!v) return;
     try {
       const link = new URL(location.href);
-      if (v.management != null && v.management !== '') link.searchParams.set('mgmt', String(v.management));
-      else link.searchParams.delete('mgmt');
-      if (v.term != null && v.term !== '') link.searchParams.set('term', String(v.term));
-      else link.searchParams.delete('term');
+      if(!ambiguousSharedOption)addOptionParams(link,v);
       if (link.href !== location.href) history.replaceState(history.state, '', link.href);
       const jump = document.getElementById('generic-detail-jump');
       if (jump) jump.href = currentProductSectionUrl('generic-source-detail');
@@ -207,6 +204,7 @@
   async function copySelectedProductLink() {
     const v = currentVariant();
     if (!v) return;
+    if(ambiguousSharedOption){showConsultToast('관리방식과 계약기간을 다시 선택해 주세요.');return;}
     const url = selectedProductUrl();
     let copied = false;
     try {
@@ -368,6 +366,7 @@
     ].filter(Boolean).join('\n');
   }
   async function shareQuote() {
+    if(ambiguousSharedOption){showConsultToast('관리방식과 계약기간을 다시 선택해 주세요.');return;}
     const text=quoteShareMessage();
     if(!text)return;
     const url=selectedProductUrl();
@@ -650,10 +649,10 @@
     if(!section||!box||!product)return;
     currentAffiliateExample=null;
     const variant=currentVariant();
-    const renderKey=[product.id,variant?.management,variant?.term,variant?.monthly].join('|');
+    const renderKey=[product.id,optionGroup(variant),variant?.term,variant?.monthly].join('|');
     try{
       const data=await loadAffiliateCardsData();
-      if([product.id,currentVariant()?.management,currentVariant()?.term,currentVariant()?.monthly].join('|')!==renderKey)return;
+      if([product.id,optionGroup(currentVariant()),currentVariant()?.term,currentVariant()?.monthly].join('|')!==renderKey)return;
       const provider=affiliateProviderMatch(data,product,variant);
       if(provider?.id!==currentAffiliateProvider?.id){rentalCardName='';rentalTierKey='';$('#rental-card-confirmed').checked=false;$('#rental-card-month').value='1';}
       currentAffiliateProvider=provider||null;
@@ -683,7 +682,7 @@
         article.append(name,button);return article;
       }));
     }catch(_){
-      if([product.id,currentVariant()?.management,currentVariant()?.term,currentVariant()?.monthly].join('|')!==renderKey)return;
+      if([product.id,optionGroup(currentVariant()),currentVariant()?.term,currentVariant()?.monthly].join('|')!==renderKey)return;
       currentAffiliateExample=null;currentAffiliateProvider=null;
       section.hidden=true;$('#generic-card-row').hidden=false;$('#rental-card-calculator').hidden=false;
       $('#rental-card-select').replaceChildren(new Option('카드 정보를 불러오지 못했습니다',''));$('#rental-card-select').disabled=true;
@@ -833,7 +832,29 @@
   const managementBox = $('#generic-management');
   const termBox = $('#generic-term');
   let product = null;
-  let state = { management: '', term: '' };
+  let state = { management: '', optionGroup: '', term: '' };
+  let ambiguousSharedOption = false;
+  // Labels and care descriptions distinguish real catalogue variants with the same management and term.
+  const optionGroup = o => JSON.stringify([String(o?.management??''),String(o?.managementLabel??''),String(o?.care??'')]);
+  function addOptionParams(link, v) {
+    if(v?.management != null && v.management !== '') link.searchParams.set('mgmt', String(v.management));
+    else link.searchParams.delete('mgmt');
+    if(v?.term != null && v.term !== '') link.searchParams.set('term',String(v.term));
+    else link.searchParams.delete('term');
+    if(v)link.searchParams.set('opt',optionGroup(v));
+    else link.searchParams.delete('opt');
+  }
+  function showSharedOptionWarning(show) {
+    let notice=$('#rental-shared-option-warning');
+    if(!show){notice?.remove();return;}
+    if(!notice){notice=document.createElement('p');notice.id='rental-shared-option-warning';notice.className='quote-basis';notice.setAttribute('role','status');managementBox.before(notice);}
+    notice.textContent='공유 링크의 세부 조건을 확정하지 못해 첫 번째 가능한 옵션을 표시합니다. 관리방식과 기간을 다시 선택해 주세요.';
+  }
+  function chooseOption(v) {
+    state.management=v.management;
+    state.optionGroup=optionGroup(v);
+    state.term=String(v.term);
+  }
   let affiliateCardsCache = null;
   let affiliateCardsPromise = null;
   let currentAffiliateProvider = null;
@@ -841,31 +862,40 @@
   let rentalCardName = '', rentalTierKey = '';
 
   function optionSet() {
-    return (product.options || []).filter(o => isSellableOption(o) && o.management === state.management);
+    return (product.options || []).filter(o => isSellableOption(o) && optionGroup(o) === state.optionGroup);
   }
 
   function currentVariant() {
     return (product.options || []).find(o =>
-      isSellableOption(o) && o.management === state.management && String(o.term) === String(state.term)
+      isSellableOption(o) && optionGroup(o) === state.optionGroup && String(o.term) === String(state.term)
     );
   }
 
   function renderManagement() {
     const unique = [];
     (product.options || []).filter(isSellableOption).forEach(o => {
-      if (!unique.some(x => x.value === o.management)) {
-        unique.push({value:o.management, label:optionLabel(o.managementLabel || o.management)});
+      const group=optionGroup(o);
+      if (!unique.some(x => x.group === group)) {
+        const label=optionLabel(o.managementLabel || o.management);
+        const care=optionLabel(o.care);
+        unique.push({value:o.management,group,label:care && care!==label?label+' · '+care:label});
       }
     });
-
-    managementBox.innerHTML = unique.map(x =>
-      '<button type="button" data-value="' + x.value + '">' + x.label + '</button>'
-    ).join('');
+    managementBox.replaceChildren(...unique.map(x=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.value=x.value;
+      button.dataset.optionGroup=x.group;
+      button.textContent=x.label;
+      return button;
+    }));
     managementBox.classList.toggle('single', unique.length === 1);
-
     managementBox.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => {
         state.management = btn.dataset.value;
+        state.optionGroup = btn.dataset.optionGroup;
+        ambiguousSharedOption=false;
+        showSharedOptionWarning(false);
         const options = optionSet();
         if (!options.some(o => String(o.term) === String(state.term))) {
           state.term = options.length ? String(options[0].term) : '';
@@ -895,6 +925,8 @@
     termBox.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => {
         state.term = btn.dataset.value;
+        ambiguousSharedOption=false;
+        showSharedOptionWarning(false);
         render();
         trackRental('rental_term_select', {term:String(state.term)});
       });
@@ -908,7 +940,7 @@
     applySelectedPolicy(v);
 
     managementBox.querySelectorAll('button').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.value === state.management);
+      btn.classList.toggle('active', btn.dataset.optionGroup === state.optionGroup);
     });
     termBox.querySelectorAll('button').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.value === String(state.term));
@@ -1283,15 +1315,17 @@
       }
     }
 
-    const preferred = (product.options || []).find(o =>
-      isSellableOption(o)
-      && (!preferredManagement || o.management === preferredManagement)
+    const sellable=(product.options || []).filter(isSellableOption);
+    const preferred = sellable.filter(o =>
+      (!preferredManagement || o.management === preferredManagement)
       && (!preferredTerm || String(o.term) === String(preferredTerm))
+      && (!preferredOpt || optionGroup(o) === preferredOpt)
     );
-    const first = preferred || (product.options || []).find(isSellableOption);
+    const first = preferred[0] || sellable[0];
     if (!first) throw new Error('no options');
-    state.management = first.management;
-    state.term = String(first.term);
+    ambiguousSharedOption=!!(preferredManagement||preferredTerm||preferredOpt) && (!preferred.length || ((preferredTerm||preferredOpt) && preferred.length!==1) || (!!preferredManagement && new Set(preferred.map(optionGroup)).size>1));
+    chooseOption(first);
+    showSharedOptionWarning(ambiguousSharedOption);
 
     if (aiEntryRequested) {
       try { sessionStorage.setItem(RENTAL_ENTRY_KEY, 'ai'); } catch (_) {}
@@ -1359,7 +1393,7 @@
         $('#rental-apply-success-confirm')?.addEventListener('click',()=>closeDialog($('#rental-apply-success-dialog')));
     $('#rental-apply-success-dialog')?.addEventListener('click',event=>{if(event.target===$('#rental-apply-success-dialog'))closeDialog($('#rental-apply-success-dialog'));});
 
-    if (autoApplyRequested) {
+    if (autoApplyRequested && !ambiguousSharedOption) {
       requestAnimationFrame(() => openRentalApplication());
     }
   }
