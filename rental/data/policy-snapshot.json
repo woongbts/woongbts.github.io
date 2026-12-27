@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sourcePolicyDate": "2026-11-03",
-  "fingerprint": "bbad8dbf88f5c285731f4f72b4544387c6ca23b7c3b40aef01b319c3e8787699",
+  "sourcePolicyDate": "2026-12-04",
+  "fingerprint": "6946fecc6d1d758c35d1f74ee06aeec8115cce82a27bb0567ec013191ab810a9",
   "products": {
     "clover-2254": {
       "name": "MEGA ICE 얼음냉온정수기 mini",
@@ -86,6 +86,10 @@
     "clover-2168": {
       "name": "코어 360˚ 공기청정기_13평형",
       "category": "공기청정기"
+    },
+    "clover-2265": {
+      "name": "풀스텐 베이직 비데",
+      "category": "비데·연수기"
     },
     "clover-2244": {
       "name": "올클린 케어 비데",
@@ -183,21 +187,13 @@
       "name": "퓨리케어 오브제컬렉션 듀얼 냉온정수기 (세척수)",
       "category": "정수기"
     },
-    "clover-1586": {
-      "name": "퓨리케어 듀얼 냉온정수기(세척수)",
-      "category": "정수기"
-    },
     "clover-1588": {
       "name": "퓨리케어 듀얼 냉정수기(방문관리전용)",
       "category": "정수기"
     },
-    "clover-1758": {
-      "name": "퓨리케어 상하좌우 냉온정수기",
+    "clover-1760": {
+      "name": "퓨리케어 오브제컬렉션 상하좌우 냉온정수기",
       "category": "정수기"
-    },
-    "clover-2184": {
-      "name": "디오스 인덕션 빌트인 (와이드존, 케이스 미포함)",
-      "category": "주방가전"
     },
     "clover-2019": {
       "name": "디오스 오브제컬렉션 인덕션 빌트인 (와이드존, 프레임리스, 케이스 미포함)",
@@ -226,18 +222,6 @@
     "clover-2082": {
       "name": "트롬 드럼세탁기 (12kg)",
       "category": "세탁·건조·의류관리"
-    },
-    "clover-1968": {
-      "name": "LG 힐링미 안마의자 (MX9)",
-      "category": "안마의자"
-    },
-    "clover-1969": {
-      "name": "힐링미 안마의자_파타야",
-      "category": "안마의자"
-    },
-    "clover-1971": {
-      "name": "힐링미 오브제컬렉션 안마의자_아르테(셀프전용)",
-      "category": "안마의자"
     },
     "clover-1820": {
       "name": "퓨리케어 빌트인 냉온정수기",
@@ -344,7 +328,7 @@
       "category": "정수기"
     },
     "clover-2209": {
-      "name": "아이콘 스탠다드 얼음 냉정수기/온수불가",
+      "name": "아이콘 스탠다드 얼음 냉정수기/★온수불가★",
       "category": "정수기"
     },
     "clover-1786": {
@@ -352,7 +336,7 @@
       "category": "정수기"
     },
     "clover-1785": {
-      "name": "아이콘 얼음냉정수기/온수불가",
+      "name": "아이콘 얼음냉정수기/★온수불가★",
       "category": "정수기"
     },
     "clover-2187": {
@@ -416,7 +400,7 @@
       "category": "정수기"
     },
     "clover-1932": {
-      "name": "엘리트 냉정수기(방문관리전용)/온수불가",
+      "name": "엘리트 냉정수기(방문관리전용)/★온수불가★",
       "category": "정수기"
     },
     "clover-1791": {
@@ -433,10 +417,6 @@
     },
     "clover-1913": {
       "name": "프라임 베이직 정수기 (정수전용)",
-      "category": "정수기"
-    },
-    "clover-181": {
-      "name": "빌트인 정수기(정수전용)",
       "category": "정수기"
     },
     "clover-223": {
@@ -636,7 +616,7 @@
       "category": "정수기"
     },
     "clover-2217": {
-      "name": "얼음냉온정수기 NEW 700 P_할인프로모션",
+      "name": "얼음냉온정수기 NEW 700 P",
       "category": "정수기"
     },
     "clover-2045": {
@@ -668,7 +648,7 @@
       "category": "정수기"
     },
     "clover-2057": {
-      "name": "냉온정수기 슈퍼 트리 (할인프로모션)",
+      "name": "냉온정수기 슈퍼 트리",
       "category": "정수기"
     },
     "clover-2054": {
@@ -760,11 +740,11 @@
       "category": "정수기"
     },
     "clover-2257": {
-      "name": "딜라이트2 직수형 냉온정수기",
+      "name": "딜라이트 2 직수형 냉온정수기",
       "category": "정수기"
     },
     "clover-2111": {
-      "name": "딜라이트 직수형 냉온정수기",
+      "name": "딜라이트 1 직수형 냉온정수기",
       "category": "정수기"
     },
     "clover-2125": {
@@ -2488,6 +2468,24 @@
       "monthly": 12900,
       "gift": 5000
     },
+    "clover-2265|기본 조건|36": {
+      "product_id": "clover-2265",
+      "name": "풀스텐 베이직 비데",
+      "category": "비데·연수기",
+      "management": "기본 조건",
+      "term": "36",
+      "monthly": 19900,
+      "gift": 65000
+    },
+    "clover-2265|기본 조건|60": {
+      "product_id": "clover-2265",
+      "name": "풀스텐 베이직 비데",
+      "category": "비데·연수기",
+      "management": "기본 조건",
+      "term": "60",
+      "monthly": 17900,
+      "gift": 60000
+    },
     "clover-2244|기본 조건|36": {
       "product_id": "clover-2244",
       "name": "올클린 케어 비데",
@@ -3127,42 +3125,6 @@
       "monthly": 39900,
       "gift": 225000
     },
-    "clover-1586|방문형|48": {
-      "product_id": "clover-1586",
-      "name": "퓨리케어 듀얼 냉온정수기(세척수)",
-      "category": "정수기",
-      "management": "방문형",
-      "term": "48",
-      "monthly": 47900,
-      "gift": 150000
-    },
-    "clover-1586|방문형|60": {
-      "product_id": "clover-1586",
-      "name": "퓨리케어 듀얼 냉온정수기(세척수)",
-      "category": "정수기",
-      "management": "방문형",
-      "term": "60",
-      "monthly": 42900,
-      "gift": 240000
-    },
-    "clover-1586|셀프형|48": {
-      "product_id": "clover-1586",
-      "name": "퓨리케어 듀얼 냉온정수기(세척수)",
-      "category": "정수기",
-      "management": "셀프형",
-      "term": "48",
-      "monthly": 44900,
-      "gift": 145000
-    },
-    "clover-1586|셀프형|60": {
-      "product_id": "clover-1586",
-      "name": "퓨리케어 듀얼 냉온정수기(세척수)",
-      "category": "정수기",
-      "management": "셀프형",
-      "term": "60",
-      "monthly": 39900,
-      "gift": 225000
-    },
     "clover-1588|방문형|48": {
       "product_id": "clover-1588",
       "name": "퓨리케어 듀얼 냉정수기(방문관리전용)",
@@ -3181,77 +3143,41 @@
       "monthly": 39900,
       "gift": 225000
     },
-    "clover-1758|방문형|60": {
-      "product_id": "clover-1758",
-      "name": "퓨리케어 상하좌우 냉온정수기",
+    "clover-1760|방문형|60": {
+      "product_id": "clover-1760",
+      "name": "퓨리케어 오브제컬렉션 상하좌우 냉온정수기",
       "category": "정수기",
       "management": "방문형",
       "term": "60",
       "monthly": 35900,
       "gift": 215000
     },
-    "clover-1758|방문형|72": {
-      "product_id": "clover-1758",
-      "name": "퓨리케어 상하좌우 냉온정수기",
+    "clover-1760|방문형|72": {
+      "product_id": "clover-1760",
+      "name": "퓨리케어 오브제컬렉션 상하좌우 냉온정수기",
       "category": "정수기",
       "management": "방문형",
       "term": "72",
       "monthly": 32901,
       "gift": 235000
     },
-    "clover-1758|셀프형|60": {
-      "product_id": "clover-1758",
-      "name": "퓨리케어 상하좌우 냉온정수기",
+    "clover-1760|셀프형|60": {
+      "product_id": "clover-1760",
+      "name": "퓨리케어 오브제컬렉션 상하좌우 냉온정수기",
       "category": "정수기",
       "management": "셀프형",
       "term": "60",
       "monthly": 32900,
       "gift": 150000
     },
-    "clover-1758|셀프형|72": {
-      "product_id": "clover-1758",
-      "name": "퓨리케어 상하좌우 냉온정수기",
+    "clover-1760|셀프형|72": {
+      "product_id": "clover-1760",
+      "name": "퓨리케어 오브제컬렉션 상하좌우 냉온정수기",
       "category": "정수기",
       "management": "셀프형",
       "term": "72",
       "monthly": 29900,
       "gift": 160000
-    },
-    "clover-2184|빌트인|48": {
-      "product_id": "clover-2184",
-      "name": "디오스 인덕션 빌트인 (와이드존, 케이스 미포함)",
-      "category": "주방가전",
-      "management": "빌트인",
-      "term": "48",
-      "monthly": 51100,
-      "gift": 130000
-    },
-    "clover-2184|빌트인|72": {
-      "product_id": "clover-2184",
-      "name": "디오스 인덕션 빌트인 (와이드존, 케이스 미포함)",
-      "category": "주방가전",
-      "management": "빌트인",
-      "term": "72",
-      "monthly": 36100,
-      "gift": 140000
-    },
-    "clover-2184|스탠딩|48": {
-      "product_id": "clover-2184",
-      "name": "디오스 인덕션 빌트인 (와이드존, 케이스 미포함)",
-      "category": "주방가전",
-      "management": "스탠딩",
-      "term": "48",
-      "monthly": 53600,
-      "gift": 135000
-    },
-    "clover-2184|스탠딩|72": {
-      "product_id": "clover-2184",
-      "name": "디오스 인덕션 빌트인 (와이드존, 케이스 미포함)",
-      "category": "주방가전",
-      "management": "스탠딩",
-      "term": "72",
-      "monthly": 37900,
-      "gift": 145000
     },
     "clover-2019|빌트인|48": {
       "product_id": "clover-2019",
@@ -3259,8 +3185,8 @@
       "category": "주방가전",
       "management": "빌트인",
       "term": "48",
-      "monthly": 51000,
-      "gift": 130000
+      "monthly": 51500,
+      "gift": 135000
     },
     "clover-2019|빌트인|72": {
       "product_id": "clover-2019",
@@ -3268,7 +3194,7 @@
       "category": "주방가전",
       "management": "빌트인",
       "term": "72",
-      "monthly": 36400,
+      "monthly": 36900,
       "gift": 140000
     },
     "clover-2019|스탠딩|48": {
@@ -3277,7 +3203,7 @@
       "category": "주방가전",
       "management": "스탠딩",
       "term": "48",
-      "monthly": 53500,
+      "monthly": 54000,
       "gift": 135000
     },
     "clover-2019|스탠딩|72": {
@@ -3286,7 +3212,7 @@
       "category": "주방가전",
       "management": "스탠딩",
       "term": "72",
-      "monthly": 38100,
+      "monthly": 38600,
       "gift": 145000
     },
     "clover-153|라이트|48": {
@@ -3295,7 +3221,7 @@
       "category": "세탁·건조·의류관리",
       "management": "라이트",
       "term": "48",
-      "monthly": 61900,
+      "monthly": 62900,
       "gift": 140000
     },
     "clover-153|라이트|72": {
@@ -3304,7 +3230,7 @@
       "category": "세탁·건조·의류관리",
       "management": "라이트",
       "term": "72",
-      "monthly": 44900,
+      "monthly": 45900,
       "gift": 150000
     },
     "clover-153|프리미엄|48": {
@@ -3313,7 +3239,7 @@
       "category": "세탁·건조·의류관리",
       "management": "프리미엄",
       "term": "48",
-      "monthly": 64900,
+      "monthly": 65900,
       "gift": 145000
     },
     "clover-153|프리미엄|72": {
@@ -3322,8 +3248,8 @@
       "category": "세탁·건조·의류관리",
       "management": "프리미엄",
       "term": "72",
-      "monthly": 47900,
-      "gift": 155000
+      "monthly": 48900,
+      "gift": null
     },
     "clover-1841|방문형|48": {
       "product_id": "clover-1841",
@@ -3414,87 +3340,6 @@
       "term": "72",
       "monthly": 22900,
       "gift": 95000
-    },
-    "clover-1968|방문형|48": {
-      "product_id": "clover-1968",
-      "name": "LG 힐링미 안마의자 (MX9)",
-      "category": "안마의자",
-      "management": "방문형",
-      "term": "48",
-      "monthly": 131900,
-      "gift": 325000
-    },
-    "clover-1968|방문형|60": {
-      "product_id": "clover-1968",
-      "name": "LG 힐링미 안마의자 (MX9)",
-      "category": "안마의자",
-      "management": "방문형",
-      "term": "60",
-      "monthly": 112900,
-      "gift": 345000
-    },
-    "clover-1968|방문형|72": {
-      "product_id": "clover-1968",
-      "name": "LG 힐링미 안마의자 (MX9)",
-      "category": "안마의자",
-      "management": "방문형",
-      "term": "72",
-      "monthly": 98900,
-      "gift": 360000
-    },
-    "clover-1969|방문형|48": {
-      "product_id": "clover-1969",
-      "name": "힐링미 안마의자_파타야",
-      "category": "안마의자",
-      "management": "방문형",
-      "term": "48",
-      "monthly": 80900,
-      "gift": 215000
-    },
-    "clover-1969|방문형|60": {
-      "product_id": "clover-1969",
-      "name": "힐링미 안마의자_파타야",
-      "category": "안마의자",
-      "management": "방문형",
-      "term": "60",
-      "monthly": 68900,
-      "gift": 225000
-    },
-    "clover-1969|방문형|72": {
-      "product_id": "clover-1969",
-      "name": "힐링미 안마의자_파타야",
-      "category": "안마의자",
-      "management": "방문형",
-      "term": "72",
-      "monthly": 60900,
-      "gift": 235000
-    },
-    "clover-1971|방문형|48": {
-      "product_id": "clover-1971",
-      "name": "힐링미 오브제컬렉션 안마의자_아르테(셀프전용)",
-      "category": "안마의자",
-      "management": "방문형",
-      "term": "48",
-      "monthly": 74900,
-      "gift": 200000
-    },
-    "clover-1971|방문형|60": {
-      "product_id": "clover-1971",
-      "name": "힐링미 오브제컬렉션 안마의자_아르테(셀프전용)",
-      "category": "안마의자",
-      "management": "방문형",
-      "term": "60",
-      "monthly": 60900,
-      "gift": 205000
-    },
-    "clover-1971|방문형|72": {
-      "product_id": "clover-1971",
-      "name": "힐링미 오브제컬렉션 안마의자_아르테(셀프전용)",
-      "category": "안마의자",
-      "management": "방문형",
-      "term": "72",
-      "monthly": 50900,
-      "gift": 205000
     },
     "clover-1820|방문형|48": {
       "product_id": "clover-1820",
@@ -4187,7 +4032,7 @@
       "management": "방문관리 2개월",
       "term": "36",
       "monthly": 64900,
-      "gift": 255000
+      "gift": 230000
     },
     "chpci-8400n|방문관리 2개월|60": {
       "product_id": "chpci-8400n",
@@ -4196,7 +4041,7 @@
       "management": "방문관리 2개월",
       "term": "60",
       "monthly": 61900,
-      "gift": 285000
+      "gift": 260000
     },
     "chpci-8400n|방문관리 2개월|72": {
       "product_id": "chpci-8400n",
@@ -4205,7 +4050,7 @@
       "management": "방문관리 2개월",
       "term": "72",
       "monthly": 59900,
-      "gift": 330000
+      "gift": 300000
     },
     "chpci-8400n|방문관리 2개월|84": {
       "product_id": "chpci-8400n",
@@ -4214,7 +4059,7 @@
       "management": "방문관리 2개월",
       "term": "84",
       "monthly": 57900,
-      "gift": 325000
+      "gift": 300000
     },
     "chpci-8400n|방문관리 4개월|36": {
       "product_id": "chpci-8400n",
@@ -4223,7 +4068,7 @@
       "management": "방문관리 4개월",
       "term": "36",
       "monthly": 61900,
-      "gift": 250000
+      "gift": 220000
     },
     "chpci-8400n|방문관리 4개월|60": {
       "product_id": "chpci-8400n",
@@ -4232,7 +4077,7 @@
       "management": "방문관리 4개월",
       "term": "60",
       "monthly": 57900,
-      "gift": 280000
+      "gift": 250000
     },
     "chpci-8400n|방문관리 4개월|72": {
       "product_id": "chpci-8400n",
@@ -4241,7 +4086,7 @@
       "management": "방문관리 4개월",
       "term": "72",
       "monthly": 55900,
-      "gift": 320000
+      "gift": 290000
     },
     "chpci-8400n|방문관리 4개월|84": {
       "product_id": "chpci-8400n",
@@ -4250,7 +4095,7 @@
       "management": "방문관리 4개월",
       "term": "84",
       "monthly": 53900,
-      "gift": 315000
+      "gift": 290000
     },
     "chpi-7430n|방문관리 2개월|36": {
       "product_id": "chpi-7430n",
@@ -4452,7 +4297,7 @@
     },
     "clover-2209|방문형|36": {
       "product_id": "clover-2209",
-      "name": "아이콘 스탠다드 얼음 냉정수기/온수불가",
+      "name": "아이콘 스탠다드 얼음 냉정수기/★온수불가★",
       "category": "정수기",
       "management": "방문형",
       "term": "36",
@@ -4461,7 +4306,7 @@
     },
     "clover-2209|방문형|60": {
       "product_id": "clover-2209",
-      "name": "아이콘 스탠다드 얼음 냉정수기/온수불가",
+      "name": "아이콘 스탠다드 얼음 냉정수기/★온수불가★",
       "category": "정수기",
       "management": "방문형",
       "term": "60",
@@ -4488,7 +4333,7 @@
     },
     "clover-1785|방문형|36": {
       "product_id": "clover-1785",
-      "name": "아이콘 얼음냉정수기/온수불가",
+      "name": "아이콘 얼음냉정수기/★온수불가★",
       "category": "정수기",
       "management": "방문형",
       "term": "36",
@@ -4497,7 +4342,7 @@
     },
     "clover-1785|방문형|60": {
       "product_id": "clover-1785",
-      "name": "아이콘 얼음냉정수기/온수불가",
+      "name": "아이콘 얼음냉정수기/★온수불가★",
       "category": "정수기",
       "management": "방문형",
       "term": "60",
@@ -4538,7 +4383,7 @@
       "management": "방문관리",
       "term": "60",
       "monthly": 35900,
-      "gift": 260000
+      "gift": 250000
     },
     "chp-7220n|방문관리|72": {
       "product_id": "chp-7220n",
@@ -4574,7 +4419,7 @@
       "management": "자가관리",
       "term": "60",
       "monthly": 32900,
-      "gift": 245000
+      "gift": 235000
     },
     "chp-7220n|자가관리|72": {
       "product_id": "chp-7220n",
@@ -4974,7 +4819,7 @@
     },
     "clover-1932|방문형|36": {
       "product_id": "clover-1932",
-      "name": "엘리트 냉정수기(방문관리전용)/온수불가",
+      "name": "엘리트 냉정수기(방문관리전용)/★온수불가★",
       "category": "정수기",
       "management": "방문형",
       "term": "36",
@@ -4983,7 +4828,7 @@
     },
     "clover-1932|방문형|60": {
       "product_id": "clover-1932",
-      "name": "엘리트 냉정수기(방문관리전용)/온수불가",
+      "name": "엘리트 냉정수기(방문관리전용)/★온수불가★",
       "category": "정수기",
       "management": "방문형",
       "term": "60",
@@ -5079,15 +4924,6 @@
       "term": "60",
       "monthly": 22900,
       "gift": 180000
-    },
-    "clover-181|기본 조건|36": {
-      "product_id": "clover-181",
-      "name": "빌트인 정수기(정수전용)",
-      "category": "정수기",
-      "management": "기본 조건",
-      "term": "36",
-      "monthly": 23800,
-      "gift": 165000
     },
     "clover-223|블랙|36": {
       "product_id": "clover-223",
@@ -5608,7 +5444,7 @@
       "category": "매트리스·프레임",
       "management": "토탈케어(킹",
       "term": "60",
-      "monthly": 53900,
+      "monthly": 54900,
       "gift": 220000
     },
     "clover-1651|토탈케어(킹|84": {
@@ -5617,7 +5453,7 @@
       "category": "매트리스·프레임",
       "management": "토탈케어(킹",
       "term": "84",
-      "monthly": 45900,
+      "monthly": 46900,
       "gift": 235000
     },
     "clover-1651|토탈케어(퀸|60": {
@@ -5626,7 +5462,7 @@
       "category": "매트리스·프레임",
       "management": "토탈케어(퀸",
       "term": "60",
-      "monthly": 46900,
+      "monthly": 47900,
       "gift": 210000
     },
     "clover-1651|토탈케어(퀸|84": {
@@ -5635,7 +5471,7 @@
       "category": "매트리스·프레임",
       "management": "토탈케어(퀸",
       "term": "84",
-      "monthly": 38900,
+      "monthly": 39900,
       "gift": 225000
     },
     "clover-1651|토탈케어(싱글|60": {
@@ -5644,7 +5480,7 @@
       "category": "매트리스·프레임",
       "management": "토탈케어(싱글",
       "term": "60",
-      "monthly": 43900,
+      "monthly": 44900,
       "gift": 210000
     },
     "clover-1651|토탈케어(싱글|84": {
@@ -5653,7 +5489,7 @@
       "category": "매트리스·프레임",
       "management": "토탈케어(싱글",
       "term": "84",
-      "monthly": 35900,
+      "monthly": 36900,
       "gift": 225000
     },
     "clover-1351|토탈케어(퀸|60": {
@@ -6360,7 +6196,7 @@
     },
     "clover-2217|방문형|36": {
       "product_id": "clover-2217",
-      "name": "얼음냉온정수기 NEW 700 P_할인프로모션",
+      "name": "얼음냉온정수기 NEW 700 P",
       "category": "정수기",
       "management": "방문형",
       "term": "36",
@@ -6369,7 +6205,7 @@
     },
     "clover-2217|방문형|60": {
       "product_id": "clover-2217",
-      "name": "얼음냉온정수기 NEW 700 P_할인프로모션",
+      "name": "얼음냉온정수기 NEW 700 P",
       "category": "정수기",
       "management": "방문형",
       "term": "60",
@@ -6504,7 +6340,7 @@
     },
     "clover-2057|기본 조건|36": {
       "product_id": "clover-2057",
-      "name": "냉온정수기 슈퍼 트리 (할인프로모션)",
+      "name": "냉온정수기 슈퍼 트리",
       "category": "정수기",
       "management": "기본 조건",
       "term": "36",
@@ -6513,7 +6349,7 @@
     },
     "clover-2057|기본 조건|60": {
       "product_id": "clover-2057",
-      "name": "냉온정수기 슈퍼 트리 (할인프로모션)",
+      "name": "냉온정수기 슈퍼 트리",
       "category": "정수기",
       "management": "기본 조건",
       "term": "60",
@@ -7008,7 +6844,7 @@
     },
     "clover-2257|방문형|36": {
       "product_id": "clover-2257",
-      "name": "딜라이트2 직수형 냉온정수기",
+      "name": "딜라이트 2 직수형 냉온정수기",
       "category": "정수기",
       "management": "방문형",
       "term": "36",
@@ -7017,7 +6853,7 @@
     },
     "clover-2257|셀프형|36": {
       "product_id": "clover-2257",
-      "name": "딜라이트2 직수형 냉온정수기",
+      "name": "딜라이트 2 직수형 냉온정수기",
       "category": "정수기",
       "management": "셀프형",
       "term": "36",
@@ -7026,7 +6862,7 @@
     },
     "clover-2257|방문형|60": {
       "product_id": "clover-2257",
-      "name": "딜라이트2 직수형 냉온정수기",
+      "name": "딜라이트 2 직수형 냉온정수기",
       "category": "정수기",
       "management": "방문형",
       "term": "60",
@@ -7035,7 +6871,7 @@
     },
     "clover-2257|셀프형|60": {
       "product_id": "clover-2257",
-      "name": "딜라이트2 직수형 냉온정수기",
+      "name": "딜라이트 2 직수형 냉온정수기",
       "category": "정수기",
       "management": "셀프형",
       "term": "60",
@@ -7044,7 +6880,7 @@
     },
     "clover-2111|방문형|36": {
       "product_id": "clover-2111",
-      "name": "딜라이트 직수형 냉온정수기",
+      "name": "딜라이트 1 직수형 냉온정수기",
       "category": "정수기",
       "management": "방문형",
       "term": "36",
@@ -7053,7 +6889,7 @@
     },
     "clover-2111|셀프형|36": {
       "product_id": "clover-2111",
-      "name": "딜라이트 직수형 냉온정수기",
+      "name": "딜라이트 1 직수형 냉온정수기",
       "category": "정수기",
       "management": "셀프형",
       "term": "36",
@@ -7062,7 +6898,7 @@
     },
     "clover-2111|방문형/10개월반값|60": {
       "product_id": "clover-2111",
-      "name": "딜라이트 직수형 냉온정수기",
+      "name": "딜라이트 1 직수형 냉온정수기",
       "category": "정수기",
       "management": "방문형/10개월반값",
       "term": "60",
@@ -7071,7 +6907,7 @@
     },
     "clover-2111|셀프형/10개월반값|60": {
       "product_id": "clover-2111",
-      "name": "딜라이트 직수형 냉온정수기",
+      "name": "딜라이트 1 직수형 냉온정수기",
       "category": "정수기",
       "management": "셀프형/10개월반값",
       "term": "60",
@@ -8446,20 +8282,20 @@
       "monthly": 30900,
       "gift": 210000
     },
-    "clover-2253|방문형|36": {
+    "clover-2253|방문형/4천원할인|36": {
       "product_id": "clover-2253",
       "name": "대용량 PLUS 얼음 냉온정수기 (노블 화이트)",
       "category": "정수기",
-      "management": "방문형",
+      "management": "방문형/4천원할인",
       "term": "36",
       "monthly": 46900,
       "gift": 170000
     },
-    "clover-2253|방문형|60": {
+    "clover-2253|방문형/4천원할인|60": {
       "product_id": "clover-2253",
       "name": "대용량 PLUS 얼음 냉온정수기 (노블 화이트)",
       "category": "정수기",
-      "management": "방문형",
+      "management": "방문형/4천원할인",
       "term": "60",
       "monthly": 44900,
       "gift": 255000
