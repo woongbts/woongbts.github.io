@@ -6,7 +6,11 @@ on:
     paths:
       - 'index.html'
       - 'rates.html'
-      - 'manduk-mobile.html'
+      - 'manduk-*.html'
+      - 'deokcheon-*.html'
+      - 'hwamyeong-*.html'
+      - 'direct/**'
+      - 'scripts/customer-journey-smoke.cjs'
       - 'privacy.html'
       - 'sw.js'
       - 'worker.js'
@@ -34,6 +38,17 @@ jobs:
           node --check assets/site-pro.min.js
           node --check assets/ai-chat.min.js
           node .github/scripts/test_direct_refresh.cjs
+          node --check scripts/customer-journey-smoke.cjs
+          # Regional landing tests arrive in a separate reviewed PR. Once on
+          # main they are mandatory; the standalone guard PR may lack the file.
+          if [ -f .github/scripts/test_local_promotion.cjs ]; then
+            node .github/scripts/test_local_promotion.cjs
+          elif [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            echo 'Local promotion checks will be required after the regional landing PR is merged.'
+          else
+            echo 'Missing required local promotion regression check' >&2
+            exit 1
+          fi
           node .github/scripts/test_ai_launcher_label.cjs
           node --check assets/mobile-menu.js
           node --check assets/rates-deeplink.js
