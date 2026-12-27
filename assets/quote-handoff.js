@@ -20,13 +20,13 @@
     .quote-handoff .quote-handoff-phone{font-size:14px;line-height:1.5}
     .quote-handoff .quote-handoff-phone span{display:block}
     @media print {
-      body.quote-sheet-printing{margin:0!important;background:white!important;overflow:visible!important;height:auto!important}
-      body.quote-sheet-printing>*:not(dialog.quote-handoff[open]){display:none!important}
-      body.quote-sheet-printing dialog.quote-handoff[open]{display:block!important;position:static!important;inset:auto!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:black!important}
-      body.quote-sheet-printing dialog.quote-handoff::backdrop{display:none!important}
-      body.quote-sheet-printing dialog.quote-handoff>:not(.quote-sheet-paper):not(h2){display:none!important}
-      body.quote-sheet-printing .quote-sheet-paper{padding:8mm!important;background:white!important;border:1px solid #bbb!important;border-radius:0!important}
-      body.quote-sheet-printing .quote-sheet-paper pre{color:black!important;font-size:11pt!important;line-height:1.35!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+      body:is(.quote-sheet-printing,:has(>dialog.quote-handoff[open])){margin:0!important;background:white!important;overflow:visible!important;height:auto!important}
+      body:is(.quote-sheet-printing,:has(>dialog.quote-handoff[open]))>*:not(dialog.quote-handoff[open]){display:none!important}
+      body:is(.quote-sheet-printing,:has(>dialog.quote-handoff[open])) dialog.quote-handoff[open]{display:block!important;position:static!important;inset:auto!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:black!important}
+      body:is(.quote-sheet-printing,:has(>dialog.quote-handoff[open])) dialog.quote-handoff::backdrop{display:none!important}
+      body:is(.quote-sheet-printing,:has(>dialog.quote-handoff[open])) dialog.quote-handoff>:not(.quote-sheet-paper):not(h2){display:none!important}
+      body:is(.quote-sheet-printing,:has(>dialog.quote-handoff[open])) .quote-sheet-paper{padding:8mm!important;background:white!important;border:1px solid #bbb!important;border-radius:0!important}
+      body:is(.quote-sheet-printing,:has(>dialog.quote-handoff[open])) .quote-sheet-paper pre{color:black!important;font-size:11pt!important;line-height:1.35!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
     }
   `;
   function show(text, options = {}, preview = false) {
