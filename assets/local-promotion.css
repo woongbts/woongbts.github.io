@@ -1,0 +1,10 @@
+/* Compact, no-input route from a local landing to the customer's selected calculator. */
+.wb-local-intents{background:#fff;color:#143843;border:1px solid #bfd5d8;border-radius:14px;padding:clamp(12px,2.5vw,20px);margin:18px 0 10px}
+.wb-local-intents h2{margin:0 0 5px;color:#123940;font-size:clamp(19px,3vw,25px);line-height:1.35;letter-spacing:-.02em}
+.wb-local-intents p{margin:0 0 12px;color:#3d6267;font-size:15px;line-height:1.5}
+.wb-local-intents .wb-local-intent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wb-local-intents .wb-local-intent-grid a{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:54px;padding:9px 10px;border:1px solid #c2ddda;border-radius:10px;background:#f1f9f8;color:#145650;text-decoration:none;font-weight:800;line-height:1.32;overflow-wrap:anywhere;box-shadow:none}
+.wb-local-intents .wb-local-intent-grid a small{color:#365f65;display:block;font-size:12px;line-height:1.35;font-weight:650;margin-top:3px}
+.wb-local-intents a:focus-visible{outline:3px solid #1f8a83;outline-offset:2px}
+.wb-local-intents .wb-local-intent-grid a:hover{background:#dff4f2}
+@media(max-width:700px){.wb-local-intents .wb-local-intent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-local-intents .wb-local-intent-grid a{font-size:15px}.wb-local-intents{margin-top:14px}}
