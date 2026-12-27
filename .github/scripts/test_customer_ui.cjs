@@ -38,4 +38,26 @@ async function notice() {
   assert.equal(banner.children[0].className,'support-notice-headline','headline stays the details summary');
   assert.equal(banner.children[1].children[0].className,'support-notice-summary','verified amounts come before the details');
 }
-(async()=>{await quote(false);await quote(true);await notice();console.log('Customer UI: clipboard failure, success and inline support notice passed');})().catch(e=>{console.error(e);process.exitCode=1;});
+function forensicInquiry() {
+  const html=fs.readFileSync('forensic/index.html','utf8');
+  const section=html.match(/<section[^>]*id="inquiry"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section,'initial inquiry section exists');
+  for(const type of ['deleted','damaged','evidence','security']) {
+    const detail=section.match(new RegExp('<details data-inquiry-type="'+type+'">([\\s\\S]*?)<\\/details>'));
+    assert.ok(detail,'each situation has its own native disclosure: '+type);
+    assert.match(detail[1],/<summary>[^<]+<\/summary>/);
+    assert.match(detail[1],/알려주실 내용/);
+    assert.match(detail[1],/문의 예시/);
+    assert.match(detail[1],/inquiry-type-caution/);
+  }
+  assert.equal((section.match(/data-inquiry-type=/g)||[]).length,4);
+  assert.match(section,/비밀번호, 인증번호, 신분증/);
+  assert.match(section,/본인 소유 또는 적법한 권한/);
+  assert.match(section,/href="#first-aid"/);
+  assert.match(section,/href="tel:0513437677"/);
+  assert.match(section,/href="https:\/\/pf\.kakao\.com\/_nWwNT\/chat"/);
+  assert.doesNotMatch(section,/<(?:input|form|textarea)\b/i,'guidance never collects private data');
+  assert.match(html,/직접 데이터복구, 기기 수탁, 전문 분석·감정 및 법원 제출용 감정서 발급은 현재 제공하지 않습니다/);
+  assert.match(html,/@media\(max-width:600px\)\{\.inquiry-types-grid\{grid-template-columns:1fr\}/);
+}
+(async()=>{forensicInquiry();await quote(false);await quote(true);await notice();console.log('Customer UI: clipboard, support notice and privacy-safe forensic guidance passed');})().catch(e=>{console.error(e);process.exitCode=1;});
