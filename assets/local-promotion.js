@@ -3,7 +3,7 @@
   'use strict';
   const allowed=new Set(['naver','naver-search','naver-place','naver-blog','google','google-search','google-business','daum','daum-search','bing','bing-search','instagram','facebook','tiktok','threads','youtube','kakao','kakao-channel','kakao-map','daangn']);
   const token=(v,max)=>typeof v==='string'&&v.length<=max&&/^[a-zA-Z0-9][-a-zA-Z0-9_.]*$/.test(v)?v:'';
-  const source=v=>{v=String(v||'').toLowerCase();return allowed.has(v)?v:/^(?:[a-z0-9-]+\.)*search\.naver\.com$/.test(v)?'naver-search':''};
+  const source=v=>{v=String(v||'').toLowerCase();const alias={'google-search':'google','daum-search':'daum','bing-search':'bing'};return allowed.has(v)?alias[v]||v:/^(?:[a-z0-9-]+\.)*search\.naver\.com$/.test(v)?'naver-search':''};
   function incoming(page,ctx={}){
     const p=new URL(page).searchParams;
     const explicitSource=source(p.get('utm_source'))||source(p.get('src'));

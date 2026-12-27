@@ -70,6 +70,7 @@ assert.equal(handoff(fallback,origin+'/deokcheon-mobile.html?utm_source=unknown&
 for(const bad of ['https://naver.me/xLNYT8fk','https://pf.kakao.com/_nWwNT/chat','https://evil.example/rates.html','tel:0513437677','#store','/rental/ops/','/privacy.html'])assert.equal(handoff(bad,tagged),bad);
 assert.equal(get(url(handoff(fallback,origin+'/hwamyeong-mobile.html',{source:'threads',campaign:'local_launch',medium:'social'})),'utm_campaign'),'local_launch');
 assert.equal(Object.keys(incoming(origin+'/hwamyeong-mobile.html',{source:'internal',campaign:'route'})).length,0);
+for(const [canonical,alias] of [['google-search','google'],['daum-search','daum'],['bing-search','bing']])assert.equal(get(url(handoff(fallback,origin+'/manduk-mobile.html',{source:canonical,campaign:'local_launch'})),'utm_source'),alias,'use a supported analytics URL alias');
 // Execute the scoped script with a fake local landing DOM and asynchronously refreshed prepaid link.
 let handlers={},observerCallback;
 const anchor=(href)=>({href,getAttribute(k){return k==='href'?this.href:null},setAttribute(k,v){assert.equal(k,'href');this.href=v}});
