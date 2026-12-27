@@ -476,11 +476,20 @@ function assert(condition, message) {
   assert(!/"@type"\s*:\s*"Product"/.test(jsonLd), '리뷰 없는 상품에 Product 스키마가 남아 있습니다.');
 
   await page.locator('#rental-share-quote').click();
-  await page.waitForTimeout(50);
+  const sheet=page.locator('#quote-handoff[open]');
+  await sheet.waitFor();
+  const text=await sheet.locator('textarea').inputValue();
+  assert(text.includes('월 렌탈료: '+changedMonthly.toLocaleString('ko-KR')+'원'),'선택한 월요금이 견적서에 반영되지 않았습니다.');
+  assert(text.includes('고객사은품:')&&text.includes('사은품 정책:')&&text.includes('제휴카드 선택: 마이 코웨이 하나카드'),'사은품·카드 조건이 견적서에 반영되지 않았습니다.');
+  assert.equal(await sheet.locator('[data-kakao]').getAttribute('href'),'https://pf.kakao.com/_xbrVrxb','렌탈 전용 상담이 아닙니다.');
+  assert(await sheet.locator('.quote-sheet-paper pre').isVisible(),'한 장 견적서 미리보기가 표시되지 않습니다.');
+  await sheet.locator('[data-share]').click();
+  await page.waitForFunction(()=>Boolean(sessionStorage.getItem('wb_test_share')));
   const sharedQuote = await page.evaluate(() => JSON.parse(sessionStorage.getItem('wb_test_share') || '{}'));
   assert((sharedQuote.text || '').includes('[웅비렌탈 한눈견적]') && (sharedQuote.text || '').includes('설치비: 면제') && sharedQuote.url, '상품 상세 견적 공유가 동작하지 않습니다.');
   const quoteShareEvent = await page.evaluate(() => JSON.parse(localStorage.getItem('wb_conversion_events_v1') || '[]').some(x => x.type === 'rental_quote_share'));
   assert(quoteShareEvent, '상품 상세 견적 공유 전환 이벤트가 기록되지 않았습니다.');
+  await sheet.locator('[data-close]').click();
 
   await page.locator('#rental-apply-open').click();
   assert(await page.locator('#rental-apply-dialog[open]').count() === 1, '온라인 렌탈 신청창이 열리지 않습니다.');
