@@ -80,7 +80,10 @@ for(const marker of ['폼폼푸린 키즈폰','키즈28','U+키즈폰 무너에�
   if(marker==='기기값 0원')assert.ok((picks.match(/기기값 0원/g)||[]).length>=2,'both year-end picks must show the zero device price badge');
   else assert.ok(picks.includes(marker),'year-end picks missing '+marker);
 }
-assert.ok(yearend.includes('예상 월 22,000원부터'),'year-end headline must say 예상 월 22,000원부터');
+assert.match(yearend, /기기값 0원 · 월 22,000원부터/, 'year-end headline must show the monthly fee without 예상');
+assert.ok(!picks.includes('예상')&&!picks.includes('24개월 할부'),'kids cards must not show the old price or installment wording');
+assert.equal((picks.match(/24개월 약정/g)||[]).length,2,'both kids cards must say 24개월 약정');
+for(const amount of ['22,000원','28,000원'])assert.ok(picks.includes('월 <b>'+amount+'</b>'),'kids card must show 월 '+amount);
 assert.equal((picks.match(/class="wb-yearend-pick wb-yearend-kids"/g)||[]).length,2,'year-end picks must be exactly the two kids phones');
 for(const old of ['무너2','SM-A175N-M2','데이터플랜300MB','369,500원','363,000원','329,000원','40,500원','6,500원','125분','1GB + 400Kbps']){assert.ok(!picks.includes(old),'year-end picks keep old mooner2 value '+old);}
 assert.ok(picks.indexOf('U+키즈폰 무너에디션3')>-1&&picks.indexOf('U+키즈폰 무너에디션3')<picks.indexOf('폼폼푸린 키즈폰'),'LG U+ 무너에디션3 must come first in year-end picks');
