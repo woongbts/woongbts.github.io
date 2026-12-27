@@ -119,8 +119,16 @@ function forensicInquiry() {
   assert.match(section,/본인 소유 또는 적법한 권한/);
   assert.match(section,/href="#first-aid"/);
   assert.match(section,/href="tel:0513437677"/);
-  assert.match(section,/href="https:\/\/pf\.kakao\.com\/_nWwNT\/chat"/);
-  assert.doesNotMatch(section,/<(?:input|form|textarea)\b/i,'guidance never collects private data');
+  assert.match(section,/href="https:\/\/pf\.kakao\.com\/_wxfGkX\/chat"/);
+  assert.doesNotMatch(html,/href="https:\/\/pf\.kakao\.com\/_nWwNT\/chat"/,'forensic uses dedicated channel');
+  assert.doesNotMatch(section,/<(?:input|form)\b/i,'guidance never collects private data');
+  assert.equal((section.match(/<textarea\b/g)||[]).length,1,'only one copy-only template');
+  assert.match(section,/<textarea\b[^>]*\bid="wb-inquiry-template"[^>]*\breadonly\b[^>]*>/i);
+  assert.match(section,/<button type="button"[^>]*id="wb-inquiry-copy-btn"/);
+  const copyScript=html.match(/<script id="wb-forensic-copy-script">([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(copyScript,'copy template has local behavior');
+  assert.doesNotMatch(copyScript,/\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\b/,'template does not send or store data');
+  assert.match(copyScript,/navigator\.clipboard\.writeText/);
   assert.match(html,/직접 데이터복구, 기기 수탁, 전문 분석·감정 및 법원 제출용 감정서 발급은 현재 제공하지 않습니다/);
   assert.match(html,/@media\(max-width:600px\)\{\.inquiry-types-grid\{grid-template-columns:1fr\}/);
 }
