@@ -430,6 +430,41 @@ body.home-modern #quick-order .wb-local-visit .wb-local-map{gap:4px;min-height:5
  body.home-modern #quick-order .wb-local-visit .wb-local-fact-ico{display:none}
 }
 </style>
+
+<style id="wb-home-mobile-start-20261227">
+/* 모바일 첫 화면: 바로 갈 곳을 먼저 보여주고, 키즈폰 조건은 접지 않고 더 촘촘하게 표시. */
+body.home-modern #home-mobile-paths{display:none}
+@media(max-width:640px){
+  body.home-modern #home-mobile-paths{display:block;background:#f4faf8;border-bottom:1px solid #b9dbd0}
+  body.home-modern #home-mobile-paths .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-block:8px}
+  body.home-modern #home-mobile-paths a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:6px 8px;border:1px solid #b1d2c9;border-radius:10px;background:#fff;color:#105a52;font-size:16px;font-weight:850;line-height:1.3;text-align:center;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere}
+  body.home-modern #home-mobile-paths a:first-child{background:#0f635c;border-color:#0f635c;color:#fff}
+  body.home-modern #home-mobile-paths a:focus-visible{outline:3px solid #174e94;outline-offset:2px}
+  body.home-modern #wb-yearend .wb-yearend-inner{padding-block:12px;gap:10px}
+  body.home-modern #wb-yearend h2{margin-bottom:5px}
+  body.home-modern #wb-yearend .wb-yearend-eyebrow{margin-bottom:2px}
+  body.home-modern #wb-yearend .wb-yearend-desc{line-height:1.4!important}
+  body.home-modern #wb-yearend .wb-yearend-picks{margin-top:8px;gap:6px}
+  body.home-modern #wb-yearend .wb-yearend-pick.wb-yearend-kids{padding:8px;gap:4px}
+  body.home-modern #wb-yearend .wb-yearend-pick.wb-yearend-kids small{line-height:1.38!important}
+  body.home-modern #wb-yearend .wb-yearend-pick.wb-yearend-kids .wb-yearend-pick-top{gap:4px}
+  body.home-modern #wb-yearend .wb-yearend-pick.wb-yearend-kids .wb-yearend-pick-price{line-height:1.2!important}
+  body.home-modern #wb-yearend .wb-yearend-pick.wb-yearend-kids .wb-yearend-pick-link{margin:0 0 2px;padding:2px 0 5px;border-bottom:1px solid #e8d3a5}
+  body.home-modern #wb-yearend .wb-yearend-kids-next a{display:none}
+  body.home-modern #wb-yearend .wb-yearend-kids-next{margin-top:6px}
+  body.home-modern #wb-yearend .wb-yearend-terms{margin-top:6px}
+}
+@media(min-width:360px) and (max-width:640px){
+  body.home-modern #wb-yearend .wb-yearend-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:360px) and (max-width:430px){
+  body.home-modern #wb-yearend .wb-yearend-pick.wb-yearend-kids .wb-yearend-pick-top{min-height:48px;align-content:start}
+  body.home-modern #wb-yearend .wb-yearend-pick.wb-yearend-kids strong{min-height:2.64em}
+}
+@media(min-width:641px){
+  body.home-modern #wb-yearend .wb-yearend-pick.wb-yearend-kids .wb-yearend-pick-link{order:1}
+}
+</style>
 </head><body class="home-modern"><a class="skip" href="#top">본문 바로가기</a><header class="top">
   <div class="wrap nav wb-home-header">
   <a class="brand" href="#top" aria-label="웅비통신 덕천만덕점 첫 화면">
@@ -458,31 +493,39 @@ body.home-modern #quick-order .wb-local-visit .wb-local-map{gap:4px;min-height:5
     <a href="#location">오시는 길</a>
   </nav>
 </div></header><main id="top">
+<nav id="home-mobile-paths" aria-label="모바일 빠른 메뉴">
+  <div class="wrap">
+    <a href="/rates.html?tab=mobile&amp;mode=direct&amp;src=home-easy-fee">휴대폰 요금 비교</a>
+    <a href="/rates.html?tab=mobile&amp;purpose=senior&amp;src=home-direct">부모님 효도폰</a>
+    <a href="/rates.html?tab=internet&amp;src=home-quick">인터넷·TV</a>
+    <a href="https://naver.me/xLNYT8fk" target="_blank" rel="noopener noreferrer">매장 방문·길찾기</a>
+  </div>
+</nav>
 <section class="wb-yearend" id="wb-yearend" aria-labelledby="wb-yearend-heading">
   <div class="wrap wb-yearend-inner">
     <div class="wb-yearend-copy">
       <p class="wb-yearend-eyebrow">✦ YEAR END SALE ✦</p>
       <h2 id="wb-yearend-heading">웅비통신 연말 특가전</h2>
-      <p class="wb-yearend-desc">연말 키즈폰 특가 · 기기값 0원 · 월 22,000원부터. 공시지원금과 매장 추가지원금을 반영한 조건입니다.</p>
+      <p class="wb-yearend-desc">연말 키즈폰 특가 · 기기값 0원 · 월 22,000원부터. 신규가입·24개월 약정 기준이며 공시지원금과 매장 추가지원금을 반영한 조건입니다.</p>
       <div class="wb-yearend-picks" id="wb-yearend-picks" aria-label="연말 키즈폰 특가 견적">
         <a class="wb-yearend-pick wb-yearend-kids" data-yearend-category="kids" data-yearend-carrier="LGU+" href="/rates.html?tab=mobile&amp;purpose=kids&amp;src=yearend-sale&amp;c=LGU%2B">
           <span class="wb-yearend-pick-top"><span class="wb-yearend-carrier">LG U+ · 신규가입</span><span class="wb-yearend-zero">기기값 0원</span></span>
           <strong>U+키즈폰 무너에디션3</strong>
-          <small>LTE 키즈 22(만 12세 이하) · 데이터 700MB + 400Kbps 무제한 · 통화 60분(망내 2회선 무제한) · 문자 무제한</small>
           <span class="wb-yearend-pick-price">월 <b>22,000원</b></span>
-          <small>출고가 352,000원 · 공시지원 312,000원 + 추가지원 40,000원 · 24개월 약정</small>
-          <small>SM-A175N-M3 · 무너 18인치 캐리어·네임택·말랑이·키캡·스티커 기본 구성</small>
           <small>가입일 기준 만 12세 이하</small>
           <span class="wb-yearend-pick-link">이 조건으로 견적 보기 →</span>
+          <small>LTE 키즈 22(만 12세 이하) · 데이터 700MB + 400Kbps 무제한 · 통화 60분(망내 2회선 무제한) · 문자 무제한</small>
+          <small>출고가 352,000원 · 공시지원 312,000원 + 추가지원 40,000원 · 24개월 약정</small>
+          <small>SM-A175N-M3 · 무너 18인치 캐리어·네임택·말랑이·키캡·스티커 기본 구성</small>
         </a>
         <a class="wb-yearend-pick wb-yearend-kids" data-yearend-category="kids" data-yearend-carrier="KT" href="/rates.html?tab=mobile&amp;purpose=kids&amp;src=yearend-sale&amp;c=KT">
           <span class="wb-yearend-pick-top"><span class="wb-yearend-carrier">KT · 신규가입</span><span class="wb-yearend-zero">기기값 0원</span></span>
           <strong>폼폼푸린 키즈폰</strong>
-          <small>키즈28 · 데이터 3GB + 400Kbps 무제한 · 영상·부가 100분</small>
           <span class="wb-yearend-pick-price">월 <b>28,000원</b></span>
-          <small>공시지원 305,000원 + 추가지원 44,800원 · 24개월 약정</small>
           <small>가입일 기준 만 12세 이하</small>
           <span class="wb-yearend-pick-link">이 조건으로 견적 보기 →</span>
+          <small>키즈28 · 데이터 3GB + 400Kbps 무제한 · 영상·부가 100분</small>
+          <small>공시지원 305,000원 + 추가지원 44,800원 · 24개월 약정</small>
         </a>
       </div>
       <div class="wb-yearend-kids-next"><span>전화번호 입력 없이 견적을 먼저 비교하세요.</span><a href="https://naver.me/xLNYT8fk" target="_blank" rel="noopener noreferrer">매장 위치 보기 ↗</a></div>
