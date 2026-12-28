@@ -438,6 +438,8 @@ async function checkGrowth(page){
   await page.locator('#mvno-plan-picker-open').click();await page.locator('#mvno-plan-picker-list .plan-option-card').filter({hasText:'테스트 500MB'}).click();
   assert.match(await savings.locator('[data-saving-result]').innerText(),/연간 비교는 표시하지 않습니다/);
   await page.goto(origin+'/rental/#products',{waitUntil:'domcontentloaded'});
+  const rentalNotice=page.locator('#rental-ai-call-notice');
+  if(await rentalNotice.isVisible()) await rentalNotice.locator('[data-hide-today]').click();
   await page.locator('#recent-grid .recent-card').first().waitFor();
   assert.match(await page.locator('#recent-grid').innerText(),/최근 렌탈 테스트/);
   assert.equal(await page.locator('.wb-recent-panel').count(),0,'Rental uses its own existing cards only');
@@ -505,6 +507,8 @@ async function checkSearchDeepLink(page) {
 
 async function checkRentInstall(page) {
   await page.goto(origin+'/rental/#products',{waitUntil:'domcontentloaded'});
+  const rentalNotice=page.locator('#rental-ai-call-notice');
+  if(await rentalNotice.isVisible()) await rentalNotice.locator('[data-hide-today]').click();
   await page.locator('#product-grid .catalog-card').first().waitFor();
   const search=page.locator('#catalog-search');
   await search.fill('CHP-7211N_V2');

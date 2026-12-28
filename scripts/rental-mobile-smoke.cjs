@@ -44,6 +44,30 @@ function assert(condition, message) {
   });
 
   await page.goto('http://127.0.0.1:4173/rental/?utm_source=naver&utm_campaign=smoke-test', {waitUntil:'domcontentloaded'});
+  // Regression: the compact AI proxy-call notice must open again on the rental homepage.
+  const notice=page.locator('#rental-ai-call-notice');
+  await notice.waitFor({state:'visible'});
+  assert((await notice.innerText()).includes('AI 대리 전화는 안내 후 종료됩니다.'), 'AI 대리 전화 안내 문구가 없습니다.');
+  const noticeFit=await notice.evaluate(el=>{
+    const box=el.getBoundingClientRect();
+    const buttons=[...el.querySelectorAll('button')];
+    return box.width<=330 && box.left>=0 && box.right<=innerWidth && box.top>=0 && box.bottom<=innerHeight &&
+      el.scrollWidth<=el.clientWidth+1 && buttons.every(b=>b.getBoundingClientRect().height>=44 && b.scrollWidth<=b.clientWidth+1);
+  });
+  assert(noticeFit,'AI 전화 안내가 모바일 화면을 벗어납니다.');
+  await notice.locator('[data-close]').click();
+  assert(!await notice.isVisible(),'일반 닫기 버튼이 작동하지 않습니다.');
+  await page.reload({waitUntil:'domcontentloaded'});
+  await notice.waitFor({state:'visible'});
+  await notice.locator('[data-hide-today]').click();
+  assert(!await notice.isVisible(),'오늘 하루 보지 않기가 작동하지 않습니다.');
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert(!await notice.isVisible(),'하루 숨김이 새로고침 뒤 유지되지 않습니다.');
+  await page.evaluate(()=>localStorage.setItem('woongbi-rental-ai-call-notice-v1','2000-01-01'));
+  await page.reload({waitUntil:'domcontentloaded'});
+  await notice.waitFor({state:'visible'});
+  await notice.locator('[data-hide-today]').click();
+  console.log('Rental proxy-call notice PASS: close, same-day dismissal, expired dismissal, compact iPhone layout');
   await page.waitForSelector('.recommend-card', {timeout:15000});
 
   assert(fullCatalogRequests === 0, '첫 화면에서 전체 products.json을 미리 불러오고 있습니다.');
@@ -132,8 +156,6 @@ function assert(condition, message) {
   const recommendBox=await page.locator('.hero [data-ai-recommend-open]').boundingBox();
   assert(chatBox && recommendBox && chatBox.x>=recommendBox.x+recommendBox.width-1 &&
     Math.abs(chatBox.y-recommendBox.y)<3 && chatBox.height>=44, 'AI 상담 버튼이 제품 추천받기 오른쪽에 나란히 보이지 않습니다.');
-  const proxyNotice=page.locator('#rental-ai-call-notice[open] [data-close]');
-  if(await proxyNotice.isVisible())await proxyNotice.click();
   await rentalChatBtn.click();
   const rentalPanel=page.getByRole('dialog',{name:'웅비렌탈 AI 상담'});
   await rentalPanel.waitFor();
@@ -590,6 +612,10 @@ function assert(condition, message) {
   const compactPage = await compactContext.newPage();
   await compactPage.goto('http://127.0.0.1:4173/rental/', {waitUntil:'domcontentloaded'});
   await compactPage.waitForSelector('.recommend-card', {timeout:15000});
+  const compactNotice=compactPage.locator('#rental-ai-call-notice');
+  await compactNotice.waitFor({state:'visible'});
+  assert(await compactNotice.evaluate(el=>el.getBoundingClientRect().width<=330&&el.scrollWidth<=el.clientWidth+1),'375px에서 AI 전화 안내가 넘칩니다.');
+  await compactNotice.locator('[data-close]').click();
   await compactPage.locator('[data-ai-recommend-open]').first().click();
   await compactPage.waitForSelector('#ai-recommend-dialog[open]');
   const compactOverflow = await compactPage.evaluate(() => {
