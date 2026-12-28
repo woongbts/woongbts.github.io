@@ -550,6 +550,12 @@ async function checkMobileQuickPaths(browser) {
       const height=width===320?640:844;
       await page.setViewportSize({width,height});
       await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+      const forensic=page.locator('.wb-header-forensic'), cert=page.locator('.wb-header-preconsent');
+      await forensic.waitFor();
+      const fBox=await forensic.boundingBox(), cBox=await cert.boundingBox();
+      assert(fBox&&cBox&&fBox.x>=-1&&fBox.x+fBox.width<=cBox.x+1&&cBox.x+cBox.width<=width+1&&Math.abs(fBox.y-cBox.y)<2&&fBox.height>=44,'forensic and KAIT must fit in the same row at '+width+'px: '+JSON.stringify({fBox,cBox}));
+      assert.equal(await forensic.getAttribute('href'),'/forensic/');
+      assert.match(await cert.getAttribute('href'),/ictmarket\.or\.kr:8443\/precon\//);
       const nav=page.locator('#home-mobile-paths');
       await nav.waitFor();
       const links=nav.locator('a');
@@ -610,9 +616,13 @@ async function checkMobileQuickPaths(browser) {
       await page.locator('#home-mobile-paths a').nth(i).click();
       await page.waitForURL(u=>u.pathname===route[0]&&u.searchParams.get(route[1])===route[2]&&(!route[3]||u.searchParams.get(route[3])===route[4]));
     }
+    await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+    await page.locator('.wb-header-forensic').click();
+    await page.waitForURL(u=>u.pathname==='/forensic/');
     await page.setViewportSize({width:1280,height:900});
     await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
     assert(await page.locator('#home-mobile-paths').isHidden(),'desktop does not duplicate navigation');
+    assert(await page.locator('.wb-header-forensic').isHidden()&&await page.locator('.wb-forensic-menu').isVisible(),'desktop preserves its forensic navigation');
     assert(await page.locator('.wb-yearend-kids-next a').isVisible(),'desktop keeps the original store map');
   } finally { await context.close(); }
 }
