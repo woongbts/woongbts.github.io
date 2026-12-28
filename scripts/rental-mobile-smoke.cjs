@@ -47,7 +47,7 @@ function assert(condition, message) {
   // Regression: the compact AI proxy-call notice must open again on the rental homepage.
   const notice=page.locator('#rental-ai-call-notice');
   await notice.waitFor({state:'visible'});
-  assert((await notice.innerText()).includes('AI 대리 전화는 안내 후 종료됩니다.'), 'AI 대리 전화 안내 문구가 없습니다.');
+  assert((await notice.innerText()).includes('AI 대리 전화로 확인되는 경우 별도 안내 없이 통화를 종료합니다.'), 'AI 대리 전화 안내 문구가 없습니다.');
   const noticeFit=await notice.evaluate(el=>{
     const box=el.getBoundingClientRect();
     const buttons=[...el.querySelectorAll('button')];
