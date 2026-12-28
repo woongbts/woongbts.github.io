@@ -86,3 +86,14 @@ assert.equal(get(url(asyncAnchor.href),'pp'),'PRE-FREETLG-1521');
 handlers.click({target:{closest:()=>asyncAnchor}});
 assert.equal(url(asyncAnchor.href).hash,'#prepaid-form');
 console.log('Regional promotion: 14 landing pages; exact 8-way calculator routes, optional map, plan IDs, safe existing SNS attribution and dynamic link preservation passed.');
+
+// Four publicly checked profile links; display counts and dates are static snapshots, not live ratings.
+const home=read('index.html');
+const trust=home.match(/<div class="home-review-badges">[\s\S]*?<p class="home-review-note">[^<]*<\/p>/)?.[0];
+assert(trust,'home platform evidence visible');
+assert.equal((trust.match(/class="review-badge"/g)||[]).length,4,'four actual profiles');
+for(const [needle,label] of [['리뷰 <b>433</b>개','Naver'],['후기 <b>25</b>개 · 단골 <b>172</b>명','Danggeun'],['리뷰 <b>18</b>개','Google'],['후기 <b>5</b>개','Kakao']])assert(trust.includes(needle),label+' checked snapshot');
+assert(trust.includes('2026년 12월 28일 확인'));
+assert(trust.includes('query_place_id=ChIJq9xjdCmVaDUR1ZadLEOdfDc'));
+assert(trust.includes('https://place.map.kakao.com/87174561'));
+assert(read('assets/home-review-proof-20261117.css').includes('grid-template-columns:repeat(4,minmax(0,1fr));'));
