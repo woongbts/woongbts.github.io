@@ -2,7 +2,7 @@
   "version": 1,
   "id": "e4b2a7d89276b8d3",
   "date": "2026-12-23",
-  "checked_on": "2026-12-28",
+  "checked_on": "2026-12-29",
   "changes": [
     {
       "carrier": "LGU+",
@@ -44,6 +44,6 @@
   "support_entry_added_count": 0,
   "support_entry_removed_count": 0,
   "support_delta_count": 0,
-  "refresh_run_id": "52268449925",
-  "checked_at": "2026-12-28T18:43:52+09:00"
+  "refresh_run_id": "52490754230",
+  "checked_at": "2026-12-29T18:27:09+09:00"
 }
