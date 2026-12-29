@@ -64,8 +64,8 @@
           if(p.period!=='평생')append(card,'p','할인 종료 후 등록 월 '+format(p.after));
           if(Array.isArray(p.details)&&p.details.length)append(card,'p','통화·문자: '+p.details.join(' · '));
           if(bill!==null){
-            const diff=bill-p.after;
-            append(card,'p',diff>0?'종료 후 등록 월요금 기준 '+format(diff)+' 낮음':diff<0?'종료 후 등록 월요금 기준 '+format(-diff)+' 높음':'등록 월요금 기준 동일');
+            const diff=bill-p.after, prefix=p.period==='평생'?'등록 월요금 기준 ':'종료 후 등록 월요금 기준 ';
+            append(card,'p',diff>0?prefix+format(diff)+' 낮음':diff<0?prefix+format(-diff)+' 높음':prefix+'동일');
           }
           results.append(card);
         }
