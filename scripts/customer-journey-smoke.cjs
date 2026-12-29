@@ -16,7 +16,7 @@ const mvno = {
   ].map(([id,name,data,monthly_fee])=>({id,name,data,monthly_fee,provider_id:provider.id,network:'KT',voice:'100분',sms:'100건',...(id==='FREETKT-TEST-THROTTLE'?{promotion_months:6,post_promo_monthly_fee:16500}:{})}))
 };
 const quotedMonthly = 88765;
-const quote = {known:true,monthly:quotedMonthly,planFee:55000,price:900000,support:300000,principal:600000,service:55000,contractDiscount:13750,inst:{monthly:33765,fee:8000}};
+const quote = {known:true,monthly:quotedMonthly,total24:quotedMonthly*24,planFee:55000,price:900000,support:300000,principal:600000,service:55000,contractDiscount:13750,inst:{monthly:33765,fee:8000}};
 
 async function wireFixtures(context) {
   const quoteRequests = [], blockedForms = [], directNavigations = [];
@@ -41,7 +41,7 @@ async function wireFixtures(context) {
       if (url.pathname==='/quote/mobile') {
         const requested=req.postDataJSON();quoteRequests.push(requested);
         if(!mobileAvailable)return route.fulfill({status:503,json:{ok:false},headers:cors});
-        data={ok:true,quote:requested?.plan_id==='SKT-XP-969'?{...quote,planFee:33000,monthly:requested.method==='contract'?43598:39894}:quote};
+        data={ok:true,quote:requested?.plan_id==='SKT-XP-969'?{...quote,planFee:33000,monthly:requested.method==='contract'?43598:39894,total24:(requested.method==='contract'?43598:39894)*24}:quote};
       } else if (url.pathname==='/catalog/mvno') {
         data={ok:true,catalog:mvno};
       } else if (url.pathname==='/quote/internet') {
@@ -120,8 +120,9 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert.match(await page.locator('#mobile-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=1$/);
   assert.match(await page.locator('.studyphone-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=2$/);
   assert(await page.locator('#mobile-form').isHidden());
-  assert(await page.locator('#mobile-result > #monthly-total + #mobile-compare + .result-breakdown + #wb-result-extra + .wb-quote-preconsent + .monthly-total-help + #mobile-online-application').count());
-  const quoteTools=page.locator('#mobile-result > #mobile-online-application + #calc-explain + #mobile-device-compare-disclosure + #mobile-current-compare');
+  assert(await page.locator('#mobile-result > #monthly-total + #wb-quote-context + .result-breakdown + .quote-payment-terms + .wb-quote-preconsent + .monthly-total-help + #mobile-online-application + #mobile-compare + #wb-result-extra').count());
+  assert.match(await pilot.locator('#wb-s26-period-diff').textContent(),/24개월 총비용이 같아요/);
+  const quoteTools=page.locator('#mobile-result > #wb-result-extra + #calc-explain + #mobile-device-compare-disclosure + #mobile-current-compare');
   assert.equal(await quoteTools.count(),1);
   const expl=page.locator('#calc-explain'), models=page.locator('#mobile-device-compare-disclosure');
   const disclosureStyles=await page.locator('#mobile-result > :is(#calc-explain,#mobile-device-compare-disclosure,#mobile-current-compare) > summary').evaluateAll(summaries=>summaries.map(el=>{
@@ -317,6 +318,20 @@ async function checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable) {
   await card.getByRole('link',{name:'이 기종 월요금 자세히 보기'}).click();
   await page.locator('#monthly-total').getByText('39,894원',{exact:true}).waitFor();
   await page.locator('#mobile-quote-apply').waitFor();
+  await page.locator('#wb-support-period').waitFor();
+  assert.equal(await page.locator('#wb-support-period').textContent(),'24개월 총 957,456원');
+  assert.equal(await page.locator('#wb-contract-period').textContent(),'24개월 총 1,046,352원');
+  assert.match(await page.locator('#compare-diff').textContent(),/88,896원 더 적어요/);
+  assert.match(await page.locator('#wb-quote-context').textContent(),/A18/);
+  const payment=page.locator('#mobile-result .quote-payment-terms');
+  assert(await payment.isVisible());
+  assert(await page.locator('#mobile-result').evaluate(node=>node.querySelector('#mobile-quote-apply').getBoundingClientRect().top<node.querySelector('#mobile-compare').getBoundingClientRect().top),'상담 CTA가 상세 비교보다 먼저 보여야 합니다.');
+  const months=page.locator('#installment-months');
+  const otherTerm=await months.locator('option').evaluateAll(options=>options.find(o=>o.value&&o.value!=='24')?.value);
+  assert(otherTerm);
+  await months.selectOption(otherTerm);
+  await page.waitForFunction(()=>document.documentElement.dataset.quoteApi==='ready'&&document.getElementById('compare-diff')?.textContent.includes('현재 할부기간'));
+  assert(await page.locator('#wb-support-period').isHidden()&&await page.locator('#wb-contract-period').isHidden());
   setMobileAvailable(false);
   const outageMark=quoteRequests.length;
   await page.goto(entry.href,{waitUntil:'domcontentloaded'});
@@ -627,10 +642,56 @@ async function checkMobileQuickPaths(browser) {
   } finally { await context.close(); }
 }
 
+async function checkBillDiagnosis(browser) {
+  const context=await browser.newContext({serviceWorkers:'block'});
+  try{
+    await wireFixtures(context);
+    // Fixture catalog date is frozen only for this local test. Production uses the current browser date.
+    await context.addInitScript(stamp=>{Date.now=()=>stamp;},Date.parse(directCatalog.date+'T12:00:00+09:00'));
+    const page=await context.newPage();
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+    await page.locator('a.wb-keep-phone').click();
+    await page.waitForURL(u=>u.pathname==='/rates.html'&&u.hash==='#wb-bill-diagnosis');
+    const root=page.locator('#wb-bill-diagnosis');
+    await root.waitFor();
+    assert(await root.locator('details').evaluate(e=>e.open),'homepage diagnosis link opens the form');
+    await root.locator('#wb-bill-carrier').selectOption('SKT');
+    const input=root.locator('#wb-bill-current'), data=root.locator('#wb-bill-data'), run=root.locator('#wb-bill-run'), result=root.locator('#wb-bill-results');
+    await input.fill('55,000원');
+    await data.selectOption('5');
+    const recorded=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+    await run.click();
+    await result.locator('article').first().waitFor();
+    assert.match(await result.textContent(),/8,800원/);
+    assert.match(await result.textContent(),/46,200원 낮음/);
+    const requestData=await page.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+    assert.deepEqual(requestData,recorded,'diagnosis input is not stored');
+    for(const width of [320,375,390]){
+      await page.setViewportSize({width,height:844});
+      const layout=await root.evaluate(node=>{
+        const bounds=node.getBoundingClientRect();
+        return [...node.querySelectorAll('select,input,button,article')].map(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,container:[bounds.left,bounds.right]}));
+      });
+      assert(layout.every(x=>x.left>=-1&&x.right<=width+1&&x.left>=x.container[0]-1&&x.right<=x.container[1]+1&&x.width>0&&x.height>=44),'diagnosis layout at '+width+'px: '+JSON.stringify(layout));
+    }
+    await input.fill('abc');await run.click();
+    assert.match(await root.locator('#wb-bill-status').textContent(),/숫자로 입력/);
+    assert.equal(await result.locator('article').count(),0);
+    await input.fill('');await data.selectOption('');await run.click();
+    assert.match(await root.locator('#wb-bill-status').textContent(),/추천하지 않아요/);
+    await data.selectOption('20');await run.click();await result.locator('article').first().waitFor();
+    assert.equal(await result.locator('article').count(),3);
+    assert.doesNotMatch(await result.textContent(),/ 낮음| 높음/);
+    console.log('Bill diagnosis PASS: actual published catalog, privacy, optional inputs and 320/375/390px layouts');
+  } finally {await context.close()}
+}
+
 async function main() {
   const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
   try {
     await checkMobileQuickPaths(browser);
+    await checkBillDiagnosis(browser);
     for (const profile of ['Desktop Chrome','iPhone 14']) {
       const context=await browser.newContext({...devices[profile],serviceWorkers:'block'});
       try {
