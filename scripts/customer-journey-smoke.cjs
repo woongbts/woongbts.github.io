@@ -736,6 +736,7 @@ async function main() {
   const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
   try {
     await checkMobileQuickPaths(browser);
+    await require('./home-forensic-header-smoke.cjs')(browser);
     await checkBillDiagnosis(browser);
     for (const profile of ['Desktop Chrome','iPhone 14']) {
       const context=await browser.newContext({...devices[profile],serviceWorkers:'block'});
