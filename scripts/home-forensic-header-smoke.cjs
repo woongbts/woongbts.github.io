@@ -27,7 +27,8 @@ async function checkForensicHeader(browser) {
       },{desktop});
       const {header,forensic,image,label,brand,rental,search,call,certificate,menuToggle,lower,lowerNeighbor}=metrics;
       assert(forensic.height>=44&&forensic.width>=85,'readable 44px forensic link at '+width+'px');
-      assert(forensic.bg===rental.bg,'forensic shortcut has the same light body as rental at '+width+'px');
+      assert.equal(forensic.bg,'rgb(19, 43, 70)','forensic shortcut uses navy at '+width+'px');
+      assert.equal(label.color,'rgb(255, 255, 255)','forensic shortcut white label at '+width+'px');
       assert(image.width>=26&&image.height>=26,'real favicon readable at '+width+'px');
       assert(image.left>=forensic.left&&image.right<=label.left&&label.right<=forensic.right&&label.width>40,'favicon and label fully fit at '+width+'px');
       const row=desktop?[brand,forensic,search,rental,call,certificate]:[forensic,certificate];
