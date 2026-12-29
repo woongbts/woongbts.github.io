@@ -722,8 +722,14 @@ async function checkStudyphoneSingleConsult(page) {
   assert.match(await dialog.locator('#store-application-summary').textContent(),/24,696원/);
   await dialog.locator('#store-application-close').click();
   assert(await dialog.isHidden());
-  assert(await page.locator('#rate-consult-bar .rate-consult-call').isVisible());
-  assert(await page.locator('#rate-consult-bar .rate-consult-kakao').isVisible());
+  assert.match(await panel.locator('.rate-actions a[href^="tel:"]').getAttribute('href'),/^tel:0513437677$/);
+  assert.match(await panel.locator('.rate-actions a.kakao').getAttribute('href'),/pf\.kakao\.com/);
+  assert.match(await page.locator('#rate-consult-bar .rate-consult-call').getAttribute('href'),/^tel:0513437677$/);
+  assert.match(await page.locator('#rate-consult-bar .rate-consult-kakao').getAttribute('href'),/pf\.kakao\.com/);
+  if(await page.evaluate(()=>matchMedia('(max-width: 600px)').matches)){
+    assert(await page.locator('#rate-consult-bar .rate-consult-call').isVisible());
+    assert(await page.locator('#rate-consult-bar .rate-consult-kakao').isVisible());
+  }
 }
 
 async function main() {
