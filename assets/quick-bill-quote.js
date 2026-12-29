@@ -67,6 +67,11 @@
             const diff=bill-p.after, prefix=p.period==='평생'?'등록 월요금 기준 ':'종료 후 등록 월요금 기준 ';
             append(card,'p',diff>0?prefix+format(diff)+' 낮음':diff<0?prefix+format(-diff)+' 높음':prefix+'동일');
           }
+          if(/^[a-f0-9]{16}$/.test(p.id||'')){
+            const link=append(card,'a','이 요금제 상세·가입 조건 보기 →');
+            link.className='wb-bill-plan-link';
+            const url=new URL('/direct/',location.origin);url.searchParams.set('plan','eyagi-'+p.id);url.searchParams.set('src','bill-diagnosis');url.hash='direct-results';link.href=url.pathname+url.search+url.hash;
+          }
           results.append(card);
         }
       }catch(error){

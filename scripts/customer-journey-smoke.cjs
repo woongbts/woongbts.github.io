@@ -573,9 +573,29 @@ async function checkDirectEnrollment(page,directNavigations) {
     assert.deepEqual(Object.fromEntries(url.searchParams),{offset_type:'02',comm_code:plan.comm_code,mno_gubun:plan.mno_gubun,agent_code:'GHS0251'});
   }
   assert(await page.locator('a[href="/freet/apply/"]').first().isVisible(),'프리티의 별도 온라인 접수 경로를 유지해야 합니다.');
-  const expected=new URL(rows[0].href).href;
+  assert.equal(await cards.locator('button.direct-share-btn').count(),rows.length,'every current Direct plan can be shared');
+  const target=rows[0], targetCard=cards.filter({has:page.locator('a.outbound[data-plan="'+target.id+'"]')});
+  await page.evaluate(()=>{navigator.clipboard.writeText=async value=>{window.wbCopiedDirect=value;};});
+  await targetCard.locator('button.direct-share-btn').click();
+  await targetCard.getByText('링크가 복사됐어요. 카카오톡·문자에 붙여넣으세요.').waitFor();
+  const shared=new URL(await page.evaluate(()=>window.wbCopiedDirect));
+  assert.equal(shared.origin,origin);assert.equal(shared.pathname,'/direct/');assert.equal(shared.hash,'#direct-results');
+  assert.deepEqual(Object.fromEntries(shared.searchParams),{plan:target.id});
+  await page.goto(shared.href,{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#plans .plan:visible').count(),1);
+  assert(await targetCard.isVisible());assert.equal(await targetCard.locator('.after-price b').textContent(),target.after);
+  await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw Error('denied');};document.execCommand=()=>false;});
+  await targetCard.locator('button.direct-share-btn').click();
+  assert.equal(await targetCard.getByRole('textbox',{name:'공유할 요금제 링크'}).inputValue(),shared.href);
+  assert(await targetCard.evaluate(el=>{const b=el.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1;}));
+  await page.locator('#direct-reset').click();assert.equal(await page.locator('#plans .plan:visible').count(),rows.length);assert(!new URL(page.url()).searchParams.has('plan'));
+  const missing=new URL(shared);missing.searchParams.set('plan','eyagi-0000000000000000');
+  await page.goto(missing.href,{waitUntil:'domcontentloaded'});await page.getByText(/공유받은 요금제를 찾을 수 없습니다/).waitFor();assert.equal(await page.locator('#plans .plan:visible').count(),0);
+  await page.locator('#direct-empty-reset').click();assert.equal(await page.locator('#plans .plan:visible').count(),rows.length);
+  await page.goto(shared.href,{waitUntil:'domcontentloaded'});
+  const expected=new URL(target.href).href;
   const mark=directNavigations.length;
-  await cards.first().locator('a.outbound').click();
+  await targetCard.locator('a.outbound').click();
   await page.waitForURL(url=>url.href===expected);
   await page.getByRole('heading',{name:'SMOKE: 가입 링크 확인 (실제 신청 없음)'}).waitFor();
   assert.deepEqual(directNavigations.slice(mark),[expected],'실제 링크 클릭은 선택한 공식 제휴 가입 유형 경로로만 이동합니다.');
@@ -836,6 +856,15 @@ async function checkBillDiagnosis(browser) {
     await data.selectOption('20');await run.click();await result.locator('article').first().waitFor();
     assert.equal(await result.locator('article').count(),3);
     assert.doesNotMatch(await result.textContent(),/ 낮음| 높음/);
+    const matchName=await result.locator('h4').first().textContent();
+    const matchPlan=directCatalog.plans.find(p=>p.name===matchName);
+    const link=result.locator('article').first().getByRole('link',{name:'이 요금제 상세·가입 조건 보기 →'});
+    const exact=new URL(await link.getAttribute('href'),origin);
+    assert.equal(exact.searchParams.get('plan'),'eyagi-'+matchPlan.id);assert.equal(exact.searchParams.get('src'),'bill-diagnosis');
+    assert.equal(exact.searchParams.size,2,'diagnosis inputs must never be included in link');
+    await link.click();await page.waitForURL(u=>u.pathname==='/direct/'&&u.searchParams.get('plan')==='eyagi-'+matchPlan.id);
+    assert.equal(await page.locator('#plans .plan:visible').count(),1);assert.equal(await page.locator('#plans .plan:visible h3').textContent(),matchName);
+
     console.log('Bill diagnosis PASS: actual published catalog, privacy, optional inputs and 320/375/390px layouts');
   } finally {await context.close()}
 }
