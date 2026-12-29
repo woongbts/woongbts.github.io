@@ -405,7 +405,8 @@ async function checkLowData(page) {
 }
 
 async function checkMvnoDataBuckets(page){
-  await page.goto(origin+'/rates.html?tab=mvno',{waitUntil:'domcontentloaded'});
+  // A different query forces a fresh document before the next shared-card test.
+  await page.goto(origin+'/rates.html?tab=mvno&src=test-data-buckets',{waitUntil:'domcontentloaded'});
   const mode=page.locator('[data-mvno-mode="all"]');
   await mode.click();
   const grid=page.locator('#mvno-all-grid');
