@@ -428,3 +428,10 @@
   #mvno-other-feature .mvno-other-plan-arrow,
   #mvno-other-feature .mvno-other-toggle-arrow{transition:none}
 }
+
+/* Individual MVNO product links preserve the existing three contact actions. */
+#mvno-other-feature .mvno-other-plan-share{width:100%;min-height:42px;margin-top:8px;border:1px solid #97b8bd;border-radius:10px;background:#f2f8f7;color:#125b52;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+#mvno-other-feature .mvno-other-plan-share:focus-visible{outline:3px solid #2456a6;outline-offset:2px}
+#mvno-other-feature .mvno-other-share-status{display:block;color:#125b52;font-size:13px;font-weight:700;margin-top:5px;overflow-wrap:anywhere}
+#mvno-other-feature .mvno-other-share-url{display:block;width:100%;box-sizing:border-box;min-width:0;min-height:42px;margin-top:6px;border:1px solid #97b8bd;border-radius:8px;padding:7px;background:#fff;color:#173d55;font:inherit;font-size:14px}
+#mvno-other-feature .mvno-other-share-status[hidden],#mvno-other-feature .mvno-other-share-url[hidden]{display:none!important}
