@@ -13,7 +13,13 @@ const mvno = {
     ['FREETKT-TEST-THROTTLE','테스트 3GB','3GB+1Mbps 무제한',6500],
     ['FREETKT-TEST-BORDER','테스트 5GB','5GB',10900],
     ['FREETKT-TEST-DAILY','테스트 매일 2GB','매일 2GB',18000],
-    ['FREETKT-TEST-UNLIMITED','테스트 무제한','무제한',25000]
+    ['FREETKT-TEST-UNLIMITED','테스트 무제한','무제한',25000],
+    ['FREETKT-TEST-29','테스트 29GB','29GB',17000],
+    ['FREETKT-TEST-30A','테스트 30GB 기본','30GB+5Mbps 무제한',23000],
+    ['FREETKT-TEST-30B','테스트 30GB 저렴','30GB+5Mbps 무제한',21000],
+    ['FREETKT-TEST-40','테스트 40GB','40GB+1Mbps 무제한',19000],
+    ['FREETKT-TEST-50','테스트 50GB','50GB',30000],
+    ['FREETKT-TEST-MIX','테스트 30GB 매일 추가','30GB+매일 2GB+5Mbps 무제한',31000]
   ].map(([id,name,data,monthly_fee])=>({id,name,data,monthly_fee,provider_id:provider.id,network:'KT',voice:'100분',sms:'100건',...(id==='FREETKT-TEST-THROTTLE'?{promotion_months:6,post_promo_monthly_fee:16500}:{})})).concat([
     ['KTM-TEST-100','M 프리미엄 100GB',39400],
     ['KTM-TEST-100-MILLI','M 프리미엄 100GB(밀리의서재)',39900],
@@ -396,6 +402,58 @@ async function checkLowData(page) {
   assert.equal(await page.locator('#mvno-provider').inputValue(),'all');
   const cards=await page.locator('#mvno-plan-picker-list .plan-option-card strong').allTextContents();
   assert.deepEqual(cards.sort(),['테스트 3GB','테스트 500MB','이야기 데이터 1GB+','이야기안심 1GB+','이야기 라이트 100분 4.5GB+','요금걱정 제로 이야기 4.5GB+'].sort(),'5GB 미만 기본 데이터 및 신규 이야기모바일 상품을 모두 포함하고 5GB 이상·일 단위 상품은 제외해야 합니다.');
+}
+
+async function checkMvnoDataBuckets(page){
+  // A different query forces a fresh document before the next shared-card test.
+  await page.goto(origin+'/rates.html?tab=mvno&src=test-data-buckets',{waitUntil:'domcontentloaded'});
+  const mode=page.locator('[data-mvno-mode="all"]');
+  await mode.click();
+  const grid=page.locator('#mvno-all-grid');
+  const filter=(group,value)=>grid.locator('[data-mvno-filter-group="'+group+'"][data-mvno-filter-value="'+value+'"]');
+  const provider=grid.locator('#mvno-provider');
+  await provider.locator('option[value="FREETKT"]').waitFor({state:'attached'});
+  await filter('network','KT').click();
+  await provider.selectOption('FREETKT');
+  await filter('data','30to50').click();
+  assert.equal(await grid.locator('#mvno-sort').inputValue(),'data-fit');
+  assert.match(await grid.locator('#mvno-filter-count').textContent(),/데이터 30~49GB.*3개 요금제/);
+  const open=grid.locator('#mvno-plan-picker-open');
+  const close=grid.locator('#mvno-plan-picker-close');
+  const cards=grid.locator('#mvno-plan-picker-list .plan-option-card');
+  const ids=()=>cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.planId));
+  await open.click();
+  await cards.first().waitFor({state:'visible'});
+  assert.deepEqual(await ids(),['FREETKT-TEST-30B','FREETKT-TEST-30A','FREETKT-TEST-40'],'30GB 우선, 같은 용량은 현재 요금 낮은 순; 29GB/50GB/매일 추가 제외');
+  await close.click();
+  await filter('qos','5Mbps').click();
+  await filter('price','unlimited').click();
+  assert.equal(await filter('data','30to50').getAttribute('aria-pressed'),'true');
+  await open.click();
+  assert.deepEqual(await ids(),['FREETKT-TEST-30B','FREETKT-TEST-30A'],'통신망·데이터 구간·QoS·무제한 조건 교집합');
+  await close.click();
+  await filter('price','all').click();
+  await filter('qos','all').click();
+  await filter('data','daily').click();
+  await open.click();
+  assert.deepEqual((await ids()).sort(),['FREETKT-TEST-DAILY','FREETKT-TEST-MIX'].sort(),'일 단위 데이터는 매일 제공에서 검색');
+  await close.click();
+  await filter('data','50to100').click();
+  await open.click();
+  assert.deepEqual(await ids(),['FREETKT-TEST-50']);
+  await close.click();
+  const cases=await page.evaluate(()=>{
+    const api=window.WoongbiMvnoDisplay;
+    return ['500MB','4.5GB','5GB','9.9GB','10GB','20GB','29.9GB','30GB+5Mbps 무제한','49.9GB','50GB','100GB','1TB','매일 2GB','11GB+일2GB','2GB/일','무제한','최대 5Mbps'].map(data=>{
+      return ['lt5','5to10','10to20','20to30','30to50','50to100','gte100','daily'].filter(bucket=>api.matchesDataBucket({data},bucket));
+    });
+  });
+  assert.deepEqual(cases,[['lt5'],['lt5'],['5to10'],['5to10'],['10to20'],['20to30'],['20to30'],['30to50'],['30to50'],['50to100'],['gte100'],['gte100'],['daily'],['daily'],['daily'],[],[]]);
+  assert(await grid.locator('[data-mvno-filter-group="data"]').evaluateAll(buttons=>buttons.every(b=>{const r=b.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.width>0;})),'데이터 구간 버튼이 모바일 화면에서 잘리지 않아야 합니다.');
+  await grid.locator('#mvno-filter-reset').click();
+  assert.equal(await filter('data','all').getAttribute('aria-pressed'),'true');
+  assert.equal(await grid.locator('#mvno-sort').inputValue(),'source');
+  console.log('MVNO data bucket PASS: 30GB, exact boundaries, price/QoS intersection, daily, reset, fit');
 }
 
 async function checkGrowth(page){
@@ -801,6 +859,7 @@ async function main() {
           ['기종 기본 요금제',()=>checkBudgetDefaults(page)],
           ['공신폰 단일 상담 버튼',()=>checkStudyphoneSingleConsult(page)],
           ['알뜰폰 데이터 필터',()=>checkLowData(page)],
+          ['알뜰폰 데이터 구간',()=>checkMvnoDataBuckets(page)],
           ['알뜰폰 상품 개별 링크',()=>checkOtherPlanShare(page)],
           ['상품 비교·이력',()=>checkGrowth(page)],
           ['공식 가입 링크 (비제출)',()=>checkDirectEnrollment(page,directNavigations)],
