@@ -36,6 +36,36 @@
     }
     return {base,qos,speed,raw};
   }
+  // A real monthly allowance is distinct from daily data and post-quota speed.
+  const dataBuckets = Object.freeze({
+    lt5:[0,5,'5GB 미만'],
+    '5to10':[5,10,'5~9GB'],
+    '10to20':[10,20,'10~19GB'],
+    '20to30':[20,30,'20~29GB'],
+    '30to50':[30,50,'30~49GB'],
+    '50to100':[50,100,'50~99GB'],
+    gte100:[100,Infinity,'100GB 이상']
+  });
+  function dataAllowance(plan={}) {
+    const raw=String(plan.data||'').normalize('NFKC').trim();
+    const inGb=(value,unit)=>Number(value)*(unit.toUpperCase()==='TB'?1024:unit.toUpperCase()==='MB'?1/1024:1);
+    const daily=raw.match(/(?:매일|일)\s*(\d+(?:\.\d+)?)\s*(GB|MB|TB)\b/i)
+      ||raw.match(/(\d+(?:\.\d+)?)\s*(GB|MB|TB)\s*(?:\/\s*일|씩\s*(?:매일|일)|매일)/i);
+    if(daily)return {kind:'daily',gb:inGb(daily[1],daily[2])};
+    const monthly=raw.match(/^(?:월(?:간)?\s*)?(\d+(?:\.\d+)?)\s*(GB|MB|TB)\b/i);
+    if(monthly)return {kind:'monthly',gb:inGb(monthly[1],monthly[2])};
+    return {kind:'unknown',gb:null};
+  }
+  function matchesDataBucket(plan,bucket) {
+    if(bucket==='all')return true;
+    const allowance=dataAllowance(plan);
+    if(bucket==='daily')return allowance.kind==='daily';
+    const range=dataBuckets[bucket];
+    return !!range&&allowance.kind==='monthly'&&allowance.gb>=range[0]&&allowance.gb<range[1];
+  }
+  function dataBucketLabel(bucket) {
+    return bucket==='daily'?'매일 제공':dataBuckets[bucket]?.[2]||'';
+  }
   const qosLabel=plan=>{const qos=dataTerms(plan).qos;return qos?'QoS: '+qos:'';};
-  window.WoongbiMvnoDisplay={clean,recommend,dataTerms,qosLabel,groups:fallbackGroups};
+  window.WoongbiMvnoDisplay={clean,recommend,dataTerms,qosLabel,dataAllowance,matchesDataBucket,dataBucketLabel,groups:fallbackGroups};
 })();
