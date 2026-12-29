@@ -435,3 +435,13 @@
 #mvno-other-feature .mvno-other-share-status{display:block;color:#125b52;font-size:13px;font-weight:700;margin-top:5px;overflow-wrap:anywhere}
 #mvno-other-feature .mvno-other-share-url{display:block;width:100%;box-sizing:border-box;min-width:0;min-height:42px;margin-top:6px;border:1px solid #97b8bd;border-radius:8px;padding:7px;background:#fff;color:#173d55;font:inherit;font-size:14px}
 #mvno-other-feature .mvno-other-share-status[hidden],#mvno-other-feature .mvno-other-share-url[hidden]{display:none!important}
+
+/* Use concise, matching filter chips for the easy MVNO comparison. */
+#mvno-other-feature .mvno-other-filter-row{display:grid;grid-template-columns:68px minmax(0,1fr);gap:6px 8px;align-items:start;margin:9px 0}
+#mvno-other-feature .mvno-other-filter-row>strong{font-size:15px;font-weight:900;color:#294d6c;padding-top:10px}
+#mvno-other-feature .mvno-other-filter-row>small{grid-column:2;color:#586a7e;font-size:13px;line-height:1.5}
+#mvno-other-feature .mvno-other-filter-row .mvno-other-filter-options{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+#mvno-other-feature .mvno-other-filter-row .mvno-other-filter-options button{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;min-height:42px;padding:8px 11px;border:1px solid #afc3d7;border-radius:20px;background:#fff;color:#234765;font:inherit;font-size:15px;font-weight:800;line-height:1.25;text-align:center;cursor:pointer;box-shadow:none;white-space:nowrap}
+#mvno-other-feature .mvno-other-filter-row .mvno-other-filter-options button.active{background:#173b64;color:#fff;border-color:#173b64;box-shadow:none}
+#mvno-other-feature .mvno-other-filter-row .mvno-other-filter-options button:focus-visible{outline:3px solid #2456a6;outline-offset:2px}
+@media(max-width:480px){#mvno-other-feature .mvno-other-filter-row{grid-template-columns:1fr;gap:6px}#mvno-other-feature .mvno-other-filter-row>strong{padding-top:0}#mvno-other-feature .mvno-other-filter-row>small{grid-column:1}#mvno-other-feature .mvno-other-filter-row .mvno-other-filter-options button{font-size:14px;padding:8px 10px;min-height:42px}}
