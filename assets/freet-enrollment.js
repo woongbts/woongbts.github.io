@@ -169,7 +169,7 @@
   const sharedOther = shareParams.get('tab') === 'mvno' && shareParams.has('otherPlan') && shareParams.has('otherProvider')
     ? {id:shareParams.get('otherPlan'),provider:shareParams.get('otherProvider')} : null;
   const otherState = {
-    plans:[], providers:[], usage:'all', provider:'all', network:'all',
+    plans:[], providers:[], usage:'all', price:'all', provider:'all', network:'all',
     shown:6, sort:'recommend', search:'', ready:false, pending:null, recommendedIds:new Set(), shared:sharedOther
   };
   const otherFee = plan => {
@@ -236,14 +236,8 @@
         if(!hay.includes(otherState.search.toLowerCase().replace(/\s+/g,'')))return false;
       }
       const fee = otherFee(plan);
-      const gb = otherGb(plan);
-      if (otherState.usage === 'under10') return fee !== null && fee < 10000;
-      if (otherState.usage === 'daily') return gb !== null && gb >= 5 && gb < 15;
-      if (otherState.usage === 'heavy') {
-        const data = String(plan.data || '');
-        return (gb !== null && gb >= 15) || /매일\s*\d+(?:\.\d+)?\s*(GB|MB)/i.test(data);
-      }
-      return true;
+      if (otherState.price === 'under10' && !(fee !== null && fee < 10000)) return false;
+      return window.WoongbiMvnoDisplay.matchesDataBucket(plan,otherState.usage);
     });
   }
   function diverseOtherPlans(plans) {
@@ -280,7 +274,7 @@
     if (!list || !counter || !more || !otherState.ready) return;
     const providerNames = new Map(otherState.providers.map(provider => [provider.id,provider.name]));
     const matching=filteredOtherPlans();
-    const filtered=otherState.sort==='price'?matching.sort((a,b)=>(otherFee(a)??Infinity)-(otherFee(b)??Infinity)):otherState.sort==='data'?matching.sort((a,b)=>(otherGb(b)??-1)-(otherGb(a)??-1)||(otherFee(a)??Infinity)-(otherFee(b)??Infinity)):diverseOtherPlans(matching);
+    const filtered=otherState.sort==='data-fit'?matching.sort((a,b)=>(window.WoongbiMvnoDisplay.dataAllowance(a).gb??Infinity)-(window.WoongbiMvnoDisplay.dataAllowance(b).gb??Infinity)||(otherFee(a)??Infinity)-(otherFee(b)??Infinity)):otherState.sort==='price'?matching.sort((a,b)=>(otherFee(a)??Infinity)-(otherFee(b)??Infinity)):otherState.sort==='data'?matching.sort((a,b)=>(otherGb(b)??-1)-(otherGb(a)??-1)||(otherFee(a)??Infinity)-(otherFee(b)??Infinity)):diverseOtherPlans(matching);
     const count = filtered.length;
     const providerCount = new Set(filtered.map(plan => plan.provider_id)).size;
     counter.textContent = count ?
@@ -417,11 +411,25 @@
       button.addEventListener('click',() => {
         clearOtherShare();
         otherState.usage = button.dataset.mvnoOtherUsage;
+        if(otherState.usage!=='all')otherState.sort='data-fit';
+        else if(otherState.sort==='data-fit')otherState.sort='recommend';
+        if($('mvno-other-sort'))$('mvno-other-sort').value=otherState.sort;
         otherState.shown = 6;
         document.querySelectorAll('[data-mvno-other-usage]').forEach(item => {
           const selected = item === button;
           item.classList.toggle('active',selected);
           item.setAttribute('aria-pressed',String(selected));
+        });
+        renderOtherPlans();
+      });
+    });
+    document.querySelectorAll('[data-mvno-other-price]').forEach(button=>{
+      button.addEventListener('click',()=>{
+        clearOtherShare();
+        otherState.price=button.dataset.mvnoOtherPrice;
+        otherState.shown=6;
+        document.querySelectorAll('[data-mvno-other-price]').forEach(item=>{
+          const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));
         });
         renderOtherPlans();
       });
@@ -442,9 +450,9 @@
     $('mvno-other-search')?.addEventListener('input',event=>{clearOtherShare();otherState.search=event.target.value.trim();otherState.shown=6;renderOtherPlans();});
     $('mvno-other-reset')?.addEventListener('click',()=>{
       clearOtherShare();
-      Object.assign(otherState,{usage:'all',provider:'all',network:'all',sort:'recommend',search:'',shown:6});
+      Object.assign(otherState,{usage:'all',price:'all',provider:'all',network:'all',sort:'recommend',search:'',shown:6});
       for(const [id,value] of [['mvno-other-provider','all'],['mvno-other-network','all'],['mvno-other-sort','recommend'],['mvno-other-search','']]){const el=$(id);if(el)el.value=value;}
-      document.querySelectorAll('[data-mvno-other-usage]').forEach(b=>{const active=b.dataset.mvnoOtherUsage==='all';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+      document.querySelectorAll('[data-mvno-other-usage],[data-mvno-other-price]').forEach(b=>{const active=(b.dataset.mvnoOtherUsage||b.dataset.mvnoOtherPrice)==='all';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
       renderOtherPlans();
     });
     $('mvno-other-more')?.addEventListener('click',() => {
@@ -637,7 +645,8 @@
       button.setAttribute('aria-pressed', String(active));
     });
     // Narrow the accordion to the clicked provider and plan name so the card is visible.
-    otherState.provider = plan.provider_id; otherState.network = 'all'; otherState.usage = 'all'; otherState.sort = 'recommend';
+    otherState.provider = plan.provider_id; otherState.network = 'all'; otherState.usage = 'all'; otherState.price = 'all'; otherState.sort = 'recommend';
+    document.querySelectorAll('[data-mvno-other-price]').forEach(b=>{const active=b.dataset.mvnoOtherPrice==='all';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
     otherState.search = String(plan.name || '');
     set('mvno-other-provider', plan.provider_id); set('mvno-other-network', 'all'); set('mvno-other-sort', 'recommend'); set('mvno-other-search', otherState.search);
     pressUsage('all');
