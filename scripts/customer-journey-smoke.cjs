@@ -42,6 +42,11 @@ async function wireFixtures(context) {
         const requested=req.postDataJSON();quoteRequests.push(requested);
         if(!mobileAvailable)return route.fulfill({status:503,json:{ok:false},headers:cors});
         data={ok:true,quote:requested?.plan_id==='SKT-XP-969'?{...quote,planFee:33000,monthly:requested.method==='contract'?43598:39894,total24:(requested.method==='contract'?43598:39894)*24}:quote};
+      } else if (url.pathname==='/quote/studyphone') {
+        data={ok:true,meta:{},device:{provider:'KT M모바일',name:'갤럭시 A17 공신폰',model:'SM-A175',retail_price:319000,installment_months:24},items:[
+          {plan:{id:'STUDY-TEST-30',name:'테스트 공신폰 30분',monthly_fee:9000,voice:'30분',sms:'30건',data:'30MB'},quote:{known:true,monthly:23124,months:24,support:0,principal:319000,service:9000,inst:{monthly:14124,fee:19976}}},
+          {plan:{id:'STUDY-TEST-100',name:'테스트 공신폰 100분',monthly_fee:11900,voice:'100분',sms:'100건',data:'30MB'},quote:{known:true,monthly:24696,months:24,support:30000,principal:289000,service:11900,inst:{monthly:12796,fee:18104}}}
+        ]};
       } else if (url.pathname==='/catalog/mvno') {
         data={ok:true,catalog:mvno};
       } else if (url.pathname==='/quote/internet') {
@@ -695,6 +700,38 @@ async function checkBillDiagnosis(browser) {
   } finally {await context.close()}
 }
 
+async function checkStudyphoneSingleConsult(page) {
+  await page.goto(origin+'/rates.html?tab=studyphone',{waitUntil:'domcontentloaded'});
+  const panel=page.locator('[data-panel="studyphone"]');
+  const cards=panel.locator('#studyphone-plan-list .studyphone-plan-card');
+  const apply=panel.locator('[data-store-selected-apply="studyphone"]');
+  await cards.nth(1).waitFor({state:'visible'});
+  await apply.waitFor({state:'visible'});
+  assert.equal(await cards.count(),2);
+  assert.equal(await panel.locator('#studyphone-plan-list .store-apply-btn').count(),0,'상품마다 상담 버튼을 붙이지 않습니다.');
+  assert.equal(await apply.count(),1);
+  assert.equal(await apply.textContent(),'선택한 요금제로 상담신청');
+  await cards.nth(1).click();
+  assert.equal(await panel.locator('#studyphone-plan').inputValue(),'STUDY-TEST-100');
+  assert.equal(await panel.locator('#studyphone-plan-list .studyphone-plan-card.active').count(),1);
+  assert.equal(await panel.locator('#studyphone-total').textContent(),'24,696원');
+  await apply.click();
+  const dialog=page.locator('#store-application-dialog');
+  await dialog.waitFor({state:'visible'});
+  assert.match(await dialog.locator('#store-application-title').textContent(),/테스트 공신폰 100분/);
+  assert.match(await dialog.locator('#store-application-summary').textContent(),/24,696원/);
+  await dialog.locator('#store-application-close').click();
+  assert(await dialog.isHidden());
+  assert.match(await panel.locator('.rate-actions a[href^="tel:"]').getAttribute('href'),/^tel:0513437677$/);
+  assert.match(await panel.locator('.rate-actions a.kakao').getAttribute('href'),/pf\.kakao\.com/);
+  assert.match(await page.locator('#rate-consult-bar .rate-consult-call').getAttribute('href'),/^tel:0513437677$/);
+  assert.match(await page.locator('#rate-consult-bar .rate-consult-kakao').getAttribute('href'),/pf\.kakao\.com/);
+  if(await page.evaluate(()=>matchMedia('(max-width: 600px)').matches)){
+    assert(await page.locator('#rate-consult-bar .rate-consult-call').isVisible());
+    assert(await page.locator('#rate-consult-bar .rate-consult-kakao').isVisible());
+  }
+}
+
 async function main() {
   const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
   try {
@@ -717,6 +754,7 @@ async function main() {
           ['효도폰 가족 공유',()=>checkFamilyShare(page,quoteRequests,setMobileAvailable)],
           ['A18 월요금·조회 실패',()=>checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable)],
           ['기종 기본 요금제',()=>checkBudgetDefaults(page)],
+          ['공신폰 단일 상담 버튼',()=>checkStudyphoneSingleConsult(page)],
           ['알뜰폰 데이터 필터',()=>checkLowData(page)],
           ['상품 비교·이력',()=>checkGrowth(page)],
           ['공식 가입 링크 (비제출)',()=>checkDirectEnrollment(page,directNavigations)],
