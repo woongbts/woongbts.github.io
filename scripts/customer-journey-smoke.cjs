@@ -103,6 +103,7 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert(await page.locator('#mobile-current-compare').isHidden(),'새 견적 금액 없이 월요금 차이를 표시하지 않습니다.');
   assert.equal(await page.locator('#s26-pilot-price').textContent(),'금액 확인 필요');
   assert(await page.locator('#s26-actions').isHidden());
+  assert(await page.locator('#wb-s26-period').isHidden(),'조회 실패 시 총비용을 숨겨야 합니다.');
   setMobileAvailable(true);
   await recovery.getByRole('button',{name:'같은 조건으로 다시 계산'}).click();
   await page.waitForFunction(amount=>document.getElementById('monthly-total')?.textContent.trim()===amount,quotedMonthly.toLocaleString('ko-KR')+'원');
@@ -326,6 +327,13 @@ async function checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable) {
   const payment=page.locator('#mobile-result .quote-payment-terms');
   assert(await payment.isVisible());
   assert(await page.locator('#mobile-result').evaluate(node=>node.querySelector('#mobile-quote-apply').getBoundingClientRect().top<node.querySelector('#mobile-compare').getBoundingClientRect().top),'상담 CTA가 상세 비교보다 먼저 보여야 합니다.');
+  const originalViewport=page.viewportSize();
+  if(originalViewport.width<721)for(const width of [320,375,390]){
+    await page.setViewportSize({width,height:originalViewport.height});
+    const fits=await page.locator('#mobile-result').evaluate(node=>[...node.querySelectorAll('#monthly-total,#mobile-quote-apply,#wb-support-period,#wb-contract-period')].every(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.left>=-1&&r.right<=innerWidth+1;}));
+    assert(fits,'견적 월요금·상담·24개월 비교가 '+width+'px 화면을 벗어나면 안 됩니다.');
+  }
+  await page.setViewportSize(originalViewport);
   const months=page.locator('#installment-months');
   const otherTerm=await months.locator('option').evaluateAll(options=>options.find(o=>o.value&&o.value!=='24')?.value);
   assert(otherTerm);
