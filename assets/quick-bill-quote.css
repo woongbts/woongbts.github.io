@@ -1,0 +1,37 @@
+/* Fast, transparent bill diagnosis and quote hierarchy. No calculation changes. */
+body.rate-page #wb-bill-diagnosis{box-sizing:border-box;margin:12px 0 18px;padding:14px;border:1px solid #a3c6bf;border-radius:14px;background:#f4faf8;color:#173c49;scroll-margin-top:100px}
+#wb-bill-diagnosis h3{font-size:21px;margin:0 0 6px;line-height:1.35}
+#wb-bill-diagnosis p{font-size:16px;line-height:1.5;margin:6px 0}
+#wb-bill-details>summary{display:list-item;font-size:17px;min-height:44px;box-sizing:border-box;padding:10px 12px;background:#0d6960;border-radius:9px;color:#fff;font-weight:850;cursor:pointer}
+#wb-bill-form{display:grid;gap:8px;padding-top:12px;min-width:0}
+#wb-bill-form label{font-size:16px;font-weight:800}
+#wb-bill-form :is(input,select,button){box-sizing:border-box;min-height:46px;max-width:100%;width:100%;border:1px solid #a3c6bf;border-radius:8px;font:inherit;font-size:16px;padding:8px;color:#173c49;background:#fff}
+#wb-bill-form button{background:#0d6960;color:#fff;font-weight:850}
+#wb-bill-form input[aria-invalid=true]{border-color:#a4323b}
+#wb-bill-form small{font-size:14px;line-height:1.5;color:#37565d}
+#wb-bill-form #wb-bill-status:empty,#wb-bill-form #wb-bill-results:empty{display:none}
+#wb-bill-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+#wb-bill-results article{box-sizing:border-box;min-width:0;padding:10px;border:1px solid #c5dcd7;background:#fff;border-radius:9px;overflow-wrap:anywhere}
+#wb-bill-results h4{margin:2px 0 6px;font-size:17px;line-height:1.35}
+#wb-bill-results strong{display:block;font-size:21px;color:#0a635c;line-height:1.4}
+#wb-bill-results article p{font-size:15px;margin:5px 0}
+#wb-bill-form .wb-bill-caveat{font-size:14px;color:#37565d}
+#wb-bill-form .wb-bill-links{display:flex;flex-wrap:wrap;gap:7px 14px}
+#wb-bill-form .wb-bill-links a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:800;color:#0c5b54}
+#wb-bill-form :is(button,input,select,a):focus-visible,#wb-bill-details>summary:focus-visible{outline:2px solid #0b7262;outline-offset:3px}
+body.rate-page #mobile-result .wb-quote-context{margin:4px 0 9px;font-size:16px;font-weight:780;color:inherit;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.wb-period-summary{padding:10px;margin:9px 0;border:1px solid #b6d9d1;border-radius:9px;background:#f4faf8;color:#173c49;overflow-wrap:anywhere}
+.wb-period-summary strong{font-size:17px;color:#0c5b54;line-height:1.5}
+#s26-pilot .wb-period-summary p{margin:5px 0;font-size:15px}
+.wb-period-summary small,.wb-period-caveat{display:block;font-size:14px;line-height:1.5}
+body.rate-page #mobile-compare .wb-compare-period{display:block;margin-top:6px;padding-top:5px;border-top:1px solid #b9cfca;font-size:15px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+body.rate-page :is(.wb-compare-period,.wb-period-summary,.wb-quote-context)[hidden]{display:none!important}
+body.rate-page #mobile-compare .wb-period-caveat{margin:7px 0 0;font-weight:600}
+@media(max-width:720px){
+  body.rate-page #mobile-result.wb-quote-ready .result-breakdown>div:nth-child(n+3){display:none}
+  body.rate-page #mobile-result .quote-payment-terms{margin:7px 0;padding:8px}
+  body.rate-page #mobile-result .wb-quote-preconsent{margin:4px 0}
+  body.rate-page #mobile-result .quote-online{margin:8px 0 12px}
+  body.rate-page #mobile-result .monthly-total-help{line-height:1.45;font-size:15px}
+  body.rate-page #mobile-compare .compare-card{min-width:0}
+}
