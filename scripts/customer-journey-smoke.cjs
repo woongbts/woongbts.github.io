@@ -5,15 +5,20 @@ const {chromium,devices} = require('playwright');
 
 const origin = 'http://127.0.0.1:4173';
 const provider = {id:'FREETKT',name:'프리티 KT',network:'KT'};
+const otherProvider={id:'KTM-TEST',name:'KT M mobile',network:'KT'};
 const mvno = {
-  meta:{},providers:[provider],groups:[],recommendations:{},
+  meta:{},providers:[provider,otherProvider],groups:[],recommendations:{},
   plans:[
     ['FREETKT-TEST-LIGHT','테스트 500MB','500MB',3900],
     ['FREETKT-TEST-THROTTLE','테스트 3GB','3GB+1Mbps 무제한',6500],
     ['FREETKT-TEST-BORDER','테스트 5GB','5GB',10900],
     ['FREETKT-TEST-DAILY','테스트 매일 2GB','매일 2GB',18000],
     ['FREETKT-TEST-UNLIMITED','테스트 무제한','무제한',25000]
-  ].map(([id,name,data,monthly_fee])=>({id,name,data,monthly_fee,provider_id:provider.id,network:'KT',voice:'100분',sms:'100건',...(id==='FREETKT-TEST-THROTTLE'?{promotion_months:6,post_promo_monthly_fee:16500}:{})}))
+  ].map(([id,name,data,monthly_fee])=>({id,name,data,monthly_fee,provider_id:provider.id,network:'KT',voice:'100분',sms:'100건',...(id==='FREETKT-TEST-THROTTLE'?{promotion_months:6,post_promo_monthly_fee:16500}:{})})).concat([
+    ['KTM-TEST-100','M 프리미엄 100GB',39400],
+    ['KTM-TEST-100-MILLI','M 프리미엄 100GB(밀리의서재)',39900],
+    ['KTM-TEST-100-CU','M 프리미엄 100GB(CU 20%할인)',39900]
+  ].map(([id,name,monthly_fee])=>({id,name,data:'100GB+5Mbps 무제한',monthly_fee,provider_id:otherProvider.id,network:'KT',voice:'무제한',sms:'기본 제공'})))
 };
 const quotedMonthly = 88765;
 const quote = {known:true,monthly:quotedMonthly,total24:quotedMonthly*24,planFee:55000,price:900000,support:300000,principal:600000,service:55000,contractDiscount:13750,inst:{monthly:33765,fee:8000}};
@@ -513,6 +518,45 @@ async function checkDirectEnrollment(page,directNavigations) {
   console.log('Direct enrollment PASS: catalog/card price pairs, plan IDs and exact GET route; no live provider request or submission');
 }
 
+async function checkOtherPlanShare(page) {
+  await page.goto(origin+'/rates.html?tab=mvno#mvno-other-feature',{waitUntil:'domcontentloaded'});
+  const list=page.locator('#mvno-other-results');
+  const variants=list.locator('.mvno-other-card[data-provider-id="KTM-TEST"]');
+  await page.locator('#mvno-other-provider option[value="KTM-TEST"]').waitFor({state:'attached'});
+  await page.locator('#mvno-other-provider').selectOption('KTM-TEST');
+  await variants.first().waitFor({state:'visible'});
+  assert.equal(await variants.count(),3);
+  const chosen=list.locator('[data-plan-id="KTM-TEST-100-MILLI"]');
+  const copy=chosen.getByRole('button',{name:'M 프리미엄 100GB(밀리의서재) 링크 복사'});
+  await page.evaluate(()=>{navigator.clipboard.writeText=async value=>{window.wbCopiedPlan=value;};});
+  await copy.click();
+  await chosen.getByText('링크가 복사됐어요. 카카오톡·문자에 붙여넣으세요.').waitFor();
+  const shared=new URL(await page.evaluate(()=>window.wbCopiedPlan));
+  assert.equal(shared.origin,origin);
+  assert.deepEqual(Object.fromEntries(shared.searchParams),{tab:'mvno',otherPlan:'KTM-TEST-100-MILLI',otherProvider:'KTM-TEST'});
+  await page.goto(shared.href,{waitUntil:'domcontentloaded'});
+  await chosen.waitFor({state:'visible'});
+  assert.equal(await list.locator('.mvno-other-card').count(),1);
+  assert.match(await chosen.locator('.other-readable-price').innerText(),/39,900원/);
+  assert.equal(await chosen.locator('.mvno-other-plan-apply').count(),1);
+  assert.equal(await chosen.locator('.mvno-other-plan-visit').count(),1);
+  assert.equal(await chosen.locator('a[href="tel:0513437677"]').count(),1);
+  await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw Error('denied');};document.execCommand=()=>false;});
+  await copy.click();
+  const manual=chosen.getByRole('textbox',{name:'공유할 요금제 링크'});
+  await manual.waitFor({state:'visible'});
+  assert.equal(await manual.inputValue(),shared.href);
+  assert(await chosen.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}),'공유 카드가 화면 너비를 벗어납니다.');
+  await page.locator('#mvno-other-reset').click();
+  assert.equal(await variants.count(),3);
+  assert(!new URL(page.url()).searchParams.has('otherPlan'));
+  shared.searchParams.set('otherPlan','KTM-TEST-MISSING');
+  await page.goto(shared.href,{waitUntil:'domcontentloaded'});
+  await page.getByText(/공유받은 요금제를 찾을 수 없습니다/).waitFor();
+  assert.equal(await list.locator('.mvno-other-card').count(),0,'없는 상품으로 들어올 경우 다른 상품을 대신 표시하지 않습니다.');
+  console.log('MVNO card share PASS: exact variant, clipboard, manual fallback, removed product, reset, existing actions');
+}
+
 async function checkSearchDeepLink(page) {
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   await page.locator('#wb-search-open').click();
@@ -757,6 +801,7 @@ async function main() {
           ['기종 기본 요금제',()=>checkBudgetDefaults(page)],
           ['공신폰 단일 상담 버튼',()=>checkStudyphoneSingleConsult(page)],
           ['알뜰폰 데이터 필터',()=>checkLowData(page)],
+          ['알뜰폰 상품 개별 링크',()=>checkOtherPlanShare(page)],
           ['상품 비교·이력',()=>checkGrowth(page)],
           ['공식 가입 링크 (비제출)',()=>checkDirectEnrollment(page,directNavigations)],
           ['검색 견적 연결',()=>checkSearchDeepLink(page)],
