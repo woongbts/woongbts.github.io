@@ -439,6 +439,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
   body.has-mobile-quote-bar .rate-content{padding-bottom:135px}
 }
 </style>
+<link rel="stylesheet" href="/assets/quick-bill-quote.css?v=20261229-1">
 </head>
 <body class="rate-page">
   <header class="rate-top">
@@ -487,6 +488,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
     </dl>
     <p>매장 추가지원금은 이 견적에 포함하지 않았어요. 제휴카드와 가족·인터넷 결합도 미반영이에요.</p>
     <p>가입 전 요금제 유지 여부·기간, 필수 부가서비스의 가입·유지 기간과 월 비용, 중도 변경·해지 시 위약금 또는 지원금 반환 여부를 확인해 드립니다.</p>
+    <section class="wb-period-summary" id="wb-s26-period" hidden aria-label="24개월 총비용 비교"><strong id="wb-s26-period-diff"></strong><p id="wb-s26-period-values"></p><small>같은 기종·요금제를 24개월 유지하는 예상치 · 할부이자 포함, 선택 혜택·변경 후 요금 제외</small></section>
     <p id="s26-quote-not-ready">선택한 조건으로 금액을 확인 중이에요. 조건은 위에서 바꿀 수 있어요.</p>
     <button type="button" id="s26-recovery" hidden>다시 계산 안내 보기</button>
   </div>
@@ -714,18 +716,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
             <div class="rate-card rate-result" id="mobile-result">
               <span class="result-label">예상 월 납부액</span>
               <strong id="monthly-total">—</strong>
-              <section class="mobile-compare result-method-compare" id="mobile-compare" aria-live="polite">
-                <div class="compare-head"><div><strong>할인방식 바로 비교</strong><span>같은 기종·요금제에서 공시지원금과 선택약정의 월 납부액을 비교하세요.</span></div><b id="compare-best">조건을 선택해 주세요</b></div>
-                <div class="compare-grid">
-                  <button type="button" class="compare-card" id="compare-support-card" data-method="support">
-                    <span>공시지원금</span><strong id="compare-support-monthly">—</strong><small>예상 월 납부액</small><i id="compare-support-benefit">지원금 —</i>
-                  </button>
-                  <button type="button" class="compare-card" id="compare-contract-card" data-method="contract">
-                    <span>선택약정 25%</span><strong id="compare-contract-monthly">—</strong><small>예상 월 납부액</small><i id="compare-contract-benefit">월 할인 —</i>
-                  </button>
-                </div>
-                <div class="compare-diff" id="compare-diff">기종과 요금제를 선택하면 두 방식의 차이를 한눈에 비교합니다.</div>
-              </section>
+              <p class="wb-quote-context" id="wb-quote-context" hidden></p>
               <div class="result-breakdown">
                 <div><span>월 단말금 · 할부이자 포함</span><b id="device-monthly">—</b></div>
                 <div><span>월 통신요금</span><b id="service-monthly">—</b></div>
@@ -736,6 +727,31 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
                 <div><span>복지할인</span><b id="welfare-view">미적용</b></div>
 
               </div>
+              <div class="quote-payment-terms" aria-label="기기값 할부와 요금제 유지기간">
+                <div><span>기기값 할부기간</span><strong id="mobile-payment-term">기기값을 나눠 내는 기간</strong></div>
+                <div><span>요금제 유지기간</span><strong>가입 전 적용 여부·기간 안내</strong></div>
+                <p>할부기간만큼 같은 요금제를 써야 한다는 뜻은 아니에요.</p>
+              </div>
+              <p class="wb-quote-preconsent"><a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000119098&amp;YN=1" target="_blank" rel="noopener noreferrer">이동통신 판매점 사전승낙서 확인 <span aria-hidden="true">↗</span></a></p>
+              <p class="monthly-total-help">월 단말기 할부금 + 월 통신요금 · 매장 추가지원금·결합·카드 미반영. 필수 부가서비스와 위약금은 가입 전 확인해 드립니다.</p>
+              <section id="mobile-online-application" class="quote-online" aria-label="휴대폰 견적 온라인 접수" hidden>
+                <strong>전화·카톡 없이 온라인 접수</strong>
+                <p>지금 본 조건을 그대로 보내면 매장에서 재고와 최종 조건을 확인해 드려요.</p>
+                <button type="button" id="mobile-quote-apply">이 견적으로 상담신청</button>
+              </section>
+              <section class="mobile-compare result-method-compare" id="mobile-compare" aria-live="polite">
+                <div class="compare-head"><div><strong>할인방식 바로 비교</strong><span>같은 기종·요금제에서 공시지원금과 선택약정의 월 납부액·24개월 총비용을 비교하세요.</span></div><b id="compare-best">조건을 선택해 주세요</b></div>
+                <div class="compare-grid">
+                  <button type="button" class="compare-card" id="compare-support-card" data-method="support">
+                    <span>공시지원금</span><strong id="compare-support-monthly">—</strong><small>예상 월 납부액</small><i id="compare-support-benefit">지원금 —</i><span class="wb-compare-period" id="wb-support-period" hidden></span>
+                  </button>
+                  <button type="button" class="compare-card" id="compare-contract-card" data-method="contract">
+                    <span>선택약정 25%</span><strong id="compare-contract-monthly">—</strong><small>예상 월 납부액</small><i id="compare-contract-benefit">월 할인 —</i><span class="wb-compare-period" id="wb-contract-period" hidden></span>
+                  </button>
+                </div>
+                <div class="compare-diff" id="compare-diff">기종과 요금제를 선택하면 두 방식의 차이를 한눈에 비교합니다.</div>
+                <small class="wb-period-caveat" id="wb-period-caveat">24개월 할부 기준 · 같은 요금제와 할인조건 유지 시 예상치. 중간 요금제 변경·결합·추가지원금·카드·부가서비스 제외.</small>
+              </section>
               <section class="wb-result-extra" id="wb-result-extra" aria-label="월 납부액에 포함되지 않은 선택 혜택">
                 <p class="wb-benefit-note">선택 혜택 · 위 월요금에 미포함</p>
                 <div class="wb-benefit-grid">
@@ -786,13 +802,6 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
                 </details>
                 </div>
               </section>
-              <p class="wb-quote-preconsent"><a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000119098&amp;YN=1" target="_blank" rel="noopener noreferrer">이동통신 판매점 사전승낙서 확인 <span aria-hidden="true">↗</span></a></p>
-              <p class="monthly-total-help">월 단말기 할부금 + 월 통신요금 · 제휴카드 미반영</p>
-              <section id="mobile-online-application" class="quote-online" aria-label="휴대폰 견적 온라인 접수" hidden>
-                <strong>전화·카톡 없이 온라인 접수</strong>
-                <p>지금 본 조건을 그대로 보내면 매장에서 재고와 최종 조건을 확인해 드려요.</p>
-                <button type="button" id="mobile-quote-apply">이 견적으로 상담신청</button>
-              </section>
               <details class="calc-explain" id="calc-explain">
                 <summary>왜 이 금액인가요?</summary>
                 <div class="calc-explain-grid">
@@ -833,11 +842,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
                   <p id="mobile-current-bill-scope">월 납부액만 비교해요. 남은 기기 할부 원금·위약금·결합 할인 변경은 별도로 확인해 주세요. 입력한 금액은 저장하거나 전송하지 않아요.</p>
                 </div>
               </details>
-              <div class="quote-payment-terms" aria-label="기기값 할부와 요금제 유지기간">
-                <div><span>기기값 할부기간</span><strong id="mobile-payment-term">기기값을 나눠 내는 기간</strong></div>
-                <div><span>요금제 유지기간</span><strong>가입 전 적용 여부·기간 안내</strong></div>
-                <p>할부기간만큼 같은 요금제를 써야 한다는 뜻은 아니에요.</p>
-              </div><button type="button" id="customer-quote-preview" class="customer-quote-preview" hidden>고객용 견적서 보기 <span aria-hidden="true">↗</span></button>
+              <button type="button" id="customer-quote-preview" class="customer-quote-preview" hidden>고객용 견적서 보기 <span aria-hidden="true">↗</span></button>
               <p class="quote-amount-note">예상 금액에는 매장 추가지원금과 가족·인터넷 결합을 포함하지 않아요. 금액이 아직 표시되지 않으면 조건을 다시 계산하거나 문의해 주세요.</p>
               <section class="rate-quote-choice" id="mobile-quote-choice" hidden aria-label="휴대폰 견적 다음 단계">
                 <strong id="mobile-total-24"></strong>
@@ -947,6 +952,26 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
 
         <section class="rate-panel" data-panel="mvno">
           <div class="rate-panel-head"><div><span class="eyebrow">알뜰폰 · 후불</span><h2>통신사와 요금제를 선택</h2></div><span class="updated" id="mvno-updated">데이터 기준 확인 중</span></div>
+          <section class="wb-bill-diagnosis" id="wb-bill-diagnosis" aria-labelledby="wb-bill-title">
+            <h3 id="wb-bill-title">30초 통신비 절약 진단</h3>
+            <p>쓰던 폰은 그대로. 지금 요금과 데이터 사용량에 맞는 온라인 특가 요금제를 비교해 보세요.</p>
+            <details id="wb-bill-details"><summary>내 통신비 진단하기</summary>
+              <form id="wb-bill-form">
+                <label for="wb-bill-carrier">현재 통신사 (선택)</label>
+                <select id="wb-bill-carrier"><option value="">잘 모르겠어요</option><option value="SKT">SKT</option><option value="KT">KT</option><option value="LG U+">LG U+</option><option value="mvno">알뜰폰</option></select>
+                <label for="wb-bill-current">현재 월 통신요금 (선택)</label>
+                <input id="wb-bill-current" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="예: 55,000원" aria-describedby="wb-bill-help">
+                <small id="wb-bill-help">기기값 할부금, 인터넷 요금, 일회성 금액은 빼고 입력해 주세요.</small>
+                <label for="wb-bill-data">한 달 기본 데이터 사용량</label>
+                <select id="wb-bill-data"><option value="">잘 모르겠어요</option><option value="1">1GB 이하 · 통화·카톡 위주</option><option value="5">1~5GB · 와이파이 위주</option><option value="10">5~10GB</option><option value="20">10~20GB</option><option value="50">20~50GB</option><option value="100">50~100GB</option><option value="200">100~200GB</option><option value="more">200GB 초과</option></select>
+                <button type="submit" id="wb-bill-run">내 조건으로 요금제 비교</button>
+                <p id="wb-bill-status" role="status"></p>
+                <div id="wb-bill-results" aria-live="polite"></div>
+                <p class="wb-bill-caveat">이야기모바일 온라인 특가 중 기본 데이터가 충분한 후보만 표시합니다. 전체 통신사 최저가 보장은 아니에요. 같은 통신망도 사업자 변경 시 번호이동이 필요할 수 있습니다. 남은 약정·결합 할인·통화량·문자·유심비·가입조건은 별도로 확인해 주세요. 입력한 내용은 저장하거나 전송하지 않아요.</p>
+                <div class="wb-bill-links"><a href="/direct/#plans-section">온라인 특가 전체 보기 →</a><a href="#mvno-other-feature">매장 상담 요금제 전체 비교 ↓</a></div>
+              </form>
+            </details>
+          </section>
           <section id="mvno-online-choose" aria-labelledby="mvno-online-title">
             <h3 id="mvno-online-title">알뜰폰 온라인 개통신청</h3>
             <p>가입하실 알뜰폰 통신사를 선택하세요.</p>
@@ -1306,7 +1331,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
   <script src="assets/quote-handoff.js?v=20261227-quote-sheet1" defer></script>
   <script src="/assets/plan-eligibility.js?v=20261208-budget1" defer></script>
 <script src="/assets/mvno-api-bridge.min.js?v=20261208-eyagi1" defer></script><script src="/assets/mvno-display.js?v=20261209-qos-hide-empty" defer></script><script src="/assets/studyphone-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/wired-master.js?v=20261021-lgutv3-1"></script>
-<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261207-recovery1" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261211-condition-edit1" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261227-quote-sheet1" defer></script>
+<script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261229-cost24" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261211-condition-edit1" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261227-quote-sheet1" defer></script>
 <script src="/assets/direct-checkout.js?v=20261217-benefits1" defer></script><script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261226-kids-conversion1" defer></script>
 <script src="/assets/funnel-observer.js?v=20261209-growth1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261221-search-reveal1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/naver-booking.js?v=20261221-plan3btn1" defer></script><script src="/assets/store-applications.js?v=20261221-plan3btn1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
@@ -1333,6 +1358,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
     if (trigger) trigger.click();
   }, { once: true });
 </script>
-<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261221-search-ai1" defer></script><script src="/assets/growth-journey.js?v=20261209-recent-scoped" defer></script><script src="/assets/savings-20261209.js?v=2" defer></script></body>
+<dialog id="wb-search-dialog" aria-labelledby="wb-search-title"><div class="wb-search-panel"><div class="wb-search-head"><h2 id="wb-search-title">웅비통신 통합검색</h2><button type="button" id="wb-search-close" aria-label="검색 닫기">닫기 ×</button></div><form id="wb-search-form" role="search"><label for="wb-search-input">기종·요금제·렌탈 상품 검색</label><input type="search" id="wb-search-input" placeholder="예: S26, 알뜰폰, 정수기" autocomplete="off"><button type="submit">검색</button></form><p id="wb-search-status" role="status"></p><div id="wb-search-filters" aria-label="검색 결과 분류"></div><div id="wb-search-results"></div></div></dialog><script src="/assets/store-search.js?v=20261221-search-ai1" defer></script><script src="/assets/growth-journey.js?v=20261209-recent-scoped" defer></script><script src="/assets/savings-20261209.js?v=2" defer></script><script src="/assets/quick-bill-quote.js?v=20261229-1" defer></script>
+</body>
 </html>
 
