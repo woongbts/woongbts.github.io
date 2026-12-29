@@ -345,22 +345,6 @@
     row.append(consult,visit,phone);
     return {row,consult,visit,phone};
   }
-  function decorateStudyphone(){
-    const list=$('studyphone-plan-list'); if(!list)return;
-    [...list.querySelectorAll(':scope > .studyphone-plan-card')].forEach(card=>{
-      if(card.dataset.storeWrapped)return;
-      card.dataset.storeWrapped='1';
-      const wrap=document.createElement('div');wrap.className='store-studyphone-item';
-      card.before(wrap);wrap.append(card);
-      const apply=makeApplyButton('이 상품 상담 요청');
-      apply.addEventListener('click',event=>{
-        event.preventDefault();event.stopPropagation();
-        card.click();
-        setTimeout(()=>openApplication(studyphoneContext(card.dataset.studyphonePlan)),50);
-      });
-      wrap.append(apply);
-    });
-  }
   function decorateMvno(){
     document.querySelectorAll('.mvno-recommend-card').forEach(card=>{
       const actions=card.querySelector('.mvno-recommend-actions');
@@ -610,7 +594,7 @@
         actionRow.visit.addEventListener('click',()=>{actionRow.visit.dataset.bookingProductId='prepaid:'+($('prepaid-plan')?.value||'');});
         button=actionRow.consult;
       }else{
-        button=makeApplyButton('상담 요청하기');
+        button=makeApplyButton(category==='studyphone'?'선택한 요금제로 상담신청':'상담 요청하기');
         button.addEventListener('click',()=>{
           const ctx=getContext();
           if(!ctx){alert('먼저 상품이나 요금제를 선택해 주세요.');return}
@@ -632,7 +616,7 @@
     });
   }
   function decorateAll(){
-    decorateMobile();decorateStudyphone();decorateMvno();decorateInternet();addSelectedApplyButtons();renderPrepaidProducts();
+    decorateMobile();decorateMvno();decorateInternet();addSelectedApplyButtons();renderPrepaidProducts();
   }
 
   function revealInternetStep(){
