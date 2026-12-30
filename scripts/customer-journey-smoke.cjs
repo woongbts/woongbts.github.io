@@ -724,6 +724,50 @@ async function checkRentInstall(page) {
   await dialog.getByRole('button',{name:'신청서 닫기'}).click();
 }
 
+async function checkMobileEntryModes(browser) {
+  const context=await browser.newContext({viewport:{width:375,height:812},deviceScaleFactor:1,serviceWorkers:'block'});
+  try {
+    const {blockedForms}=await wireFixtures(context);
+    const page=await context.newPage();
+    for(const width of [320,375,390,1280]){
+      await page.setViewportSize({width,height:width===1280?900:812});
+      await page.goto(origin+'/rates.html?tab=mobile',{waitUntil:'domcontentloaded'});
+      const entry=page.locator('#mobile-easy-intro');
+      const direct=entry.locator('[data-mobile-mode="direct"]'),quick=entry.locator('[data-mobile-mode="quick"]'),purpose=entry.locator('[data-mobile-mode="purpose"]');
+      await entry.waitFor({state:'visible'});
+      await page.locator('#direct-mobile-grid').waitFor({state:'visible'});
+      assert.equal(await entry.locator('.wb-mobile-entry-primary > button').count(),2);
+      assert.match(await direct.textContent(),/기종으로 찾기/);
+      assert.match(await quick.textContent(),/월 예산으로 찾기/);
+      const layout=await entry.evaluate(e=>{
+        const buttons=[...e.querySelectorAll('.wb-mobile-entry-primary button')];
+        const boxes=buttons.map(b=>b.getBoundingClientRect());
+        const els=[...buttons,...buttons.flatMap(b=>[...b.querySelectorAll('strong,small')]),e.querySelector('.wb-mobile-entry-secondary')];
+        return {fits:els.every(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.left>=-1&&r.right<=innerWidth+1&&n.scrollWidth<=n.clientWidth+2}),sameRow:Math.abs(boxes[0].top-boxes[1].top)<2,touch:boxes.every(r=>r.height>=64),beforeSecondary:boxes.every(r=>r.bottom<=e.querySelector('.wb-mobile-entry-secondary').getBoundingClientRect().top+1),beforeConsult:e.getBoundingClientRect().bottom<=document.querySelector('.mobile-consult-entry').getBoundingClientRect().top+1};
+      });
+      assert(Object.values(layout).every(Boolean),'primary entry layout '+width+'px: '+JSON.stringify(layout));
+      assert.equal(await direct.getAttribute('aria-pressed'),'true');
+      assert(await page.locator('#purpose-recommend').isHidden());
+      await quick.click();await page.locator('#quick-recommend').waitFor({state:'visible'});
+      assert(await page.locator('#direct-mobile-grid').isHidden());
+      assert.equal(await quick.getAttribute('aria-pressed'),'true');
+      assert(await page.locator('#quick-budget').isVisible());
+      await purpose.click();await page.locator('#purpose-recommend').waitFor({state:'visible'});
+      assert(await page.locator('#quick-recommend').isHidden());
+      assert(await page.locator('[data-purpose-category="senior"]').isVisible());
+      assert.equal(await purpose.getAttribute('aria-pressed'),'true');
+      await direct.click();await page.locator('#direct-mobile-grid').waitFor({state:'visible'});
+      assert(await page.locator('#purpose-recommend').isHidden());
+      assert(await page.locator('#device-browser').isVisible());
+      assert.equal(await direct.getAttribute('aria-pressed'),'true');
+      console.log('Mobile entry modes PASS '+width+'px');
+    }
+    await page.goto(origin+'/rates.html?tab=mobile&purpose=kids',{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>!document.getElementById('purpose-recommend').hidden&&document.querySelector('[data-purpose-category="kids"]').classList.contains('active'));
+    assert.deepEqual(blockedForms,[]);
+  } finally {await context.close();}
+}
+
 async function checkMobileQuickPaths(browser) {
   const context=await browser.newContext({viewport:{width:320,height:640},deviceScaleFactor:1,isMobile:true,hasTouch:true,serviceWorkers:'block'});
   try {
@@ -904,6 +948,7 @@ async function checkStudyphoneSingleConsult(page) {
 async function main() {
   const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
   try {
+    await checkMobileEntryModes(browser);
     await checkMobileQuickPaths(browser);
     await require('./home-forensic-header-smoke.cjs')(browser);
     await checkBillDiagnosis(browser);

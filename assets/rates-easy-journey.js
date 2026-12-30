@@ -2,13 +2,12 @@
   'use strict';
   const byId=id=>document.getElementById(id);
   const easy=byId('mobile-easy-intro');
-  const advanced=byId('mobile-easy-advanced');
   const section=byId('purpose-recommend');
   const result=byId('purpose-results');
   const resultButton=byId('mobile-easy-see-results');
   const resultStatus=byId('mobile-easy-result-status');
-  if(!easy||!advanced||!section||!result||!resultButton)return;
-  const stages=[...easy.querySelectorAll('.mobile-easy-steps li')];
+  if(!easy||!section||!result||!resultButton)return;
+  const modes=[...easy.querySelectorAll('[data-mobile-mode]')];
   const label={senior:'효도폰',kids:'키즈폰',value:'가성비폰',premium:'프리미엄폰'};
   const params=new URLSearchParams(location.search);
   const seniorPanel=byId('senior-phone-kind');
@@ -75,14 +74,6 @@
   let waiting=false;
   let observer=null;
   const current=()=>document.querySelector('[data-purpose-category].active')?.dataset.purposeCategory||params.get('purpose')||'senior';
-  function activeStep(n){
-    stages.forEach((el,index)=>{
-      const current=index+1===n;
-      el.classList.toggle('is-current',current);
-      if(current)el.setAttribute('aria-current','step');
-      else el.removeAttribute('aria-current');
-    });
-  }
   function syncStep(){
     const active=label[current()]||'휴대폰';
     const choice=document.querySelector('#mobile-easy-result-guide .mobile-easy-current');
@@ -98,7 +89,6 @@
     const go=()=>{
       waiting=false;
       resultButton.disabled=false;
-      activeStep(3);
       resultStatus.textContent='마음에 드는 상품 아래의 ‘상담 신청하기’를 눌러주세요.';
       result.scrollIntoView({behavior:'smooth',block:'start'});
     };
@@ -129,7 +119,6 @@
     const type=btn.dataset.seniorType;
     if(!PHONE_KINDS.includes(type)||type===seniorType)return;
     seniorType=type;
-    activeStep(2);
     filterSeniorCards();
     syncStep();
     window.dispatchEvent(new CustomEvent('woongbi:senior-phone-type-change',{detail:{type}}));
@@ -137,28 +126,24 @@
   }));
   resultButton.addEventListener('click',scrollToResult);
   section.querySelectorAll('[data-purpose-category]').forEach(btn=>btn.addEventListener('click',()=>{
-    activeStep(2);window.setTimeout(()=>{filterSeniorCards();syncStep();},100);
+    window.setTimeout(()=>{filterSeniorCards();syncStep();},100);
     try{window.woongbiTrackConversion?.('rate_calculator_start',{category:'mobile',product_id:'purpose:'+btn.dataset.purposeCategory})}catch{}
   }));
   ['purpose-carrier','purpose-join','purpose-pension'].forEach(id=>byId(id)?.addEventListener('change',()=>{
-    activeStep(2);syncStep();
+    syncStep();
   }));
-  result.addEventListener('click',event=>{
-    if(event.target.closest('.store-apply-btn'))activeStep(3);
-  });
   observer=new MutationObserver(()=>{filterSeniorCards();syncStep();});
   observer.observe(result,{childList:true,subtree:false});
-  if(params.get('mode')==='direct')advanced.open=true;
-  document.querySelectorAll('[data-mobile-mode]').forEach(btn=>btn.addEventListener('click',()=>{
-    if(btn.dataset.mobileMode!=='purpose')advanced.open=true;
-    else {
-      activeStep(1);
-      section.scrollIntoView({behavior:'smooth',block:'start'});
-    }
-  }));
-  if(params.get('purpose')){
-    activeStep(2);
-  }else activeStep(1);
+  // Mirror the existing calculator's mode state, including deep links.
+  const syncModes=()=>modes.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.classList.contains('active'))));
+  const modeObserver=new MutationObserver(syncModes);
+  modes.forEach(btn=>{
+    modeObserver.observe(btn,{attributes:true,attributeFilter:['class']});
+    btn.addEventListener('click',()=>{
+      if(btn.dataset.mobileMode==='purpose')section.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  syncModes();
   filterSeniorCards();
   syncStep();
   // Preserve the regular full calculator; this is only a simple entry point.
