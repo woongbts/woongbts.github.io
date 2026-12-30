@@ -49,12 +49,12 @@
       (!device?.value?device:plan)?.focus?.();
       return;
     }
-    const apply=byId('mobile-form')?.querySelector('[data-store-mobile-apply]');
+    const apply=window.WoongbiStoreApplication?.openMobileSelected;
     if(!apply){
       status.textContent='상담 신청창을 불러오지 못했습니다. 아래 기존 상담 버튼이나 매장 전화를 이용해 주세요.';
       return;
     }
-    apply.click(); // Reuse the existing privacy-consent-guarded consultation flow.
+    apply(); // Reuse the existing privacy-consent-guarded consultation flow.
     const dialog=byId('store-application-dialog');
     if(!dialog?.open){
       status.textContent='상담 신청창을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.';

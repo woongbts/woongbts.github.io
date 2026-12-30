@@ -30,4 +30,5 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           curl --fail --retry 6 --retry-connrefused --silent --show-error http://127.0.0.1:4173/ -o /dev/null
+          node scripts/mobile-term-comparison-smoke.cjs
           node scripts/customer-journey-smoke.cjs

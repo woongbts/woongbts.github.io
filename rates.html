@@ -440,6 +440,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
 }
 </style>
 <link rel="stylesheet" href="/assets/quick-bill-quote.css?v=20261229-planlink1">
+<link rel="stylesheet" href="/assets/mobile-term-comparison.css?v=20261230-1">
 </head>
 <body class="rate-page">
   <header class="rate-top">
@@ -722,7 +723,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
                 <div><span>월 통신요금</span><b id="service-monthly">—</b></div>
                 <div><span id="principal-label">단말 할부원금</span><b id="principal">—</b></div>
 
-                <div><span>총 할부이자 · 연 5.9%</span><b id="installment-fee">—</b></div>
+                <div><span>총 할부이자 · 연 5.9%<small id="wb-interest-average"></small></span><b id="installment-fee">—</b></div>
                 <div><span id="plan-discount-label">요금 할인</span><b id="plan-discount-view">—</b></div>
                 <div><span>복지할인</span><b id="welfare-view">미적용</b></div>
 
@@ -733,11 +734,29 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
                 <p>할부기간만큼 같은 요금제를 써야 한다는 뜻은 아니에요.</p>
               </div>
               <p class="wb-quote-preconsent"><a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000119098&amp;YN=1" target="_blank" rel="noopener noreferrer">이동통신 판매점 사전승낙서 확인 <span aria-hidden="true">↗</span></a></p>
-              <p class="monthly-total-help">월 단말기 할부금 + 월 통신요금 · 매장 추가지원금·결합·카드 미반영. 필수 부가서비스와 위약금은 가입 전 확인해 드립니다.</p>
+              <p class="monthly-total-help">월 단말기 할부금 + 월 통신요금 · 매장 추가지원금·결합·카드 미반영. 필수 부가서비스 가입 강요 없음(상품별 가입 조건은 상담 시 별도 안내). 6개월 유지 후 지원금 차액정산 면제 조건을 충족하면 요금제 하향 가능하며, 개통 시점 약정·전산 조건을 확인합니다.</p>
+
+              <section class="rate-quote-choice" id="mobile-quote-choice" hidden aria-label="휴대폰 견적 다음 단계">
+                <strong id="mobile-total-24"></strong>
+                <p>카드 미적용 예상 견적입니다. 매장 추가지원금·결합·요금제 유지기간·부가서비스는 상담에서 확인해요.</p>
+                <div class="rate-quote-choice-links"><button type="button" class="primary" data-rate-quote-action="kakao" data-rate-kind="mobile">견적 복사하고 카톡 상담</button><button type="button" class="secondary" data-rate-quote-action="visit" data-rate-kind="mobile">방문 예약</button></div>
+                <small id="mobile-quick-quote-status" role="status"></small>
+                <small>통신업 16년 · 만덕 한자리 7년째 · 개통 후 데이터 이전 상담</small>
               <section id="mobile-online-application" class="quote-online" aria-label="휴대폰 견적 온라인 접수" hidden>
                 <strong>전화·카톡 없이 온라인 접수</strong>
                 <p>지금 본 조건을 그대로 보내면 매장에서 재고와 최종 조건을 확인해 드려요.</p>
                 <button type="button" id="mobile-quote-apply">이 견적으로 상담신청</button>
+              </section>
+                <a class="wb-quote-phone" href="tel:0513437677" data-rate-quote-action="phone" data-rate-kind="mobile">전화 상담</a>
+              </section>
+              <section id="wb-term-comparison" aria-labelledby="wb-term-title" hidden>
+                <h3 id="wb-term-title">6개월 후 요금제 하향 시뮬레이션 · 3사 비교</h3>
+                <p>초기 요금제 6개월 유지 후, 매장 비교 기준 SKT 45,000원 · KT 50,000원 · LG U+ 47,000원 이상 등록 일반 요금제로 변경한다고 가정합니다.</p>
+                <div id="wb-term-summary"></div>
+                <p id="wb-term-status" role="status"></p>
+                <div id="wb-term-carriers"></div>
+                <small>다른 통신사는 현재 월 기본료와 가장 가까운 등록 일반 요금제 기준으로 비교하며 제공량·혜택은 다를 수 있어요. 하향 가능한 더 저렴한 등록 요금제가 없으면 기존 요금제를 유지합니다.</small>
+                <small>공시지원금·24개월 할부 · 개통 후 180일(가입 조건에 따라 181일) 경과 및 지원금 차액정산 면제 조건 충족 가정. 위약금·추가지원금·카드·결합·복지·부가서비스 제외. 실제 변경 가능 요금제·차액정산 및 추가지원금 조건은 개통 시점 약정·전산에서 반드시 확인합니다.</small>
               </section>
               <section class="mobile-compare result-method-compare" id="mobile-compare" aria-live="polite">
                 <div class="compare-head"><div><strong>할인방식 바로 비교</strong><span>같은 기종·요금제에서 공시지원금과 선택약정의 월 납부액·24개월 총비용을 비교하세요.</span></div><b id="compare-best">조건을 선택해 주세요</b></div>
@@ -844,13 +863,7 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
               </details>
               <button type="button" id="customer-quote-preview" class="customer-quote-preview" hidden>고객용 견적서 보기 <span aria-hidden="true">↗</span></button>
               <p class="quote-amount-note">예상 금액에는 매장 추가지원금과 가족·인터넷 결합을 포함하지 않아요. 금액이 아직 표시되지 않으면 조건을 다시 계산하거나 문의해 주세요.</p>
-              <section class="rate-quote-choice" id="mobile-quote-choice" hidden aria-label="휴대폰 견적 다음 단계">
-                <strong id="mobile-total-24"></strong>
-                <p>카드 미적용 예상 견적입니다. 매장 추가지원금·결합·요금제 유지기간·부가서비스는 상담에서 확인해요.</p>
-                <div class="rate-quote-choice-links"><button type="button" class="primary" data-rate-quote-action="kakao" data-rate-kind="mobile">견적 복사하고 카톡 열기</button><button type="button" class="secondary" data-rate-quote-action="visit" data-rate-kind="mobile">방문 예약</button><a class="phone" href="tel:0513437677" data-rate-quote-action="phone" data-rate-kind="mobile">전화 상담</a></div>
-                <small id="mobile-quick-quote-status" role="status"></small>
-                <small>통신업 16년 · 만덕 한자리 7년째 · 개통 후 데이터 이전 상담</small>
-              </section>
+
               <section class="rate-quote-choice" id="mobile-quote-recovery" hidden aria-label="휴대폰 견적 다시 계산">
                 <strong>자동 계산을 불러오지 못했어요</strong>
                 <p>선택한 조건은 그대로예요. 다시 계산하거나 금액 없이 선택조건만 카톡으로 복사할 수 있어요.</p>
@@ -859,12 +872,14 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
               </section>
               <p id="calc-summary">통신사, 가입유형, 할인방식, 기종, 요금제를 선택하면 자동으로 계산됩니다.</p>
               <div class="quote-condition-note"><strong>금액과 함께 확인해 주세요</strong><p>월 납부액은 단말기 할부금과 통신요금의 합계입니다. 할부금에는 연 5.9% 기준 이자가 포함됩니다. 선택한 복지할인은 자격 확인이 필요하며, 가족·인터넷 결합과 매장 추가지원금은 이 휴대폰 계산에 포함하지 않습니다.</p><p>가입 전 요금제 유지 여부·기간, 필수 부가서비스의 가입·유지 기간과 월 비용, 중도 변경·해지 시 위약금 또는 지원금 반환 여부를 확인해 드립니다.</p></div>
+              <details class="wb-quote-more-tools"><summary>견적 복사·공유 및 기타 상담 방법</summary>
               <div class="quote-tools">
                 <button type="button" id="copy-quote">견적 복사</button>
                 <button type="button" id="share-quote">견적 공유</button>
                 <button type="button" class="primary" id="consult-quote">다른 상담 방법 보기</button>
                 <small id="quote-action-status" aria-live="polite"></small>
               </div>
+              </details>
               <p class="quote-next-step">카카오톡 상담은 견적을 복사한 뒤 채팅창에 붙여넣어 주세요. 전화 상담은 선택한 기종·요금제와 아래 견적번호를 함께 말씀해 주세요.</p>
               <section class="quote-memory" id="quote-memory">
                 <div class="quote-memory-head">
@@ -1341,15 +1356,15 @@ body.rate-page #mobile-result > :is(#calc-explain,#mobile-device-compare-disclos
   <script src="/assets/plan-eligibility.js?v=20261208-budget1" defer></script>
 <script src="/assets/mvno-api-bridge.min.js?v=20261208-eyagi1" defer></script><script src="/assets/mvno-display.js?v=20261229-data-buckets" defer></script><script src="/assets/studyphone-api-bridge.min.js?v=20261001-1" defer></script><script src="/assets/wired-master.js?v=20261021-lgutv3-1"></script>
 <script src="/assets/internet-api-bridge.min.js?v=20261021-lgutv3-1" defer></script><script src="/assets/quote-api-bridge.min.js?v=20261229-cost24" defer></script><script src="/assets/plan-recommend-api-bridge.min.js?v=20261104-readable" defer></script><script src="/assets/recommend-api-bridge.min.js?v=20261211-condition-edit1" defer></script><script src="assets/mobile-cards.js?v=20261103-minimum-conditions1" defer></script><script src="assets/rates.min.js?v=20261229-data-buckets" defer></script>
-<script src="/assets/direct-checkout.js?v=20261217-benefits1" defer></script><script src="/assets/quote-advice.js?v=20261205-won1" defer></script>
+<script src="/assets/direct-checkout.js?v=20261217-benefits1" defer></script><script src="/assets/quote-advice.js?v=20261205-won1" defer></script><script src="/assets/mobile-term-comparison.js?v=20261230-1" defer></script>
 <script src="/assets/kids-promos-data.js?v=20261226-kids-conversion1" defer></script>
-<script src="/assets/funnel-observer.js?v=20261209-growth1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261221-search-reveal1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/naver-booking.js?v=20261221-plan3btn1" defer></script><script src="/assets/store-applications.js?v=20261229-studyphone-single1" defer></script><script src="/assets/store-extra-benefits.js?v=20261012-1" defer></script>
+<script src="/assets/funnel-observer.js?v=20261209-growth1" defer></script><script src="/assets/internet-ui.min.js?v=20261207-payment1" defer></script><script src="/assets/rates-deeplink.js?v=20261221-search-reveal1" defer></script><script src="/assets/studyphone-share-fix.js?v=20261028-1" defer></script><script src="/assets/rates-easy-journey.js?v=20261104-readable" defer></script><script src="/assets/senior-a17-first.js?v=20261109-a18" defer></script><script src="/assets/naver-booking.js?v=20261221-plan3btn1" defer></script><script src="/assets/store-applications.js?v=20261230-termcompare2" defer></script><script src="/assets/store-extra-benefits.js?v=20261230-consolidated1" defer></script>
   <script src="assets/ai-chat.min.js?v=20261221-ai-search1" defer></script>
 
   <div class="mobile-quote-bar" id="mobile-quote-bar" hidden>
     <div class="mobile-quote-bar-value"><span>현재 예상 월 납부액</span><strong id="mobile-quote-bar-total">—</strong></div>
     <button type="button" id="mobile-quote-detail">상세</button>
-    <button type="button" class="primary" id="mobile-quote-online-bar">신청</button>
+    <button type="button" class="primary" id="mobile-quote-online-bar">상담</button>
   </div>
   <nav class="rate-consult-bar" id="rate-consult-bar" aria-label="전화·카톡 상담">
     <a class="rate-consult-call" href="tel:0513437677">전화 상담 <strong>051-343-7677</strong></a>

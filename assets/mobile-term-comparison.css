@@ -1,0 +1,27 @@
+/* Scoped to the handset quote: other categories and existing visual tone stay intact. */
+body.rate-page #wb-term-comparison{box-sizing:border-box;min-width:0;padding:12px;margin:14px 0;background:#f4faf8;border:1px solid #b9dcd8;border-radius:14px;color:#173c49;overflow-wrap:anywhere}
+body.rate-page #wb-term-comparison[hidden]{display:none!important}
+#wb-term-comparison h3{font-size:18px;margin:0 0 6px;color:#144e4a}
+#wb-term-comparison p,#wb-term-comparison small{font-size:14px;line-height:1.55;margin:6px 0;display:block;word-break:keep-all;overflow-wrap:anywhere}
+#wb-term-summary{border:1px solid #b9dcd8;border-radius:10px;background:white;padding:10px;margin:8px 0}
+#wb-term-comparison dl{display:grid;gap:5px;margin:6px 0}
+#wb-term-comparison dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid #dce6e5}
+#wb-term-comparison dt,#wb-term-comparison dd{font-size:14px;margin:0;min-width:0;line-height:1.35}
+#wb-term-comparison dd{font-weight:850;text-align:right;color:#0d5e55;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#wb-term-summary dl>div:nth-child(2){background:#e8f6ef;border-radius:6px;padding:6px}
+#wb-term-carriers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px}
+#wb-term-carriers .wb-term-carrier{min-width:0;border:1px solid #b9dcd8;background:white;border-radius:10px;padding:9px;box-sizing:border-box}
+#wb-term-carriers .wb-term-carrier.is-selected{border:2px solid #0e756c}
+#wb-term-comparison h4{margin:0;color:#174b57;font-size:16px}
+#wb-term-carriers dl>div:last-child{background:#e8f6ef;border-radius:6px;padding:5px;}
+#mobile-result #mobile-quote-choice .rate-quote-choice-links{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+#mobile-result #mobile-quote-choice .rate-quote-choice-links>button{min-width:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+#mobile-result #mobile-quote-choice #mobile-online-application{border:0;background:transparent;margin:8px 0 0;padding:0}
+#mobile-result #mobile-quote-choice #mobile-online-application p,#mobile-result #mobile-quote-choice #mobile-online-application strong{font-size:13px;line-height:1.4;margin:2px 0}
+#mobile-result #mobile-quote-choice #mobile-quote-apply{background:white;color:#185b5b;border:1px solid #b9dcd8;font-size:14px;font-weight:700;min-height:44px;margin-top:5px}
+#mobile-result #mobile-quote-choice .wb-quote-phone{display:inline-block;padding:8px 0;min-height:44px;font-weight:700;color:#185b5b}
+#wb-interest-average{font-size:.9em;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:720px){#wb-term-carriers{grid-template-columns:minmax(0,1fr)}#wb-term-comparison{padding:10px}#wb-term-comparison dl>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#mobile-result #mobile-quote-choice .rate-quote-choice-links>button{font-size:15px!important;padding:8px 6px!important}}
+@media(min-width:1000px){#wb-term-carriers{grid-template-columns:repeat(3,minmax(0,1fr))}#wb-term-carriers dl>div{grid-template-columns:minmax(0,1fr)}#wb-term-carriers dd{text-align:left}}
+@media(max-width:720px){body.rate-page #mobile-result.wb-quote-ready .result-breakdown>div:has(#installment-fee){display:flex;align-items:center;gap:8px}#wb-interest-average{display:block;font-size:13px}}
+#mobile-result .wb-quote-more-tools>summary{cursor:pointer;font-size:14px;font-weight:700;color:#185b5b;margin:8px 0;min-height:30px}

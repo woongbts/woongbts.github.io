@@ -182,7 +182,7 @@
     const total24=mobileTotal24(monthly);
     return {
       category:'mobile',product_id:'mobile:'+provider+':'+model.value+':'+plan.value,
-      product_name:selectedText('device-select')||'휴대폰',provider,monthly,gift:null,visitReturn:mobileVisitURL($('carrier')?.value,model.value,plan.value,$('join-type')?.value,$('discount-method')?.value,$('installment-months')?.value,$('welfare-type')?.value),detail:[detail,total24===null?'':'24개월 예상 총액 '+total24.toLocaleString('ko-KR')+'원 (현재 요금제 유지 가정 · 카드 미적용)'].filter(Boolean).join(' · ')
+      product_name:selectedText('device-select')||'휴대폰',provider,monthly,gift:null,visitReturn:mobileVisitURL($('carrier')?.value,model.value,plan.value,$('join-type')?.value,$('discount-method')?.value,$('installment-months')?.value,$('welfare-type')?.value),detail:[detail,total24===null?'':'24개월 예상 총액 '+total24.toLocaleString('ko-KR')+'원 (현재 요금제 유지 가정 · 카드 미적용)',window.WoongbiTermComparison?.quoteLine?.()||''].filter(Boolean).join(' · ')
     };
   }
   function purposeMobileContext(card){
@@ -532,21 +532,6 @@
     return button;
   }
   function decorateMobile(){
-    const host=$('mobile-form');
-    if(host && !host.querySelector('[data-store-mobile-apply]')){
-      const button=makeApplyButton('이 조건으로 상담신청');
-      button.dataset.storeMobileApply='1';
-      button.type='button';
-      button.addEventListener('click',()=>{
-        const ctx=selectedMobileContext();
-        if(!ctx){alert('휴대폰 기종과 요금제를 먼저 선택해 주세요.');return;}
-        openApplication(ctx);
-      });
-      const trust=document.createElement('small');
-      trust.className='store-apply-trust';
-      trust.textContent='접수만으로 개통·결제되지 않습니다. 실제 가입 조건은 매장에서 확인합니다.';
-      host.append(button,visitButton(selectedMobileContext),trust);
-    }
     const container=$('purpose-results');
     if(container)container.querySelectorAll('.purpose-card').forEach(card=>{
       if(card.querySelector('[data-store-purpose-apply]'))return;
@@ -724,9 +709,12 @@
 
   // Other site components may hand off a selected product to the same
   // secure, consent-gated form; no PII is put in query strings.
-  window.WoongbiStoreApplication={open:openApplication};
+  window.WoongbiStoreApplication={open:openApplication,openMobileSelected:()=>{const ctx=selectedMobileContext();if(!ctx)return false;openApplication(ctx);return true;}};
   function mobileTotal24(monthly){
-    return monthly!=null&&Number.isFinite(monthly)&&$('installment-months')?.value==='24'?monthly*24:null;
+    const api=window.WoongbiQuoteApi,state=api?.state?.(),status=api?.status?.();
+    if(monthly==null||!state||!status?.ready||state.months!==24||!['device_id','plan_id','join_type','method','months','welfare_type'].every(k=>state[k]===status.state?.[k]))return null;
+    const q=api.getCurrent?.(state.method),total=q?.total24;
+    return q?.known===true&&Number(q.monthly)===monthly&&total!=null&&total!==''&&Number.isSafeInteger(Math.round(Number(total)))&&Number(total)>=0?Math.round(Number(total)):null;
   }
   const quoteFallbacks=new WeakMap();
   function clearQuoteFallback(status){
@@ -802,7 +790,7 @@
       else refresh();
     };
     $('mobile-quote-apply')?.addEventListener('click',open);
-    sticky?.addEventListener('click',open);
+    sticky?.addEventListener('click',()=>{const card=$('mobile-quote-choice');if(card&&!card.hidden)card.scrollIntoView({behavior:'auto',block:'center'});else refresh();});
     const fields=['carrier','device-select','plan-select','join-type','discount-method','installment-months','welfare-type'];
     document.addEventListener('change',event=>{if(fields.includes(event.target?.id))refresh();});
     for(const event of ['woongbi:quote-ready','woongbi:quote-unavailable','woongbi:quote-api-loaded','woongbi:quote-recovery-change'])window.addEventListener(event,refresh);
