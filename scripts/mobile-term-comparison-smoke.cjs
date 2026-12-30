@@ -33,6 +33,16 @@ const device='SKT-XD-3033',plan='SKT-XP-2926';
   assert.equal(await page.locator('#mobile-form [data-store-mobile-apply],#mobile-form .store-visit-btn').count(),0);
   assert.equal(await page.locator('#mobile-quote-choice [data-rate-quote-action="kakao"]').count(),1);
   assert.equal(await page.locator('#mobile-quote-choice [data-rate-quote-action="visit"]').count(),1);
+  const help=page.locator('#mobile-result > .monthly-total-help'),trust=page.locator('#mobile-quote-choice .wb-quote-trust');
+  await trust.waitFor({state:'visible'});
+  assert.match(await help.textContent(),/공식 기준가.*비교 기준 상한선.*더 낮아질 수 있습니다.*차액정산 면제 조건 충족 시/);
+  assert.match(await page.locator('#mobile-quote-choice > p').textContent(),/성지 미끼 조건 없이 실제 총액/);
+  assert.deepEqual(await trust.locator('li').allTextContents(),[
+    '부가서비스·제휴카드 강요 0원 · 기기 반납 조건 없음',
+    '개통 후 6개월(181일 기준) 요금제 하향 타이밍 안내',
+    '1인 대표 직접 개통 · 데이터·카톡 이전 · 만덕 한자리 7년째'
+  ]);
+  assert.equal(await trust.evaluate(e=>e.nextElementSibling?.classList.contains('rate-quote-choice-links')),true,'trust block directly before consultation CTA');
   await page.locator('#mobile-quote-apply').waitFor({state:'visible'});
   assert.match(await page.evaluate(()=>window.WoongbiTermComparison.quoteLine()),/71,500원.*1,860,000원/);
   const matches=await page.locator('#wb-term-carriers .wb-term-carrier').evaluateAll(nodes=>nodes.map(e=>({carrier:e.dataset.carrier,txt:e.innerText})));console.log('375px cards',matches);
@@ -40,6 +50,17 @@ const device='SKT-XD-3033',plan='SKT-XP-2926';
     await page.setViewportSize({width,height:812});
     const layout=await root.evaluate(e=>{const elems=[e,...e.querySelectorAll('article,dt,dd')];const w=innerWidth;return {fits:elems.every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=w+1&&n.scrollWidth<=n.clientWidth+2}),tops:[...e.querySelectorAll('article')].map(n=>n.getBoundingClientRect().top)}});
     assert(layout.fits,`comparison overflow on ${width}px`);if(width===1280)assert.equal(new Set(layout.tops).size,1,'3 columns on desktop');
+    const trustLayout=await trust.evaluate(e=>{
+      const box=e.getBoundingClientRect();
+      return {fits:[e,...e.querySelectorAll('li,span')].every(n=>{
+        const r=n.getBoundingClientRect();return r.width>0&&r.left>=box.left-1&&r.right<=box.right+1&&r.left>=-1&&r.right<=innerWidth+1&&n.scrollWidth<=n.clientWidth+2;
+      }), wrapping:[...e.querySelectorAll('li span')].map(n=>{
+        const range=document.createRange();range.selectNodeContents(n);const rects=[...range.getClientRects()];
+        return {lines:rects.length,allWithin:rects.every(r=>r.left>=box.left-1&&r.right<=box.right+1)};
+      }),beforeCTA:box.bottom<=e.nextElementSibling.getBoundingClientRect().top+1};
+    });
+    assert(trustLayout.fits&&trustLayout.beforeCTA&&trustLayout.wrapping.every(r=>r.lines>0&&r.allWithin),`trust badge wrapping at ${width}px: ${JSON.stringify(trustLayout)}`);
+    if(width===375)console.log('375px trust badges PASS',JSON.stringify(trustLayout));
   }
   await page.setViewportSize({width:375,height:812});
   await page.locator('#mobile-quote-apply').click();await page.locator('#store-application-dialog[open]').waitFor();await page.locator('#store-application-close').click();
