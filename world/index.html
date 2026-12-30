@@ -32,15 +32,15 @@ html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse 70% 35% at 50% 0%,#e4edf8 0%,transparent 90%),linear-gradient(#f7f9fd,#fff 64%,#f6f8fc);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{-webkit-tap-highlight-color:transparent}
 .page{width:min(704px,calc(100% - 32px));margin:0 auto;padding:26px 0 42px}
-.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:linear-gradient(138deg,#173d63 0%,#102b4c 48%,#09192e 100%);padding:37px 26px 35px;text-align:center;color:white;box-shadow:0 22px 42px rgba(18,43,72,.16)}
+.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:linear-gradient(138deg,#173d63 0%,#102b4c 48%,#09192e 100%);padding:27px 26px 25px;text-align:center;color:white;box-shadow:0 22px 42px rgba(18,43,72,.16)}
 .hero:before{content:"";position:absolute;z-index:-1;inset:-60% -40% auto auto;width:95%;aspect-ratio:1;border:1px solid rgba(234,197,131,.21);border-radius:50%;transform:rotate(-24deg)}
 .hero:after{content:"";position:absolute;z-index:-1;right:-14%;bottom:-83%;width:85%;aspect-ratio:1;border:1px solid rgba(234,197,131,.18);border-radius:50%}
 .stars{position:absolute;inset:0;z-index:-1;opacity:.38;pointer-events:none;background-image:radial-gradient(circle at 13% 24%,#fae3ab 1px,transparent 2px),radial-gradient(circle at 86% 32%,#f6dcaa 1px,transparent 2px),radial-gradient(circle at 78% 79%,#b3d9ec 1px,transparent 2px),radial-gradient(circle at 22% 84%,#e9d7b6 1px,transparent 2px)}
-.eyebrow{margin:0 0 14px;color:#e8c989;font-size:.8125rem;font-weight:800;letter-spacing:.15em}
-.planet{display:inline-grid;place-items:center;width:70px;height:70px;border:1px solid rgba(234,197,131,.38);background:rgba(255,255,255,.08);border-radius:23px;font-size:2.2rem;box-shadow:0 8px 32px rgba(0,0,0,.1);margin-bottom:13px}
-.hero h1{margin:0;color:#fff;font-size:clamp(2rem,6vw,2.75rem);font-weight:900;letter-spacing:-.075em}
-.hero-lead{margin:15px 0 0;color:#e3eaf2;font-size:1.04rem;font-weight:500;line-height:1.8}
-.formula{display:inline-block;max-width:100%;margin:22px 0 0;padding:10px 14px;border:1px solid rgba(234,197,131,.38);border-radius:999px;color:#f2dfb9;background:rgba(5,17,32,.24);font-size:.84rem;font-weight:750;line-height:1.6}
+.eyebrow{margin:0 0 10px;color:#e8c989;font-size:.8125rem;font-weight:800;letter-spacing:.15em}
+.planet{display:inline-grid;place-items:center;width:56px;height:56px;border:1px solid rgba(234,197,131,.38);background:rgba(255,255,255,.08);border-radius:18px;font-size:1.8rem;box-shadow:0 8px 32px rgba(0,0,0,.1);margin-bottom:8px}
+.hero h1{margin:0;color:#fff;font-size:clamp(1.8rem,5.5vw,2.4rem);font-weight:900;letter-spacing:-.075em}
+.hero-lead{margin:10px 0 0;color:#e3eaf2;font-size:1rem;font-weight:500;line-height:1.55}
+.formula{display:inline-block;max-width:100%;margin:14px 0 0;padding:8px 12px;border:1px solid rgba(234,197,131,.38);border-radius:999px;color:#f2dfb9;background:rgba(5,17,32,.24);font-size:.84rem;font-weight:750;line-height:1.6}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:29px 4px 16px}
 .section-head h2{margin:0;font-size:1.3rem;letter-spacing:-.045em;color:#152e4d}
 .section-head p{margin:0;color:var(--muted);font-size:.85rem}
@@ -75,7 +75,7 @@ a{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){.home-links a{transition:none}.home-links a:hover{transform:none}}
 .foot{text-align:center;color:#8390a0;font-size:.8125rem;line-height:1.7;margin:23px 8px 0}
 .foot+.foot{margin-top:5px}
-@media(max-width:560px){.page{width:calc(100% - 26px);padding-top:13px}.hero{border-radius:23px;padding:30px 17px 29px}.hero-lead{font-size:.97rem}.formula{font-size:.8125rem}.section-head{margin-top:25px}.cards{grid-template-columns:1fr;gap:10px}.card{min-height:83px;padding:12px 15px;border-radius:16px}.mark{flex-basis:50px;width:50px;height:50px;border-radius:14px}.copy strong{font-size:1.05rem}.copy small{font-size:.8125rem}.about{margin-top:20px;padding:17px}.section-head h2{font-size:1.2rem}}
+@media(max-width:560px){.page{width:calc(100% - 26px);padding-top:13px}.hero{border-radius:23px;padding:20px 17px 19px}.planet{width:50px;height:50px;border-radius:16px;font-size:1.65rem}.hero-lead{font-size:.94rem}.formula{font-size:.8125rem}.section-head{margin-top:25px}.cards{grid-template-columns:1fr;gap:10px}.card{min-height:83px;padding:12px 15px;border-radius:16px}.mark{flex-basis:50px;width:50px;height:50px;border-radius:14px}.copy strong{font-size:1.05rem}.copy small{font-size:.8125rem}.about{margin-top:20px;padding:17px}.section-head h2{font-size:1.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 
 /* Woongbi Direct hub entry */
@@ -145,7 +145,7 @@ a{-webkit-tap-highlight-color:transparent}
 <div class="stars" aria-hidden="true"></div>
 <p class="eyebrow">WELCOME TO WOONGBI WORLD</p>
 <div class="planet" aria-hidden="true">🌎</div>
-<h1 id="world-title">웅비월드</h1><p style="font-size:1rem;font-weight:700;margin:8px 0 0">신웅비의 작은 온라인 세상.</p>
+<h1 id="world-title">웅비월드</h1><p style="font-size:1rem;font-weight:700;margin:5px 0 0">신웅비의 작은 온라인 세상.</p>
 <p class="hero-lead">2019년부터 부산 만덕동에서 웅비통신을 운영하는 신웅비입니다. 통신업 경력 16년 이상, 국가공인 디지털포렌식 전문가 2급. 배우로 활동하며 라이브 방송으로도 소통합니다.</p>
 <p class="formula">웅비통신 + 웅비렌탈 + 웅비다이렉트 + 웅비포렌식 = 웅비월드 🌎</p>
 <p style="font-size:.9rem;margin:8px 0 0">통신을 넘어, 데이터까지.</p></section>
