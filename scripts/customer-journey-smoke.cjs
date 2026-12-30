@@ -326,8 +326,12 @@ async function checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable) {
   const card=root.locator('.device-browser-card').filter({has:page.locator('a.device-browser-calc[href*="d=SKT-XD-3065"][href*="p=SKT-XP-969"]')});
   await card.waitFor({state:'visible'});
   assert.equal(await card.count(),1,'SKT A18 + T플랜 세이브 카드를 정확히 한 건 표시해야 합니다.');
-  await card.scrollIntoViewIfNeeded();
-  await card.locator('.device-browser-monthly strong').getByText('39,894원',{exact:true}).waitFor();
+  // Trigger the lazy card quote with the exact price region in the viewport.
+  // A full-height mobile card may already be partly visible, so scrolling
+  // the card itself isn't sufficient to reliably exercise IntersectionObserver.
+  const amount=card.locator('.device-browser-monthly strong');
+  await amount.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+  await amount.getByText('39,894원',{exact:true}).waitFor();
   assert(await card.locator('.device-browser-facts').isHidden(),'기기값은 펼치기 전에는 보이지 않습니다.');
   assert(Number.parseFloat(await card.locator('.device-browser-monthly strong').evaluate(el=>getComputedStyle(el).fontSize))>=26);
   assert(Number.parseFloat(await card.locator('.device-browser-plan').evaluate(el=>getComputedStyle(el).fontSize))>=16);
