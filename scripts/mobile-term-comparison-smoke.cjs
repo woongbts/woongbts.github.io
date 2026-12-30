@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const plans=require('../data/plans.json').mobile_plans;
 const origin='http://127.0.0.1:4173';
-const device='SKT-XD-3021',plan='SKT-XP-2926';
+const device='SKT-XD-3033',plan='SKT-XP-2926';
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.WB_CHROMIUM?{executablePath:process.env.WB_CHROMIUM}:{}),args:['--no-sandbox']});
  try{
@@ -33,7 +33,7 @@ const device='SKT-XD-3021',plan='SKT-XP-2926';
   assert.equal(await page.locator('#mobile-form [data-store-mobile-apply],#mobile-form .store-visit-btn').count(),0);
   assert.equal(await page.locator('#mobile-quote-choice [data-rate-quote-action="kakao"]').count(),1);
   assert.equal(await page.locator('#mobile-quote-choice [data-rate-quote-action="visit"]').count(),1);
-  assert(await page.locator('#mobile-quote-apply').isVisible());
+  await page.locator('#mobile-quote-apply').waitFor({state:'visible'});
   assert.match(await page.evaluate(()=>window.WoongbiTermComparison.quoteLine()),/71,500원.*1,860,000원/);
   const matches=await page.locator('#wb-term-carriers .wb-term-carrier').evaluateAll(nodes=>nodes.map(e=>({carrier:e.dataset.carrier,txt:e.innerText})));console.log('375px cards',matches);
   for(const width of [320,375,390,1280]){
@@ -45,7 +45,7 @@ const device='SKT-XD-3021',plan='SKT-XP-2926';
   await page.locator('#mobile-quote-apply').click();await page.locator('#store-application-dialog[open]').waitFor();await page.locator('#store-application-close').click();
   await page.locator('#discount-method').selectOption('contract');await page.waitForFunction(()=>document.getElementById('wb-term-status')?.textContent.includes('별도의 비교'));assert.equal(await page.evaluate(()=>window.WoongbiTermComparison.quoteLine()),'');
   const term=page.locator('#installment-months');const alternative=await term.locator('option').evaluateAll(o=>o.find(x=>x.value&&x.value!=='24')?.value);assert(alternative);await term.selectOption(alternative);await root.waitFor({state:'hidden'});
-  assert.equal(blocked,0,'no real application requests');assert(requests.some(q=>q.device_id==='KT-XD-3022'&&q.method==='support'));assert(requests.some(q=>q.device_id==='LG-XD-3023'&&q.method==='support'));
+  assert.equal(blocked,0,'no real application requests');assert(requests.some(q=>q.device_id==='KT-XD-3034'&&q.method==='support'));assert(requests.some(q=>q.device_id==='LG-XD-3035'&&q.method==='support'));
   console.log('PASS: exact 24-month server totals, 3 matching variants, 320/375/390/1280px, CTA and mode guard');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
