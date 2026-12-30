@@ -143,7 +143,7 @@ async function checkS26(page, quoteRequests, setMobileAvailable) {
   assert.match(await page.locator('#mobile-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=1$/);
   assert.match(await page.locator('.studyphone-result .wb-quote-preconsent a').getAttribute('href'),/[?&]YN=2$/);
   assert(await page.locator('#mobile-form').isHidden());
-  assert(await page.locator('#mobile-result > #monthly-total + #wb-quote-context + .result-breakdown + .quote-payment-terms + .wb-quote-preconsent + .monthly-total-help + #mobile-online-application + #mobile-compare + #wb-result-extra').count());
+  assert(await page.locator('#mobile-result > #monthly-total + #wb-quote-context + .result-breakdown + .quote-payment-terms + .wb-quote-preconsent + .monthly-total-help + #mobile-quote-choice + #wb-term-comparison + #mobile-compare + #wb-result-extra').count());
   assert.match(await pilot.locator('#wb-s26-period-diff').textContent(),/24개월 총비용이 같아요/);
   const quoteTools=page.locator('#mobile-result > #wb-result-extra + #calc-explain + #mobile-device-compare-disclosure + #mobile-current-compare');
   assert.equal(await quoteTools.count(),1);
