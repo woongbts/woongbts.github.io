@@ -374,8 +374,8 @@ async function checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable) {
   await root.waitFor({state:'visible'});
   await root.locator('#device-browser-search').fill('A18');
   await card.waitFor({state:'visible'});
-  await card.scrollIntoViewIfNeeded();
-  await card.locator('.device-browser-monthly strong').getByText('금액 확인 필요',{exact:true}).waitFor();
+  await amount.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+  await amount.getByText('금액 확인 필요',{exact:true}).waitFor();
   assert(quoteRequests.slice(outageMark).some(q=>q.device_id===device&&q.plan_id==='SKT-XP-969'&&q.join_type==='번호이동'&&q.method==='support'&&q.months===24&&q.welfare_type==='none'),'실제 A18 견적 요청의 실패 상태를 표시해야 합니다.');
   setMobileAvailable(true);
   console.log('A18 card PASS: exact model/plan, verified fixture amount and unavailable state');
