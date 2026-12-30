@@ -7,11 +7,14 @@ const assert=require('node:assert/strict');
  const testCases=[
   {name:'desktop',width:1280,height:900,mobile:false},
   {name:'iPhone',width:390,height:844,mobile:true},
+  {name:'iPhone 375',width:375,height:812,mobile:true},
   {name:'small Android',width:360,height:780,mobile:true}
  ];
  try{
   for(const target of testCases){
    const context=await browser.newContext({viewport:{width:target.width,height:target.height},deviceScaleFactor:1,serviceWorkers:'block'});
+   // This UI smoke reads only the local fixture site and never sends production traffic.
+   await context.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:4173'?route.continue():route.abort());
    const page=await context.newPage();
    await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
    await page.locator('#home-order-choices strong').first().waitFor();
@@ -132,18 +135,26 @@ const assert=require('node:assert/strict');
    await page.locator('#home-self-compare').waitFor({state:'hidden'});
    const serviceButtons=await page.locator('.service-card .service-links a').evaluateAll(nodes=>nodes.map(node=>{
      const st=getComputedStyle(node),box=node.getBoundingClientRect();
-     return {bg:st.backgroundColor,color:st.color,height:box.height,left:box.left,right:box.right,href:node.getAttribute('href')};
+     return {bg:st.backgroundColor,color:st.color,height:box.height,left:box.left,right:box.right,href:node.getAttribute('href'),card:node.closest('.service-card').id||'service-rental'};
    }));
-   assert.equal(serviceButtons.length,10,target.name+' ten consultation action links');
-   for(const href of ['/forensic/','/forensic/#certificate']){
-     assert.ok(serviceButtons.some(x=>x.href===href),target.name+' forensic action missing: '+href);
-   }
+   // Each service keeps its actual destinations. The added forensic Kakao link
+   // is the third action on that card, not an accidental duplicate.
+   const expectedActions={
+     'service-mobile':['/rates.html','tel:0513437677'],
+     'service-mvno':['/rates.html?tab=mvno&src=home-service-mvno','tel:0513437677'],
+     'service-internet':['/rates.html?tab=internet&src=home-popular','#faq'],
+     'service-rental':['/rental/','/rental/?ai=1'],
+     'service-forensic':['/forensic/','https://pf.kakao.com/_wxfGkX/chat','/forensic/#certificate']
+   };
+   const actualActions={};
+   for(const item of serviceButtons)(actualActions[item.card]??=[]).push(item.href);
+   assert.deepEqual(actualActions,expectedActions,target.name+' all service cards expose their expected distinct destinations');
    serviceButtons.forEach(x=>{
      assert.ok(x.bg!=='rgba(0, 0, 0, 0)' && x.bg!=='rgb(255, 255, 255)',target.name+' service action has a fill');
      assert.ok(x.height>=44,target.name+' action is tall enough: '+JSON.stringify(x));
      assert.ok(x.left>=-3 && x.right<=target.width+3,target.name+' action fits: '+JSON.stringify(x));
    });
-   console.log('PASS',target.name,target.width+'px: 3 colored entry actions, 10 direct product links, 10 service actions and 12 typography regions');
+   console.log('PASS',target.name,target.width+'px: 3 colored entry actions, 10 direct product links, 11 service actions and 12 typography regions');
    await context.close();
   }
  }finally{
