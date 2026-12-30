@@ -709,7 +709,7 @@
 
   // Other site components may hand off a selected product to the same
   // secure, consent-gated form; no PII is put in query strings.
-  window.WoongbiStoreApplication={open:openApplication};
+  window.WoongbiStoreApplication={open:openApplication,openMobileSelected:()=>{const ctx=selectedMobileContext();if(!ctx)return false;openApplication(ctx);return true;}};
   function mobileTotal24(monthly){
     const api=window.WoongbiQuoteApi,state=api?.state?.(),status=api?.status?.();
     if(monthly==null||!state||!status?.ready||state.months!==24||!['device_id','plan_id','join_type','method','months','welfare_type'].every(k=>state[k]===status.state?.[k]))return null;
