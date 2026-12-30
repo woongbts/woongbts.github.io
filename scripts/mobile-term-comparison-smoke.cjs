@@ -43,6 +43,9 @@ const device='SKT-XD-3033',plan='SKT-XP-2926';
     '1인 대표 직접 개통 · 데이터·카톡 이전 · 만덕 한자리 7년째'
   ]);
   assert.equal(await trust.evaluate(e=>e.nextElementSibling?.classList.contains('rate-quote-choice-links')),true,'trust block directly before consultation CTA');
+  const reason=page.locator('#mobile-quote-choice .wb-quote-kakao-reason');
+  assert.equal(await reason.textContent(),'재고 · 오늘 추가할인 · 결합 여부를 한 번에 확인해 드려요.');
+  assert(await reason.evaluate(e=>e.previousElementSibling?.classList.contains('rate-quote-choice-links')));
   await page.locator('#mobile-quote-apply').waitFor({state:'visible'});
   assert.match(await page.evaluate(()=>window.WoongbiTermComparison.quoteLine()),/71,500원.*1,860,000원/);
   const matches=await page.locator('#wb-term-carriers .wb-term-carrier').evaluateAll(nodes=>nodes.map(e=>({carrier:e.dataset.carrier,txt:e.innerText})));console.log('375px cards',matches);
@@ -60,6 +63,8 @@ const device='SKT-XD-3033',plan='SKT-XP-2926';
       }),beforeCTA:box.bottom<=e.nextElementSibling.getBoundingClientRect().top+1};
     });
     assert(trustLayout.fits&&trustLayout.beforeCTA&&trustLayout.wrapping.every(r=>r.lines>0&&r.allWithin),`trust badge wrapping at ${width}px: ${JSON.stringify(trustLayout)}`);
+    const reasonFits=await reason.evaluate(e=>{const r=e.getBoundingClientRect(),p=e.previousElementSibling.getBoundingClientRect();return r.width>0&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=p.bottom-1&&e.scrollWidth<=e.clientWidth+2});
+    assert(reasonFits,'quote explanation fits below CTA at '+width+'px');
     if(width===375)console.log('375px trust badges PASS',JSON.stringify(trustLayout));
   }
   await page.setViewportSize({width:375,height:812});

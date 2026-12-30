@@ -12,7 +12,16 @@ for(const [name,src] of [['guided journey',guided],['secure application',apply]]
  new vm.Script(src,{filename:name});
 }
 assert.match(html,/id="mobile-easy-intro"/);
-assert.match(html,/id="mobile-easy-advanced"/);
+const entry=html.match(/<section class="mobile-easy-intro"[\s\S]*?<\/section>/)?.[0];
+assert.ok(entry,'primary mobile entry');
+const primary=entry.match(/<div class="wb-mobile-entry-primary"[\s\S]*?<\/div>/)?.[0];
+assert.ok(primary,'two primary ways visible without disclosure');
+assert.deepEqual([...primary.matchAll(/data-mobile-mode="([^"]+)"/g)].map(m=>m[1]),['direct','quick']);
+assert.match(primary,/기종으로 찾기/);
+assert.match(primary,/월 예산으로 찾기/);
+assert.match(entry,/<button[^>]+class="wb-mobile-entry-secondary"[^>]+data-mobile-mode="purpose"/);
+assert.doesNotMatch(entry,/mobile-easy-steps|<details/);
+assert.match(guided,/syncModes/);
 assert.match(html,/id="mobile-easy-result-guide"/);
 assert.match(html,/id="mobile-easy-see-results"/);
 assert.match(html,/data-purpose-category="senior"/);

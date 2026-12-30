@@ -2,10 +2,24 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const code=fs.readFileSync('assets/rates.min.js','utf8');
 assert.equal(code,fs.readFileSync('src/rates.js','utf8'),'source/deployed calculator drift');
-const fn=code.slice(code.indexOf('function wbMvnoUnderFive'),code.indexOf('function yt()'));
-const low=new Function(fn+'return wbMvnoUnderFive;')();
-for(const label of ['500MB','3GB+1Mbps 무제한','4.5GB','0GB'])assert(low({data:label}),label);
-for(const label of ['5GB','매일 2GB','2GB/일','2GB 매일','3GB+매일 2GB','무제한',''])assert(!low({data:label}),label);
+// Exercise the deployed data-bucket helper, not an extracted function removed by the shared filter refactor.
+const vm=require('node:vm');
+const ctx={window:{}};
+vm.runInNewContext(fs.readFileSync('assets/mvno-display.js','utf8'),ctx);
+const display=ctx.window.WoongbiMvnoDisplay;
+assert.equal(typeof display.matchesDataBucket,'function');
+assert(code.includes('window.WoongbiMvnoDisplay.matchesDataBucket(e,$.data)'),'calculator uses the deployed data-bucket helper');
+const matches=(data,bucket)=>display.matchesDataBucket({data},bucket);
+for(const label of ['500MB','3GB+1Mbps 무제한','4.5GB','0GB'])assert(matches(label,'lt5'),label);
+for(const label of ['5GB','매일 2GB','2GB/일','2GB 매일','3GB+매일 2GB','무제한',''])assert(!matches(label,'lt5'),label);
+const buckets=['lt5','5to10','10to20','20to30','30to50','50to100','gte100','daily'];
+for(const [label,expected] of [
+  ['5GB','5to10'],['9.9GB','5to10'],['10GB','10to20'],['20GB','20to30'],
+  ['30GB','30to50'],['31GB+3Mbps 무제한','30to50'],['50GB','50to100'],
+  ['100GB','gte100'],['1TB','gte100'],['11GB+매일 2GB+3Mbps 무제한','daily'],
+  ['2GB/일','daily'],['무제한',null],['',null]
+])assert.deepEqual(buckets.filter(bucket=>matches(label,bucket)),expected?[expected]:[],label);
+assert(matches('','all'),'unknown allowance remains visible in all plans');
 const fmt=code.slice(code.indexOf('const e=e=>')+8,code.indexOf(',t=e=>document.getElementById'));
 const won=new Function('return '+fmt)();
 assert.equal(won(null),'—');assert.equal(won(''),'—');assert.equal(won(0),'0원');assert.equal(won(10),'10원');
@@ -20,12 +34,9 @@ assert.equal(unknown.currentText,'10원');assert.equal(unknown.details[1][1],'�
 const promo=run.wbMvnoPriceTerms({special_monthly_fee:10,promotion_months:6,post_promo_monthly_fee:10000});
 assert.equal(promo.details.find(([label])=>label==='첫 12개월 요금 합계')[1],'60,060원 · 유심비·가입비 등 별도');
 assert(!fs.readFileSync('assets/recommend-api-bridge.min.js','utf8').includes("addRow(detail,'문자'"));
-console.log('Telecom pricing guard PASS: source parity, missing vs zero price, 5GB filters, promotion terms, handset quote display');
+console.log('Telecom pricing guard PASS: source parity, missing vs zero price, monthly/daily data buckets, promotion terms, handset quote display');
 
-const vm=require('node:vm');
-const ctx={window:{}};
-vm.runInNewContext(fs.readFileSync('assets/mvno-display.js','utf8'),ctx);
-const terms=ctx.window.WoongbiMvnoDisplay.dataTerms;
+const terms=display.dataTerms;
 for(const [data,base,qos] of [
   ['7GB+1Mbps 무제한','7GB','소진 후 최대 1Mbps'],
   ['11GB+매일 2GB+3Mbps 무제한','11GB+매일 2GB','소진 후 최대 3Mbps'],

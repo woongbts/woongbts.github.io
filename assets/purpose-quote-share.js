@@ -23,6 +23,9 @@
 
   function addShareControls(root) {
     const initialized = new WeakMap();
+    // Preserve a manually revealed link only for exactly the same quote if
+    // the recommendation renderer replaces its card while prices load.
+    const manualFallbacks = new Set();
     let scheduled = false;
     let counter = 0;
     function decorate() {
@@ -64,6 +67,7 @@
             const quote = readCard(card);
             if (!quote) return;
             const attempt = ++state.attempt;
+            manualFallbacks.delete(quote.url);
             state.fallback.hidden = true;
             state.input.value = '';
             state.status.hidden = true;
@@ -89,6 +93,7 @@
               if (stillCurrent()) message('링크를 복사했어요. 가족에게 붙여 넣어 보내세요. ' + noWelfare);
             } catch {
               if (!stillCurrent()) return;
+              manualFallbacks.add(quote.url);
               state.input.value = quote.url;
               state.fallback.hidden = false;
               message('자동 복사가 되지 않았어요. 아래 링크를 직접 복사해 주세요. ' + noWelfare);
@@ -101,6 +106,7 @@
         state.row.hidden = !selected;
         state.button.hidden = !selected;
         if (state.url !== (selected?.url || '')) {
+          if (state.url) manualFallbacks.delete(state.url);
           state.url = selected?.url || '';
           state.attempt += 1;
           state.fallback.hidden = true;
@@ -108,6 +114,12 @@
           state.status.hidden = true;
           state.status.textContent = '';
           state.button.setAttribute('aria-label', selected ? selected.model + ' 가족에게 공유' : '가족에게 공유');
+          if (selected && manualFallbacks.has(selected.url)) {
+            state.input.value = selected.url;
+            state.fallback.hidden = false;
+            state.status.hidden = false;
+            state.status.textContent = '자동 복사가 되지 않았어요. 아래 링크를 직접 복사해 주세요. ' + noWelfare;
+          }
         }
       });
     }
@@ -116,6 +128,26 @@
       scheduled = true;
       requestAnimationFrame(decorate);
     }
+    // A customer's deliberate filter change must not carry a previous link.
+    const section = document.getElementById('purpose-recommend');
+    const clearManual = () => {
+      manualFallbacks.clear();
+      root.querySelectorAll('.purpose-card').forEach(card => {
+        const state = initialized.get(card);
+        if (!state) return;
+        state.attempt += 1;
+        state.fallback.hidden = true;
+        state.input.value = '';
+        state.status.hidden = true;
+        state.status.textContent = '';
+      });
+    };
+    section?.addEventListener('change', event => {
+      if (event.target.matches('#purpose-carrier,#purpose-join,#purpose-pension')) clearManual();
+    }, true);
+    section?.addEventListener('click', event => {
+      if (event.target.closest('[data-purpose-category],[data-senior-type]')) clearManual();
+    }, true);
     new MutationObserver(queue).observe(root, {childList: true, subtree: true, attributes: true, attributeFilter: ['data-device-id', 'data-plan-id', 'data-selected-method']});
     decorate();
   }
