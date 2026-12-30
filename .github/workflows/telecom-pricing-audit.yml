@@ -5,6 +5,18 @@ on:
     paths:
       - 'assets/rates.min.js'
       - 'src/rates.js'
+      - 'assets/mvno-display.js'
+      - 'rates.html'
+      - 'assets/recommend-api-bridge.min.js'
+      - '.github/scripts/test_telecom_pricing_audit.cjs'
+      - '.github/workflows/telecom-pricing-audit.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/rates.min.js'
+      - 'src/rates.js'
+      - 'assets/mvno-display.js'
+      - 'rates.html'
       - 'assets/recommend-api-bridge.min.js'
       - '.github/scripts/test_telecom_pricing_audit.cjs'
       - '.github/workflows/telecom-pricing-audit.yml'
