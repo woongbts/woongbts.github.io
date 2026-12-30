@@ -586,6 +586,9 @@ body.rate-page #mobile-result #mobile-quote-choice .wb-quote-kakao-reason{displa
   <div class="purpose-results" id="purpose-results"><p>추천 조건을 불러오는 중입니다.</p></div>
   <div class="purpose-footnote">※ 실제 가입 가능 여부, 연령·복지 자격, 공시지원금 및 프로모션은 개통 시점에 최종 확인됩니다.</div>
 </section>
+<script id="wb-mobile-entry-deeplink">
+(()=>{const p=new URLSearchParams(location.search);if(!['senior','kids','value','premium'].includes(p.get('purpose'))||p.has('d')||p.has('p'))return;const root=document.getElementById('mobile-easy-intro');root.querySelectorAll('[data-mobile-mode]').forEach(b=>{const active=b.dataset.mobileMode==='purpose';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});document.getElementById('purpose-recommend').hidden=false})();
+</script>
 <section class="quick-recommend" id="quick-recommend" hidden>
   <div class="quick-title"><div><strong>내 조건으로 3가지 비교</strong><span>통신사·가입유형·브랜드와 원하는 월 부담만 고르면, 가능한 기종·요금제·공시지원/선택약정을 함께 계산해 성격이 다른 3개 조합을 보여드립니다.</span></div></div>
   <div class="quick-fields">
@@ -1391,7 +1394,7 @@ body.rate-page #mobile-result #mobile-quote-choice .wb-quote-kakao-reason{displa
   </nav>
   <script src="/assets/freet-enrollment.js?v=20261229-data-filter2" defer></script>
   <script src="/assets/analytics-config.js?v=20261009-owner1" defer></script><script src="/assets/conversion-tracker.min.js?v=20261009-owner1" defer></script><script src="/assets/site-analytics.min.js?v=20261207-source1" defer></script><script src="/assets/pwa.min.js?v=20261020-prepaid-tabfix1" defer></script>
-<script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><script src="/assets/purpose-quote-share.js?v=20261207-1" defer></script><script src="/assets/current-bill-compare.js?v=20261207-1" defer></script><script src="/assets/s26-quote-pilot.js?v=20261227-quote-sheet1" defer></script><script src="/assets/s26-plan-compare.js?v=20261207-1" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
+<script src="/assets/customer-flow-20261104.js?v=20261111-customer-quote2" defer></script><script src="/assets/purpose-quote-share.js?v=20261230-link-stable1" defer></script><script src="/assets/current-bill-compare.js?v=20261207-1" defer></script><script src="/assets/s26-quote-pilot.js?v=20261227-quote-sheet1" defer></script><script src="/assets/s26-plan-compare.js?v=20261207-1" defer></script><!-- 2027-CSAT-EVENT-APPLICATION-LINK -->
 <script>
   // Open the existing consent-based mobile enquiry form only for the CSAT event link.
   window.addEventListener('load', function () {
