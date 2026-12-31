@@ -969,7 +969,10 @@
     const model = tradeModelKey(product?.model);
     const models = tradeInPolicy?.brands?.[brand];
     const all = models?.[model] || [];
-    const rows = all.filter(r => Number(r.term) === Number(v.term));
+    const termRows = all.filter(r => Number(r.term) === Number(v.term));
+    // Ambiguous same-care prices cannot be quoted or shared without a verified subtype.
+    const ambiguousCare = new Set(termRows.filter(r=>termRows.some(other=>other.care===r.care&&tradeRowKey(other)!==tradeRowKey(r))).map(r=>r.care));
+    const rows = termRows.filter(r=>!ambiguousCare.has(r.care));
     const shared = new URLSearchParams(location.search);
     const isShared = shared.get('trade') === '1';
     if (!all.length && product.category !== '정수기' && !isShared) { section?.remove(); return; }
@@ -991,6 +994,7 @@
     } else {
       section.append(node('p','타사 제품 교체 시 렌탈사별 대상 제품·증빙 및 접수 조건의 확인이 필요합니다.','margin:0;font-size:14px'));
     }
+    if(ambiguousCare.size)section.append(node('p','동일 관리방식에 복수 요금이 있는 조건은 정확한 세부 모델 확인 후 안내합니다.','margin:0;font-size:14px;color:#875100'));
     if (!rows.length) {
       section.append(node('p',all.length?'선택한 계약기간의 타사보상 요금은 확인되지 않았습니다. 다른 기간을 선택하거나 상담해 주세요.':'이 상품의 타사보상 요금은 현재 확인된 정책표에서 일치하는 조건을 찾지 못했습니다. 상담으로 확인해 주세요.','margin:0;font-size:14px'));
     } else {
