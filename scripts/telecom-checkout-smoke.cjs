@@ -1,3 +1,4 @@
+const {dismissTelecomNotice}=require('./ai-call-notice-smoke.cjs');
 const {chromium,devices}=require('playwright');
 function check(ok,message){if(!ok)throw Error(message);}
 (async()=>{
@@ -18,6 +19,7 @@ function check(ok,message){if(!ok)throw Error(message);}
   return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':origin},body:JSON.stringify({ok:true,receipt:{id:'smoke-test-1234',lookup_token:'fake-test-token'}})});
  });
  await page.goto(origin+'/',{waitUntil:'load'});
+ await dismissTelecomNotice(page);
  await page.waitForTimeout(500);
  // 2026-11-04 the homepage picker became three entry actions plus a direct product
  // menu; the four phone purposes now live in that menu.

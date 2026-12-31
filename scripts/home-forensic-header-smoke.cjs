@@ -1,4 +1,5 @@
 'use strict';
+const {dismissTelecomNotice}=require('./ai-call-notice-smoke.cjs');
 const assert=require('node:assert/strict');
 const origin='http://127.0.0.1:4173';
 
@@ -11,6 +12,7 @@ async function checkForensicHeader(browser) {
       const desktop=width>=821;
       await page.setViewportSize({width,height:900});
       await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+      await dismissTelecomNotice(page);
       const shown=page.locator(desktop?'.wb-header-forensic-desktop':'.wb-header-forensic');
       const hidden=page.locator(desktop?'.wb-header-forensic':'.wb-header-forensic-desktop');
       await shown.waitFor({state:'visible'});
@@ -56,6 +58,7 @@ async function checkForensicHeader(browser) {
     for(const [width,selector] of [[1024,'.wb-header-forensic-desktop'],[390,'.wb-header-forensic']]){
       await page.setViewportSize({width,height:900});
       await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+      await dismissTelecomNotice(page);
       await page.locator(selector).click();
       await page.waitForURL(url=>url.pathname==='/forensic/');
     }
