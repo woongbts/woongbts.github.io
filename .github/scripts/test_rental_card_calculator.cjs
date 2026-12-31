@@ -22,9 +22,11 @@ const data=JSON.parse(fs.readFileSync('rental/data/affiliate-cards.json','utf8')
 for(const provider of data.providers)for(const card of provider.cards){
  assert.ok(ctx.rentalCardTiers(card,'2026-10-17').some(t=>!t.promo),card.name+' has selectable basic benefits');
 }
+const templateScript=fs.readFileSync('rental/product.html','utf8').match(/product-generic\.js\?v=[^"']+/)?.[0];
+assert.ok(templateScript,'product template has a versioned calculator script');
 for(const file of ['rental/product.html','rental/product/chp-7220n/index.html']){
  const html=fs.readFileSync(file,'utf8');
  for(const id of ['rental-card-select','rental-card-tier','rental-card-confirmed','rental-card-status'])assert.ok(html.includes('id="'+id+'"'));
- assert.ok(html.includes('product-generic.js?v=20261017-card-picker1'));
+ assert.ok(html.includes(templateScript),file+' uses the same versioned script as the product template');
 }
 console.log('Rental card calculator: basic/promo tiers, eligibility, period, caps, option repricing and generated routes PASS');
