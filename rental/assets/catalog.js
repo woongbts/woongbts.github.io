@@ -39,6 +39,18 @@
   let catalogLoading = null;
   let filtersReady = false;
   let salesSignals = new Map();
+
+  let tradePolicy = null;
+  let tradePolicyPromise = null;
+  function loadTradePolicy(){
+    if(!tradePolicyPromise)tradePolicyPromise=fetch('data/trade-in-policy.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{tradePolicy=d;return d});
+    return tradePolicyPromise;
+  }
+  function tradeBadge(p){
+    const key=String(p?.model||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+    return tradePolicy?.brands?.[p?.brand]?.[key]?.length
+      ? '<small style="display:block;color:#0759a5;font-weight:800">타사보상 요금 별도 확인 가능</small>' : '';
+  }
   const RECENT_KEY = 'wb_rental_recent_v1';
   const COMPARE_KEY = 'wb_rental_compare_v1';
 
@@ -252,6 +264,7 @@
           <div class="product-tags">${tags}</div>
           <h3>${product.name}</h3>
           <p class="model">${product.model || ''}</p>
+          ${tradeBadge(product)}
           <p class="catalog-description">${product.shortDescription || ''}</p>
           <ul class="catalog-highlights">${highlights}</ul>
           <div class="catalog-prices">
@@ -369,6 +382,7 @@
           </div>
           <h3>${product.name}</h3>
           ${capability ? '<div class="recommend-capability">'+capability+'</div>' : ''}
+          ${tradeBadge(product)}
           <div class="recommend-prices">
             <span class="recommend-monthly"><span class="recommend-price-label">월 렌탈료</span><b class="recommend-amount-value money-nowrap">${minMonthly == null ? '상담 확인' : won(minMonthly)}</b>${minMonthly == null ? '' : '<span class="recommend-start-label">부터</span>'}</span>
             <strong class="recommend-gift"><span class="recommend-price-label">같은 조건 사은품 혜택</span><span class="recommend-amount-value money-nowrap">${maxGift == null ? '상담 확인' : won(maxGift)}</span></strong>
@@ -900,11 +914,12 @@
     if (catalogLoaded) return products;
     if (catalogLoading) return catalogLoading;
     catalogLoading = Promise.all([
+      loadTradePolicy(),
       fetch('data/products.json', {cache:'no-store'}).then(r => { if(!r.ok) throw new Error('catalog fetch failed'); return r.json(); }),
       fetch('data/appliance-gift-options.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(()=>null),
       fetch('data/catalog-overrides.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(()=>null),
       fetch('https://woongbi-consent.woongbts.workers.dev/api/recommendation-signals',{cache:'no-store',credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null)
-    ]).then(([data,giftData,overrideData,signalData]) => {
+    ]).then(([,data,giftData,overrideData,signalData]) => {
       salesSignals = new Map((signalData?.signals?.rental || []).map(row => [String(row.product_id), row]));
       products = Array.isArray(data.products) ? data.products.filter(p=>p.availability!=='inactive'&&!/접수불가|접수중지/.test(String(p.name||''))) : [];
       applyCatalogOverrides(products, overrideData);
@@ -1030,11 +1045,12 @@
   });
 
   Promise.all([
+    loadTradePolicy(),
     fetch('data/featured.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('featured fetch failed');return r.json()}),
     fetch('data/catalog-overrides.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('https://woongbi-consent.woongbts.workers.dev/api/recommendation-signals',{cache:'no-store',credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null)
   ])
-    .then(([data,overrideData,signalData])=>{
+    .then(([,data,overrideData,signalData])=>{
       // Quick search may have loaded the full catalog before featured data returns.
       if(catalogLoaded){renderRecent();updateCompareUi();return;}
       salesSignals = new Map((signalData?.signals?.rental || []).map(row => [String(row.product_id), row]));
