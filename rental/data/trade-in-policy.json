@@ -1,0 +1,8588 @@
+{
+  "policyMonth": "2026-12",
+  "brands": {
+    "COWAY": {
+      "CHPI7511L": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 45810
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 43560
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 42210
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 40860
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 43110
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 40860
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 39510
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 38160
+        }
+      ],
+      "CPI7511L": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 42210
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 39960
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 38610
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 37260
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 39510
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 37260
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 35910
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 34560
+        }
+      ],
+      "CPSI8510L": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 47610
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 45360
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 44010
+        }
+      ],
+      "CHP3140N": [
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 40410,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 38160,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 36810,
+          "extra12": 20000
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 35460,
+          "extra12": 20000
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 37710,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 35460,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 34110,
+          "extra12": 20000
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 32760,
+          "extra12": 20000
+        }
+      ],
+      "CP3140N": [
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 38610
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 36360
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 35010
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 33660
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 35910
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 33660
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 32310
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 30960
+        }
+      ],
+      "CHP8310L": [
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 37710
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 35460
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 34110
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 32760
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 35010
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 32760
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 31410
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 30060
+        }
+      ],
+      "CP8310L": [
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 35910
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 33660
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 32310
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 30960
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 33210
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 30960
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 29610
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 28260
+        }
+      ],
+      "CHP8210N": [
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 37710
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 35460
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 34110
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 32760
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 35010
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 32760
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 31410
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 30060
+        }
+      ],
+      "CP8210N": [
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 35910
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 33660
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 32310
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 30960
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 33210
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 30960
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 29610
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 28260
+        }
+      ],
+      "CHP8200N": [
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 37710
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 35460
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 34110
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 32760
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 35010
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 32760
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 31410
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 30060
+        }
+      ],
+      "CP8200N": [
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 35910
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 33660
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 32310
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 30960
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 33210
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 30960
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 29610
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 28260
+        }
+      ],
+      "CHPI5801L": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 53910,
+          "extra12": 10000
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 51660,
+          "extra12": 10000
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 50310,
+          "extra12": 10000
+        }
+      ],
+      "CHPI620L": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 47610
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 45360
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 44010
+        }
+      ],
+      "CHPI5820L": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 55260,
+          "extra12": 10000
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 52560,
+          "extra12": 10000
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 50760,
+          "extra12": 10000
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 52560,
+          "extra12": 10000
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 49860,
+          "extra12": 10000
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 48060,
+          "extra12": 10000
+        }
+      ],
+      "CHP7212N": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 35910,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 33210,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 31410,
+          "extra12": 20000
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 29610,
+          "extra12": 20000
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 33210,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 30510,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 28710,
+          "extra12": 20000
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 26910,
+          "extra12": 20000
+        }
+      ],
+      "CHP7211NV2": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 34110,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 31410,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 29610,
+          "extra12": 20000
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 27810,
+          "extra12": 20000
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 31410,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 28710,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 26910,
+          "extra12": 20000
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 25110,
+          "extra12": 20000
+        }
+      ],
+      "CP7211NV2": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 32310
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 29610
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 27810
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 26010
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 29610
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 26910
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 25110
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 23310
+        }
+      ],
+      "CHP7220N": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 35010,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 32310,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 30510,
+          "extra12": 20000
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 28710,
+          "extra12": 20000
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 32310,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 29610,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 27810,
+          "extra12": 20000
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 26010,
+          "extra12": 20000
+        }
+      ],
+      "CP7220N": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 33210
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 30510
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 28710
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 26910
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 30510
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 27810
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 26010
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 24210
+        }
+      ],
+      "CHPI7420N": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 54810
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 51210
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 48510
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 46710
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 52110
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 48510
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 45810
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 44010
+        }
+      ],
+      "CHPI7430N": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 47610
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 44910
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 43110
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 41310
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 44910
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 42210
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 40410
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 38610
+        },
+        {
+          "term": 36,
+          "care": "자가관리(4M)",
+          "monthly": 43110
+        },
+        {
+          "term": 60,
+          "care": "자가관리(4M)",
+          "monthly": 40410
+        },
+        {
+          "term": 72,
+          "care": "자가관리(4M)",
+          "monthly": 38610
+        },
+        {
+          "term": 84,
+          "care": "자가관리(4M)",
+          "monthly": 36810
+        }
+      ],
+      "CHPI7410N": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 51210
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 47610
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 45810
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 44010
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 48510
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 44910
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 43110
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 41310
+        }
+      ],
+      "CPI7410N": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 47610
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 44010
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 42210
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 40410
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 44910
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 41310
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 39510
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 37710
+        }
+      ],
+      "CHPI7400N": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 49410
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 46260
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 44910
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 43560
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 46710
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 43560
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 42210
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 40860
+        }
+      ],
+      "CPI7400N": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 45810
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 42660
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 41310
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 39960
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 43110
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 39960
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 38610
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 37260
+        }
+      ],
+      "CHPI7521L": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 45360
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 42660
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 40860
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 39060
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 42660
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 39960
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 38160
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 36360
+        }
+      ],
+      "CHP1111N": [
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 36810,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 34110,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 32310,
+          "extra12": 20000
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 30510,
+          "extra12": 20000
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 34110,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 31410,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 29610,
+          "extra12": 20000
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 27810,
+          "extra12": 20000
+        }
+      ],
+      "CHP1112N": [
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 36810
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 34110
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 32310
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 30510
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 34110
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 31410
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 29610
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 27810
+        }
+      ],
+      "CHP6340L": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 30510,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 29610,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 28710,
+          "extra12": 20000
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 27810,
+          "extra12": 20000
+        }
+      ],
+      "CP6340L": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 28710
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 27810
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 26910
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 26010
+        }
+      ],
+      "CHP5711L": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 29610,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 27360,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 25110,
+          "extra12": 20000
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 27810,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 25560,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 23310,
+          "extra12": 20000
+        }
+      ],
+      "CHP5711R": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 31410
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 29160
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 26910
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 29610
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 27360
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 25110
+        }
+      ],
+      "CHP5730LWT": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 29610,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 27360,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 25110,
+          "extra12": 20000
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 27810,
+          "extra12": 20000
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 25560,
+          "extra12": 20000
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 23310,
+          "extra12": 20000
+        }
+      ],
+      "CHP5730RWT": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 31410
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 29160
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 26910
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 29610
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 27360
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 25110
+        }
+      ],
+      "CHP5730NWT": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 29610
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 27360
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 25110
+        }
+      ],
+      "AP1726J": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 36810
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 34560
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 33210
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 32310
+        },
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 35460
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 33210
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 31860
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 30960
+        },
+        {
+          "term": 36,
+          "care": "자가관리(6M)",
+          "monthly": 33660
+        },
+        {
+          "term": 60,
+          "care": "자가관리(6M)",
+          "monthly": 31410
+        },
+        {
+          "term": 72,
+          "care": "자가관리(6M)",
+          "monthly": 30060
+        },
+        {
+          "term": 84,
+          "care": "자가관리(6M)",
+          "monthly": 29160
+        }
+      ],
+      "AP2126I": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 38610
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 36360
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 35010
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 34110
+        },
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 37260
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 35010
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 33660
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 32760
+        },
+        {
+          "term": 36,
+          "care": "자가관리(6M)",
+          "monthly": 35460
+        },
+        {
+          "term": 60,
+          "care": "자가관리(6M)",
+          "monthly": 33210
+        },
+        {
+          "term": 72,
+          "care": "자가관리(6M)",
+          "monthly": 31860
+        },
+        {
+          "term": 84,
+          "care": "자가관리(6M)",
+          "monthly": 30960
+        }
+      ],
+      "AP1623M": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 35460
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 33660
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 32760
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 31860
+        },
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 34110
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 32310
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 31410
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 30510
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 31410
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 29610
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 28710
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 27810
+        }
+      ],
+      "AP2023K": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 37260
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 35460
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 34560
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 33660
+        },
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 35910
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 34110
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 33210
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 32310
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 34110
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 32310
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 31410
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 30510
+        }
+      ],
+      "AP3021D": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 53460
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 50760
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 48960
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 47160
+        },
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 52110
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 49410
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 47610
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 45810
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 49410
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 46710
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 44910
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 43110
+        }
+      ],
+      "AP3024H": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 53460
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 50760
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 48960
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 47160
+        },
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 52110
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 49410
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 47610
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 45810
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 49410
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 46710
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 44910
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 43110
+        }
+      ],
+      "AP4025D": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 57060
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 54360
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 52560
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 50760
+        },
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 55710
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 53010
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 51210
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 49410
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 53010
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 50310
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 48510
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 46710
+        }
+      ],
+      "APD1023A": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 36810
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 35910
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 35010
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 34110
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 35010
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 34110
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 33210
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 32310
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 33210
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 32310
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 31410
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 30510
+        }
+      ],
+      "AP1523D": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 33210
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 31410
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 30510
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 29610
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 31410
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 29610
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 28710
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 27810
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 28710
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 26910
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 26010
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 25110
+        }
+      ],
+      "AP1023F": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 23310
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 21510
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 20610
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 19710
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 20160
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 18360
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 17460
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 16560
+        }
+      ],
+      "APD1025E": [
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 44460
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 41760
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 39960
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 38160
+        },
+        {
+          "term": 36,
+          "care": "6M(6개월점검주기)",
+          "monthly": 43110
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 40410
+        },
+        {
+          "term": 72,
+          "care": "6M(6개월점검주기)",
+          "monthly": 38610
+        },
+        {
+          "term": 84,
+          "care": "6M(6개월점검주기)",
+          "monthly": 36810
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 40410
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 37710
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 35910
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 34110
+        }
+      ],
+      "BAS37C": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 27810
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 26460
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 25560
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 24660
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 26010
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 24660
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 23760
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 22860
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 24210
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 22860
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 21960
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 21060
+        }
+      ],
+      "BAS38C": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 28710
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 27360
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 26460
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 25560
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 26910
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 25560
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 24660
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 23760
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 25110
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 23760
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 22860
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 21960
+        }
+      ],
+      "BAS40B": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 22410
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 21060
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 20160
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 19260
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 20610
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 19260
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 18360
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 17460
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 18810
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 17460
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 16560
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 15660
+        }
+      ],
+      "BAS41B": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 23760
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 22410
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 21510
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 20610
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 21960
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 20610
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 19710
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 18810
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 20160
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 18810
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 17910
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 17010
+        }
+      ],
+      "BAS49A": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 26010
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 24210
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 23310
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 22410
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 24210
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 22410
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 21510
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 20610
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 22410
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 20610
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 19710
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 18810
+        }
+      ],
+      "BA52A": [
+        {
+          "term": 36,
+          "care": "2M(2개월점검주기)",
+          "monthly": 21060
+        },
+        {
+          "term": 60,
+          "care": "2M(2개월점검주기)",
+          "monthly": 19710
+        },
+        {
+          "term": 72,
+          "care": "2M(2개월점검주기)",
+          "monthly": 18810
+        },
+        {
+          "term": 84,
+          "care": "2M(2개월점검주기)",
+          "monthly": 17910
+        },
+        {
+          "term": 36,
+          "care": "4M(4개월점검주기)",
+          "monthly": 19260
+        },
+        {
+          "term": 60,
+          "care": "4M(4개월점검주기)",
+          "monthly": 17910
+        },
+        {
+          "term": 72,
+          "care": "4M(4개월점검주기)",
+          "monthly": 17010
+        },
+        {
+          "term": 84,
+          "care": "4M(4개월점검주기)",
+          "monthly": 16110
+        },
+        {
+          "term": 36,
+          "care": "자가관리",
+          "monthly": 17460
+        },
+        {
+          "term": 60,
+          "care": "자가관리",
+          "monthly": 16110
+        },
+        {
+          "term": 72,
+          "care": "자가관리",
+          "monthly": 15210
+        },
+        {
+          "term": 84,
+          "care": "자가관리",
+          "monthly": 14310
+        }
+      ],
+      "MBM05M": [
+        {
+          "term": 60,
+          "care": "12M",
+          "monthly": 110500
+        },
+        {
+          "term": 84,
+          "care": "12M",
+          "monthly": 87550
+        },
+        {
+          "term": 60,
+          "care": "1회 서비스",
+          "monthly": 107100
+        },
+        {
+          "term": 84,
+          "care": "1회 서비스",
+          "monthly": 84150
+        },
+        {
+          "term": 60,
+          "care": "서비스프리",
+          "monthly": 102850
+        },
+        {
+          "term": 84,
+          "care": "서비스프리",
+          "monthly": 79900
+        }
+      ],
+      "MBR05M": [
+        {
+          "term": 60,
+          "care": "12M",
+          "monthly": 101150
+        },
+        {
+          "term": 84,
+          "care": "12M",
+          "monthly": 81600
+        },
+        {
+          "term": 60,
+          "care": "1회 서비스",
+          "monthly": 97750
+        },
+        {
+          "term": 84,
+          "care": "1회 서비스",
+          "monthly": 78200
+        },
+        {
+          "term": 60,
+          "care": "서비스프리",
+          "monthly": 93500
+        },
+        {
+          "term": 84,
+          "care": "서비스프리",
+          "monthly": 73950
+        }
+      ],
+      "MBM03M": [
+        {
+          "term": 60,
+          "care": "12M",
+          "monthly": 102000
+        },
+        {
+          "term": 84,
+          "care": "12M",
+          "monthly": 79050
+        },
+        {
+          "term": 60,
+          "care": "1회 서비스",
+          "monthly": 98600
+        },
+        {
+          "term": 84,
+          "care": "1회 서비스",
+          "monthly": 75650
+        },
+        {
+          "term": 60,
+          "care": "서비스프리",
+          "monthly": 96050
+        },
+        {
+          "term": 84,
+          "care": "서비스프리",
+          "monthly": 73100
+        }
+      ],
+      "MCB03": [
+        {
+          "term": 60,
+          "care": "1회서비스",
+          "monthly": 43100
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 49400
+        },
+        {
+          "term": 60,
+          "care": "서비스프리",
+          "monthly": 38600
+        }
+      ],
+      "MCB02": [
+        {
+          "term": 60,
+          "care": "1회서비스",
+          "monthly": 44910
+        },
+        {
+          "term": 60,
+          "care": "6M(6개월점검주기)",
+          "monthly": 51210
+        },
+        {
+          "term": 60,
+          "care": "서비스프리",
+          "monthly": 40410
+        }
+      ],
+      "MBR03M": [
+        {
+          "term": 60,
+          "care": "12M",
+          "monthly": 92650
+        },
+        {
+          "term": 84,
+          "care": "12M",
+          "monthly": 73100
+        },
+        {
+          "term": 60,
+          "care": "1회 서비스",
+          "monthly": 89250
+        },
+        {
+          "term": 84,
+          "care": "1회 서비스",
+          "monthly": 69700
+        },
+        {
+          "term": 60,
+          "care": "서비스프리",
+          "monthly": 86700
+        },
+        {
+          "term": 84,
+          "care": "서비스프리",
+          "monthly": 67150
+        }
+      ],
+      "MCR01": [
+        {
+          "term": 60,
+          "care": "12M(12개월점검주기)",
+          "monthly": 65900
+        },
+        {
+          "term": 60,
+          "care": "1회서비스",
+          "monthly": 62900
+        },
+        {
+          "term": 60,
+          "care": "서비스프리",
+          "monthly": 57900
+        }
+      ],
+      "MCR01M": [
+        {
+          "term": 60,
+          "care": "12M(12개월점검주기)",
+          "monthly": 67900
+        },
+        {
+          "term": 60,
+          "care": "1회 서비스",
+          "monthly": 64900
+        },
+        {
+          "term": 60,
+          "care": "서비스프리",
+          "monthly": 59900
+        }
+      ],
+      "MCC01": [
+        {
+          "term": 60,
+          "care": "12M(12개월점검주기)",
+          "monthly": 55900
+        },
+        {
+          "term": 60,
+          "care": "1회서비스",
+          "monthly": 52900
+        },
+        {
+          "term": 60,
+          "care": "서비스프리",
+          "monthly": 47900
+        }
+      ]
+    },
+    "SK매직": {
+      "WPUPBC204S": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 17900,
+          "later": 17900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 16900,
+          "later": 16900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 15900,
+          "later": 15900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 14900,
+          "later": 14900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 13900,
+          "later": 13900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 12900,
+          "later": 12900
+        }
+      ],
+      "WPUMAC306S": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 41900,
+          "later": 41900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 35900,
+          "later": 35900
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 34900,
+          "later": 34900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 32900,
+          "later": 32900
+        }
+      ],
+      "WPUJAC104": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 38000,
+          "later": 38000
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 32000,
+          "later": 32000
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 30500,
+          "later": 30500
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 35000,
+          "later": 35000
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27500,
+          "later": 27500
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 26000,
+          "later": 26000
+        }
+      ],
+      "WPUJAC115": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 35900,
+          "later": 35900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 31900,
+          "later": 31900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 30400,
+          "later": 30400,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 28900,
+          "later": 28900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 32900,
+          "later": 32900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 28900,
+          "later": 28900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27400,
+          "later": 27400,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25900,
+          "later": 25900,
+          "note": "5개월반값"
+        }
+      ],
+      "WPUJAC125S": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 35000,
+          "later": 35000
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 30000,
+          "later": 30000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 28500,
+          "later": 28500,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 27000,
+          "later": 27000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 32000,
+          "later": 32000
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27000,
+          "later": 27000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25500,
+          "later": 25500,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 24000,
+          "later": 24000,
+          "note": "5개월반값"
+        }
+      ],
+      "WPUIAC414": [
+        {
+          "term": 36,
+          "care": "방문관리 · 2개월",
+          "monthly": 53900,
+          "later": 53900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 2개월",
+          "monthly": 47900,
+          "later": 47900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 2개월",
+          "monthly": 46400,
+          "later": 46400
+        },
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 48900,
+          "later": 48900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 42900,
+          "later": 42900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 41400,
+          "later": 41400
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 46900,
+          "later": 46900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 40900,
+          "later": 40900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 39400,
+          "later": 39400
+        }
+      ],
+      "WPUIAC425S": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 47500,
+          "later": 47500
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 42500,
+          "later": 42500
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 41000,
+          "later": 41000
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 40000,
+          "later": 40000
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 46500,
+          "later": 46500
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 41500,
+          "later": 41500
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 40000,
+          "later": 40000
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 39000,
+          "later": 39000
+        }
+      ],
+      "WPUIAC506S": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 48500,
+          "later": 48500
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 46000,
+          "later": 46000
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 45000,
+          "later": 45000
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 43500,
+          "later": 43500
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 47500,
+          "later": 47500
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 45000,
+          "later": 45000
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 44000,
+          "later": 44000
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 42500,
+          "later": 42500
+        }
+      ],
+      "WPUIAC606S": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 42900,
+          "later": 42900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 39900,
+          "later": 39900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 41900,
+          "later": 41900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 36900,
+          "later": 36900
+        }
+      ],
+      "BID060NB16WH": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 16900,
+          "later": 16900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 15900,
+          "later": 15900
+        }
+      ],
+      "BIDF17DR43WH": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 17900,
+          "later": 17900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 16900,
+          "later": 16900
+        }
+      ],
+      "BIDS17DR64WH": [
+        {
+          "term": 60,
+          "care": "방문관리 · 2개월",
+          "monthly": 24900,
+          "later": 24900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 19900,
+          "later": 19900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 18900,
+          "later": 18900
+        }
+      ],
+      "BIDS51DR15WH": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 21900,
+          "later": 21900
+        }
+      ],
+      "BIDF17DR54WW": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 17900,
+          "later": 17900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 16900,
+          "later": 16900
+        }
+      ],
+      "ACL15C1ASKWH": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 20900,
+          "later": 20900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 18900,
+          "later": 18900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 17900,
+          "later": 17900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 17900,
+          "later": 17900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 15900,
+          "later": 15900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 14900,
+          "later": 14900
+        }
+      ],
+      "ACL20C1ASKWH": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 22900,
+          "later": 22900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 20900,
+          "later": 20900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 19900,
+          "later": 19900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 19900,
+          "later": 19900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 17900,
+          "later": 17900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 16900,
+          "later": 16900
+        }
+      ],
+      "ACL25C1ASKCE": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 26900,
+          "later": 26900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 24900,
+          "later": 24900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 23900,
+          "later": 23900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 23900,
+          "later": 23900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 21900,
+          "later": 21900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 20900,
+          "later": 20900
+        }
+      ],
+      "ACL22P1C": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 31900,
+          "later": 31900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 29900,
+          "later": 29900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 28900,
+          "later": 28900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 28900,
+          "later": 28900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 26900,
+          "later": 26900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25900,
+          "later": 25900
+        }
+      ],
+      "ACL22C": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 28900,
+          "later": 28900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 26900,
+          "later": 26900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 25900,
+          "later": 25900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25900,
+          "later": 25900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 23900,
+          "later": 23900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 22900,
+          "later": 22900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 29900,
+          "later": 29900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 27900,
+          "later": 27900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 26900,
+          "later": 26900
+        }
+      ],
+      "ACL16C": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 26900,
+          "later": 26900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 24900,
+          "later": 24900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 23900,
+          "later": 23900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 23900,
+          "later": 23900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 21900,
+          "later": 21900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 20900,
+          "later": 20900
+        }
+      ],
+      "WPUPBC204SWH": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 17900,
+          "later": 17900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 16900,
+          "later": 16900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 15900,
+          "later": 15900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 14900,
+          "later": 14900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 13900,
+          "later": 13900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 12900,
+          "later": 12900
+        }
+      ],
+      "WPUPBC204SPB": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 17900,
+          "later": 17900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 16900,
+          "later": 16900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 15900,
+          "later": 15900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 14900,
+          "later": 14900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 13900,
+          "later": 13900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 12900,
+          "later": 12900
+        }
+      ],
+      "WPUPBC204SSP": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 17900,
+          "later": 17900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 16900,
+          "later": 16900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 15900,
+          "later": 15900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 14900,
+          "later": 14900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 13900,
+          "later": 13900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 12900,
+          "later": 12900
+        }
+      ],
+      "WPUMAC306SWH": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 41900,
+          "later": 41900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 35900,
+          "later": 35900
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 34900,
+          "later": 34900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 32900,
+          "later": 32900
+        }
+      ],
+      "WPUJAC104SWH": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 38000,
+          "later": 38000
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 32000,
+          "later": 32000
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 30500,
+          "later": 30500
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 35000,
+          "later": 35000
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27500,
+          "later": 27500
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 26000,
+          "later": 26000
+        }
+      ],
+      "WPUJAC104SSP": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 38000,
+          "later": 38000
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 32000,
+          "later": 32000
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 30500,
+          "later": 30500
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 35000,
+          "later": 35000
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27500,
+          "later": 27500
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 26000,
+          "later": 26000
+        }
+      ],
+      "WPUJAC104SPB": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 38000,
+          "later": 38000
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 32000,
+          "later": 32000
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 30500,
+          "later": 30500
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 35000,
+          "later": 35000
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27500,
+          "later": 27500
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 26000,
+          "later": 26000
+        }
+      ],
+      "WPUJAC104SDG": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 38000,
+          "later": 38000
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 32000,
+          "later": 32000
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 30500,
+          "later": 30500
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 35000,
+          "later": 35000
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27500,
+          "later": 27500
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 26000,
+          "later": 26000
+        }
+      ],
+      "WPUJAC104SWW": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 38000,
+          "later": 38000
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 32000,
+          "later": 32000
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 30500,
+          "later": 30500
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 35000,
+          "later": 35000
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 29000,
+          "later": 29000
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27500,
+          "later": 27500
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 26000,
+          "later": 26000
+        }
+      ],
+      "WPUJAC115DNW": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 35900,
+          "later": 35900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 31900,
+          "later": 31900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 30400,
+          "later": 30400,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 28900,
+          "later": 28900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 32900,
+          "later": 32900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 28900,
+          "later": 28900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27400,
+          "later": 27400,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25900,
+          "later": 25900,
+          "note": "5개월반값"
+        }
+      ],
+      "WPUJAC115DNS": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 35900,
+          "later": 35900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 31900,
+          "later": 31900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 30400,
+          "later": 30400,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 28900,
+          "later": 28900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 32900,
+          "later": 32900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 28900,
+          "later": 28900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27400,
+          "later": 27400,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25900,
+          "later": 25900,
+          "note": "5개월반값"
+        }
+      ],
+      "WPUJAC115SPPN": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 35900,
+          "later": 35900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 31900,
+          "later": 31900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 30400,
+          "later": 30400,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 28900,
+          "later": 28900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 32900,
+          "later": 32900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 28900,
+          "later": 28900,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27400,
+          "later": 27400,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25900,
+          "later": 25900,
+          "note": "5개월반값"
+        }
+      ],
+      "WPUJAC125SNW": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 35000,
+          "later": 35000
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 30000,
+          "later": 30000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 28500,
+          "later": 28500,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 27000,
+          "later": 27000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 32000,
+          "later": 32000
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27000,
+          "later": 27000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25500,
+          "later": 25500,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 24000,
+          "later": 24000,
+          "note": "5개월반값"
+        }
+      ],
+      "WPUJAC125SVB": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 35000,
+          "later": 35000
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 30000,
+          "later": 30000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 28500,
+          "later": 28500,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 27000,
+          "later": 27000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 32000,
+          "later": 32000
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27000,
+          "later": 27000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25500,
+          "later": 25500,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 24000,
+          "later": 24000,
+          "note": "5개월반값"
+        }
+      ],
+      "WPUJAC125SSP": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 35000,
+          "later": 35000
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 30000,
+          "later": 30000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 28500,
+          "later": 28500,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 27000,
+          "later": 27000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 32000,
+          "later": 32000
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27000,
+          "later": 27000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25500,
+          "later": 25500,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 24000,
+          "later": 24000,
+          "note": "5개월반값"
+        }
+      ],
+      "WPUIAC414SOW": [
+        {
+          "term": 36,
+          "care": "방문관리 · 2개월",
+          "monthly": 53900,
+          "later": 53900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 2개월",
+          "monthly": 47900,
+          "later": 47900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 2개월",
+          "monthly": 46400,
+          "later": 46400
+        },
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 48900,
+          "later": 48900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 42900,
+          "later": 42900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 41400,
+          "later": 41400
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 46900,
+          "later": 46900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 40900,
+          "later": 40900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 39400,
+          "later": 39400
+        }
+      ],
+      "WPUIAC414SPB": [
+        {
+          "term": 36,
+          "care": "방문관리 · 2개월",
+          "monthly": 53900,
+          "later": 53900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 2개월",
+          "monthly": 47900,
+          "later": 47900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 2개월",
+          "monthly": 46400,
+          "later": 46400
+        },
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 48900,
+          "later": 48900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 42900,
+          "later": 42900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 41400,
+          "later": 41400
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 46900,
+          "later": 46900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 40900,
+          "later": 40900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 39400,
+          "later": 39400
+        }
+      ],
+      "WPUIAC414SSP": [
+        {
+          "term": 36,
+          "care": "방문관리 · 2개월",
+          "monthly": 53900,
+          "later": 53900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 2개월",
+          "monthly": 47900,
+          "later": 47900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 2개월",
+          "monthly": 46400,
+          "later": 46400
+        },
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 48900,
+          "later": 48900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 42900,
+          "later": 42900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 41400,
+          "later": 41400
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 46900,
+          "later": 46900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 40900,
+          "later": 40900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 39400,
+          "later": 39400
+        }
+      ],
+      "WPUIAC414SPS": [
+        {
+          "term": 36,
+          "care": "방문관리 · 2개월",
+          "monthly": 53900,
+          "later": 53900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 2개월",
+          "monthly": 47900,
+          "later": 47900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 2개월",
+          "monthly": 46400,
+          "later": 46400
+        },
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 48900,
+          "later": 48900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 42900,
+          "later": 42900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 41400,
+          "later": 41400
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 46900,
+          "later": 46900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 40900,
+          "later": 40900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 39400,
+          "later": 39400
+        }
+      ],
+      "WPUIAC425SNW": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 47500,
+          "later": 47500
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 42500,
+          "later": 42500
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 41000,
+          "later": 41000
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 40000,
+          "later": 40000
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 46500,
+          "later": 46500
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 41500,
+          "later": 41500
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 40000,
+          "later": 40000
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 39000,
+          "later": 39000
+        }
+      ],
+      "WPUIAC425SNS": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 47500,
+          "later": 47500
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 42500,
+          "later": 42500
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 41000,
+          "later": 41000
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 40000,
+          "later": 40000
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 46500,
+          "later": 46500
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 41500,
+          "later": 41500
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 40000,
+          "later": 40000
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 39000,
+          "later": 39000
+        }
+      ],
+      "WPUIAC506SNW": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 48500,
+          "later": 48500
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 46000,
+          "later": 46000
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 45000,
+          "later": 45000
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 43500,
+          "later": 43500
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 47500,
+          "later": 47500
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 45000,
+          "later": 45000
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 44000,
+          "later": 44000
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 42500,
+          "later": 42500
+        }
+      ],
+      "WPUIAC506SNS": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 48500,
+          "later": 48500
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 46000,
+          "later": 46000
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 45000,
+          "later": 45000
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 43500,
+          "later": 43500
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 47500,
+          "later": 47500
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 45000,
+          "later": 45000
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 44000,
+          "later": 44000
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 42500,
+          "later": 42500
+        }
+      ],
+      "WPUIAC606SNW": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 42900,
+          "later": 42900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 39900,
+          "later": 39900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 41900,
+          "later": 41900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 36900,
+          "later": 36900
+        }
+      ],
+      "WPUIAC606SOB": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 42900,
+          "later": 42900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 39900,
+          "later": 39900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 41900,
+          "later": 41900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 36900,
+          "later": 36900
+        }
+      ],
+      "WPUIAC606SSB": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 42900,
+          "later": 42900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 39900,
+          "later": 39900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 41900,
+          "later": 41900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 36900,
+          "later": 36900
+        }
+      ],
+      "ACL22C1ASKOB": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 28900,
+          "later": 28900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 26900,
+          "later": 26900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 25900,
+          "later": 25900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25900,
+          "later": 25900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 23900,
+          "later": 23900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 22900,
+          "later": 22900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 29900,
+          "later": 29900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 27900,
+          "later": 27900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 26900,
+          "later": 26900
+        }
+      ],
+      "WPUIAC606": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 42900,
+          "later": 42900
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 39900,
+          "later": 39900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 41900,
+          "later": 41900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 38900,
+          "later": 38900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 37900,
+          "later": 37900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 36900,
+          "later": 36900
+        }
+      ],
+      "WPUIAC506": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 48500,
+          "later": 48500
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 46000,
+          "later": 46000
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 45000,
+          "later": 45000
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 43500,
+          "later": 43500
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 47500,
+          "later": 47500
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 45000,
+          "later": 45000
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 44000,
+          "later": 44000
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 42500,
+          "later": 42500
+        }
+      ],
+      "WPUIAC425": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 47500,
+          "later": 47500
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 42500,
+          "later": 42500
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 41000,
+          "later": 41000
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 40000,
+          "later": 40000
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 6개월",
+          "monthly": 46500,
+          "later": 46500
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 6개월",
+          "monthly": 41500,
+          "later": 41500
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 6개월",
+          "monthly": 40000,
+          "later": 40000
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 6개월",
+          "monthly": 39000,
+          "later": 39000
+        }
+      ],
+      "WPUJAC125": [
+        {
+          "term": 36,
+          "care": "방문관리 · 4개월",
+          "monthly": 35000,
+          "later": 35000
+        },
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 30000,
+          "later": 30000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 28500,
+          "later": 28500,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 27000,
+          "later": 27000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 36,
+          "care": "셀프관리 · 12개월",
+          "monthly": 32000,
+          "later": 32000
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 27000,
+          "later": 27000,
+          "note": "5개월반값"
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25500,
+          "later": 25500,
+          "note": "5개월반값"
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 24000,
+          "later": 24000,
+          "note": "5개월반값"
+        }
+      ],
+      "ACL22P1": [
+        {
+          "term": 60,
+          "care": "방문관리 · 4개월",
+          "monthly": 31900,
+          "later": 31900
+        },
+        {
+          "term": 72,
+          "care": "방문관리 · 4개월",
+          "monthly": 29900,
+          "later": 29900
+        },
+        {
+          "term": 84,
+          "care": "방문관리 · 4개월",
+          "monthly": 28900,
+          "later": 28900
+        },
+        {
+          "term": 60,
+          "care": "셀프관리 · 12개월",
+          "monthly": 28900,
+          "later": 28900
+        },
+        {
+          "term": 72,
+          "care": "셀프관리 · 12개월",
+          "monthly": 26900,
+          "later": 26900
+        },
+        {
+          "term": 84,
+          "care": "셀프관리 · 12개월",
+          "monthly": 25900,
+          "later": 25900
+        }
+      ]
+    },
+    "청호나이스": {
+      "WF60C90521M": [
+        {
+          "term": 36,
+          "care": "2개월",
+          "monthly": 52900
+        },
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 45900
+        },
+        {
+          "term": 72,
+          "care": "2개월",
+          "monthly": 42900
+        },
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48900
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 41900
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 38900
+        }
+      ],
+      "WI80S9P520M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 51900
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 47900
+        }
+      ],
+      "WI70S90020M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 46900
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 43900
+        }
+      ],
+      "WI70S9P020M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 47900
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 44900
+        }
+      ],
+      "WI55S90510M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 41900
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 39900
+        }
+      ],
+      "WI55S9P510M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 42900
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 40900
+        }
+      ],
+      "WI37C90720N": [
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42900
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 39900
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 39900
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 36900
+        }
+      ],
+      "WI36C90620N": [
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 43900
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 42900
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40900
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 39900
+        }
+      ],
+      "WI60C90521M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 41900
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 38900
+        }
+      ],
+      "WI60C80521M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 40900
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 37900
+        }
+      ],
+      "WP80S9P510M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 43900
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 39900
+        }
+      ],
+      "WP46S9P510M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 34900
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 30900
+        }
+      ],
+      "WP46S90510M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 32900
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 28900
+        }
+      ],
+      "WP45S9P010M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 32900
+        }
+      ],
+      "WP50C90621N": [
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 32900
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 31900
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 28900
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 26900
+        }
+      ],
+      "WP60C90511M": [
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 30900
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 27900
+        }
+      ]
+    },
+    "CUCKOO": {
+      "CPAMS100": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 33210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 31410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPABS100": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 32310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 24210,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPABSC100": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 33210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 30510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 28710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 28710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 26910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 26910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 25110,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAQS100": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 46710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 44010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 35010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHS101": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 45810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHS100": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 45810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHSC100": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 49410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 46710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 43110,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 41310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 41310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 39510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 39510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 37710,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAJS821SW": [
+        {
+          "term": 36,
+          "care": "2개월",
+          "monthly": 44960,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 43260,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 43260,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 41560,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "2개월",
+          "monthly": 41560,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 39860,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CBTKFFS31RW": [
+        {
+          "term": 36,
+          "care": "6개월",
+          "monthly": 18610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 16060,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 48,
+          "care": "6개월",
+          "monthly": 17760,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 48,
+          "care": "12개월",
+          "monthly": 15210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 16910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 14360,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CBTQSB1041W": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 22010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 19460,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 48,
+          "care": "4개월",
+          "monthly": 21160,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 48,
+          "care": "12개월",
+          "monthly": 18610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 20310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 17760,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CBTPFF31RW": [
+        {
+          "term": 36,
+          "care": "6개월",
+          "monthly": 17760,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 15210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 48,
+          "care": "6개월",
+          "monthly": 16910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 48,
+          "care": "12개월",
+          "monthly": 14360,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 16060,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 13510,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CBTQSF1041W": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 19460,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 16910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 48,
+          "care": "4개월",
+          "monthly": 18610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 48,
+          "care": "12개월",
+          "monthly": 16060,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 17760,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 15210,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CBTQSFA1410RW": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 23710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 22010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 22440,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 20740,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 21590,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 19890,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAMS100EWH": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 33210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 31410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAMS100EBE": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 33210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 31410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAMS100EBR": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 33210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 31410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAMS100EPK": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 33210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 31410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAMS100EBL": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 33210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 31410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAMS100EBK": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 33210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 31410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPABS100GWT": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 32310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 24210,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPABS100GPN": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 32310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 24210,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPABSC100GWH": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 33210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 30510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 28710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 28710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 26910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 26910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 25110,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPABSC100GP": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 33210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 30510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 28710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 28710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 26910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 26910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 25110,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAQS100EWH": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 46710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 44010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 35010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAQS100EBE": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 46710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 44010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 35010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAQS100EGR": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 46710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 44010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 35010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAQS100EPK": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 46710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 44010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 35010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAQS100EBL": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 46710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 44010,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 35010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHS101HEW": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 45810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHS101HEB": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 45810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHS101HEG": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 45810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHS101HEBR": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 45810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHS100HEW": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 45810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHS100HEG": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 45810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHS100HEBR": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 45810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHS100HEB": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 45810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHSC100HEW": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 49410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 46710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 43110,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 41310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 41310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 39510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 39510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 37710,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHSC100HEB": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 49410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 46710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 43110,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 41310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 41310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 39510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 39510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 37710,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAMS100E": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 35910,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 33210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 31410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 29610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 27810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 26010,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHS100H": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 48510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 45810,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 42210,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 40410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 38610,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 36810,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAHSC100H": [
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 49410,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "12개월",
+          "monthly": 46710,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 43110,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "12개월",
+          "monthly": 41310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 41310,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "12개월",
+          "monthly": 39510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "4개월",
+          "monthly": 39510,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 84,
+          "care": "12개월",
+          "monthly": 37710,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ],
+      "CPAJS821SWS": [
+        {
+          "term": 36,
+          "care": "2개월",
+          "monthly": 44960,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 36,
+          "care": "4개월",
+          "monthly": 43260,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "2개월",
+          "monthly": 43260,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 41560,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "2개월",
+          "monthly": 41560,
+          "note": "세부 타사보상 유형 상담 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 39860,
+          "note": "세부 타사보상 유형 상담 확인"
+        }
+      ]
+    },
+    "LG퓨리케어": {
+      "WD724RK": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 53900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 55900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 57900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 59900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD724RH": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 53900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 55900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 57900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 59900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD724RE": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 53900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 55900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 57900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 59900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD722RK": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 51900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 53900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 55900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 57900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD722RH": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 51900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 53900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 55900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 57900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD722RE": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 51900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 53900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 55900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 57900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD723RK": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 49900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 51900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 53900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 55900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD723RE": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 49900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 51900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 53900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 55900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WU823AS": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 39900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WU523ACB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 33900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 39900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WU523AWB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 33900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 39900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WU523AS": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 33900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 39900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD524VCT": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 34900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 37900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 37900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 40900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD524VHT": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 34900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 37900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 37900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 40900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD524VST": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 34900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 37900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 37900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 40900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD522MC": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 33900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 39900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD522MH": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 33900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 39900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD522MN": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 33900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 39900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD523VHT": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 32900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 35900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 35900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 38900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD523VCT": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 32900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 35900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 35900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 38900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD323ACB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 28900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 34900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD323AWB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 28900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 34900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD520VCT": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 28900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 34900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD520ACB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 27900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 30900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 30900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 33900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD520MC": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 30900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 33900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 33900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 36900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD221MCB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 21900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 24900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 24900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 27900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD221MNB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 21900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 24900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 24900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 27900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD121MCB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 18900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 21900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 21900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 24900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD121MNB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 18900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 21900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 21900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 24900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WS513SH": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 37700,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "3개월",
+          "monthly": 43100,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 40400,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "3개월",
+          "monthly": 45800,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WS511SH": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 26000,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "3개월",
+          "monthly": 31400,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 28700,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "3개월",
+          "monthly": 34100,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD724RKHE": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 53900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 55900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 57900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 59900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD722RKHE": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 51900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 53900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 55900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 57900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD723RKE": [
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 49900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "4개월",
+          "monthly": 51900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 53900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "4개월",
+          "monthly": 55900,
+          "discount12": 20000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WU523ACWB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 33900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 39900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD524VCHST": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 34900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 37900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 37900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 40900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD522MCHN": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 33900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 39900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD323ACWB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 28900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 34900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD221MCNB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 21900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 24900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 24900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 27900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD121MCNB": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 18900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 21900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 21900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 24900,
+          "discount12": 5000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD524V": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 34900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 37900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 37900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 40900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD523V": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 32900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 35900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 35900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 38900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD323AWBC": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 28900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 34900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WU523ACBW": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 33900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 36900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 39900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ],
+      "WD520VC": [
+        {
+          "term": 72,
+          "care": "자가",
+          "monthly": 28900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 72,
+          "care": "6개월",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "자가",
+          "monthly": 31900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        },
+        {
+          "term": 60,
+          "care": "6개월",
+          "monthly": 34900,
+          "discount12": 10000,
+          "note": "1년차 수동심사 · 다른 할인 중복 확인"
+        }
+      ]
+    }
+  }
+}

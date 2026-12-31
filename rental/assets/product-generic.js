@@ -955,11 +955,103 @@
     });
   }
 
+
+  // Trade-in is a separate, conditional quote; never modify the normal quote or gift.
+  let tradeInPolicy = null;
+  let tradeSharedScroll = false;
+  const tradeModelKey = value => String(value || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const tradeRowKey = r => JSON.stringify([r.term,r.care,r.monthly,r.later||0,r.discount12||0,r.extra12||0]);
+  function renderTradeIn(v) {
+    let section = $('#rental-trade-in');
+    const quote = document.querySelector('.quote-box');
+    if (!quote) return;
+    const brand = String(product?.brand || '');
+    const model = tradeModelKey(product?.model);
+    const models = tradeInPolicy?.brands?.[brand];
+    const all = models?.[model] || [];
+    const termRows = all.filter(r => Number(r.term) === Number(v.term));
+    // Ambiguous same-care prices cannot be quoted or shared without a verified subtype.
+    const ambiguousCare = new Set(termRows.filter(r=>termRows.some(other=>other.care===r.care&&tradeRowKey(other)!==tradeRowKey(r))).map(r=>r.care));
+    const rows = termRows.filter(r=>!ambiguousCare.has(r.care));
+    const shared = new URLSearchParams(location.search);
+    const isShared = shared.get('trade') === '1';
+    if (!all.length && product.category !== '정수기' && !isShared) { section?.remove(); return; }
+    if (!section) {
+      section = document.createElement('section');
+      section.id = 'rental-trade-in';
+      section.setAttribute('aria-label','타사보상 렌탈료');
+      section.style.cssText = 'margin:16px 0;padding:16px;border:1px solid #bad9ef;border-radius:14px;background:#f5faff;color:#16334a;display:grid;gap:10px';
+      quote.before(section);
+    }
+    section.replaceChildren();
+    const normalLabel=quote.querySelector('.quote-main small');if(normalLabel)normalLabel.textContent='일반 월 렌탈료';
+    const node = (tag, value, css='') => {
+      const el=document.createElement(tag);el.textContent=value;if(css)el.style.cssText=css;return el;
+    };
+    section.append(node('strong',isShared?'공유받은 타사보상 요금':'기존 렌탈제품 교체 · 타사보상','font-size:18px;color:#0759a5'));
+    if (brand==='COWAY' && product.category==='정수기') {
+      section.append(node('p','다른 렌탈사 정수기를 사용 중이고 설치 현장에 기존 제품이 있어야 접수할 수 있습니다.','margin:0;font-size:14px'));
+    } else {
+      section.append(node('p','타사 제품 교체 시 렌탈사별 대상 제품·증빙 및 접수 조건의 확인이 필요합니다.','margin:0;font-size:14px'));
+    }
+    if(ambiguousCare.size)section.append(node('p','동일 관리방식에 복수 요금이 있는 조건은 정확한 세부 모델 확인 후 안내합니다.','margin:0;font-size:14px;color:#875100'));
+    if (!rows.length) {
+      section.append(node('p',all.length?'선택한 계약기간의 타사보상 요금은 확인되지 않았습니다. 다른 기간을 선택하거나 상담해 주세요.':'이 상품의 타사보상 요금은 현재 확인된 정책표에서 일치하는 조건을 찾지 못했습니다. 상담으로 확인해 주세요.','margin:0;font-size:14px'));
+    } else {
+      section.append(node('small',tradeInPolicy.policyMonth+' 정책 기준 · '+String(v.term)+'개월 · 관리방식별 조건'));
+      const selected = shared.get('tradeRow');
+      if(isShared && selected && !rows.some(r=>tradeRowKey(r)===selected))section.append(node('p','공유 당시 조건과 현재 정책이 다를 수 있습니다. 아래 최신 표시 조건을 확인해 주세요.','margin:0;color:#875100;font-size:14px'));
+      rows.sort((a,b)=>Number(tradeRowKey(b)===selected)-Number(tradeRowKey(a)===selected));
+      rows.forEach(r=>{
+        const row=document.createElement('div');
+        const active=isShared&&selected===tradeRowKey(r);
+        row.style.cssText='padding:12px;background:#fff;border:1px solid '+(active?'#168fd1':'#d4e5f2')+';border-radius:10px;display:grid;gap:6px';
+        row.append(node('strong',String(r.care||'관리조건 상담')+' · '+r.term+'개월'));
+        if(r.discount12){
+          row.append(node('b','1년차 월 '+won(r.monthly-r.discount12)+' 예상 / 이후 월 '+won(r.monthly),'color:#0759a5;font-size:17px'));
+          row.append(node('small','1년차 타사보상 월 '+won(r.discount12)+' 할인 · 수동 심사, 다른 할인 중복 제외 기준'));
+        }else if(r.later && r.later!==r.monthly){
+          row.append(node('b','1~3년 월 '+won(r.monthly)+' / 4~5년 월 '+won(r.later),'color:#0759a5;font-size:17px'));
+        }else{
+          row.append(node('b','타사보상 월 '+won(r.monthly),'color:#0759a5;font-size:20px'));
+        }
+        if(brand==='SK매직'&&r.term>60)row.append(node('small','6년차 이후 요금은 렌탈사 확인'));
+        if(r.extra12 && r.monthly>r.extra12){
+          row.append(node('small','12개월 추가 할인 승인 시: 1~12개월 월 '+won(r.monthly-r.extra12)+' / 이후 월 '+won(r.monthly)+' (프로모션 택일·중복 및 적용 여부 상담 확인)'));
+        }
+        if(r.note)row.append(node('small',r.note+' · 적용 여부 확인'));
+        const link = new URL('/rental/product/'+encodeURIComponent(String(product.id))+'/',location.origin);
+        addOptionParams(link,v);
+        link.searchParams.set('trade','1');
+        link.searchParams.set('tradeRow',tradeRowKey(r));
+        const share=node('button','타사보상 요금 링크 복사','justify-self:start;border:1px solid #168fd1;background:#fff;color:#0759a5;border-radius:8px;font-weight:700;padding:8px 12px;cursor:pointer');
+        share.type='button';
+        share.addEventListener('click',async()=>{
+          try{
+            await navigator.clipboard.writeText(link.href);
+            share.textContent='링크 복사 완료';
+          }catch(_){
+            const input=document.createElement('input');input.type='text';input.readOnly=true;input.value=link.href;input.setAttribute('aria-label','타사보상 공유 링크');input.style.cssText='width:100%;box-sizing:border-box';
+            row.append(input);input.select();share.textContent='아래 링크를 복사해 주세요';
+          }
+        });
+        row.append(share);section.append(row);
+      });
+      section.append(node('small','현금 사은품·지급시점·중도해지 반환조건 및 추가 프로모션은 상담 확인. 아래 일반 요금·사은품과 별개입니다. 타사보상 접수는 상담하기를 이용하세요.'));
+    }
+    const contact=node('a','타사보상 상담하기','color:#0759a5;font-weight:700;text-decoration:underline;justify-self:start');
+    contact.href='https://pf.kakao.com/_xbrVrxb';contact.target='_blank';contact.rel='noopener noreferrer';section.append(contact);
+    if(isShared&&!tradeSharedScroll){
+      tradeSharedScroll=true;requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));
+    }
+  }
+
   function render() {
     renderTerms();
     const v = currentVariant();
     if (!v) return;
     applySelectedPolicy(v);
+    renderTradeIn(v);
 
     managementBox.querySelectorAll('button').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.optionGroup === state.optionGroup);
@@ -1434,11 +1526,13 @@
     fetch('data/clover-detail-gallery.json', {cache:'no-store'})
       .then(r => r.ok ? r.json() : null)
       .catch(() => null),
+    fetch('data/trade-in-policy.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('data/contract-conditions.json', {cache:'no-store'})
       .then(r => r.ok ? r.json() : null)
       .catch(() => null)
   ])
-    .then(([data, giftData, overrideData, galleryData, contractData]) => {
+    .then(([data, giftData, overrideData, galleryData, tradeData, contractData]) => {
+      tradeInPolicy=tradeData;
       applyPolicyMonth(data?.policyMonth || '', giftData?.generatedAt || data?.updatedAt || '');
       (data.products || []).forEach(item => {
         const catalogOverride = overrideData?.products?.[item.id];
