@@ -1003,6 +1003,11 @@
     let bar=$('#rental-trade-sticky');
     if(!active){bar?.remove();return;}
     if(!bar){bar=document.createElement('div');bar.id='rental-trade-sticky';bar.className='sticky-quote';bar.setAttribute('aria-label','타사보상 선택 조건');document.body.append(bar);}
+    if(!$('#rental-trade-sticky-style')){
+      const css=document.createElement('style');css.id='rental-trade-sticky-style';
+      css.textContent='#rental-trade-sticky .sticky-price strong,#rental-trade-sticky .sticky-gift strong{display:block;margin-top:3px;font-size:clamp(23px,2.4vw,30px)!important;font-weight:900;line-height:1.2!important;letter-spacing:-.035em;white-space:nowrap!important}#rental-trade-sticky .sticky-price strong{color:#0759a5!important}#rental-trade-sticky .sticky-gift strong{color:#9b4b00!important}#rental-trade-sticky button,#rental-trade-sticky a{min-height:44px;padding:8px 14px;font:inherit;font-weight:800;text-align:center;white-space:nowrap} @media(max-width:560px){#rental-trade-sticky .sticky-quote-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important}#rental-trade-sticky .sticky-price{grid-row:1!important;grid-column:1!important}#rental-trade-sticky .sticky-gift{grid-row:1!important;grid-column:2!important}#rental-trade-sticky button{grid-row:2!important;grid-column:1!important;width:100%;font-size:15px!important}#rental-trade-sticky a{grid-row:2!important;grid-column:2!important;width:100%;font-size:15px!important}#rental-trade-sticky .sticky-price strong,#rental-trade-sticky .sticky-gift strong{font-size:clamp(21px,6.3vw,27px)!important}#rental-trade-sticky .sticky-price span,#rental-trade-sticky .sticky-gift span{font-size:12px!important}}';
+      document.head.append(css);
+    }
     bar.replaceChildren();
     const inner=document.createElement('div');inner.className='sticky-quote-inner';
     const block=(cls,label,value)=>{const d=document.createElement('div');d.className=cls;const a=document.createElement('span');a.textContent=label;const b=document.createElement('strong');b.textContent=value;d.append(a,b);return d};
