@@ -521,7 +521,19 @@ body.home-modern .top .wb-home-header .wb-header-forensic-arrow{display:block;fo
  body.home-modern .top .wb-home-header .wb-header-forensic strong{font-size:13px}
  body.home-modern .top .wb-home-header .wb-header-forensic-arrow{font-size:13px}
 }
-</style></head><body class="home-modern"><a class="skip" href="#top">본문 바로가기</a><header class="top">
+</style>
+<style id="telecom-ai-call-notice-style">
+    #telecom-ai-call-notice{box-sizing:border-box;width:min(330px,calc(100% - 32px));max-width:330px;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:20px;border:1px solid #d4e5ef;border-radius:16px;background:#fff;color:#172b3a;box-shadow:0 12px 40px #152c4833;overflow:auto;font-family:inherit;text-align:left}
+    #telecom-ai-call-notice:not([open]){display:none}
+    #telecom-ai-call-notice::backdrop{background:rgba(20,35,48,.22)}
+    #telecom-ai-call-notice h2{font-size:19px!important;line-height:1.4;margin:0 0 12px;color:#115d57;letter-spacing:-.03em}
+    #telecom-ai-call-notice p{font-size:15px!important;line-height:1.65;margin:0 0 10px;word-break:keep-all}
+    #telecom-ai-call-notice .call-notice-actions{display:flex;gap:8px;margin-top:16px}
+    #telecom-ai-call-notice button{flex:1;min-width:0;min-height:44px;border:1px solid #c8dbe7;border-radius:9px;background:#f5f8fa;color:#234456;font-size:14px!important;font-weight:700;padding:8px 5px;cursor:pointer;word-break:keep-all}
+    #telecom-ai-call-notice button[data-close]{background:#0f746e;border-color:#0f746e;color:#fff}
+    #telecom-ai-call-notice button:focus-visible{outline:3px solid #115d57;outline-offset:2px}
+  </style>
+</head><body class="home-modern"><a class="skip" href="#top">본문 바로가기</a><header class="top">
   <div class="wrap nav wb-home-header">
   <a class="brand" href="#top" aria-label="웅비통신 덕천만덕점 첫 화면">
     <img class="brand-mark" src="assets/woongbi-mark.svg" alt="">
@@ -809,4 +821,36 @@ body.home-modern .top .wb-home-header .wb-header-forensic-arrow{display:block;fo
     label.hidden=false;
   }).catch(function(){});
 })();
-</script></body></html>
+</script>
+  <dialog id="telecom-ai-call-notice" aria-labelledby="telecom-ai-call-notice-title" aria-describedby="telecom-ai-call-notice-desc">
+    <h2 id="telecom-ai-call-notice-title">AI 대리 전화 상담 안내</h2>
+    <div id="telecom-ai-call-notice-desc">
+      <p>원활한 고객 상담을 위해 <strong>AI 비서 및 자동화 서비스를 통한 대리 전화 상담은 진행하지 않습니다.</strong></p>
+      <p>휴대폰·알뜰폰·인터넷 등 상품과 요금은 홈페이지에서 확인해 주세요. 홈페이지 AI 상담 또는 고객님께서 직접 전화·카카오톡으로 문의해 주시면 친절히 안내해 드리겠습니다.</p>
+      <p>AI 대리 전화로 확인되는 경우 별도 안내 없이 통화를 종료합니다. 양해 부탁드립니다.</p>
+    </div>
+    <div class="call-notice-actions">
+      <button type="button" data-hide-today>오늘 하루 보지 않기</button>
+      <button type="button" data-close autofocus>닫기</button>
+    </div>
+  </dialog>
+  <script id="telecom-ai-call-notice-script">
+    (() => {
+      const notice = document.getElementById('telecom-ai-call-notice');
+      if (!notice || typeof notice.showModal !== 'function') return;
+      const key = 'woongbi-telecom-ai-call-notice-v1';
+      const seoulDay = () => new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      notice.querySelector('[data-close]').addEventListener('click', () => notice.close());
+      notice.querySelector('[data-hide-today]').addEventListener('click', () => {
+        try { localStorage.setItem(key, seoulDay()); } catch (_) {}
+        notice.close();
+      });
+      const open = () => {
+        try { if (localStorage.getItem(key) === seoulDay()) return; } catch (_) {}
+        if (!document.querySelector('dialog[open]')) notice.showModal();
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open, {once:true});
+      else open();
+    })();
+  </script>
+</body></html>

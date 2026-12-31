@@ -1,4 +1,5 @@
 'use strict';
+const {dismissTelecomNotice,checkAICallNotices}=require('./ai-call-notice-smoke.cjs');
 const assert = require('node:assert/strict');
 const directCatalog = require('../direct/catalog.json');
 const {chromium,devices} = require('playwright');
@@ -92,6 +93,7 @@ async function wireFixtures(context) {
 
 async function checkS26(page, quoteRequests, setMobileAvailable) {
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await dismissTelecomNotice(page);
   await page.locator('#wb-search-open').click();
   await page.locator('#wb-search-input').fill('S26');
   const result=page.locator('#wb-search-results .wb-search-item')
@@ -384,6 +386,7 @@ async function checkMonthlyHandsetCards(page,quoteRequests,setMobileAvailable) {
 async function checkBudgetDefaults(page) {
   const defaults={SKT:'SKT-XP-969',KT:'KT-XP-2606','LGU+':'LG-XP-2512'};
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await dismissTelecomNotice(page);
   await page.locator('#wb-search-open').click();
   await page.locator('#wb-search-input').fill('A18');
   const row=page.locator('#wb-search-results .wb-search-item').filter({has:page.locator('strong').filter({hasText:/^갤럭시 A18 LTE$/})});
@@ -468,6 +471,7 @@ async function checkMvnoDataBuckets(page){
 
 async function checkGrowth(page){
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await dismissTelecomNotice(page);
   await page.evaluate(()=>{
     const at=Date.now();
     localStorage.setItem('wb_growth_recent_v1',JSON.stringify([
@@ -679,6 +683,7 @@ async function checkOtherDataBuckets(page) {
 
 async function checkSearchDeepLink(page) {
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await dismissTelecomNotice(page);
   await page.locator('#wb-search-open').click();
   await page.locator('#wb-search-input').fill('테스트 3GB');
   const link=page.locator('#wb-search-results a.wb-search-result-link').filter({hasText:'테스트 3GB'}).first();
@@ -786,6 +791,7 @@ async function checkMobileQuickPaths(browser) {
       const height=width===320?640:844;
       await page.setViewportSize({width,height});
       await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+      await dismissTelecomNotice(page);
       const forensic=page.locator('.wb-header-forensic'), cert=page.locator('.wb-header-preconsent');
       await forensic.waitFor();
       const fBox=await forensic.boundingBox(), cBox=await cert.boundingBox();
@@ -849,14 +855,17 @@ async function checkMobileQuickPaths(browser) {
     // Click each real internal route at a common phone width; no consultation form submit.
     for(const [i,route] of routes.entries()){
       await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+      await dismissTelecomNotice(page);
       await page.locator('#home-mobile-paths a').nth(i).click();
       await page.waitForURL(u=>u.pathname===route[0]&&u.searchParams.get(route[1])===route[2]&&(!route[3]||u.searchParams.get(route[3])===route[4]));
     }
     await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+    await dismissTelecomNotice(page);
     await page.locator('.wb-header-forensic').click();
     await page.waitForURL(u=>u.pathname==='/forensic/');
     await page.setViewportSize({width:1280,height:900});
     await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+    await dismissTelecomNotice(page);
     assert(await page.locator('#home-mobile-paths').isHidden(),'desktop does not duplicate navigation');
     assert(await page.locator('.wb-header-forensic').isHidden()&&await page.locator('.wb-forensic-menu').isVisible(),'desktop preserves its forensic navigation');
     assert(await page.locator('.wb-yearend-kids-next a').isVisible(),'desktop keeps the original store map');
@@ -872,6 +881,7 @@ async function checkBillDiagnosis(browser) {
     const page=await context.newPage();
     await page.setViewportSize({width:390,height:844});
     await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+    await dismissTelecomNotice(page);
     await page.locator('a.wb-keep-phone').click();
     await page.waitForURL(u=>u.pathname==='/rates.html'&&u.hash==='#wb-bill-diagnosis');
     const root=page.locator('#wb-bill-diagnosis');
@@ -952,6 +962,7 @@ async function checkStudyphoneSingleConsult(page) {
 async function main() {
   const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
   try {
+    await checkAICallNotices(browser);
     await checkMobileEntryModes(browser);
     await checkMobileQuickPaths(browser);
     await require('./home-forensic-header-smoke.cjs')(browser);

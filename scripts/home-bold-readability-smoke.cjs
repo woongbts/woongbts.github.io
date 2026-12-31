@@ -1,4 +1,5 @@
 'use strict';
+const {dismissTelecomNotice}=require('./ai-call-notice-smoke.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 
@@ -17,6 +18,7 @@ const assert=require('node:assert/strict');
    await context.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:4173'?route.continue():route.abort());
    const page=await context.newPage();
    await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+   await dismissTelecomNotice(page);
    await page.locator('#home-order-choices strong').first().waitFor();
    const expectations=[
     {css:'.home-order-heading .home-order-kicker',minSize:14,minWeight:850},
