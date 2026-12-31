@@ -49,7 +49,7 @@
   function tradeBadge(p){
     const key=String(p?.model||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
     return tradePolicy?.brands?.[p?.brand]?.[key]?.length
-      ? '<small style="display:block;color:#0759a5;font-weight:800">타사보상 요금 별도 확인 가능</small>' : '';
+      ? '<small style="display:block;color:#0759a5;font-weight:800">타사보상 요금·현금사은품 확인 가능</small>' : '';
   }
   const RECENT_KEY = 'wb_rental_recent_v1';
   const COMPARE_KEY = 'wb_rental_compare_v1';
