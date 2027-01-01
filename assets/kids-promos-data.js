@@ -10,12 +10,12 @@
     mooner2:{name:'U+키즈폰 무너에디션3',model:'SM-A175N-M3',price:352000,age:'가입일 기준 만 12세 이하',plan:'LTE 키즈 22(만 12세 이하)',planFee:22000,monthly:22000,data:'700MB + 400Kbps 무제한',voice:'60분(망내 2회선 무제한)',sms:'무제한',video:'0분',method:'공시지원',discount:0,publicSupport:312000,extraSupport:40000,benefits:['무너 18인치 캐리어·네임택·말랑이·키캡·캐릭터 스티커 기본 구성','키위가드 무료(만 13세 미만 · AI 유해 이미지 감지·위치/이동경로·안심지역)','교보 EBOOK+러니·수학대왕+과학동아 각 3개월 무료 이용권','키즈다·토키 각 6개월 무료','음성 망내 2회선 무제한','기본 데이터 소진 후 400Kbps 무제한','키즈 요금제는 데이터 받기만 가능','신규가입 한정 행사']}
   };
   const applyPolicy=d=>{const o=POLICY_OVERRIDES[d.key];return o?{...d,...o,benefits:Array.isArray(o.benefits)?o.benefits.slice():(d.benefits||[])}:d};
-  // 연말특가 카드 링크(?c=KT / ?c=LGU+)로 들어오면 해당 통신사 키즈폰을 먼저 보여준다.
+  // 신년 특가 카드 링크(?c=KT / ?c=LGU+)로 들어오면 해당 통신사 키즈폰을 먼저 보여준다.
   const urlCarrier=(()=>{try{const p=new URLSearchParams(location.search);return p.get('kcarrier')||p.get('c')||''}catch{return''}})();
   if(['SKT','KT','LGU+'].includes(urlCarrier)){const sc=$('purpose-carrier');if(sc&&[...sc.options].some(o=>o.value===urlCarrier))sc.value=urlCarrier;}
   let deals=[];
   const won=v=>Number(v||0).toLocaleString('ko-KR')+'원';
-  // 연말 키즈폰 대표 노출 순서: 1순위 LG U+ U+키즈폰 무너에디션3 → 2순위 KT 폼폼푸린 키즈폰
+  // 신년 키즈폰 대표 노출 순서: 1순위 LG U+ U+키즈폰 무너에디션3 → 2순위 KT 폼폼푸린 키즈폰
   const DISPLAY_ORDER={mooner2:0,pompompurin:1};
   const kidsActive=()=>document.querySelector('[data-purpose-category="kids"]')?.classList.contains('active');
   function imageFor(d){try{return window.woongbiDeviceImage?.({name:d.name,model_code:d.model})||''}catch{return''}}
@@ -32,7 +32,7 @@
     const box=$('purpose-results');if(!box)return;
     const join=$('purpose-join');if(join)join.value='신규가입';
     const note=$('purpose-category-note');
-    if(note)note.textContent='신규가입 한정 키즈폰 연말특가입니다. LG U+ U+키즈폰 무너에디션3(LTE 키즈 22, 월 22,000원 · 출고가 352,000원 · 공시지원 312,000원 + 추가지원 40,000원 · 무너 18인치 캐리어 등 기본 구성품 포함)와 KT 폼폼푸린 키즈폰(키즈28, 월 28,000원) 모두 공시지원금과 추가지원금을 반영한 기기값 0원 조건으로 월 22,000원~28,000원입니다. 데이터·통화·문자·영상/부가통화와 할인·지원 조건은 최신 정책 기준입니다. 재고와 최종 행사 조건은 상담 시점에 다시 확인합니다.';
+    if(note)note.textContent='신규가입 한정 키즈폰 신년 특가입니다. LG U+ U+키즈폰 무너에디션3(LTE 키즈 22, 월 22,000원 · 출고가 352,000원 · 공시지원 312,000원 + 추가지원 40,000원 · 무너 18인치 캐리어 등 기본 구성품 포함)와 KT 폼폼푸린 키즈폰(키즈28, 월 28,000원) 모두 공시지원금과 추가지원금을 반영한 기기값 0원 조건으로 월 22,000원~28,000원입니다. 데이터·통화·문자·영상/부가통화와 할인·지원 조건은 최신 정책 기준입니다. 재고와 최종 행사 조건은 상담 시점에 다시 확인합니다.';
     const carrier=$('purpose-carrier')?.value||'all';
     const rows=deals.filter(d=>d.active!==false&&(carrier==='all'||d.carrier===carrier)).sort((a,b)=>(DISPLAY_ORDER[a.key]??99)-(DISPLAY_ORDER[b.key]??99));
     box.innerHTML='';
