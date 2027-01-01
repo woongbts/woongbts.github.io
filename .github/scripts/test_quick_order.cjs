@@ -73,8 +73,9 @@ assert.match(homepage,/<nav class="home-direct-grid"[^>]*>[\s\S]*?tone-rental[\s
 assert.match(homepage,/@media\(min-width:961px\)\{body\.home-modern #quick-order nav\.home-direct-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)\}\}/,'desktop shortcut grid must be 4 columns');
 assert.ok(!/nav\.home-direct-grid\{grid-template-columns:repeat\(5/.test(homepage),'five-column shortcut grid must be gone');
 
-// 7. 연말 특가전은 키즈폰 2종(폼폼푸린·무너에디션3) 기기값 0원 조건으로 첫 화면에 보인다.
+// 7. 신년 특가전은 키즈폰 2종(폼폼푸린·무너에디션3) 기기값 0원 조건으로 첫 화면에 보인다.
 const yearend=homepage.match(/<section class="wb-yearend"[\s\S]*?<\/section>/)?.[0]||'';
+assert.ok(yearend.includes('2027 NEW YEAR SALE') && yearend.includes('웅비통신 신년 특가전') && !yearend.includes('연말'), 'new-year promotion copy must be current');
 const picks=yearend.match(/id="wb-yearend-picks"[\s\S]*?<div class="wb-yearend-links"/)?.[0]||'';
 for(const marker of ['폼폼푸린 키즈폰','키즈28','U+키즈폰 무너에디션3','SM-A175N-M3','LTE 키즈 22(만 12세 이하)','기기값 0원','22,000원','28,000원','출고가 352,000원','공시지원 312,000원 + 추가지원 40,000원','18인치 캐리어','공시지원 305,000원 + 추가지원 44,800원','3GB + 400Kbps 무제한','700MB + 400Kbps 무제한','통화 60분(망내 2회선 무제한)','문자 무제한','purpose=kids']){
   if(marker==='기기값 0원')assert.ok((picks.match(/기기값 0원/g)||[]).length>=2,'both year-end picks must show the zero device price badge');
@@ -90,6 +91,7 @@ assert.ok(picks.indexOf('U+키즈폰 무너에디션3')>-1&&picks.indexOf('U+키
 assert.ok(!picks.includes('갤럭시 A18 LTE')&&!picks.includes('갤럭시 퀀텀7'),'previous year-end picks move into the collapsed other-deals area');
 assert.ok(yearend.includes('wb-yearend-more-picks')&&yearend.includes('갤럭시 A18 LTE')&&yearend.includes('갤럭시 퀀텀7'),'previous picks must remain reachable in the collapsed area');
 const kidsPolicy=read('assets/kids-promos-data.js');
+assert.ok(kidsPolicy.includes('신규가입 한정 키즈폰 신년 특가입니다.')&&!kidsPolicy.includes('연말특가'),'kids offer copy must use new-year promotion');
 for(const marker of ["pocketpiece:{active:false}","plan:'키즈28'","name:'U+키즈폰 무너에디션3'","model:'SM-A175N-M3'","price:352000","plan:'LTE 키즈 22(만 12세 이하)'","planFee:22000,monthly:22000","data:'700MB + 400Kbps 무제한'","voice:'60분(망내 2회선 무제한)'","sms:'무제한'","publicSupport:312000","extraSupport:40000","publicSupport:305000","extraSupport:44800","18인치 캐리어","키위가드","키즈다·토키","월 22,000원~28,000원"]){
   assert.ok(kidsPolicy.includes(marker),'kids promo policy overlay missing '+marker);
 }
@@ -100,7 +102,7 @@ for(const marker of ['U+키즈폰 무너에디션3','SM-A175N-M3','LTE 키즈 22
   assert.ok(kidsPhone.includes(marker),'manduk-kidsphone missing '+marker);
 }
 for(const old of ['무너2','SM-A175N-M2','SM_A175N-M2','데이터플랜300MB','369,500원','363,000원','329,000원','40,500원','6,500원','125분','1GB + 400Kbps']){assert.ok(!kidsPhone.includes(old),'manduk-kidsphone keeps old mooner2 value '+old);}
-assert.match(rates,/assets\/kids-promos-data\.js\?v=20261226-kids-conversion1/,'rates.html must bump kids-promos-data cache version');
+assert.match(rates,/assets\/kids-promos-data\.js\?v=20270102-kids-newyear1/,'rates.html must bump kids-promos-data cache version');
 assert.ok(!/2013년생|2026년도 기준/.test(picks+kidsPolicy),'active kids eligibility must not use hard-coded birth-year examples');
 assert.equal((picks.match(/가입일 기준 만 12세 이하/g)||[]).length,2,'both homepage offers use enrollment-day age');
 assert.equal((kidsPolicy.match(/age:'가입일 기준 만 12세 이하'/g)||[]).length,2,'both active kids quotes use enrollment-day age');
