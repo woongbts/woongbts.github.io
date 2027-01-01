@@ -974,7 +974,7 @@
     return t;
   };
   const tradePriceText = r => r.discount12
-    ? '1년차 월 '+won(r.monthly-r.discount12)+' 예상 / 이후 월 '+won(r.monthly)
+    ? '1~12개월 월 '+won(r.monthly-r.discount12)+' 예상 / 13~'+r.term+'개월 월 '+won(r.monthly)
     : r.later&&r.later!==r.monthly
     ? '1~3년 월 '+won(r.monthly)+' / 4~5년 월 '+won(r.later)
     : '타사보상 월 '+won(r.monthly);
@@ -992,6 +992,36 @@
     link.searchParams.set('trade','1');
     link.searchParams.set('tradeRow',tradeRowKey(r));
     return link;
+  }
+  const tradePolicyMonthNow=()=>new Date(Date.now()+9*60*60*1000).toISOString().slice(0,7);
+  function tradeTotals(brand,r){
+    const term=Number(r.term),monthly=Number(r.monthly);
+    // Do not imply a confirmed full-term amount where later prices are not known.
+    if(!Number.isInteger(term)||term<1||!Number.isFinite(monthly)||monthly<=0||(brand==='SK매직'&&term>60)||(r.later&&r.later!==r.monthly))return null;
+    const discount=Number(r.extra12||r.discount12||0);
+    const basic=monthly*term;
+    return {basic,promo:discount>0&&discount<monthly&&term>12?basic-discount*12:null};
+  }
+  function tradeConsultMessage(v,r){
+    return [
+      '[웅비렌탈 타사보상 상담]',
+      '상품: '+String(product.name||''),
+      '모델: '+String(product.model||''),
+      '관리방식: '+tradeCareText(r.care),
+      '약정기간: '+r.term+'개월',
+      '기본 타사보상 월요금: '+(r.later&&r.later!==r.monthly?tradePriceText(r):won(r.monthly)),
+      '기본 현금사은품: '+tradeGiftText(r),
+      '정책 기준월: '+(tradeInPolicy?.policyMonth||'상담 확인'),
+      '견적 링크: '+tradeLink(v,r).href,
+      '※ 카드 할인 미적용 · 추가 할인·지급 및 반환 조건은 최종 접수 전 확인'
+    ].join('\n');
+  }
+  function copyTradeConsult(v,r){
+    const message=tradeConsultMessage(v,r);
+    const success=()=>showConsultToast('타사보상 견적이 복사됐어요. 카톡창에 붙여넣어 주세요.');
+    const fallback=()=>{if(copyTextFallback(message))success();else showConsultToast('자동 복사가 안 됐어요. 카톡에 상품과 선택조건을 보내주세요.');};
+    // Keep the normal anchor navigation in the same user gesture (mobile popup safety).
+    try{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(message).then(success).catch(fallback);else fallback();}catch(_){fallback();}
   }
   function setTradeMode(active,v,r){
     const ordinary=document.querySelector('.sticky-quote:not(#rental-trade-sticky)');
@@ -1017,6 +1047,7 @@
     const btn=document.createElement('button');btn.type='button';btn.textContent='링크 복사';btn.style.cssText='background:#0759a5;color:white;font-weight:800;border:0;border-radius:10px;min-height:44px';
     btn.addEventListener('click',()=>copyTradeLink(btn,tradeLink(v,r)));
     const chat=document.createElement('a');chat.href='https://pf.kakao.com/_xbrVrxb';chat.target='_blank';chat.rel='noopener noreferrer';chat.textContent='카톡 상담';chat.style.cssText='background:#143b44;color:#fff;font-weight:800;border-radius:10px;display:grid;place-items:center;min-height:44px';
+    chat.addEventListener('click',()=>copyTradeConsult(v,r));
     inner.append(btn,chat);bar.append(inner);
   }
   async function copyTradeLink(btn,link){
@@ -1038,6 +1069,7 @@
     const button=(value,onClick,active=false)=>{const b=node('button',value,'border:1px solid #168fd1;border-radius:9px;padding:9px 12px;font-weight:800;cursor:pointer;background:'+(active?'#0759a5':'#fff')+';color:'+(active?'#fff':'#0759a5')+';min-height:42px');b.type='button';b.addEventListener('click',onClick);return b};
     section.append(node('strong',isShared?'공유받은 타사보상 견적':'기존 렌탈제품 교체 · 타사보상','font-size:18px;color:#0759a5'));
     section.append(node('p',brand==='COWAY'&&product.category==='정수기'?'다른 렌탈사 정수기를 사용 중이고 설치 현장에 기존 제품이 있어야 접수할 수 있습니다.':'타사 제품 교체 시 렌탈사별 대상 제품·증빙 및 접수 조건 확인이 필요합니다.','margin:0;font-size:14px'));
+    section.append(node('small','타사 자가보유(완납)·노후 연식·증빙서류(KC 검사필증·제조스티커 등) 인정 여부는 본사 확인 후 확정됩니다.','font-size:13px;line-height:1.5'));
     if(ambiguousCare.size)section.append(node('small','동일 관리방식에 복수 요금이 있는 조건은 정확한 세부 모델 확인 후 안내합니다.','color:#875100'));
     if(isShared&&selected&&!active)section.append(node('p','공유 당시 조건이 변경되었거나 확인되지 않습니다. 최신 조건을 다시 선택해 주세요.','color:#875100;margin:0;font-size:14px'));
     const terms=[...new Set(valid.map(r=>Number(r.term)))].sort((a,b)=>a-b);
@@ -1046,6 +1078,10 @@
       if(active&&!tradeCompare)tradeTerm=Number(active.term);
       if(!terms.includes(tradeTerm)||(!active&&!tradeTermManual))tradeTerm=terms.includes(Number(v.term))?Number(v.term):terms[0];
       section.append(node('small',tradeInPolicy.policyMonth+' 정책 기준 · 카드 할인 미적용'));
+      if(tradeInPolicy.policyMonth!==tradePolicyMonthNow()){
+        const warning=node('small','기준월 정책(변동 가능) · 상담 시 최신 조건 재확인','display:block;padding:7px 9px;border:1px solid #e9c78d;border-radius:7px;background:#fff3d9;color:#794800;font-weight:800;line-height:1.5');
+        warning.id='rental-trade-month-warning';section.append(warning);
+      }
       if(!active||tradeCompare){
         section.append(node('strong','타사보상 약정기간 선택','font-size:15px'));
         const tabs=document.createElement('div');tabs.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
@@ -1063,19 +1099,34 @@
         pair.append(price,gift);row.append(pair);
         if(r.discount12)row.append(node('small','1년차 수동심사 할인 · 다른 할인 중복 확인'));
         if(brand==='SK매직'&&r.term>60)row.append(node('small','6년차 이후 요금은 렌탈사 확인'));
-        if(r.extra12&&r.monthly>r.extra12){
-          const promo=node('div','추가 할인 승인 시: 1~12개월 월 '+won(r.monthly-r.extra12)+' / 이후 월 '+won(r.monthly)+'. 추가 할인 시 사은품 및 중복 적용 별도 확인.','padding:8px;background:#f7f7f7;border-radius:7px;font-size:13px;color:#475569');row.append(promo);
+        if(r.extra12&&r.monthly>r.extra12&&r.term>12){
+          const promo=node('div','추가 할인 승인 시: 1~12개월 월 '+won(r.monthly-r.extra12)+' / 13~'+r.term+'개월 월 '+won(r.monthly)+'. 추가 할인 시 사은품 및 중복 적용 별도 확인.','padding:8px;background:#f7f7f7;border-radius:7px;font-size:13px;color:#475569');row.append(promo);
         }
+        const totals=tradeTotals(brand,r);
+        const totalBox=document.createElement('div');totalBox.style.cssText='display:grid;gap:4px;padding:8px 10px;border:1px solid #d4e5f2;border-radius:8px;background:#f8fafc;font-size:13px;line-height:1.5';
+        totalBox.append(node('strong',totals?'약정 총 납부액 (단순 환산)':'약정 총 납부액 · 상담 확인','color:#16334a'));
+        if(totals){
+          totalBox.append(node('span','기본 타사보상 총액 '+won(totals.basic),'font-weight:700'));
+          if(totals.promo!==null)totalBox.append(node('span','추가 할인 승인 시 총액 '+won(totals.promo),'font-weight:800;color:#0759a5'));
+        }else totalBox.append(node('span','약정 후반 구간 요금 등 확인 후 안내합니다.'));
+        totalBox.append(node('small','사은품 별도 · 카드 할인 미적용 · 별도 프로모션 제외','color:#475569'));row.append(totalBox);
         if(r.note)row.append(node('small',r.note+' · 적용 여부 확인'));
         const actions=document.createElement('div');actions.style.cssText='display:flex;flex-wrap:wrap;gap:7px';
         if(!chosen)actions.append(button('이 조건 선택',()=>{const l=tradeLink(v,r);history.replaceState(history.state,'',l.href);tradeCompare=false;renderTradeIn(v)},true));
-        const share=button('요금·현금사은품 링크 복사',()=>copyTradeLink(share,tradeLink(v,r)));actions.append(share);row.append(actions);section.append(row);
+        const share=button('요금·현금사은품 링크 복사',()=>copyTradeLink(share,tradeLink(v,r)));actions.append(share);
+        if(!chosen){
+          const chat=node('a','이 조건 카톡 상담','color:#0759a5;font-weight:800;text-decoration:underline;align-self:center;padding:8px 4px');chat.href='https://pf.kakao.com/_xbrVrxb';chat.target='_blank';chat.rel='noopener noreferrer';chat.addEventListener('click',()=>copyTradeConsult(v,r));actions.append(chat);
+        }
+        row.append(actions);section.append(row);
       });
-      section.append(node('small','표시 사은품은 기본 타사보상 조건 기준입니다. 지급시점·반환 및 추가 프로모션 조건은 최종 접수 전 확인합니다.'));
+      section.append(node('small','표시 사은품은 기본 타사보상 조건 기준입니다.'));
+      const giftTerms=document.createElement('div');giftTerms.style.cssText='display:grid;gap:4px;padding:9px;border:1px solid #ead9b9;border-radius:8px;background:#fffaf1;font-size:13px;line-height:1.5';
+      giftTerms.append(node('strong','사은품 지급·반환 조건','color:#775016'),node('span','설치 완료 후 신청계좌로 1주일 이내 입금 안내를 원칙으로 합니다.'),node('span','설치 후 12개월 이내 미납·정지 또는 해지 시 사은품 반환 조건이 있습니다.'),node('small','지급시점·반환 및 추가 프로모션 조건은 최종 접수 전 확인합니다.','color:#475569'));
+      section.append(giftTerms);
       if(active&&!tradeCompare)section.append(button('다른 약정기간·관리방식 비교',()=>{tradeCompare=true;renderTradeIn(v)}));
       if(active)section.append(button('일반 렌탈 조건 보기',()=>{const l=new URL(location.href);l.searchParams.delete('trade');l.searchParams.delete('tradeRow');history.replaceState(history.state,'',l.href);tradeCompare=false;tradeTermManual=false;syncSelectedProductUrl(v);renderTradeIn(v)}));
     }
-    const contact=node('a','타사보상 상담하기','color:#0759a5;font-weight:800;text-decoration:underline;justify-self:start');contact.href='https://pf.kakao.com/_xbrVrxb';contact.target='_blank';contact.rel='noopener noreferrer';section.append(contact);
+    const contact=node('a','타사보상 상담하기','color:#0759a5;font-weight:800;text-decoration:underline;justify-self:start');contact.href='https://pf.kakao.com/_xbrVrxb';contact.target='_blank';contact.rel='noopener noreferrer';contact.addEventListener('click',()=>{if(active)copyTradeConsult(v,active);else showConsultToast('특정 견적은 해당 조건의 카톡 상담 버튼을 이용해 주세요.');});section.append(contact);
     setTradeMode(Boolean(active),v,active);
     if(active&&!tradeSharedScroll){tradeSharedScroll=true;requestAnimationFrame(()=>section.scrollIntoView({block:'start'}))}
   }
