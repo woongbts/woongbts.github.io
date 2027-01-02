@@ -2,7 +2,7 @@
   "version": 1,
   "id": "cfee3a3f983bfb0e",
   "date": "2027-01-01",
-  "checked_on": "2027-01-01",
+  "checked_on": "2027-01-02",
   "changes": [
     {
       "carrier": "KT",
@@ -104,12 +104,12 @@
       "after": 750000
     }
   ],
-  "refresh_change_count": 9,
-  "notice_total_count": 3060,
-  "support_amount_change_count": 3060,
+  "refresh_change_count": 0,
+  "notice_total_count": 0,
+  "support_amount_change_count": 0,
   "support_entry_added_count": 0,
   "support_entry_removed_count": 0,
-  "support_delta_count": 3060,
-  "refresh_run_id": "53120559200",
-  "checked_at": "2027-01-01T18:41:15+09:00"
+  "support_delta_count": 0,
+  "refresh_run_id": "53275560732",
+  "checked_at": "2027-01-02T18:02:46+09:00"
 }
